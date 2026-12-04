@@ -1,0 +1,74 @@
+{
+ "_about": "Official owner uploads outside the sage playlist; watch metadata and embeddability verified 2026-12-04.",
+ "channel_id": "UCzTbziZCqE5QD7yZvNWFy0A",
+ "sages": {
+  "584": {
+   "label": "רבי ישמעאל (בן אלישע)",
+   "videos": [
+    {
+     "id": "AwTTXB-tYS4",
+     "lang": "en",
+     "seconds": 369,
+     "title": "Rabbi Ishmael - The Boy Redeemed from Roman Captivity Who Changed the Way Torah Is Studied"
+    },
+    {
+     "id": "HIV4wZlerck",
+     "lang": "ru",
+     "seconds": 439,
+     "title": "Рабби Ишмаэль - мальчик, выкупленный из римского плена и изменивший подход к изучению Торы"
+    }
+   ]
+  },
+  "593": {
+   "label": "רבקה אמנו",
+   "videos": [
+    {
+     "id": "0vdXAxUx-x8",
+     "lang": "en",
+     "seconds": 368,
+     "title": "Rebecca the Matriarch - The Woman Who Decided the Fate of the Covenant Through the Blessings"
+    },
+    {
+     "id": "KtcwK87lFug",
+     "lang": "ru",
+     "seconds": 363,
+     "title": "Праматерь Ривка - женщина, определившая судьбу Завета праотцев через благословения"
+    }
+   ]
+  },
+  "699": {
+   "label": "רבא",
+   "videos": [
+    {
+     "id": "T32aM51LWwU",
+     "lang": "en",
+     "seconds": 410,
+     "title": "Rava - The Amora Who Shaped the Talmud and Knew the Secrets of Creation"
+    },
+    {
+     "id": "ciP-HqmDlqQ",
+     "lang": "ru",
+     "seconds": 462,
+     "title": "Рава - аморай, который сформировал Талмуд и постиг тайны Творения"
+    }
+   ]
+  },
+  "700": {
+   "label": "רב כהן צדק בן יוסף גאון",
+   "videos": [
+    {
+     "id": "UduxvTdaLQU",
+     "lang": "en",
+     "seconds": 347,
+     "title": "Rav Kohen Tzedek Gaon - The Sage Who United Pumbedita and Stood Against Rav Saadia Gaon"
+    },
+    {
+     "id": "zS2oX4-0M2w",
+     "lang": "ru",
+     "seconds": 400,
+     "title": "Рав Коэн-Цедек Гаон - мудрец, объединивший Пумбедиту и выступивший против рава Саадии Гаона"
+    }
+   ]
+  }
+ }
+}
