@@ -2913,5 +2913,15 @@
   "label": "Rav Kohen Tzedek ben Yosef Gaon",
   "bio": "In 917 the exilarch David ben Zakkai appointed Rav Kohen Tzedek ben Yosef Gaon of Pumbedita, while the academy’s sages chose Rav Mevaser HaKohen. According to the research on this site, after a period when they both held office and Rav Mevaser later died, Rav Kohen Tzedek headed the reunited academy until his own death in 936.",
   "core_concept": "His responsa survive in Geonic collections. His tenure illustrates the tension between the authority of the exilarch and the leadership of the academy’s sages."
+ },
+ "701": {
+  "label": "Rav Shimon Kayyara",
+  "bio": "A Babylonian sage associated with Sura in the first half of the ninth century. An important tradition ascribes Halakhot Gedolot to him; he did not hold the office of Gaon.",
+  "core_concept": "Halakhot Gedolot organizes Talmudic law by topic and applies it to practical halakhah."
+ },
+ "702": {
+  "label": "Rav Nakhshon bar Zadok Gaon",
+  "bio": "A ninth-century Gaon of Sura in Babylonia. His responsa deal with Jewish law, and a calendrical method is associated with his name.",
+  "core_concept": "His calendrical tradition concerns leap years, lunar calculations, and the rules governing the Hebrew year."
  }
 }

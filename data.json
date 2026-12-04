@@ -6128,7 +6128,7 @@
    "central_idea": "ריבונות כערך דתי־לאומי — הניסיון הממוסד האחרון לגאולה ארצית בכוח אנושי.",
    "tags": "מרד בר כוכבא, ביתר, רבי עקיבא, משיחיות, מטבעות המרד",
    "chapter_type": "דמות",
-   "spotify_url": "",
+   "spotify_url": "https://open.spotify.com/episode/47n3oyXculjyAADWegKWk6",
    "birth_year": 132,
    "death_year": 136,
    "date_precision": "exact",
@@ -7946,7 +7946,7 @@
    "central_idea": "'דברה תורה כלשון בני אדם': פרשנות שיטתית והגיונית בשלוש־עשרה המידות, שמונעת החמרה מיותרת, לצד שילוב תורה עם דרך ארץ וחמלה על עניי ישראל.",
    "tags": "",
    "chapter_type": "דמות",
-   "spotify_url": "",
+   "spotify_url": "https://open.spotify.com/episode/622xaiNWEVGU6fGWawkgDI",
    "has_research": true
   },
   {
@@ -9417,7 +9417,7 @@
    "birth_year": 842,
    "death_year": 858,
    "date_precision": "exact",
-   "has_research": false
+   "has_research": true
   },
   {
    "id": "668",
@@ -10006,6 +10006,36 @@
    "death_year": 936,
    "chapter_type": "דמות",
    "spotify_url": "https://open.spotify.com/episode/1EtlsnKkzcnIsWjKeIR55T",
+   "has_research": true
+  },
+  {
+   "id": "701",
+   "label": "רב שמעון קיירא",
+   "era": "מחצית ראשונה של המאה ה־9 (פעילות)",
+   "era_key": "geonim",
+   "era_label": "גאונים",
+   "field": "הלכה, ספרות הגאונים, הלכות גדולות",
+   "location": "סורא; בבל",
+   "bio": "רב שמעון קיירא היה מחכמי בבל בתקופת הגאונים, ולא נשא בתואר גאון. מסורת מרכזית מייחסת לו את ספר הלכות גדולות. הפרטים על ראשית חייו ועל מקור הכינוי קיירא אינם ודאיים.",
+   "central_idea": "הלכות גדולות מסדר את ההלכה התלמודית לפי נושאים ומעביר אותה מן הסוגיה אל הפסיקה המעשית. זהות מחברו ותולדות נוסחיו נדונו במסורות ובמחקר.",
+   "tags": "הלכות גדולות, בה״ג, ספרות הגאונים, סורא, פסיקת הלכה",
+   "chapter_type": "דמות",
+   "spotify_url": "https://open.spotify.com/episode/4mWmN6GZPtbChi2MrYC8ue",
+   "has_research": true
+  },
+  {
+   "id": "702",
+   "label": "רב נחשון בר צדוק גאון",
+   "era": "כ־871/872–879 (ראש ישיבת סורא)",
+   "era_key": "geonim",
+   "era_label": "גאונים",
+   "field": "הלכה, תשובות הגאונים, עיבור שנים ולוח השנה",
+   "location": "סורא; בבל",
+   "bio": "רב נחשון בר צדוק עמד בראש ישיבת סורא בבבל בשלהי המאה התשיעית. תשובותיו עוסקות בהלכה, ושמו נקשר במסורת חישובית הנוגעת לעיבור שנים ולסדר קביעות לוח השנה.",
+   "central_idea": "העיסוק המיוחס לרב נחשון במחזורי הלוח נשען על בירור היחס בין חישוב מולד הלבנה, עיבור שנים והכללים הקובעים את סדר השנה.",
+   "tags": "רב נחשון, סורא, תשובות הגאונים, לוח השנה העברי, עיבור שנים, מחזור נחשון",
+   "chapter_type": "דמות",
+   "spotify_url": "https://open.spotify.com/episode/5z2DbAD3xrqmLxV5MVG0vj",
    "has_research": true
   }
  ],

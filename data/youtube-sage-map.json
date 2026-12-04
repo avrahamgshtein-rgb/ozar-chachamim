@@ -1,10 +1,6 @@
 {
  "_about": "Which playlist videos belong to which sage, by hand: the playlist's titles are English, Russian and Hebrew renderings of a name and the roster's labels are Hebrew (and sometimes a formal name: the Vilna Gaon is 'רבי אליהו בן שלמה זלמן'), so a script cannot join them safely. Keys are sage ids, values are row numbers of data/youtube-playlist.tsv. A row is listed when its title names the sage, or when that sage's own research document (public/research/<id>.json) is about the same person or book. Rows that stay out are in _left_out.",
  "_left_out": {
-  "4": "Rabbi Ishmael: identity vs. Rabbi Ishmael ben Elisha the High Priest to confirm",
-  "8": "Shimon Kayyara: no exact roster id yet",
-  "14-15": "Shimon Kayyara: no exact roster id yet",
-  "16-17": "Nachshon Gaon: no exact roster id yet",
   "25-26": "Mei HaShiloach: outside the requested date window",
   "27-28": "Chaim Benveniste: outside the requested date window",
   "155-156": "a parashat Ekev lesson, not a sage",
@@ -1551,6 +1547,18 @@
   "558": [
    23,
    24
+  ],
+  "584": [
+   4
+  ],
+  "701": [
+   8,
+   14,
+   15
+  ],
+  "702": [
+   16,
+   17
   ]
  }
 }

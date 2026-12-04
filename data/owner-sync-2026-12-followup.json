@@ -1,0 +1,170 @@
+{
+ "scope": "2026-11-20 to 2026-12-04 publication reconciliation, second source batch",
+ "original_reports": {
+  "576": {
+   "title": "פועלו, מנהיגותו ומשנתו התורנית של רב הונא: עמוד התווך של הדור השני לאמוראי בבל",
+   "label": "רב הונא",
+   "word_count": 2533,
+   "content_sha256": "0e1cb03f3ac51d00b10db8a20732277ed915b564a986f367d06a9c2d6712f52f",
+   "table_dimensions": [
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "bibliography_items": 18
+  },
+  "578": {
+   "title": "מנהיגות מעבר לחורבן: פועלו, משנתו התורנית ומורשתו התאולוגית של רבי טרפון",
+   "label": "רבי טרפון",
+   "word_count": 3184,
+   "content_sha256": "37d5709ae7eafc99a5eb125b68b16561ed409d2fb05045545d35366c03c4f2a3",
+   "table_dimensions": [
+    [
+     6,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "bibliography_items": 23
+  },
+  "587": {
+   "title": "פועלו, דמותו ומורשתו התורנית של רבי משה חיים אפרים מסדילקוב: בעל \"דגל מחנה אפרים\"",
+   "label": "רבי משה חיים אפרים מסדילקוב",
+   "word_count": 2636,
+   "content_sha256": "2a5d84eeacf60734a804d1d42ac07ebb0c51b0d58ee4ddc311b0fc4a0cc25f3b",
+   "table_dimensions": [
+    [
+     8,
+     3
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "bibliography_items": 31
+  },
+  "593": {
+   "title": "פועלה, דמותה ומשנתה התורנית של רבקה אמנו: ניתוח מקראי, חז\"לי ופרשני",
+   "label": "רבקה אמנו",
+   "word_count": 3314,
+   "content_sha256": "8c203febe0d9cdc996c6e079cf0de0cf75cd62a126ba48cd39159b26be279f9f",
+   "table_dimensions": [
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "bibliography_items": 42
+  },
+  "614": {
+   "title": "פועלה, משנתה התורנית ומורשתה של סוליקא חג'ואל: ניתוח היסטוריוגרפי, הלכתי ותרבותי של קידוש השם במרוקו",
+   "label": "סוליקא חג'ואל",
+   "word_count": 2362,
+   "content_sha256": "0499cc8f6c93b9058ab66c339c24b5f53b1f4ad81c91df1a255cbb22c94b68bb",
+   "table_dimensions": [
+    [
+     5,
+     4
+    ]
+   ],
+   "bibliography_items": 20
+  },
+  "667": {
+   "title": "רב פלטוי גאון ראש ישיבת פומבדיתא: תולדות חייו, שנות כהונתו, תשובותיו, שיטתו ההלכתית והשפעתו על הראשונים",
+   "label": "רב פלטוי גאון",
+   "word_count": 2759,
+   "content_sha256": "d4daf531b1a2a7513362ae9ac2fcf730334632a8c8a1392ceb9e0cd06993603c",
+   "table_dimensions": [
+    [
+     8,
+     4
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     7,
+     4
+    ]
+   ],
+   "bibliography_items": 27
+  },
+  "701": {
+   "title": "רב שמעון קיירא וספר הלכות גדולות: תולדות חייו, זמנו, שיטתו ההלכתית והשפעתו על עולם ההלכה",
+   "label": "רב שמעון קיירא",
+   "word_count": 2087,
+   "content_sha256": "85e6a334a2543c902dadae42bb14d7993d6460f32aa16f59d6524d9d7598e965",
+   "table_dimensions": [
+    [
+     5,
+     4
+    ]
+   ],
+   "bibliography_items": 16
+  },
+  "702": {
+   "title": "רב נחשון בר צדוק גאון סורא: תולדות חייו, מפעלותיו הלוחיים, תשובותיו והשפעתו לדורות",
+   "label": "רב נחשון בר צדוק גאון",
+   "word_count": 2757,
+   "content_sha256": "79092fe987135bb23d21c0bb15d99ca942f53e1e68ae88fabf5d8bc20499c89a",
+   "table_dimensions": [
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "bibliography_items": 27
+  },
+  "584": {
+   "title": "פועלו, משנתו התורנית ומורשתו של התנא רבי ישמעאל: מחקר מקיף",
+   "label": "רבי ישמעאל (בן אלישע)",
+   "word_count": 3041,
+   "content_sha256": "32d2be164a480bd0b85f1e7158d833f32fbea5bab89aaca82ec6ecf51c6f5b93",
+   "table_dimensions": [
+    [
+     5,
+     3
+    ]
+   ],
+   "bibliography_items": 61
+  }
+ },
+ "media_only": {
+  "483": {
+   "spotify": "47n3oyXculjyAADWegKWk6",
+   "note": "Official episode cites three separate Hebrew reports; no replacement of the existing article and no verified Hebrew YouTube link."
+  }
+ },
+ "verified_media": {
+  "584": {
+   "spotify": "622xaiNWEVGU6fGWawkgDI",
+   "youtube_he": "eGD5SkTir1g"
+  }
+ }
+}
