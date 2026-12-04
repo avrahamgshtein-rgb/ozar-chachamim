@@ -1,0 +1,29 @@
+{
+ "window": ["2026-11-20", "2026-12-04"],
+ "originals": {
+  "699": {
+   "label": "רבא",
+   "spotify_id": "1n2RapylcoSHeWS71GOZ52",
+   "youtube_he": "fr18ARz9E-o",
+   "word_count": 3124,
+   "content_sha256": "ce43fcba839001689ea19065d6731f84ff6141dfa38bcc4ae698fb98e0d6a4c2",
+   "relationships": [
+    {"from": "438", "to": "699", "type": "family", "primary": "https://www.sefaria.org/Bava_Kamma.104b"},
+    {"from": "536", "to": "699", "type": "teacher", "primary": "https://www.sefaria.org/Yoma.75b"},
+    {"from": "536", "to": "699", "type": "family", "primary": "https://www.sefaria.org/Ketubot.85a"},
+    {"from": "437", "to": "699", "type": "teacher", "primary": "https://www.sefaria.org/Yoma.53b.1"}
+   ]
+  },
+  "700": {
+   "label": "רב כהן צדק בן יוסף גאון",
+   "spotify_id": "1EtlsnKkzcnIsWjKeIR55T",
+   "youtube_he": "2nvMBmH_H-U",
+   "word_count": 2650,
+   "content_sha256": "0e6c398d5c60096250ee28c71ead1b07a0b687fc9521360389bf0bffd916dfe2",
+   "relationships": [
+    {"from": "700", "to": "27", "type": "family", "secondary": "https://benyehuda.org/read/42681"}
+   ]
+  }
+ },
+ "notes": "Original owner NotebookLM Deep Research text copied from verified exports; only normalized whitespace and joined the original table cells for display. Do not replace an original with a summary. A figure not yet on the roster does not become a graph endpoint by name similarity."
+}
