@@ -5109,9 +5109,9 @@
   },
   "576": {
    "label": "רב הונא",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "220soVS89CD4qz2zYdQlSh",
+   "reason": "quality",
+   "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
   },
   "577": {
    "label": "רבי אבון הגדול",
@@ -5121,9 +5121,9 @@
   },
   "578": {
    "label": "רבי טרפון",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "2uGf0yQlY3ySidSjoPylul",
+   "reason": "quality",
+   "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
   },
   "579": {
    "label": "רבי יהודה הלוי (ריה\"ל)",
@@ -5163,9 +5163,9 @@
   },
   "587": {
    "label": "רבי משה חיים אפרים מסדילקוב",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "52jpseerqCdaHj4oZ5A9p3",
+   "reason": "quality",
+   "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
   },
   "589": {
    "label": "רבי נתן מברסלב (מנמירוב)",
@@ -5187,9 +5187,9 @@
   },
   "593": {
    "label": "רבקה אמנו",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "4VEJe3fQMLfm1uY6f0JNTj",
+   "reason": "quality",
+   "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
   },
   "594": {
    "label": "רש\"י (רבי שלמה יצחקי)",
@@ -5265,9 +5265,9 @@
   },
   "614": {
    "label": "סוליקא חג'ואל",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "03T3xQ9GMmrNI1O7FVp4Mq",
+   "reason": "quality",
+   "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
   },
   "617": {
    "label": "הרב ישראל יצחק בזאנסון זצ״ל",
@@ -5477,9 +5477,9 @@
   },
   "667": {
    "label": "רב פלטוי גאון",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "73xIseG97uujZEc6yfJXK5",
+   "reason": "quality",
+   "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
   },
   "668": {
    "label": "רבי יעקב הלוי ממרויש (בעל שו״ת מן השמים)",
@@ -5607,6 +5607,18 @@
    "episode": "",
    "reason": "no-episode",
    "note": "no spotify_url"
+  },
+  "699": {
+   "label": "רבא",
+   "episode": "1n2RapylcoSHeWS71GOZ52",
+   "reason": "quality",
+   "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
+  },
+  "700": {
+   "label": "רב כהן צדק בן יוסף גאון",
+   "episode": "1EtlsnKkzcnIsWjKeIR55T",
+   "reason": "quality",
+   "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
   }
  }
 }

@@ -16,7 +16,7 @@ function t(name: string, fn: () => void) {
 }
 
 // Phase 4 (2026-11-16) put ten new videos at the top of the playlist: the rows of this record moved by 10
-const SHIFT_P4 = 10
+const SHIFT_P4 = 10 + 28 // Phase 4 and the December snapshot prefix.
 const rec = rd('data/owner-papers-2026-11.json')
 const nodes: any[] = rd('nextjs-app/public/data.json').nodes
 const label = (id: string) => nodes.find(n => n.id === id)?.label as string

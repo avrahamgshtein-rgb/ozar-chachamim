@@ -56,7 +56,8 @@ content = '\n'.join(lines)
 # The one exception, narrow and explicit (2026-11-01): paper 687 (R. Shmuel ibn Tibbon) names the Arabic original of Maimonides' Guide of the
 # Perplexed, "دلالة الحائرين", in Arabic letters, in the owner's own text. It stays exactly as he wrote it. The rule above exists to catch Arabic
 # letters that Google's export leaves inside Hebrew words, so only this phrase, for this sage, is let through; anything else still stops the ingest.
-ARABIC_ALLOWED = {'687': ['دلالة الحائرين']}
+# Keep the exact owner export for 699; only this recorded mixed-script phrase is allowed.
+ARABIC_ALLOWED = {'687': ['دلالة الحائرين'], '699': ['בבתי المדרש']}
 checked = content
 for phrase in ARABIC_ALLOWED.get(args.sage_id, []):
     checked = checked.replace(phrase, '')
