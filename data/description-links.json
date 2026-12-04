@@ -54,6 +54,23 @@
    "line": "📜 רבי משה חיים אפרים מסדילקוב באוצר חכמים — המחקר המלא ורבותיו: https://ozarchachamim.org/he/sage/587?utm_source=youtube&utm_medium=video"
   },
   {
+   "row": 4,
+   "id": "eGD5SkTir1g",
+   "lang": "he",
+   "sage": "584",
+   "label": "רבי ישמעאל (בן אלישע)",
+   "name": "רבי ישמעאל (בן אלישע)",
+   "title": "רבי ישמעאל - הילד שנפדה משבי הרומאים ושינה את הדרך שבה לומדים תורה",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": true,
+    "students": true
+   },
+   "line": "📜 רבי ישמעאל (בן אלישע) באוצר חכמים — המחקר המלא ורבותיו ותלמידיו: https://ozarchachamim.org/he/sage/584?utm_source=youtube&utm_medium=video"
+  },
+  {
    "row": 5,
    "id": "8TF81DBz5u8",
    "lang": "he",
@@ -97,12 +114,29 @@
    "title": "רב פלטוי גאון - חכם שהפיץ את התלמוד לספרד ושינה את פני המשפט היהודי",
    "claims": {
     "kind": "m",
-    "research": false,
+    "research": true,
     "quiz": false,
     "teachers": false,
     "students": false
    },
-   "line": "📜 רב פלטוי גאון באוצר חכמים — הדף שלו: https://ozarchachamim.org/he/sage/667?utm_source=youtube&utm_medium=video"
+   "line": "📜 רב פלטוי גאון באוצר חכמים — המחקר המלא: https://ozarchachamim.org/he/sage/667?utm_source=youtube&utm_medium=video"
+  },
+  {
+   "row": 8,
+   "id": "U0dTn050B04",
+   "lang": "he",
+   "sage": "701",
+   "label": "רב שמעון קיירא",
+   "name": "רב שמעון קיירא",
+   "title": "רבי שמעון קיירא - החכם שלא זכה לתואר גאון, אך ספרו שינה את עולם ההלכה",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 רב שמעון קיירא באוצר חכמים — המחקר המלא: https://ozarchachamim.org/he/sage/701?utm_source=youtube&utm_medium=video"
   },
   {
    "row": 9,
@@ -188,6 +222,74 @@
     "students": false
    },
    "line": "📜 Рав Палтой Гаон в «Оцар Хахамим» — его страница: https://ozarchachamim.org/ru/sage/667?utm_source=youtube&utm_medium=video"
+  },
+  {
+   "row": 14,
+   "id": "0yx9fg7pRMQ",
+   "lang": "en",
+   "sage": "701",
+   "label": "רב שמעון קיירא",
+   "name": "Rav Shimon Kayyara",
+   "title": "Rabbi Shimon Kayyara - The Sage Who Never Held the Title of Gaon but Transformed Jewish Law",
+   "claims": {
+    "kind": "m",
+    "research": false,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 Rav Shimon Kayyara on Ozar Chachamim — his page: https://ozarchachamim.org/en/sage/701?utm_source=youtube&utm_medium=video"
+  },
+  {
+   "row": 15,
+   "id": "By0kvh2lp90",
+   "lang": "ru",
+   "sage": "701",
+   "label": "רב שמעון קיירא",
+   "name": "Рав Шимон Кайра",
+   "title": "Рабби Шимон Кайра - мудрец, не получивший титула гаона, но изменивший еврейское право",
+   "claims": {
+    "kind": "m",
+    "research": false,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 Рав Шимон Кайра в «Оцар Хахамим» — его страница: https://ozarchachamim.org/ru/sage/701?utm_source=youtube&utm_medium=video"
+  },
+  {
+   "row": 16,
+   "id": "rw5Zgqslty8",
+   "lang": "ru",
+   "sage": "702",
+   "label": "רב נחשון בר צדוק גאון",
+   "name": "Рав Нахшон бар Цадок, гаон",
+   "title": "Рав Нахшон Гаон - мудрец, пытавшийся разгадать тайну времени и установить вечный календарь",
+   "claims": {
+    "kind": "m",
+    "research": false,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 Рав Нахшон бар Цадок, гаон в «Оцар Хахамим» — его страница: https://ozarchachamim.org/ru/sage/702?utm_source=youtube&utm_medium=video"
+  },
+  {
+   "row": 17,
+   "id": "yVg9gQFEt_o",
+   "lang": "en",
+   "sage": "702",
+   "label": "רב נחשון בר צדוק גאון",
+   "name": "Rav Nakhshon bar Zadok Gaon",
+   "title": "Rav Nachshon Gaon - The Sage Who Sought to Unlock the Mystery of Time and Fix the Calendar Forever",
+   "claims": {
+    "kind": "m",
+    "research": false,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 Rav Nakhshon bar Zadok Gaon on Ozar Chachamim — his page: https://ozarchachamim.org/en/sage/702?utm_source=youtube&utm_medium=video"
   },
   {
    "row": 18,
@@ -17617,6 +17719,20 @@
    "line": "📜 שמואל (האמורא) באוצר חכמים — המחקר המלא ורבותיו ותלמידיו: https://ozarchachamim.org/he/sage/482?utm_source=spotify&utm_medium=podcast"
   },
   {
+   "sage": "483",
+   "label": "שמעון בר כוכבא",
+   "name": "שמעון בר כוכבא",
+   "episode": "https://open.spotify.com/episode/47n3oyXculjyAADWegKWk6",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 שמעון בר כוכבא באוצר חכמים — המחקר המלא: https://ozarchachamim.org/he/sage/483?utm_source=spotify&utm_medium=podcast"
+  },
+  {
    "sage": "484",
    "label": "רבי ישראל נג'ארה",
    "name": "רבי ישראל נג׳ארה",
@@ -18653,6 +18769,20 @@
    "line": "📜 רבי יצחק הלוי (סגן לויה) באוצר חכמים — המחקר המלא ורבותיו ותלמידיו: https://ozarchachamim.org/he/sage/583?utm_source=spotify&utm_medium=podcast"
   },
   {
+   "sage": "584",
+   "label": "רבי ישמעאל (בן אלישע)",
+   "name": "רבי ישמעאל (בן אלישע)",
+   "episode": "https://open.spotify.com/episode/622xaiNWEVGU6fGWawkgDI",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": true,
+    "students": true
+   },
+   "line": "📜 רבי ישמעאל (בן אלישע) באוצר חכמים — המחקר המלא ורבותיו ותלמידיו: https://ozarchachamim.org/he/sage/584?utm_source=spotify&utm_medium=podcast"
+  },
+  {
    "sage": "587",
    "label": "רבי משה חיים אפרים מסדילקוב",
    "name": "רבי משה חיים אפרים מסדילקוב",
@@ -19233,12 +19363,12 @@
    "episode": "https://open.spotify.com/episode/73xIseG97uujZEc6yfJXK5",
    "claims": {
     "kind": "m",
-    "research": false,
+    "research": true,
     "quiz": false,
     "teachers": false,
     "students": false
    },
-   "line": "📜 רב פלטוי גאון באוצר חכמים — הדף שלו: https://ozarchachamim.org/he/sage/667?utm_source=spotify&utm_medium=podcast"
+   "line": "📜 רב פלטוי גאון באוצר חכמים — המחקר המלא: https://ozarchachamim.org/he/sage/667?utm_source=spotify&utm_medium=podcast"
   },
   {
    "sage": "669",
@@ -19449,6 +19579,34 @@
     "students": false
    },
    "line": "📜 רב כהן צדק בן יוסף גאון באוצר חכמים — המחקר המלא: https://ozarchachamim.org/he/sage/700?utm_source=spotify&utm_medium=podcast"
+  },
+  {
+   "sage": "701",
+   "label": "רב שמעון קיירא",
+   "name": "רב שמעון קיירא",
+   "episode": "https://open.spotify.com/episode/4mWmN6GZPtbChi2MrYC8ue",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 רב שמעון קיירא באוצר חכמים — המחקר המלא: https://ozarchachamim.org/he/sage/701?utm_source=spotify&utm_medium=podcast"
+  },
+  {
+   "sage": "702",
+   "label": "רב נחשון בר צדוק גאון",
+   "name": "רב נחשון בר צדוק גאון",
+   "episode": "https://open.spotify.com/episode/5z2DbAD3xrqmLxV5MVG0vj",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 רב נחשון בר צדוק גאון באוצר חכמים — המחקר המלא: https://ozarchachamim.org/he/sage/702?utm_source=spotify&utm_medium=podcast"
   }
  ],
  "unresolved": [

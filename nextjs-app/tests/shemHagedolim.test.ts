@@ -155,13 +155,13 @@ test('the owner\'s episodes match the verified episode list for this batch', () 
   }
 })
 
-test('the owner\'s papers: 630, 631, 634 (and, since 2026-10-27, 638, 660 and the fifteen of WITH_PAPER) have a Hebrew, English and Russian research file; the other sages of this batch have none', () => {
+test('research files match the verified languages, with the original Hebrew-only report for Paltoi', () => {
   const dir = join(__dirname, '../public/research')
   for (const id of IDS) {
     const files = ['', '.en', '.ru'].map(x => existsSync(join(dir, `${id}${x}.json`)))
-    const has = WITH_PAPER.includes(id)
-    assert.deepEqual(files, has ? [true, true, true] : [false, false, false], id)
-    assert.equal(Boolean(byId.get(id)!.has_research), has, `${id} has_research`)
+    const want = id === '667' ? [true, false, false] : WITH_PAPER.includes(id) ? [true, true, true] : [false, false, false]
+    assert.deepEqual(files, want, id)
+    assert.equal(Boolean(byId.get(id)!.has_research), want[0], `${id} has_research`)
   }
 })
 

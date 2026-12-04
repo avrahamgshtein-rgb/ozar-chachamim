@@ -4653,9 +4653,9 @@
   },
   "483": {
    "label": "שמעון בר כוכבא",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "47n3oyXculjyAADWegKWk6",
+   "reason": "quality",
+   "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
   },
   "484": {
    "label": "רבי ישראל נג'ארה",
@@ -5145,9 +5145,9 @@
   },
   "584": {
    "label": "רבי ישמעאל (בן אלישע)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "622xaiNWEVGU6fGWawkgDI",
+   "reason": "quality",
+   "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
   },
   "585": {
    "label": "רבי לוי בן חביב (המהרלב\"ח)",
@@ -5617,6 +5617,18 @@
   "700": {
    "label": "רב כהן צדק בן יוסף גאון",
    "episode": "1EtlsnKkzcnIsWjKeIR55T",
+   "reason": "quality",
+   "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
+  },
+  "701": {
+   "label": "רב שמעון קיירא",
+   "episode": "4mWmN6GZPtbChi2MrYC8ue",
+   "reason": "quality",
+   "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
+  },
+  "702": {
+   "label": "רב נחשון בר צדוק גאון",
+   "episode": "5z2DbAD3xrqmLxV5MVG0vj",
    "reason": "quality",
    "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
   }
