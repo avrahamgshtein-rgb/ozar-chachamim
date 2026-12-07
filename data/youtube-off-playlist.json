@@ -69,6 +69,46 @@
      "title": "Рав Коэн-Цедек Гаон - мудрец, объединивший Пумбедиту и выступивший против рава Саадии Гаона"
     }
    ]
+  },
+  "703": {
+   "label": "אביי",
+   "videos": [
+    {
+     "id": "wS9ay82khZ8",
+     "lang": "he",
+     "seconds": 842,
+     "title": "אביי - היתום שצמח לגדול אמוראי בבל ולימד את סוד קידוש השם"
+    },
+    {
+     "id": "guzEhQ97ITw",
+     "lang": "en",
+     "seconds": 395,
+     "title": "Abaye - The Orphan Who Became a Great Talmudic Sage and Taught the Secret of Sanctifying God's Name"
+    },
+    {
+     "id": "21V73YabcHE",
+     "lang": "ru",
+     "seconds": 418,
+     "title": "Абайе - сирота, ставший великим мудрецом Талмуда и раскрывший тайну освящения Имени Всевышнего"
+    }
+   ]
+  },
+  "704": {
+   "label": "רב אשי",
+   "videos": [
+    {
+     "id": "d0rHqVbz25I",
+     "lang": "en",
+     "seconds": 467,
+     "title": "Rav Ashi - The Sage Who Devoted Sixty Years to Editing the Babylonian Talmud"
+    },
+    {
+     "id": "f8DhkIJru3w",
+     "lang": "ru",
+     "seconds": 412,
+     "title": "Рав Аши - мудрец, посвятивший шестьдесят лет редактированию Вавилонского Талмуда"
+    }
+   ]
   }
  }
 }

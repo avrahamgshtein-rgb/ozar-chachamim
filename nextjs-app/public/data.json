@@ -10037,6 +10037,40 @@
    "chapter_type": "דמות",
    "spotify_url": "https://open.spotify.com/episode/5z2DbAD3xrqmLxV5MVG0vj",
    "has_research": true
+  },
+  {
+   "era_key": "amoraim",
+   "era_label": "אמוראים",
+   "chapter_type": "דמות",
+   "has_research": true,
+   "id": "703",
+   "label": "אביי",
+   "era": "כ־280–338",
+   "birth_year": 280,
+   "death_year": 338,
+   "field": "הלכה, אגדה והנהגת ישיבה",
+   "location": "פומבדיתא; בבל",
+   "bio": "אביי, הנקרא גם נחמני, היה מגדולי דור רביעי לאמוראי בבל. הוא גדל בבית רבה בר נחמני ולמד גם מרב יוסף בר חייא, שאחריו עמד בראש ישיבת פומבדיתא.",
+   "central_idea": "מחלוקות אביי ורבא הן מעמודי התווך של הלימוד התלמודי. במסורת חז״ל אביי מזכיר גם את חכמת אומנתו, בלשון ״אמרה לי אם״.",
+   "tags": "נחמני, פומבדיתא, הוויות אביי ורבא",
+   "spotify_url": "https://open.spotify.com/episode/3gANFGxzYFgI93pPK07cgy"
+  },
+  {
+   "era_key": "amoraim",
+   "era_label": "אמוראים",
+   "chapter_type": "דמות",
+   "has_research": true,
+   "id": "704",
+   "label": "רב אשי",
+   "era": "כ־352–427",
+   "birth_year": 352,
+   "death_year": 427,
+   "field": "הלכה, עריכת מסורות תלמודיות והנהגת ישיבה",
+   "location": "מתא מחסיא; בבל",
+   "bio": "רב אשי עמד בראש בית המדרש במתא מחסיא והיה דמות מרכזית באיסוף ובסידור מסורות אמוראי בבל. בבא מציעא פו ע״א מציינת את רב אשי ורבינא כ״סוף הוראה״.",
+   "central_idea": "ליבת המסורות האמוראיות התגבשה לאורך דורות. מפעלו של רב אשי היה שלב מרכזי בתהליך, ולא סוף כל מלאכת העריכה של התלמוד הבבלי.",
+   "tags": "רבינא, מתא מחסיא, ירחי כלה, התלמוד הבבלי",
+   "spotify_url": "https://open.spotify.com/episode/4XMa7EqFNZUy6IgTHcckfd"
   }
  ],
  "links": [
