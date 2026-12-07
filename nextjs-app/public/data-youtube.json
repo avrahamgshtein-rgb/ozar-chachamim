@@ -6690,6 +6690,47 @@
      "seconds": 516
     }
    ]
+  },
+  "703": {
+   "label": "אביי",
+   "he": [
+    {
+     "id": "wS9ay82khZ8",
+     "title": "אביי - היתום שצמח לגדול אמוראי בבל ולימד את סוד קידוש השם",
+     "seconds": 842
+    }
+   ],
+   "en": [
+    {
+     "id": "guzEhQ97ITw",
+     "title": "Abaye - The Orphan Who Became a Great Talmudic Sage and Taught the Secret of Sanctifying God's Name",
+     "seconds": 395
+    }
+   ],
+   "ru": [
+    {
+     "id": "21V73YabcHE",
+     "title": "Абайе - сирота, ставший великим мудрецом Талмуда и раскрывший тайну освящения Имени Всевышнего",
+     "seconds": 418
+    }
+   ]
+  },
+  "704": {
+   "label": "רב אשי",
+   "en": [
+    {
+     "id": "d0rHqVbz25I",
+     "title": "Rav Ashi - The Sage Who Devoted Sixty Years to Editing the Babylonian Talmud",
+     "seconds": 467
+    }
+   ],
+   "ru": [
+    {
+     "id": "f8DhkIJru3w",
+     "title": "Рав Аши - мудрец, посвятивший шестьдесят лет редактированию Вавилонского Талмуда",
+     "seconds": 412
+    }
+   ]
   }
  }
 }

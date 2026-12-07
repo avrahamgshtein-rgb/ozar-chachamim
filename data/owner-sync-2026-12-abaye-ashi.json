@@ -1,0 +1,43 @@
+{
+ "original_reports": {
+  "703": {
+   "label": "אביי",
+   "spotify_url": "https://open.spotify.com/episode/3gANFGxzYFgI93pPK07cgy",
+   "word_count": 2616,
+   "content_sha256": "7d8aba2b6c5d086c2508caf4fc09413189f7760eb6bf914a41b25d887f706d4e",
+   "youtube": {
+    "he": "wS9ay82khZ8",
+    "en": "guzEhQ97ITw",
+    "ru": "21V73YabcHE"
+   }
+  },
+  "704": {
+   "label": "רב אשי",
+   "spotify_url": "https://open.spotify.com/episode/4XMa7EqFNZUy6IgTHcckfd",
+   "word_count": 3181,
+   "content_sha256": "7c45356a0319ecb3ddbf4fb0320b383fa447d318620c3d4f43cb2a245c8780b1",
+   "youtube": {
+    "en": "d0rHqVbz25I",
+    "ru": "f8DhkIJru3w"
+   }
+  }
+ },
+ "relationships": [
+  {
+   "source": "437",
+   "target": "703",
+   "type": "teacher",
+   "evidence_source": "קידושין לג ע״א: אביי קם מפני רב יוסף והסביר את יחסו אליו. https://he.wikisource.org/wiki/קידושין_לג_א"
+  },
+  {
+   "source": "703",
+   "target": "699",
+   "type": "colleague",
+   "evidence_source": "ברכות מח ע״א: אביי ורבא לפני רבה; סוכה כח ע״א: ״הוויות דאביי ורבא״. https://www.sefaria.org/Berakhot.48a.5?lang=bi ; https://he.wikisource.org/wiki/סוכה_כח_א"
+  }
+ ],
+ "excluded_video": {
+  "id": "fggU5iPA9bY",
+  "reason": "Not publicly playable or embeddable at verification time; do not substitute one of the translated videos."
+ }
+}

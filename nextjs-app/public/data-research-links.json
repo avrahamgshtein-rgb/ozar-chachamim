@@ -122,6 +122,18 @@
    "type": "oppose",
    "relation": "השגה ספרותית על מניין המצוות, לא קשר אישי",
    "evidence_source": "ספר המצוות לרמב״ם, שורש י: הרמב״ם דן במניין המיוחס לרב שמעון בן קירא וחולק עליו בעניין הפעולות המקדימות מצווה. https://he.wikisource.org/wiki/ספר_המצוות_שורש_י"
+  },
+  {
+   "source": "437",
+   "target": "703",
+   "type": "teacher",
+   "evidence_source": "קידושין לג ע״א: אביי קם מפני רב יוסף והסביר את יחסו אליו. https://he.wikisource.org/wiki/קידושין_לג_א"
+  },
+  {
+   "source": "703",
+   "target": "699",
+   "type": "colleague",
+   "evidence_source": "ברכות מח ע״א: אביי ורבא לפני רבה; סוכה כח ע״א: ״הוויות דאביי ורבא״. https://www.sefaria.org/Berakhot.48a.5?lang=bi ; https://he.wikisource.org/wiki/סוכה_כח_א"
   }
  ]
 }
