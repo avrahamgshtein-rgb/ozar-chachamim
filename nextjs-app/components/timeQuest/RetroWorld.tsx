@@ -1,0 +1,89 @@
+import { useId } from 'react'
+import type { TimeStop } from '@/lib/timeQuest'
+import styles from './TimeQuest.module.css'
+
+export type Point = [number, number]
+export type Facing = 'north' | 'south' | 'west' | 'east'
+export const START: Point = [20,10]
+export const GUIDE: Point = [4,4]
+const RELIC: Point = [12,8]
+export const DIRECTIONS: Record<string,{delta:Point; face:Facing}> = {
+  ArrowUp:{delta:[0,-1],face:'north'}, ArrowDown:{delta:[0,1],face:'south'},
+  ArrowLeft:{delta:[-1,0],face:'west'}, ArrowRight:{delta:[1,0],face:'east'},
+}
+export const nearby = (a: Point,b: Point,r=1) => Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]) <= r
+export const onRelic = (point:Point) => nearby(point,RELIC,0)
+const sceneKeys=['tents','sea','orchard','hill-city','scroll-quarter','galilee','babylonia','geonim','fustat','safed','jerusalem']
+const coordinates = ([x,y]:Point) => [x*10+5,y*10+5]
+
+function Figure({at,face,cape,step,guide=false}: {at:Point;face:Facing;cape:string;step:number;guide?:boolean}) {
+  const [x,y]=coordinates(at)
+  const feet=step%2===0?0:2
+  const profile=face==='west'||face==='east'
+  return <g transform={`translate(${x} ${y}) scale(.82)`}>
+    <ellipse cx="4" cy="2" rx="9" ry="3" fill="#171729" opacity=".47"/>
+    <g transform={face==='east'?'scale(-1 1)':undefined}>
+      <path d={`M-3-3h4v${5-feet}h-6v-2h2zm5 0h4v${3+feet}h-5v-2h1z`} fill="#2d2434"/>
+      <path d="M-6-1v-5h1v-5h3v-3h6v3h2v3h2v6H5v2H-5v-1z" fill="#201d2f"/>
+      <path d="M-4-1v-8h2v-3h6v3h2v7H4v2H-3v-1z" fill={cape}/>
+      <path d="M-4-3v-6h2v6zm6 2v-7h2v5h2v1H4v1z" fill="#172c37" opacity=".38"/>
+      <path d="M-4-9h8v1h-7v2h-1zM-3-2h7v1h-7z" fill="#f1cd89" opacity=".53"/>
+      <path d="M-5-13v-7h2v-2h7v2h2v7H4v2h-7v-2z" fill="#372935"/>
+      <path d="M-4-16v-3h7v2h2v4H3v2h-6v-2h-2v-3z" fill="#e8ac7a"/>
+      <path d="M-3-17h5v2h1v2h-4v1h-2v-2h-2v-2h2z" fill="#ffc78b"/>
+      <path d={guide?'M-5-16v-5h2v-2h8v2h2v7H5v-4H3v-2h-5v1h-1v3z':'M-5-17v-4h2v-2h8v2h2v3h-9v2z'} fill={guide?'#eed1a2':'#544366'}/>
+      <path d={guide?'M-4-20h9v1h-9zm8 4h2v3H4z':'M-3-21h7v1h-7z'} fill={guide?'#fff0c7':'#9c80a2'}/>
+      {face==='north'
+        ? <path d="M-4-17h9v5H3v1h-5v-2h-2z" fill={guide?'#a98470':'#46324a'}/>
+        : <path d={profile?'M-4-16h2v1h-2zm0 3h2v1h-2z':'M-3-16h1v1h-1zm5 0h1v1H2zm-2 3h2v1H0z'} fill="#654342"/>}
+      {guide
+        ? <path d="M5-7h4v4H8v2H5v-1h1v-4H5z" fill="#fbdd93"/>
+        : <path d="M4-9h4v7H7v1H4v-2H3v-5h1z" fill="#a96759"/>}
+    </g>
+  </g>
+}
+export function RetroWorld({stop,index,player,facing,step,visited,near}: {
+  stop:TimeStop;index:number;player:Point;facing:Facing;step:number;visited:boolean;near:boolean
+}) {
+  const [gx,gy]=coordinates(GUIDE), [rx,ry]=coordinates(RELIC)
+  const [px,py]=coordinates(player)
+  const uid=useId().replace(/[^a-zA-Z0-9_-]/g,'')
+  return <div className={styles.world}>
+    <div className={styles.parallax}>
+      {/* Each texture is original, composed at the same overhead camera angle. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img key={stop.period} src={`/time-quest/retro-v2/${sceneKeys[index]}.webp`} draggable="false" alt="" fetchPriority={index===0?'high':'auto'} className={styles.worldArt}/>
+    </div>
+    <svg viewBox="0 0 240 135" preserveAspectRatio="none" className={styles.spriteLayer} aria-hidden="true">
+      <defs><radialGradient id={uid}><stop stopColor="#ffffcd" stopOpacity=".68"/><stop offset="1" stopColor="#d1a143" stopOpacity="0"/></radialGradient></defs>
+      <ellipse cx={gx} cy={gy} rx="18" ry="12" fill={`url(#${uid})`}/>
+      {!visited&&<g className={styles.relic} transform={`translate(${rx} ${ry})`}>
+        <ellipse rx="7" ry="3" fill="#261c29" opacity=".42"/>
+        <path d="M0-15l7 7-7 7-7-7z" fill="#241c29"/>
+        <path d="M0-13l5 5-5 5-5-5z" fill="#ffe586"/>
+        <path d="M0-11l3 3-3 3z" fill="#ffac59"/>
+      </g>}
+      {py<gy && <Figure at={player} face={facing} cape="#25a699" step={step}/>}
+      <Figure at={GUIDE} face="south" cape="#d7a052" step={0} guide/>
+      <g transform={`translate(${gx} ${gy-28})`} opacity={near?1:.92}>
+        <path d="M-6-5h12v9H2L0 7l-2-3h-4z" fill="#141b26"/>
+        <path d="M-5-4h10v7H1L0 5l-1-2h-4z" fill="#ffd176"/>
+        <path d="M0-3h1v3H0zM0 1h1v1H0z" fill="#261f24"/>
+      </g>
+      {py>=gy && <Figure at={player} face={facing} cape="#25a699" step={step}/>}
+    </svg>
+    <div aria-hidden className={styles.worldTop}>
+      <span><i/> תחנה {String(index+1).padStart(2,'0')}</span>
+      <span className={styles.location}>{stop.scene}</span>
+    </div>
+    <div aria-hidden className={styles.miniMap}>
+      <span>מפת תחנה</span>
+      <svg className={styles.miniTrack} viewBox="0 0 240 135">
+        <path d="M205 105c-12-31-49-10-71-25S78 49 45 45" fill="none" stroke="#d5a563" strokeWidth="7" opacity=".55" />
+        <circle cx={gx} cy={gy} r="9" fill="#ffce65"/>
+        {!visited&&<circle cx={rx} cy={ry} r="6" fill="#b38144"/>}
+        <circle cx={px} cy={py} r="9" fill="#72f4d6" stroke="#102929" strokeWidth="3"/>
+      </svg>
+    </div>
+  </div>
+}
