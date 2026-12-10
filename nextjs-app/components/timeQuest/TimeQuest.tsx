@@ -119,7 +119,7 @@ export function TimeQuest({stops}: {stops: TimeStop[]}) {
       <div className={styles.counters}>
         <span>חותמות מסע <strong dir="ltr">{String(done).padStart(2,'0')} / {stops.length}</strong></span>
         <progress value={done} max={stops.length} aria-label="חותמות מסע"/>
-        <button type="button" className={styles.reset} disabled={!ready||done===0} onClick={()=>{if(window.confirm('לאפס את חותמות המסע ולהתחיל מחדש?')){setDone(0);setDiscoveries([]);save(0,[]);go(0)}}}>איפוס</button>
+        <button type="button" className={styles.reset} disabled={!ready||(done===0&&discoveries.length===0)} onClick={()=>{if(window.confirm('לאפס את החותמות והגילויים ולהתחיל מחדש?')){setDone(0);setDiscoveries([]);save(0,[]);go(0)}}}>איפוס</button>
       </div>
       {finished ? <section className={styles.win}>
         <div aria-hidden className={styles.emblem}>◆</div>
