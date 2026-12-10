@@ -146,3 +146,53 @@
 .totalNotes{display:inline-block;padding-inline-start:9px;margin-inline-start:7px;border-inline-start:1px solid #7f7654;color:#f6c875;font-size:.76rem;white-space:nowrap}
 .walker{transition:transform 65ms linear}
 @media(prefers-reduced-motion:reduce){.walker{transition:none}}
+.surface{position:absolute;inset:0;transform-origin:0 0;transition:transform 100ms linear;cursor:crosshair}
+.zoom{min-width:44px;min-height:44px;border:1px solid #6f7f70;color:#fff0ca;background:#243831;padding:5px 9px;font-weight:770;font-size:.78rem;white-space:nowrap}
+.zoom[aria-pressed='true']{border-color:#ffe28e;color:#ffe28e}
+@media(max-width:830px){.deck{grid-template-columns:auto minmax(0,1fr) auto}.deck p{grid-column:2}.zoom{grid-column:3;grid-row:1;max-width:75px;white-space:normal;line-height:1.16}.dpad{grid-column:1;grid-row:1}.actions{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.surface{transition:none}}
+.air circle{opacity:.75;animation:air 6.5s ease-in-out infinite}
+@keyframes air{0%{opacity:0;transform:translate(0,3px)}40%{opacity:.7}85%,100%{opacity:0;transform:translate(5px,-8px)}}
+@media(prefers-reduced-motion:reduce){.air circle{animation:none;opacity:.24}}
+.journalTabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.journalTabs button{min-height:44px}
+.journalTabs button[aria-pressed='true']{border-color:#ffce7c;color:#ffdf98}
+.arc{padding:8px;border:1px solid #576a5b7d;background:#25332c}
+.arc[data-active='true']{border-color:#a3925e}
+.arc h2{font-size:.78rem;font-weight:800;color:#ecd8a7;margin:0}
+.arcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.arc ol{margin-block:4px 0}
+.arc button{min-height:44px}
+.panel .chapterQuestion{color:#cfba88;font-size:.8rem;line-height:1.35}
+@media(max-width:830px){.arcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.mapPin[data-kind='object']{transform:translate(-50%,6%)}.mapPin[data-kind='object']::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#ffdb8d}}
+.orderQuest{margin-block:12px;border:1px solid #82724e;background:#202a24}
+.orderQuest summary{cursor:pointer;color:#ffe1a2;padding:10px 13px;font-weight:830;min-height:44px}
+.orderBody{padding:4px 13px 12px;color:var(--muted)}
+.orderBody h3{color:var(--gold);font-size:1.08rem;margin-block:9px}
+.orderSlots,.orderOptions{display:flex;gap:6px;flex-wrap:wrap;margin-block:7px}
+.orderSlots span{border:1px dashed #a8996b;padding:7px 10px;font-size:.88rem;background:#263329}
+.orderSlots b{color:#ffe19d;margin-inline-end:4px}
+.orderOptions button{min-height:44px}
+.orderOptions button:disabled{opacity:.6}
+.orderFeedback{color:#bee9c9;min-height:1.3em}
+.dpad button{touch-action:none;user-select:none; -webkit-user-select:none}
+.backMap{display:inline-flex;min-height:44px;padding:6px 10px;align-items:center;color:#d8e6d5;border:1px solid #698071;background:#26352d;font-size:.82rem;font-weight:700}
+.backMap::before{content:'↩';margin-inline-end:5px;color:var(--gold)}
+/* Final polish: separate actions from scenery and keep each control readable. */
+.stage{border-color:#807451}
+.panel{box-shadow:3px 4px #0d181a}
+.worldArt{user-select:none;-webkit-user-drag:none}
+.orderQuest{scroll-margin:68px}
+@media(max-width:380px){
+  .hero h1{font-size:2.36rem}
+  .hero p{max-width:31ch}
+  .deck{column-gap:4px}
+  .deck p{font-size:.7rem}
+  .zoom{max-width:62px;padding-inline:5px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .hero h1{font-size:2.25rem}
+  .marquee{display:none}
+  .quest{padding-top:10px}
+}
