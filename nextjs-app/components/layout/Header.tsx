@@ -130,6 +130,12 @@ export function Header({ locale, initialStats }: HeaderProps) {
           <span aria-hidden>🧩</span>
         </a>
 
+        {locale === 'he' && (
+          <a href="/he/time-quest" className={cn(pill, 'hidden sm:grid place-items-center h-9 w-9 text-base')} title="שערי הזמן: משחק רטרו" aria-label="שערי הזמן: משחק רטרו">
+            <span aria-hidden>🕹️</span>
+          </a>
+        )}
+
         {/* The kids' journey (Hebrew, like the books it comes from) */}
         {locale === 'he' && (
           <a href="/he/kids" className={cn(pill, 'hidden sm:grid place-items-center h-9 w-9 text-base')} title="מסע לילדים: היכן החכמה מתגוררת" aria-label="מסע לילדים: היכן החכמה מתגוררת">
@@ -391,6 +397,12 @@ function MobileActionsMenu({ locale }: { locale: Locale }) {
             <span aria-hidden className="w-4 text-center">🔗</span>
             {CONNECT_MENU[locale]}
           </a>
+          {locale === 'he' && (
+            <a href="/he/time-quest" className={cn(item, 'border-t border-ink-700/40')}>
+              <span aria-hidden className="w-4 text-center">🕹️</span>
+              שערי הזמן: משחק רטרו
+            </a>
+          )}
           {locale === 'he' && (
             <a href="/he/kids" className={cn(item, 'border-t border-ink-700/40')}>
               <span aria-hidden className="w-4 text-center">🧭</span>
