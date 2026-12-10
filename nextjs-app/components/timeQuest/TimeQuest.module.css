@@ -86,3 +86,63 @@
 .hint{margin-top:8px;color:#f2cf8b;font-size:.85rem}
 .hint summary{cursor:pointer;min-height:30px;padding-block:4px}
 .hint p{margin-bottom:8px}
+
+/* Play-first on touch. Actions don't depend on hover or on reaching the journal. */
+.quest{--line:#627165;--gold:#ffcf78;--chalk:#fdf2db}
+.hero{position:relative;background:linear-gradient(105deg,#1b242038,#53604c24);padding:12px 15px 18px;border:1px solid #6570645c;border-block-end:none}
+.hero h1{margin-block:.06em .07em}
+.hero p{max-width:45ch}
+.marquee{position:absolute;inset:14px auto auto 17px;display:grid;text-align:center;line-height:1.05;color:#d4ceab;padding:10px 14px 11px;border:1px solid #91825b85;background:#202b25;box-shadow:3px 4px #151a18bf;transform:rotate(-3deg)}
+.marquee b{font:900 2.2rem/1 monospace;color:var(--gold)}
+.marquee span{font-size:.72rem;font-weight:800;letter-spacing:.03em}
+.counters{border-top-color:#8b7b59}
+.world{touch-action:pan-y}
+.markers{position:absolute;inset:0;pointer-events:none}
+.mapPin{position:absolute;transform:translate(-50%,-100%);transform-origin:50% 100%;pointer-events:auto;touch-action:manipulation;min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:4px;background:#14292aee;border:1px solid #ffe296;color:#fff3d1;font-size:clamp(.68rem,1.25vw,1rem);padding:3px 7px;white-space:nowrap;box-shadow:2px 3px 0 #171d21b0;z-index:2}
+.mapPin::after{position:absolute;content:'';top:100%;left:calc(50% - 3px);width:0;height:0;border:4px solid transparent;border-top-color:#ffdb8d}
+.mapPin span:first-child{color:var(--gold);font-weight:900}
+.mapPin span:last-child{font-weight:740}
+.worldTop,.miniMap{pointer-events:none}
+.deck{gap:12px;padding:9px 12px;flex-wrap:wrap}
+.dpad{touch-action:manipulation}
+.actions{display:flex;gap:7px;flex-shrink:0}
+.actions button{min-height:46px}
+.soft{color:var(--chalk);border:1px solid #788774;background:#2b3930;font-weight:750;padding:5px 9px;text-align:center}
+.chapter{display:flex;gap:8px;align-items:center;margin-block:8px 5px;color:#b6bcac;font-size:.76rem;font-weight:720}
+.chapter b{font:900 1.75rem/1 monospace;color:#ffce7d;text-shadow:2px 2px #181f1b}
+.missions{display:grid;gap:7px;margin:13px 0 0;padding:0;list-style:none}
+.missions button{display:grid;width:100%;grid-template-columns:24px 1fr 16px;gap:7px;align-items:center;text-align:start;color:#faedd2;background:#26342d;border:1px solid #637663;min-height:47px;padding:5px 8px;font-size:.84rem;font-weight:700}
+.missions b{font-size:1rem;font-weight:900;color:#ffd180;text-align:center}
+.panel .exhibit{display:block;color:#fed48a;font-weight:800;margin-bottom:7px}
+.panel .compare{margin-top:9px;padding:7px 9px;border-inline-start:2px solid #8a915d;background:#202925}
+.panel .found{color:#bceacb;font-size:.84rem}
+.panel h2:focus{outline:none}
+.panel h2:focus-visible{outline:3px solid var(--mint)}
+.panel .answerSuccess{color:#ade5bd}
+@media(max-width:830px){
+  .hero{padding:8px 9px 11px}
+  .hero h1{font-size:clamp(2.15rem,10vw,4.5rem)}
+  .hero p{max-width:36ch;font-size:.83rem}
+  .quest{padding-top:10px}
+  .console{gap:10px}
+  .marquee{display:none}
+  .counters{margin-bottom:9px}
+  .deck{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px;padding:7px 8px}
+  .deck p{min-width:0;font-size:.72rem}
+  .dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px)}
+  .actions{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr;gap:6px}
+  .mapPin{padding-inline:5px;min-height:44px;min-width:44px}
+  .mapPin span:last-child{font-size:.65rem}
+  .worldTop{top:5px;right:6px;font-size:.59rem;padding:3px 6px}
+  .miniMap{left:5px;bottom:5px;font-size:.51rem}
+  .panel{padding:11px 12px}
+  .answers button{min-height:46px}
+}
+@media(max-width:430px){
+  .quest{padding-inline:8px}
+  .mapPin{gap:0;flex-direction:column;line-height:1}
+  .mapPin span:first-child{font-size:.8rem}
+}
+.totalNotes{display:inline-block;padding-inline-start:9px;margin-inline-start:7px;border-inline-start:1px solid #7f7654;color:#f6c875;font-size:.76rem;white-space:nowrap}
+.walker{transition:transform 65ms linear}
+@media(prefers-reduced-motion:reduce){.walker{transition:none}}

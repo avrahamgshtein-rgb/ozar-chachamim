@@ -6,7 +6,8 @@ export type Point = [number, number]
 export type Facing = 'north' | 'south' | 'west' | 'east'
 export const START: Point = [20,10]
 export const GUIDE: Point = [4,4]
-const RELIC: Point = [12,8]
+export const RELIC: Point = [12,8]
+export const LANDMARK: Point = [16,9]
 export const DIRECTIONS: Record<string,{delta:Point; face:Facing}> = {
   ArrowUp:{delta:[0,-1],face:'north'}, ArrowDown:{delta:[0,1],face:'south'},
   ArrowLeft:{delta:[-1,0],face:'west'}, ArrowRight:{delta:[1,0],face:'east'},
@@ -15,12 +16,13 @@ export const nearby = (a: Point,b: Point,r=1) => Math.abs(a[0]-b[0])+Math.abs(a[
 export const onRelic = (point:Point) => nearby(point,RELIC,0)
 const sceneKeys=['tents','sea','orchard','hill-city','scroll-quarter','galilee','babylonia','geonim','fustat','safed','jerusalem']
 const coordinates = ([x,y]:Point) => [x*10+5,y*10+5]
+const pin = (p:Point) => {const [x,y]=coordinates(p);return {left:x/2.4+'%',top:y/1.35+'%'}}
 
 function Figure({at,face,cape,step,guide=false}: {at:Point;face:Facing;cape:string;step:number;guide?:boolean}) {
   const [x,y]=coordinates(at)
   const feet=step%2===0?0:2
   const profile=face==='west'||face==='east'
-  return <g transform={`translate(${x} ${y}) scale(.82)`}>
+  return <g style={{transform:`translate(${x}px, ${y}px) scale(.82)`}} className={guide?undefined:styles.walker}>
     <ellipse cx="4" cy="2" rx="9" ry="3" fill="#171729" opacity=".47"/>
     <g transform={face==='east'?'scale(-1 1)':undefined}>
       <path d={`M-3-3h4v${5-feet}h-6v-2h2zm5 0h4v${3+feet}h-5v-2h1z`} fill="#2d2434"/>
@@ -42,8 +44,8 @@ function Figure({at,face,cape,step,guide=false}: {at:Point;face:Facing;cape:stri
     </g>
   </g>
 }
-export function RetroWorld({stop,index,player,facing,step,visited,near}: {
-  stop:TimeStop;index:number;player:Point;facing:Facing;step:number;visited:boolean;near:boolean
+export function RetroWorld({stop,index,player,facing,step,visited,near,onGuide,onClue,onLandmark,canExplore,noteSeen}: {
+  stop:TimeStop;index:number;player:Point;facing:Facing;step:number;visited:boolean;near:boolean;canExplore:boolean;noteSeen:boolean;onGuide:()=>void;onClue:()=>void;onLandmark:()=>void
 }) {
   const [gx,gy]=coordinates(GUIDE), [rx,ry]=coordinates(RELIC)
   const [px,py]=coordinates(player)
@@ -65,13 +67,13 @@ export function RetroWorld({stop,index,player,facing,step,visited,near}: {
       </g>}
       {py<gy && <Figure at={player} face={facing} cape="#25a699" step={step}/>}
       <Figure at={GUIDE} face="south" cape="#d7a052" step={0} guide/>
-      <g transform={`translate(${gx} ${gy-28})`} opacity={near?1:.92}>
-        <path d="M-6-5h12v9H2L0 7l-2-3h-4z" fill="#141b26"/>
-        <path d="M-5-4h10v7H1L0 5l-1-2h-4z" fill="#ffd176"/>
-        <path d="M0-3h1v3H0zM0 1h1v1H0z" fill="#261f24"/>
-      </g>
       {py>=gy && <Figure at={player} face={facing} cape="#25a699" step={step}/>}
     </svg>
+    {canExplore&&<div className={styles.markers}>
+      <button type="button" className={styles.mapPin} style={pin(GUIDE)} onClick={onGuide} aria-label="ללכת אל הדמות"><span>!</span><span>מפגש</span></button>
+      {!visited&&<button type="button" className={styles.mapPin} style={pin(RELIC)} onClick={onClue} aria-label="לאסוף את הרמז"><span>◆</span><span>רמז</span></button>}
+      <button type="button" className={styles.mapPin} style={pin(LANDMARK)} onClick={onLandmark} aria-label="לחקור נקודת עניין"><span>{noteSeen?'✓':'✦'}</span><span>לחקור</span></button>
+    </div>}
     <div aria-hidden className={styles.worldTop}>
       <span><i/> תחנה {String(index+1).padStart(2,'0')}</span>
       <span className={styles.location}>{stop.scene}</span>
@@ -81,6 +83,7 @@ export function RetroWorld({stop,index,player,facing,step,visited,near}: {
       <svg className={styles.miniTrack} viewBox="0 0 240 135">
         <path d="M205 105c-12-31-49-10-71-25S78 49 45 45" fill="none" stroke="#d5a563" strokeWidth="7" opacity=".55" />
         <circle cx={gx} cy={gy} r="9" fill="#ffce65"/>
+        <circle cx={coordinates(LANDMARK)[0]} cy={coordinates(LANDMARK)[1]} r="6" fill={noteSeen?"#baff9d":"#e5a982"}/>
         {!visited&&<circle cx={rx} cy={ry} r="6" fill="#b38144"/>}
         <circle cx={px} cy={py} r="9" fill="#72f4d6" stroke="#102929" strokeWidth="3"/>
       </svg>
