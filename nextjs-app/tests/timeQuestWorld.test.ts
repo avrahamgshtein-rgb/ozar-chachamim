@@ -12,6 +12,10 @@ import {
   ALL_FACINGS, headingVector, type Facing, type MapFile,
 } from '../components/timeQuest/world'
 import { CLEAR_OF_POI, placeLocals } from '../components/timeQuest/locals'
+import {
+  CRITTER_H, CRITTER_KINDS, CRITTER_W, ROAM,
+  critterArt, makeBirds, placeCritters, stepBirds, stepCritters,
+} from '../components/timeQuest/critters'
 import { CHALLENGE_LABEL, challengeFor, explain, gateKindFor, orderMatches } from '../components/timeQuest/puzzles'
 import { FIND_KINDS, countFinds, foundAt, readProgress, withFind } from '../components/timeQuest/progress'
 import { OBJECTS } from '../components/timeQuest/fieldNotes'
@@ -507,5 +511,79 @@ test('the world is fuller than it was, and nothing of it blocks a road', () => {
     for (const walker of walkers) {
       ok(walkable(map, walker.pos), `${period}: nobody has strolled through a wall`)
     }
+  }
+})
+
+// ---------------------------------------------------------------- the animals
+
+test('every animal is drawn from a map that can be read', () => {
+  for (const kind of CRITTER_KINDS) {
+    const art = critterArt(kind)
+    equal(art.rows.length, CRITTER_H, `${kind}: the map is as tall as the sprite`)
+    for (const row of art.rows) {
+      equal(row.length, CRITTER_W, `${kind}: every row is as wide as the sprite`)
+      for (const ch of row) {
+        ok(ch === '.' || art.colours[ch],
+          `${kind}: the map uses no letter without a colour (saw "${ch}")`)
+      }
+    }
+    const [hx, hy, hw, hh] = art.head
+    ok(hx >= 0 && hx + hw <= CRITTER_W && hy >= 0 && hy + hh <= CRITTER_H,
+      `${kind}: the head that dips to graze is inside the sprite`)
+    ok(art.legs.length >= 2, `${kind}: it stands on at least two legs`)
+    for (const lx of art.legs) ok(lx >= 0 && lx < CRITTER_W, `${kind}: a leg is under the body`)
+    ok(art.legTop > 0 && art.legTop < CRITTER_H - 1, `${kind}: the legs start below the body`)
+  }
+})
+
+test('animals stand on open ground, clear of the meeting and of each other', () => {
+  ALL_PERIODS.forEach((period, i) => {
+    const map = maps[i]
+    const poi = Object.values(map.poi)
+    const placed = placeCritters(map, period, 3, poi)
+    ok(placed.length > 0, `${period}: the yard has animals in it`)
+    for (const beast of placed) {
+      const cx = Math.floor(beast.pos.x / CELL), cy = Math.floor(beast.pos.y / CELL)
+      equal(map.walk[cy * map.cols + cx], 1, `${period}: an animal stands on ground it could walk on`)
+      for (const p of poi) {
+        ok(Math.hypot(p.x - beast.pos.x, p.y - beast.pos.y) >= 40,
+          `${period}: no animal stands in front of what the traveller came for`)
+      }
+    }
+    for (let a = 0; a < placed.length; a++) {
+      for (let b = a + 1; b < placed.length; b++) {
+        ok(Math.hypot(placed[a].home.x - placed[b].home.x, placed[a].home.y - placed[b].home.y) >= 64,
+          `${period}: two animals are not one shape`)
+      }
+    }
+  })
+})
+
+test('an animal wanders its patch and never leaves the ground', () => {
+  const map = maps[0]
+  const placed = placeCritters(map, ALL_PERIODS[0], 3, Object.values(map.poi))
+  let clock = 0
+  for (let i = 0; i < 2000; i++) {
+    clock += 1 / 30
+    stepCritters(placed, map, 1 / 30, clock)
+    for (const beast of placed) {
+      const cx = Math.floor(beast.pos.x / CELL), cy = Math.floor(beast.pos.y / CELL)
+      equal(map.walk[cy * map.cols + cx], 1, 'an animal never walks into a wall')
+      ok(Math.hypot(beast.pos.x - beast.home.x, beast.pos.y - beast.home.y) <= ROAM + 2,
+        'an animal stays in its own patch')
+    }
+  }
+  ok(placed.some(b => b.pos.x !== b.home.x || b.pos.y !== b.home.y),
+    'at least one of them actually moved')
+})
+
+test('birds cross the world and come round again', () => {
+  const flock = makeBirds(4, WORLD_H)
+  equal(flock.length, 4, 'there are as many birds as asked for')
+  ok(flock.some(b => b.vx > 0) && flock.some(b => b.vx < 0), 'they do not all fly one way')
+  ok(flock.some(b => b.y > 120), 'they are not all bunched at the top of the world, where no camera looks')
+  for (let i = 0; i < 4000; i++) stepBirds(flock, 1 / 30, WORLD_W)
+  for (const b of flock) {
+    ok(b.x >= -21 && b.x <= WORLD_W + 21, 'a bird that left the world came back into it')
   }
 })

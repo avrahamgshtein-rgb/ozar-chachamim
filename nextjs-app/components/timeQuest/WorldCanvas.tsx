@@ -4,6 +4,10 @@ import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref
 import type { Period } from '@/lib/types'
 import styles from './TimeQuest.module.css'
 import { SCENES, MARKER_COLOUR, type MarkerKind } from './scenes'
+import {
+  BIRD_LIFT, CRITTER_H, CRITTER_W, type Bird, type Critter,
+  critterSprite, makeBirds, placeCritters, stepBirds, stepCritters,
+} from './critters'
 import { PROP_H, PROP_W, placeProps, propSprite, type PlacedProp } from './props'
 import { makeCrowd, stepCrowd, type Walker } from './crowd'
 import { placeLocals, type Standing } from './locals'
@@ -59,6 +63,13 @@ const GAIT_RAMP = 9
  * a whole map put nobody on screen at a time.
  */
 const CROWD_COUNT = 7
+// Three animals in the yard, which the browser check found puts two of them in
+// a 244x172 view. Birds are counted rather than guessed: a window that size is
+// 18% of the 640x360 world, so four birds put 0.7 of one on screen and were
+// never seen; nine put about 1.6 there, which is a bird crossing now and then
+// and not a flock. They are three pixels of silhouette, so nine clutter nothing.
+const CRITTER_COUNT = 3
+const BIRD_COUNT = 9
 /**
  * Where the light comes from. Every station painting is lit from the upper left
  * (the highlights sit on the top-left of the rocks, the trunks and the animals)
@@ -137,6 +148,12 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
   const nudge = useRef({ dx: 0, dy: 0, t: 0 })
   const props = useRef<PlacedProp[]>([])
   const crowd = useRef<Walker[]>([])
+  const critters = useRef<Critter[]>([])
+  const birds = useRef<Bird[]>([])
+  /** Dev only: where the birds were drawn on the buffer in the last painted
+   * frame. The browser pane sleeps its frame loop, so a live position does not
+   * say where the picture on screen has one. */
+  const birdsDrawn = useRef<{ x: number; y: number }[]>([])
   const standing = useRef<Standing[]>([])
   /** Set once walkTo exists, so the dev hook above can reach it. */
   const walkRef = useRef<((target: Point) => void) | null>(null)
@@ -203,6 +220,10 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // mask, so neither can ever stand where the player must go.
     props.current = placeProps(map, period, [map.poi.guide, ...Object.values(map.poi)])
     crowd.current = makeCrowd(map, period, CROWD_COUNT)
+    // Animals keep well clear of the meeting and of every marker: a goat in
+    // front of the person you came to see is a worse street than an empty one.
+    critters.current = placeCritters(map, period, CRITTER_COUNT, Object.values(map.poi))
+    birds.current = makeBirds(BIRD_COUNT, WORLD_H)
     // They keep away from the guide, from every marker and from the spot the
     // traveller starts on, so nobody has to be walked around to begin.
     standing.current = placeLocals(map, period, locals.length,
@@ -230,6 +251,9 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
           painted: { x: painted.current.x, y: painted.current.y },
           player: { x: pos.current.x, y: pos.current.y, face: face.current },
           near: nearRef.current,
+          birds: birds.current.map(b => ({ x: Math.round(b.x), y: Math.round(b.y) })),
+          birdsDrawn: birdsDrawn.current,
+          beasts: critters.current.map(b => ({ kind: b.kind, x: Math.round(b.pos.x), y: Math.round(b.pos.y) })),
           probe: () => ({
             gaps: standing.current.map(g => +distance(pos.current, g.pos).toFixed(2)),
             toGuide: +distance(pos.current, map.poi.guide).toFixed(2),
@@ -405,7 +429,11 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       const name = localsRef.current[sage.index]?.name
       if (name) found = { kind: 'local', label: name, id: 'local:' + sage.index }
     }
-    if (!calmRef.current) stepCrowd(crowd.current, dt)
+    if (!calmRef.current) {
+      stepCrowd(crowd.current, dt)
+      stepCritters(critters.current, map, dt, clock.current)
+      stepBirds(birds.current, dt, WORLD_W)
+    }
     for (const marker of markerRef.current) {
       if (marker.taken) continue
       if (distance(pos.current, marker.at) > TOUCH) continue
@@ -466,6 +494,34 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
           if (!prop.flip) { ctx.drawImage(sprite, left, top); return }
           ctx.save(); ctx.translate(left + PROP_W, top); ctx.scale(-1, 1)
           ctx.drawImage(sprite, 0, 0); ctx.restore()
+        },
+      })
+    }
+
+    // The animals of the yard. Their shadow is smaller and lighter than a
+    // person's, because they are smaller and closer to the ground, and it falls
+    // the same way as everything else's.
+    for (const beast of critters.current) {
+      if (beast.pos.x < cx - CRITTER_W || beast.pos.x > cx + w + CRITTER_W) continue
+      if (beast.pos.y < cy - CRITTER_H || beast.pos.y > cy + h + CRITTER_H) continue
+      items.push({
+        y: beast.pos.y, paint: () => {
+          shadow(beast.pos.x, beast.pos.y, 4, .26)
+          const sheet = critterSprite(beast.kind, beast.graze && !beast.aim)
+          const frame = beast.aim && !calmRef.current ? Math.floor(beast.phase) % 2 : 0
+          const left = sx(beast.pos.x) - CRITTER_W / 2
+          const top = sy(beast.pos.y) - CRITTER_H + 1
+          // The art is drawn facing right; facing left is the same pixels mirrored,
+          // so an animal never has a second sheet and never looks like another one.
+          if (!beast.left) {
+            ctx.drawImage(sheet, frame * CRITTER_W, 0, CRITTER_W, CRITTER_H,
+              left, top, CRITTER_W, CRITTER_H)
+          } else {
+            ctx.save(); ctx.translate(left + CRITTER_W, top); ctx.scale(-1, 1)
+            ctx.drawImage(sheet, frame * CRITTER_W, 0, CRITTER_W, CRITTER_H,
+              0, 0, CRITTER_W, CRITTER_H)
+            ctx.restore()
+          }
         },
       })
     }
@@ -574,6 +630,32 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     }
     items.sort((a, b) => a.y - b.y)
     for (const item of items) item.paint()
+
+    // Birds, over all of it. Two strokes and a gap is a bird at this size, and
+    // the gap closing is the wingbeat; anything more careful reads as a smudge.
+    // They are drawn after the depth list on purpose: they are in the air, and
+    // sorting them by their y would send them behind a wall.
+    if (process.env.NODE_ENV !== 'production') birdsDrawn.current = []
+    for (const bird of birds.current) {
+      const bx = Math.round(sx(bird.x)), by = Math.round(sy(bird.y) - BIRD_LIFT)
+      if (bx < -6 || bx > w + 6 || by < -6 || by > h + 6) continue
+      if (process.env.NODE_ENV !== 'production') birdsDrawn.current.push({ x: bx, y: by })
+      // Its shadow on the ground, under where it really is rather than under
+      // where it is drawn. Six pixels of bird in a sunlit field is a mark you
+      // can miss; a mark that slides across the grass is a thing passing over.
+      shadow(bird.x, bird.y, 2, .16)
+      // A V, not a dash. The first try was two one-pixel strokes and a gap, and
+      // the browser check found it: both birds were on screen and neither could
+      // be seen against a sunlit field. A bird is read by the angle of its
+      // wings, so the tips sit a row off the body and the beat moves them.
+      const up = calmRef.current ? 1 : (Math.sin(bird.phase) > 0 ? -1 : 1)
+      ctx.fillStyle = 'rgba(32,27,38,.82)'
+      const t = bird.size + 1
+      ctx.fillRect(bx - t - 2, by + up, t, 1)   // far wing tip
+      ctx.fillRect(bx - 2, by, 2, 1)            // near wing, flat
+      ctx.fillRect(bx, by, 2, 1)                // body
+      ctx.fillRect(bx + 2, by + up, t, 1)       // other wing tip
+    }
 
     // The prompt stands in the world, over the thing it belongs to, the way the
     // reference game puts its key cap beside what you can act on. It carries no
