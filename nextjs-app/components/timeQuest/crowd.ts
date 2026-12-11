@@ -39,6 +39,8 @@ function costumes(period: Period): FigureStyle[] {
     shift('#6d6a84', '#45435a', '#cfc6b4', '#d79e72'),
     shift('#8d5f52', '#5d3a32', '#e3d7bd', '#c98d63'),
     shift('#4f6e6a', '#32494a', '#d8cdb3', '#e0ab80'),
+    shift('#7b6f95', '#4e4463', '#e6dcc2', '#cf9568'),
+    shift('#9a7b4a', '#64502f', '#d2c7ad', '#edb98b'),
   ]
 }
 

@@ -1,4 +1,4 @@
-import type { Facing } from './world'
+import { ALL_FACINGS, type Facing } from './world'
 
 /**
  * The people of the game, drawn as pixels rather than imported as assets.
@@ -19,6 +19,23 @@ const CX = 9
 const FOOT = FIG_H - 1
 
 export type Prop = 'none' | 'staff' | 'scroll' | 'lamp' | 'basket' | 'quill'
+
+/**
+ * How much of the figure the viewer sees. Eight headings share three bodies:
+ * straight on, three quarters, and in profile. The three-quarter body is what
+ * makes a diagonal walk read as a turn rather than as a sprite snapping between
+ * a front view and a side view every time the path leans.
+ */
+export type Build = 'front' | 'three' | 'side'
+export const buildOf = (facing: Facing): Build =>
+  facing === 'south' || facing === 'north' ? 'front'
+    : facing === 'west' || facing === 'east' ? 'side' : 'three'
+/** Which way a three-quarter or profile figure is turned, before mirroring. */
+const leftward = (facing: Facing) => facing === 'west' || facing === 'southwest' || facing === 'northwest'
+/** A back view: the face is away from us. */
+const away = (facing: Facing) => facing === 'north' || facing === 'northwest' || facing === 'northeast'
+const ROBE_HALF: Record<Build, [number, number]> = { front: [4, 7], three: [4, 6], side: [3, 4] }
+const SHOULDER_HALF: Record<Build, number> = { front: 4, three: 4, side: 3 }
 export type FigureStyle = {
   robe: string
   shade: string
@@ -68,9 +85,8 @@ const px = (ctx: CanvasRenderingContext2D, colour: string, x: number, y: number,
 }
 
 /** A robe is a trapezoid that widens towards the hem, written row by row. */
-function robe(ctx: CanvasRenderingContext2D, s: FigureStyle, top: number, hem: number, narrow: boolean) {
-  const halfTop = narrow ? 3 : 4
-  const halfHem = narrow ? 4 : 7
+function robe(ctx: CanvasRenderingContext2D, s: FigureStyle, top: number, hem: number, build: Build) {
+  const [halfTop, halfHem] = ROBE_HALF[build]
   for (let y = top; y <= hem; y++) {
     const t = (y - top) / Math.max(1, hem - top)
     const half = Math.round(halfTop + (halfHem - halfTop) * t)
@@ -80,12 +96,12 @@ function robe(ctx: CanvasRenderingContext2D, s: FigureStyle, top: number, hem: n
   }
 }
 
-function legs(ctx: CanvasRenderingContext2D, s: FigureStyle, frame: number, narrow: boolean, hem: number) {
+function legs(ctx: CanvasRenderingContext2D, s: FigureStyle, frame: number, build: Build, hem: number) {
   // Only the shins and boots move; the hem hides the rest, which is what reads
   // at this size and keeps the walk from looking like a scissor.
   const swing = [0, 1, 0, -1][frame % 4]
-  const left = narrow ? CX - 2 : CX - 4
-  const right = narrow ? CX : CX + 2
+  const left = build === 'side' ? CX - 2 : build === 'three' ? CX - 3 : CX - 4
+  const right = build === 'side' ? CX : build === 'three' ? CX + 1 : CX + 2
   const shin = FOOT - hem + 1
   const cloth = s.legs ?? s.shade
   px(ctx, cloth, left, hem + Math.max(0, swing), 2, Math.max(1, shin - Math.abs(swing)))
@@ -98,16 +114,23 @@ function head(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, top
   const crown = s.hair ?? s.head
   const trim = s.hair ? s.hair : s.headTrim
   const chin = s.smooth ? s.skin : s.beard
-  if (facing === 'north') {
+  if (away(facing)) {
+    const back = buildOf(facing) === 'three'
     px(ctx, crown, CX - 4, top, 8, 7)
     px(ctx, trim, CX - 4, top + 6, 8, 1)
     px(ctx, chin, CX - 3, top + 7, 6, 2)
     if (s.cap) { px(ctx, s.cap, CX - 3, top - 1, 6, 2); if (s.capTrim) px(ctx, s.capTrim, CX - 3, top + 1, 6, 1) }
     if (s.hood) { px(ctx, s.hood, CX - 5, top - 2, 10, 4); if (s.hoodTrim) px(ctx, s.hoodTrim, CX - 5, top + 2, 10, 1) }
+    // Turned three quarters away, a sliver of cheek and the nose still show on the
+    // leading side; without them the two back diagonals are the back view exactly.
+    if (back) {
+      px(ctx, s.skin, CX - 5, top + 4, 1, 3)
+      px(ctx, s.skin, CX - 6, top + 5, 1, 1)
+    }
     return
   }
-  const narrow = facing !== 'south'
-  const half = narrow ? 3 : 4
+  const build = buildOf(facing)
+  const half = build === 'front' ? 4 : 3
   // Face first, then whatever sits over the brow: three rows of covering leave
   // five rows of face, which is the difference between a person and a block.
   px(ctx, s.skin, CX - half + 1, top + 3, half * 2 - 2, 6)
@@ -137,13 +160,23 @@ function head(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, top
       px(ctx, s.hoodTrim, CX + half, top + 7, 1, 1)
     }
   }
-  if (facing === 'south') {
+  if (build === 'front') {
     px(ctx, OUTLINE, CX - 2, top + 5, 1, 1)
     px(ctx, OUTLINE, CX + 1, top + 5, 1, 1)
     if (s.glasses) {
       px(ctx, s.glasses, CX - 3, top + 4, 3, 1); px(ctx, s.glasses, CX, top + 4, 3, 1)
       px(ctx, s.glasses, CX - 3, top + 6, 3, 1); px(ctx, s.glasses, CX, top + 6, 3, 1)
       px(ctx, s.glasses, CX - 3, top + 5, 1, 1); px(ctx, s.glasses, CX + 2, top + 5, 1, 1)
+    }
+  } else if (build === 'three') {
+    // Both eyes, crowded towards the leading side, and a nose on the edge: that
+    // is the whole difference between a three-quarter face and a profile.
+    px(ctx, OUTLINE, CX - 2, top + 5, 1, 1)
+    px(ctx, OUTLINE, CX, top + 5, 1, 1)
+    px(ctx, s.skin, CX - half, top + 5, 1, 2)
+    if (s.glasses) {
+      px(ctx, s.glasses, CX - 3, top + 4, 2, 1); px(ctx, s.glasses, CX - 1, top + 4, 2, 1)
+      px(ctx, s.glasses, CX - 3, top + 6, 2, 1); px(ctx, s.glasses, CX - 1, top + 6, 2, 1)
     }
   } else {
     px(ctx, OUTLINE, CX - 1, top + 5, 1, 1)
@@ -155,9 +188,19 @@ function head(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, top
 function arms(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, frame: number, top: number) {
   const swing = [0, -1, 0, 1][frame % 4]
   const length = 7
-  if (facing === 'west' || facing === 'east') {
+  const build = buildOf(facing)
+  if (build === 'side') {
     px(ctx, s.shade, CX + 2, top + 2 + swing, 2, length)
     px(ctx, s.skin, CX + 2, top + 2 + length + swing, 2, 2)
+    return
+  }
+  if (build === 'three') {
+    // Turned away from us, the far arm is mostly behind the body: one pixel of it
+    // shows, which is what keeps the figure from reading as a flat front view.
+    px(ctx, s.shade, CX - 5, top + 2 - swing, 2, length)
+    px(ctx, s.skin, CX - 5, top + 2 + length - swing, 2, 2)
+    px(ctx, s.shade, CX + 4, top + 3 + swing, 1, length - 1)
+    px(ctx, s.skin, CX + 4, top + 2 + length + swing, 1, 2)
     return
   }
   px(ctx, s.shade, CX - 6, top + 2 - swing, 2, length)
@@ -167,8 +210,8 @@ function arms(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, fra
 }
 
 function carry(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, top: number) {
-  if (s.prop === 'none' || facing === 'north') return
-  const side = facing === 'west' ? CX - 7 : CX + 6
+  if (s.prop === 'none' || away(facing)) return
+  const side = leftward(facing) ? CX - 7 : CX + 6
   switch (s.prop) {
     case 'staff':
       px(ctx, '#7a5633', side, top - 3, 1, FOOT - top + 3)
@@ -202,10 +245,10 @@ function carry(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, to
  * there is none to see.
  */
 function beardFall(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, shoulder: number) {
-  if (facing === 'north') return
+  if (away(facing)) return
   const rows = 10
   // In profile the face sits to the left, so the beard hangs a pixel that way.
-  const centre = facing === 'south' ? CX : CX - 1
+  const centre = buildOf(facing) === 'front' ? CX : CX - 1
   for (let i = 0; i < rows; i++) {
     const t = i / (rows - 1)
     const half = Math.max(1, Math.round(3 - t * 2))
@@ -225,12 +268,12 @@ function beardFall(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing
 function hairFall(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, shoulder: number) {
   if (!s.hair) return
   const rows = 7
-  if (facing === 'north') {
+  if (away(facing)) {
     px(ctx, s.hair, CX - 4, shoulder, 8, rows - 2)
     px(ctx, s.hair, CX - 3, shoulder + rows - 2, 6, 2)
     return
   }
-  const half = facing === 'south' ? 4 : 3
+  const half = buildOf(facing) === 'front' ? 4 : 3
   for (let i = 0; i < rows; i++) {
     // Two pixels a side: the outermost falls outside the dress and becomes the
     // figure's own outline, so one is invisible and three leave only two pixels of
@@ -247,8 +290,8 @@ function hairFall(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing,
  * edged in the trim. Nothing from behind, where a cloak has no opening.
  */
 function robeBand(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, shoulder: number) {
-  if (!s.robeTrim || facing === 'north') return
-  if (facing === 'south') {
+  if (!s.robeTrim || away(facing)) return
+  if (buildOf(facing) === 'front') {
     if (s.collar) px(ctx, s.collar, CX - 1, shoulder + 1, 2, 5)
     px(ctx, s.robeTrim, CX - 2, shoulder + 1, 1, 5)
     px(ctx, s.robeTrim, CX + 1, shoulder + 1, 1, 5)
@@ -256,21 +299,22 @@ function robeBand(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing,
 }
 
 function paint(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, frame: number) {
-  const narrow = facing === 'west' || facing === 'east'
+  const build = buildOf(facing)
   const bob = frame % 2 === 1 ? -1 : 0
   const headTop = 2 + bob
   const shoulder = headTop + 10
   const hem = FOOT - 4
-  legs(ctx, s, frame, narrow, hem)
+  legs(ctx, s, frame, build, hem)
   if (s.pack) {
     // Behind the robe, so the strap crosses the chest and the bag sits at the back.
-    const side = facing === 'west' ? CX + 3 : CX - 7
+    const side = leftward(facing) ? CX + 3 : CX - 7
     px(ctx, s.pack, side, shoulder + 2, 4, 7)
     if (s.packStrap) px(ctx, s.packStrap, side, shoulder + 4, 4, 1)
   }
-  robe(ctx, s, shoulder, hem, narrow)
-  if (s.collar) px(ctx, s.collar, CX - (narrow ? 3 : 4), shoulder, narrow ? 6 : 8, 1)
-  px(ctx, s.sash, CX - (narrow ? 4 : 5), shoulder + 6, narrow ? 8 : 10, 1)
+  robe(ctx, s, shoulder, hem, build)
+  const shoulderHalf = SHOULDER_HALF[build]
+  if (s.collar) px(ctx, s.collar, CX - shoulderHalf, shoulder, shoulderHalf * 2, 1)
+  px(ctx, s.sash, CX - shoulderHalf - 1, shoulder + 6, shoulderHalf * 2 + 2, 1)
   arms(ctx, s, facing, frame, shoulder)
   if (s.robeTrim) robeBand(ctx, s, facing, shoulder)
   if (s.longHair) hairFall(ctx, s, facing, shoulder)
@@ -306,19 +350,26 @@ export function trace(ctx: CanvasRenderingContext2D) {
 export type Sheet = Record<string, HTMLCanvasElement>
 const sheetKey = (facing: Facing, frame: number) => `${facing}${frame}`
 
+const MIRROR: Partial<Record<Facing, Facing>> = {
+  east: 'west', southeast: 'southwest', northeast: 'northwest',
+}
 export function buildSheet(style: FigureStyle): Sheet {
   const sheet: Sheet = {}
-  for (const facing of ['south', 'north', 'west', 'east'] as Facing[]) {
+  // Five headings are painted and three are the mirror of one of them, exactly as
+  // east has always been the mirror of west: a figure is symmetrical, so painting
+  // the right-hand diagonals a second time could only let them drift apart.
+  for (const facing of ALL_FACINGS) {
     for (let frame = 0; frame < 4; frame++) {
       const canvas = document.createElement('canvas')
       canvas.width = SHEET_W
       canvas.height = SHEET_H
       const ctx = canvas.getContext('2d')!
       ctx.imageSmoothingEnabled = false
-      if (facing === 'east') {
+      const mirrored = MIRROR[facing]
+      if (mirrored) {
         ctx.translate(SHEET_W, 0)
         ctx.scale(-1, 1)
-        paint(ctx, style, 'west', frame)
+        paint(ctx, style, mirrored, frame)
         ctx.setTransform(1, 0, 0, 1, 0, 0)
       } else paint(ctx, style, facing, frame)
       trace(ctx)

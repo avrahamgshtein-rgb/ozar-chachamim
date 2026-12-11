@@ -2,10 +2,79 @@ import { bookTies, type BookTie } from './questBookTie'
 import type { RouteKey } from './kidsJourney'
 import { ALL_PERIODS, ERA_LABELS, type Period, type Sage } from './types'
 import { labelParts } from './displayName'
+import { portraitCredit, portraitOf } from './portraits'
 import { formatYearRangeFor } from './utils'
 
 type Encounter = { id: string; scene: string; question: string; choices: [string, string, string]; correct: 0 | 1 | 2; note: string; art: 'camp' | 'hills' | 'city' | 'river' | 'study' }
-export type TimeStop = Encounter & { period: Period; era: string; name: string; years: string; place: string; bio: string; feminine: boolean; book: Partial<Record<RouteKey, BookTie>> }
+export type TimeStop = Encounter & { period: Period; era: string; name: string; years: string; place: string; bio: string; feminine: boolean; book: Partial<Record<RouteKey, BookTie>>; locals: QuestLocal[]; portrait: QuestFace | null }
+
+/**
+ * Another sage of the same century, standing somewhere in the station.
+ *
+ * A period with one person in it is a portrait; the catalogue holds between
+ * three and a hundred and fifty for every one of the eleven, and these are the
+ * ones the traveller can walk up to and ask. Everything shown is the roster's
+ * own: the name, the years, the place and the opening sentence of the bio. The
+ * game adds no fact about them, and the robe they are drawn in is costume, not
+ * a claim - the same rule the station's own guide has always followed.
+ */
+export type QuestLocal = {
+  id: string; name: string; years: string; place: string; bio: string; feminine: boolean
+  /** His face from his podcast episode, when the site has one; see `portraitFor`. */
+  portrait: QuestFace | null
+}
+/** How many of them a station holds. A period with fewer sages simply has fewer. */
+export const LOCALS_PER_STATION = 4
+
+/** First sentence, else a cut at a word boundary: the card has room for one. */
+function opening(raw: string | undefined, limit: number): string {
+  const bio = raw?.replace(/\s+/g, ' ').trim() ?? ''
+  // At least forty characters before the full stop: several entries open with a
+  // sentence of two words (Rebecca's is one), and "one sentence" has to mean
+  // something a card can show, not a fragment.
+  const first = bio.match(new RegExp('^.{40,' + limit + '}?[.!?](?=\\s|$)'))?.[0]
+  if (first) return first
+  return bio.length > limit ? bio.slice(0, limit - 5).replace(/\s+\S*$/, '') + '…' : bio
+}
+
+/**
+ * Spread, not the top of the list: `want` entries taken at even steps across the
+ * whole of it, so the four met in a century that holds a hundred and fifty come
+ * from across it instead of being four neighbours in the roster's own order.
+ */
+function spread<T>(list: T[], want: number): T[] {
+  if (list.length <= want || want < 2) return list.slice(0, want)
+  const out: T[] = []
+  for (let i = 0; i < want; i++) out.push(list[Math.round((i * (list.length - 1)) / (want - 1))])
+  return out
+}
+
+function localsFor(period: Period, exclude: string, all: Sage[]): QuestLocal[] {
+  const ready = all.filter(sage =>
+    sage.period === period && sage.id !== exclude && !!sage.label
+    && (sage.bio ?? '').replace(/\s+/g, ' ').trim().length >= 40)
+  const byId = (a: Sage, b: Sage) => (Number(a.id) || 0) - (Number(b.id) || 0)
+  // The ones the site has researched come first, since their page is worth the
+  // walk; the rest only top the list up when a short century has too few.
+  const studied = ready.filter(sage => sage.has_research).sort(byId)
+  const chosen = spread(studied, LOCALS_PER_STATION)
+  if (chosen.length < LOCALS_PER_STATION) {
+    const have = new Set(chosen.map(sage => sage.id))
+    for (const sage of ready.slice().sort(byId)) {
+      if (chosen.length >= LOCALS_PER_STATION) break
+      if (!have.has(sage.id)) { chosen.push(sage); have.add(sage.id) }
+    }
+  }
+  return chosen.map(sage => ({
+    id: sage.id,
+    name: labelParts(sage.label).name,
+    years: formatYearRangeFor('he', sage.birth_year, sage.death_year, sage.date_precision),
+    place: sage.location ?? '',
+    bio: opening(sage.bio, 190),
+    feminine: (sage.tags ?? []).includes('נשים'),
+    portrait: portraitFor(sage.id),
+  }))
+}
 
 const STOPS: Record<Period, Encounter> = {
   patriarchs: {id:'448',scene:'אור באוהל',question:'מי בנה של שרה לפי ספר בראשית?',choices:['יעקב','יצחק','יוסף'],correct:1,note:'שרה ילדה את יצחק. ראו בראשית כ״א.',art:'camp'},
@@ -21,21 +90,38 @@ const STOPS: Record<Period, Encounter> = {
   modern: {id:'134',scene:'דרך אל ירושלים',question:'איזה מספרי ההגות הבאים מבוסס על כתבי הרב קוק?',choices:['חובות הלבבות','אורות הקודש','מסילת ישרים'],correct:1,note:'״אורות הקודש״ נערך מכתבי הרב קוק בידי הרב דוד כהן, המכונה הנזיר.',art:'city'},
 }
 
-export function buildTimeQuest(getSage: (id: string) => Sage | null): TimeStop[] {
+/**
+ * A face for a card drawn inside the world. 48 px is under the site's 96 px
+ * mark, so it is decorative: the name is read beside it, the alt is empty and
+ * the episode credit rides on the title. The caption is never written by hand
+ * here — a photograph must not carry the illustration wording.
+ */
+export type QuestFace = { src: string; title: string }
+
+function portraitFor(id: string): QuestFace | null {
+  const portrait = portraitOf(id)
+  return portrait ? { src: portrait.srcSm, title: portraitCredit(portrait, 'he') } : null
+}
+
+export function buildTimeQuest(
+  getSage: (id: string) => Sage | null,
+  getAll: () => Sage[] = () => [],
+): TimeStop[] {
+  const all = getAll()
   return ALL_PERIODS.map(period => {
     const encounter = STOPS[period]
     const sage = getSage(encounter.id)
     if (!sage || sage.period !== period) throw new Error('Time Quest: invalid catalog reference ' + encounter.id + ' (' + period + ')')
     // Do not invent dates or identify the scene artwork as a documented place.
-    const bio = sage.bio?.replace(/\s+/g,' ').trim() ?? ''
-    const first = bio.match(/^.{1,255}?[.!?](?=\s|$)/)?.[0]
     return {
       ...encounter, period, era: ERA_LABELS[period].he, name: labelParts(sage.label).name,
       years: formatYearRangeFor('he', sage.birth_year, sage.death_year, sage.date_precision),
       place: sage.location ?? '',
       // The roster marks a woman with the whole tag נשים, and the game's Hebrew agrees
       // with her, as the rest of the site does.
-      feminine: (sage.tags ?? []).includes('נשים'), book: bookTies(encounter.id, period, getSage), bio: first || (bio.length > 250 ? bio.slice(0,245).replace(/\s+\S*$/, '') + '…' : bio),
+      feminine: (sage.tags ?? []).includes('נשים'), book: bookTies(encounter.id, period, getSage),
+      bio: opening(sage.bio, 255),
+      locals: localsFor(period, encounter.id, all), portrait: portraitFor(encounter.id),
     }
   })
 }

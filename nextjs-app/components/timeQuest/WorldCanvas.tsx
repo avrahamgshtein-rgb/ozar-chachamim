@@ -6,10 +6,12 @@ import styles from './TimeQuest.module.css'
 import { SCENES, MARKER_COLOUR, type MarkerKind } from './scenes'
 import { PROP_H, PROP_W, placeProps, propSprite, type PlacedProp } from './props'
 import { makeCrowd, stepCrowd, type Walker } from './crowd'
+import { placeLocals, type Standing } from './locals'
 import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
 import {
   WORLD_H, WORLD_W, camera, cellOf, clearLine, directionFor, distance, facingOf, findPath,
-  followStep, mateSpot, moveBy, nearestFloor, smoothPath, standable, viewSize, type Facing, type Point, type StationMap,
+  followStep, headingVector, mateSpot, moveBy, nearestFloor, smoothPath, standable, viewSize,
+  type Facing, type Point, type StationMap,
 } from './world'
 
 export type Marker = { id: string; kind: MarkerKind; at: Point; label: string; taken: boolean }
@@ -33,15 +35,39 @@ type Props = {
   hero: FigureStyle
   mate: FigureStyle
   markers: Marker[]
+  /** The other sages of this century, in the order the station's list holds them. */
+  locals: { name: string }[]
   frozen: boolean
   onCollect: (id: string) => void
   /** The player reached something worth opening: 'guide', or a marker's id. */
   onInteract: (id: string) => void
-  onNearChange: (what: { kind: 'guide' | MarkerKind; label: string } | null) => void
+  onNearChange: (what: { kind: 'guide' | 'local' | MarkerKind; label: string; id: string } | null) => void
   onStatus: (text: string) => void
 }
 
 const SPEED = 46 // world pixels a second
+/**
+ * How quickly the walk reaches that speed, per second. A figure that goes from
+ * standing to full stride between two frames reads as a jump; a fifth of a second
+ * of run-up is the difference between a sprite being moved and a person walking.
+ * It never falls below GAIT_FLOOR, so the first step of a tap is still a step.
+ */
+const GAIT_RAMP = 9
+/**
+ * How many passers-by a street carries. Raised from three on 2026-12-11, at the
+ * owner's ask for a fuller world: with the closer camera three people spread over
+ * a whole map put nobody on screen at a time.
+ */
+const CROWD_COUNT = 7
+/**
+ * Where the light comes from. Every station painting is lit from the upper left
+ * (the highlights sit on the top-left of the rocks, the trunks and the animals)
+ * and almost none of them paints a long cast shadow, so one direction serves all
+ * eleven and contradicts none: shadows fall down and to the right.
+ */
+const SUN = { x: .88, y: .47 }
+const SUN_ANGLE = Math.atan2(SUN.y, SUN.x)
+const GAIT_FLOOR = .45
 const TOUCH = 11 // how close counts as reaching something
 const TALK = 17
 
@@ -70,9 +96,13 @@ function artwork(name: string) {
 
 type Mote = { x: number; y: number; vx: number; vy: number; life: number; max: number }
 
-export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, hero, mate, markers, frozen, onCollect, onInteract, onNearChange, onStatus }: Props) {
+export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, hero, mate, markers, locals, frozen, onCollect, onInteract, onNearChange, onStatus }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const shellRef = useRef<HTMLDivElement>(null)
+  /** Where the camera stood for the frame now on the canvas; see questView. */
+  const painted = useRef({ x: 0, y: 0 })
+  /** The station shrunk to minimap size, made once per station. */
+  const mini = useRef<HTMLCanvasElement | null>(null)
   const [view, setView] = useState({ w: 240, h: 135 })
   const [ready, setReady] = useState(false)
   const [calm, setCalm] = useState(false)
@@ -83,6 +113,8 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
   const pos = useRef<Point>(map.spawn)
   const face = useRef<Facing>('west')
   const walkPhase = useRef(0)
+  // 0 standing, 1 at full stride; see GAIT_RAMP.
+  const gait = useRef(0)
   const moving = useRef(false)
   // The companion is a second walker who keeps station a pace behind the traveller.
   const mateAt = useRef<Point>(map.spawn)
@@ -105,6 +137,13 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
   const nudge = useRef({ dx: 0, dy: 0, t: 0 })
   const props = useRef<PlacedProp[]>([])
   const crowd = useRef<Walker[]>([])
+  const standing = useRef<Standing[]>([])
+  /** Set once walkTo exists, so the dev hook above can reach it. */
+  const walkRef = useRef<((target: Point) => void) | null>(null)
+  // Read inside the loop, which is built once a station: a name that changed
+  // without this would be the previous century's.
+  const localsRef = useRef(locals)
+  localsRef.current = locals
 
   markerRef.current = markers
   frozenRef.current = frozen
@@ -163,11 +202,57 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // The street's furniture and its passers-by, both derived from the same walk
     // mask, so neither can ever stand where the player must go.
     props.current = placeProps(map, period, [map.poi.guide, ...Object.values(map.poi)])
-    crowd.current = makeCrowd(map, period)
+    crowd.current = makeCrowd(map, period, CROWD_COUNT)
+    // They keep away from the guide, from every marker and from the spot the
+    // traveller starts on, so nobody has to be walked around to begin.
+    standing.current = placeLocals(map, period, locals.length,
+      [...Object.values(map.poi), pos.current])
+    // A way to find them from a browser check, as the tower's faces have. It is
+    // inert in production: colour matching against a sunlit illustration is not a
+    // reliable way to locate a figure, and guessing where one stands is no test.
+    if (process.env.NODE_ENV !== 'production') {
+      const host = shellRef.current as
+        (HTMLDivElement & { questLocals?: unknown; questView?: unknown; questWalkTo?: unknown }) | null
+      if (host) {
+        host.dataset.questLocals = String(standing.current.length)
+        host.questLocals = () => standing.current.map(sage => ({
+          index: sage.index, face: sage.face, x: sage.pos.x, y: sage.pos.y,
+        }))
+        // Where the window sits, so a check can turn a world point into a point
+        // on the canvas and press it, instead of guessing at a pixel.
+        // `cam` is where the camera is NOW; `painted` is where it was when the
+        // frame on the canvas was drawn. A check that reads pixels has to use the
+        // second: the camera eases every tick, and a browser that paints twice a
+        // second has a frame several pixels behind the state (that is exactly how
+        // a sprite check here landed on the wrong figure).
+        host.questView = () => ({
+          cam: { x: cam.current.x, y: cam.current.y },
+          painted: { x: painted.current.x, y: painted.current.y },
+          player: { x: pos.current.x, y: pos.current.y, face: face.current },
+          near: nearRef.current,
+          probe: () => ({
+            gaps: standing.current.map(g => +distance(pos.current, g.pos).toFixed(2)),
+            toGuide: +distance(pos.current, map.poi.guide).toFixed(2),
+            talk: TALK,
+          }),
+          names: localsRef.current.map(l => l.name),
+          frozen: frozenRef.current,
+        })
+        host.questWalkTo = devWalk
+      }
+    }
     return () => { image.onload = null }
     // The camera is seeded once per station; a later resize re-clamps it in the loop.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map])
+
+  /**
+   * Dev only: send the traveller somewhere from a browser check. Driving him by
+   * synthesised clicks meant inverting the screen-to-world mapping by hand, and
+   * that inverse was wrong twice in a row, so a check "failed" on a walk that had
+   * simply gone to the wrong place. Inert in production.
+   */
+  const devWalk = useCallback((x: number, y: number) => { walkRef.current?.({ x, y }) }, [])
 
   const walkTo = useCallback((target: Point, onArrive?: () => void) => {
     const goal = nearestFloor(map, target)
@@ -193,6 +278,9 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     route.current = path
     arrive.current = onArrive ?? null
   }, [map])
+
+  // walkTo exists by here, so the dev hook can reach it (see devWalk).
+  walkRef.current = process.env.NODE_ENV === 'production' ? null : walkTo
 
   useImperativeHandle(handle, () => ({
     walkTo,
@@ -220,7 +308,10 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       }
     }
     if (dx || dy) { route.current = []; arrive.current = null }
-    let step = SPEED * dt
+    const wantGait = (dx || dy || route.current.length) ? 1 : 0
+    gait.current = calmNow ? wantGait
+      : gait.current + (wantGait - gait.current) * (1 - Math.exp(-GAIT_RAMP * dt))
+    let step = SPEED * dt * (wantGait ? Math.max(GAIT_FLOOR, gait.current) : 1)
     if (dx || dy) {
       const length = Math.hypot(dx, dy) || 1
       const before = pos.current
@@ -255,7 +346,9 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       matePhase.current = step.moved ? matePhase.current + dt * 7.5 : 0
     }
 
-    walkPhase.current = moving.current ? walkPhase.current + dt * 7.5 : 0
+    // The legs keep pace with the ground: at half speed the stride is half as
+    // quick, so the first steps of a walk do not skate.
+    walkPhase.current = moving.current ? walkPhase.current + dt * 7.5 * Math.max(GAIT_FLOOR, gait.current) : 0
     if (moving.current && !calmNow && Math.random() < dt * 9) {
       dust.current.push({ x: pos.current.x + (Math.random() - .5) * 4, y: pos.current.y, vx: (Math.random() - .5) * 4, vy: -3 - Math.random() * 4, life: 0, max: .45 })
     }
@@ -265,10 +358,14 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // that it follows, eased, so a single step does not swim the whole picture.
     // Look ahead: the camera leans the way the traveller faces, so the road in
     // front is on screen instead of the ground already walked.
+    // The lean follows the heading itself, so a diagonal leans along the diagonal
+    // rather than not at all - with eight headings a comparison against the four
+    // cardinals would simply leave the camera flat on every second heading.
     const lead = calmNow ? 0 : view.w * .14
+    const look = headingVector(face.current)
     const aim = {
-      x: pos.current.x + (face.current === 'east' ? lead : face.current === 'west' ? -lead : 0),
-      y: pos.current.y + (face.current === 'south' ? lead * .4 : face.current === 'north' ? -lead * .4 : 0),
+      x: pos.current.x + look.x * lead,
+      y: pos.current.y + look.y * lead * .4,
     }
     const want = camera(aim, view.w, view.h)
     if (dx || dy || route.current.length) intro.current = 0
@@ -300,8 +397,14 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     }
 
     // What is within reach, and what that should say on screen.
-    let found: { kind: 'guide' | MarkerKind; label: string; id: string } | null = null
+    let found: { kind: 'guide' | 'local' | MarkerKind; label: string; id: string } | null = null
     if (distance(pos.current, map.poi.guide) <= TALK) found = { kind: 'guide', label: guideName, id: 'guide' }
+    for (const sage of standing.current) {
+      if (found) break
+      if (distance(pos.current, sage.pos) > TALK) continue
+      const name = localsRef.current[sage.index]?.name
+      if (name) found = { kind: 'local', label: name, id: 'local:' + sage.index }
+    }
     if (!calmRef.current) stepCrowd(crowd.current, dt)
     for (const marker of markerRef.current) {
       if (marker.taken) continue
@@ -312,7 +415,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     const signature = found ? found.id : null
     if (signature !== nearRef.current) {
       nearRef.current = signature
-      onNearChange(found ? { kind: found.kind, label: found.label } : null)
+      onNearChange(found ? { kind: found.kind, label: found.label, id: found.id } : null)
     }
   }, [map, view.w, view.h, scene, guideName, onCollect, onNearChange])
 
@@ -325,6 +428,8 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
     ctx.imageSmoothingEnabled = false
     const cx = Math.round(cam.current.x), cy = Math.round(cam.current.y)
+    painted.current.x = cx
+    painted.current.y = cy
     ctx.clearRect(0, 0, w, h)
     if (art.current) ctx.drawImage(art.current, cx, cy, w, h, 0, 0, w, h)
     else { ctx.fillStyle = '#1d2228'; ctx.fillRect(0, 0, w, h) }
@@ -333,10 +438,15 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     const sy = (y: number) => Math.round(y - cy)
     const time = clock.current
 
-    // Footprints first: hard contact shadows, like the reference art.
+    // Not a blob under the feet but a shadow thrown away from the sun, all of
+    // them the same way: one shared direction is what glues separate sprites and
+    // a painted street into one lit place.
     const shadow = (x: number, y: number, r: number, alpha: number) => {
+      const ox = Math.round(SUN.x * r * .62), oy = Math.round(SUN.y * r * .62)
       ctx.fillStyle = `rgba(22,17,28,${alpha})`
-      ctx.beginPath(); ctx.ellipse(sx(x), sy(y), r, Math.max(1, r * .42), 0, 0, Math.PI * 2); ctx.fill()
+      ctx.beginPath()
+      ctx.ellipse(sx(x) + ox, sy(y) + oy, r * 1.5, Math.max(1, r * .4), SUN_ANGLE, 0, Math.PI * 2)
+      ctx.fill()
     }
 
     type Item = { y: number; paint: () => void }
@@ -360,6 +470,33 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       })
     }
 
+    // The century's other sages: still, and marked with a small sign over the
+    // head so a child can tell at a glance who can be spoken to and who is only
+    // passing by. Their names are never drawn in the world - the prompt at the
+    // foot of the stage says who it is, as it does for the guide.
+    for (const sage of standing.current) {
+      if (sage.pos.x < cx - 24 || sage.pos.x > cx + w + 24) continue
+      if (sage.pos.y < cy - 36 || sage.pos.y > cy + h + 36) continue
+      const look = walkerSheet(sage.style)
+      items.push({
+        y: sage.pos.y, paint: () => {
+          shadow(sage.pos.x, sage.pos.y, 6, .4)
+          ctx.drawImage(frameOf(look, sage.face, 0),
+            sx(sage.pos.x) - SHEET_W / 2, sy(sage.pos.y) - SHEET_H + 3)
+          const lift = Math.round(Math.sin(time * 2.4 + sage.index) * 1.2)
+          const bx = sx(sage.pos.x) - 3, by = sy(sage.pos.y) - SHEET_H - 1 + lift
+          ctx.fillStyle = '#20263a'
+          ctx.fillRect(bx - 1, by - 1, 9, 6)
+          ctx.fillStyle = '#ffe27a'
+          ctx.fillRect(bx, by, 7, 4)
+          ctx.fillStyle = '#20263a'
+          ctx.fillRect(bx + 1, by + 2, 1, 1)
+          ctx.fillRect(bx + 3, by + 2, 1, 1)
+          ctx.fillRect(bx + 5, by + 2, 1, 1)
+        },
+      })
+    }
+
     for (const person of crowd.current) {
       if (person.pos.x < cx - 24 || person.pos.x > cx + w + 24) continue
       if (person.pos.y < cy - 32 || person.pos.y > cy + h + 32) continue
@@ -368,7 +505,10 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
         y: person.pos.y, paint: () => {
           shadow(person.pos.x, person.pos.y, 5, .32)
           const frame = person.moving ? Math.floor(person.phase) % 4 : 0
-          ctx.globalAlpha = .92
+          // Passers-by stand back: they wear the same sheets as the sages, so
+          // without this the eye has nothing to tell "someone to talk to" from
+          // "someone walking past" but the small bubble over the head.
+          ctx.globalAlpha = .74
           ctx.drawImage(frameOf(look, person.face, frame),
             sx(person.pos.x) - SHEET_W / 2, sy(person.pos.y) - SHEET_H + 3)
           ctx.globalAlpha = 1
@@ -502,8 +642,26 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // what is still waiting. Drawn here so it stays as crisp as the world.
     const mw = 40, mh = Math.round(mw * WORLD_H / WORLD_W), mx = w - mw - 4, my = h - mh - 4
     const to = (p: Point) => [mx + Math.round(p.x / WORLD_W * mw), my + Math.round(p.y / WORLD_H * mh)] as const
-    ctx.fillStyle = 'rgba(12,16,20,.62)'
-    ctx.fillRect(mx - 1, my - 1, mw + 2, mh + 2)
+    // The station itself, shrunk once and kept: a map that looks like the place
+    // promises that the place is real and larger than the window. A flat dark
+    // rectangle promised nothing.
+    if (art.current && !mini.current) {
+      const made = document.createElement('canvas')
+      made.width = mw; made.height = mh
+      const mg = made.getContext('2d')
+      if (mg) {
+        mg.imageSmoothingEnabled = false
+        mg.drawImage(art.current, 0, 0, WORLD_W, WORLD_H, 0, 0, mw, mh)
+        mini.current = made
+      }
+    }
+    if (mini.current) {
+      ctx.drawImage(mini.current, mx, my)
+      ctx.fillStyle = 'rgba(10,13,18,.46)'
+    } else {
+      ctx.fillStyle = 'rgba(12,16,20,.62)'
+    }
+    ctx.fillRect(mx, my, mw, mh)
     ctx.strokeStyle = 'rgba(236,214,160,.5)'
     ctx.lineWidth = 1
     ctx.strokeRect(mx - .5, my - .5, mw + 1, mh + 1)
@@ -513,10 +671,14 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     for (const marker of markerRef.current) {
       if (marker.taken) continue
       const [spot] = [to(marker.at)]
+      ctx.fillStyle = 'rgba(8,10,14,.85)'
+      ctx.fillRect(spot[0] - 1, spot[1] - 1, 4, 4)
       ctx.fillStyle = MARKER_COLOUR[marker.kind][0]
       ctx.fillRect(spot[0], spot[1], 2, 2)
     }
     const guideDot = to(map.poi.guide)
+    ctx.fillStyle = 'rgba(8,10,14,.85)'
+    ctx.fillRect(guideDot[0] - 2, guideDot[1] - 2, 5, 5)
     ctx.fillStyle = '#ffd36b'
     ctx.fillRect(guideDot[0] - 1, guideDot[1] - 1, 3, 3)
     const me = to(pos.current)

@@ -15,14 +15,15 @@ import { decodeMap, type MapFile, type StationMap } from './world'
 import { ARCS, arcFor } from './chapters'
 import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import { challengeFor, gateKindFor } from './puzzles'
-import { Encounter, FindCard, Gate, Journal } from './Panels'
+import { Encounter, FindCard, Gate, Journal, LocalCard } from './Panels'
 import {
   FINDS_PER_STATION, FIND_KINDS, countFinds, foundAt, hasFind, load, loadCalm, loadHero, save, saveCalm, saveHero, withFind,
   type FindKind, type Progress,
 } from './progress'
 
 const FILE = mapFile as unknown as MapFile
-type Sheet = null | { kind: 'encounter' } | { kind: 'gate' } | { kind: 'find'; find: FindKind } | { kind: 'journal' }
+type Sheet = null | { kind: 'encounter' } | { kind: 'gate' } | { kind: 'find'; find: FindKind }
+  | { kind: 'journal' } | { kind: 'local'; index: number }
 
 const EMPTY: Progress = { done: 0, current: 0, finished: false, found: {} }
 const COLLECT_WORD: Record<FindKind, string> = {
@@ -42,7 +43,7 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
   const [progress, setProgress] = useState<Progress>(EMPTY)
   const [index, setIndex] = useState(0)
   const [sheet, setSheet] = useState<Sheet>(null)
-  const [near, setNear] = useState<{ kind: string; label: string } | null>(null)
+  const [near, setNear] = useState<{ kind: string; label: string; id: string } | null>(null)
   const [status, setStatus] = useState('')
   const [solved, setSolved] = useState(false)
   const world = useRef<WorldHandle>(null)
@@ -93,6 +94,7 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
 
   const interact = useCallback((id: string) => {
     if (id === 'guide') { setSheet({ kind: 'encounter' }); return }
+    if (id.startsWith('local:')) { setSheet({ kind: 'local', index: Number(id.slice(6)) }); return }
     const kind = id as FindKind
     if (kind === 'lore' || kind === 'object') {
       setProgress(current => { const next = withFind(current, stop.id, kind); save(next); return next })
@@ -201,6 +203,7 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
             markers={markers}
             frozen={sheet !== null}
             onCollect={collect}
+            locals={stop.locals}
             onInteract={interact}
             onNearChange={setNear}
             onStatus={setStatus}
@@ -211,8 +214,8 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
           </div>
           <p className={styles.objective}><span aria-hidden>❯</span> {objective}</p>
           {near && <div className={styles.prompt}>
-            <button type="button" className={styles.primary} onClick={() => interact(near.kind === 'guide' ? 'guide' : near.kind)}>
-              {near.kind === 'guide' ? `לדבר עם ${near.label}` : `לבחון: ${near.label}`}
+            <button type="button" className={styles.primary} onClick={() => interact(near.id)}>
+              {near.kind === 'guide' || near.kind === 'local' ? `לדבר עם ${near.label}` : `לבחון: ${near.label}`}
             </button>
             <span className={styles.promptKey} aria-hidden>Enter</span>
           </div>}
@@ -232,6 +235,19 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
             </div>
             {picking && <button type="button" className={styles.soft} onClick={() => setPicking(false)}>להישאר עם {hero.name}</button>}
           </div> : null}
+          {/* Every answer comes back inside the frame the question was asked in.
+              These used to open over the whole page, which is what made the game
+              read as a web page with a canvas in it rather than as a place. */}
+      {sheet?.kind === 'encounter' && <Encounter stop={stop} hasClue={finds.includes('clue')}
+        onSolved={afterEncounter} onClose={() => { setSheet(null); world.current?.focus() }} />}
+      {sheet?.kind === 'gate' && <Gate challenge={challenge} stops={stops}
+        onSolved={finishStation} onClose={() => { setSheet(null); world.current?.focus() }} />}
+      {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find}
+        onClose={() => { setSheet(null); world.current?.focus() }} />}
+      {sheet?.kind === 'local' && stop.locals[sheet.index] &&
+        <LocalCard local={stop.locals[sheet.index]} era={stop.era} onClose={() => setSheet(null)} />}
+      {sheet?.kind === 'journal' && <Journal stops={stops} progress={progress} index={index}
+        onClose={() => setSheet(null)} onJump={goTo} />}
           {numbers && <NumberGate onClose={() => setNumbers(false)} />}
         </div>
 
@@ -283,13 +299,5 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
       </footer>
     </div>
 
-    {sheet?.kind === 'encounter' && <Encounter stop={stop} hasClue={finds.includes('clue')}
-      onSolved={afterEncounter} onClose={() => { setSheet(null); world.current?.focus() }} />}
-    {sheet?.kind === 'gate' && <Gate challenge={challenge} stops={stops}
-      onSolved={finishStation} onClose={() => { setSheet(null); world.current?.focus() }} />}
-    {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find}
-      onClose={() => { setSheet(null); world.current?.focus() }} />}
-    {sheet?.kind === 'journal' && <Journal stops={stops} progress={progress} index={index}
-      onClose={() => setSheet(null)} onJump={goTo} />}
   </div>
 }

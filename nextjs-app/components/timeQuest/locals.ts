@@ -1,0 +1,112 @@
+import type { Period } from '@/lib/types'
+import type { FigureStyle } from './figures'
+import { SCENES } from './scenes'
+import { CELL, type Facing, type Point, type StationMap, standable } from './world'
+
+/**
+ * The other sages of the century, standing about the station.
+ *
+ * The passers-by of `crowd.ts` are nobody: they walk, they carry no name and
+ * nothing may be asked of them. These are the opposite. Each one is a real
+ * entry of the roster, picked for the station by `lib/timeQuest.ts`, and the
+ * traveller can walk up and be told the catalogue's own sentence about them
+ * and sent to their page. What this file decides is only *where* each stands
+ * and what they are wearing — the robe is costume, as the guide's is, and says
+ * nothing about the person.
+ *
+ * They stand still. A sage who wandered would have to be chased to be asked,
+ * and the point of them is that a century is populated, not that it is busy.
+ */
+
+export type Standing = {
+  pos: Point
+  face: Facing
+  style: FigureStyle
+  /** Which entry of the station's `locals` list this is. */
+  index: number
+}
+
+/** A standing figure is the century's cloth again, and never the guide's own. */
+function looks(period: Period): FigureStyle[] {
+  const base = SCENES[period].guide
+  const of = (robe: string, shade: string, head: string, skin: string, prop: FigureStyle['prop']): FigureStyle =>
+    ({ ...base, robe, shade, head, headTrim: shade, skin, prop })
+  return [
+    of('#7a6aa8', '#4e4274', '#e8dcc4', '#dda176', 'scroll'),
+    of('#a3663f', '#6d4226', '#d9cbb0', '#c98d63', 'staff'),
+    of('#3f7f6a', '#275249', '#e3d9bd', '#e8b48c', 'quill'),
+    of('#8a4a58', '#5d2f39', '#efe3c6', '#d79e72', 'lamp'),
+  ]
+}
+
+function hash(seed: number, n: number) {
+  let h = (seed * 2246822519 + n * 374761393) >>> 0
+  h = (h ^ (h >>> 13)) * 2654435761 >>> 0
+  return (h ^ (h >>> 16)) >>> 0
+}
+
+/** Standing still, a figure reads best turned towards the viewer or just off it. */
+const POSES: Facing[] = ['south', 'southwest', 'southeast', 'south']
+
+/**
+ * Where the station's sages stand: on ground the traveller can share with them,
+ * well apart from each other and from anything else that matters, and scattered
+ * over the whole map rather than gathered by the gate. The order the open cells
+ * are considered in is hashed, so the spots are spread but fixed: a station
+ * looks the same on every visit, as its props and its passers-by do.
+ */
+/**
+ * How much room a sage leaves around a point of interest. The world asks whoever
+ * stands within 17 px of the traveller, and the host is asked first, so anyone
+ * closer than this to her is mute. Two and a half times that range leaves the
+ * ring clear even when the traveller stands between them.
+ */
+export const CLEAR_OF_POI = 44
+
+export function placeLocals(
+  map: StationMap,
+  period: Period,
+  count: number,
+  keepClearOf: Point[],
+  seed = 23,
+  apart = 52,
+): Standing[] {
+  if (count <= 0) return []
+  const open: Point[] = []
+  for (let cy = 0; cy < map.rows; cy++) {
+    for (let cx = 0; cx < map.cols; cx++) {
+      if (map.walk[cy * map.cols + cx] !== 1) continue
+      const p = { x: cx * CELL + CELL / 2, y: cy * CELL + CELL / 2 }
+      // He has to be reachable on foot, so the ground must take a body and not
+      // only a point: a sage wedged in a one-cell nook could never be asked.
+      if (standable(map, p.x, p.y)) open.push(p)
+    }
+  }
+  if (!open.length) return []
+  const order = open.map((p, i) => ({ p, key: hash(seed, i) })).sort((a, b) => a.key - b.key)
+  const dress = looks(period)
+  const out: Standing[] = []
+  // Two passes: the first keeps them properly apart, and the second, only if a
+  // small station could not hold them all, settles for half the distance rather
+  // than leaving a century with fewer people in it than the roster offers.
+  // The room left around a point of interest does NOT relax with it. It used to,
+  // and on the first station that put Leah seventeen pixels from the host: the
+  // host wins any prompt inside her own talking range, so Leah could be walked
+  // up to and never spoken to. A sage nobody can ask is worse than one fewer.
+  for (const gap of [apart, apart / 2]) {
+    for (const { p } of order) {
+      if (out.length >= count) break
+      if (keepClearOf.some(q => Math.hypot(q.x - p.x, q.y - p.y) < CLEAR_OF_POI)) continue
+      if (out.some(s => Math.hypot(s.pos.x - p.x, s.pos.y - p.y) < gap)) continue
+      const n = out.length
+      out.push({
+        pos: p,
+        face: POSES[hash(seed + 5, n) % POSES.length],
+        style: dress[n % dress.length],
+        index: n,
+      })
+    }
+    if (out.length >= count) break
+  }
+  return out
+}

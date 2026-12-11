@@ -107,11 +107,18 @@
   background: #0b0d11;
 }
 
+/* The world is the largest thing on the page, because the eye takes the largest
+   rectangle for "the thing". Below 880px it is the only column anyway. */
 .stage {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   touch-action: manipulation;
+}
+@media (min-width: 881px) {
+  .console { align-items: stretch; }
+  .stage { aspect-ratio: auto; height: min(74dvh, 46vw); min-height: 340px; }
+  .side { max-height: min(74dvh, 46vw); overflow: auto; }
 }
 
 .canvas {
@@ -215,7 +222,15 @@
   grid-template-columns: repeat(3, 44px);
   grid-template-rows: repeat(3, 44px);
   gap: 2px;
-  opacity: .9;
+  /* A ghost until it is touched: in a measured frame the pad sat on the
+     traveller himself, and tapping the ground walks there anyway. */
+  opacity: .42;
+  transition: opacity .18s ease;
+}
+.pad:hover, .pad:focus-within, .pad:active { opacity: .95; }
+@media (hover: none) {
+  .stage[data-ready] .pad { opacity: .42; }
+  .pad:active { opacity: .95; }
 }
 .pad button {
   font-size: 1rem;
@@ -311,20 +326,22 @@
 .source { color: #8fd8c8; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- sheets ---------- */
+/* Inside the stage, not over the page: the world stays visible and lit above
+   the card, so a sage answers where he is standing. A light dim only, and no
+   blur — a blur over pixel art turns it to soup. */
 .sheetWrap {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 60;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: #06080ccc;
-  padding: .6rem;
-  backdrop-filter: blur(2px);
+  background: linear-gradient(180deg, #06080c00 38%, #06080c7a 72%, #06080cc4);
+  padding: .4rem;
 }
 .sheet {
   width: min(560px, 100%);
-  max-height: min(86dvh, 720px);
+  max-height: 82%;
   overflow: auto;
   background: linear-gradient(180deg, #1b212a, #12161d);
   border: 1px solid #6b5f48;
@@ -334,9 +351,8 @@
 }
 .sheetWide { width: min(680px, 100%); }
 @keyframes sheetIn { from { transform: translateY(14px); opacity: .4 } to { transform: none; opacity: 1 } }
-@media (min-width: 760px) {
-  .sheetWrap { align-items: center; }
-}
+/* It stays at the foot of the world at every width: a card in the middle of the
+   frame covers the speaker, and the speaker is the point. */
 
 .sheetHead {
   display: flex;
@@ -350,6 +366,17 @@
   backdrop-filter: blur(3px);
 }
 .sheetHead h2 { margin: 0; font-size: 1.1rem; flex: 1 1 auto; }
+/* The face from his own podcast episode, at the size the reference game gives
+   its speaker. Pixelated on purpose, to sit in the same grid as the world. */
+.face {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 4px;
+  border: 1px solid #6b5f48;
+  background: #10141a;
+  image-rendering: pixelated;
+}
 .badge {
   font-size: .72rem;
   color: #241a07;
@@ -462,7 +489,7 @@
 /* ---------- narrow screens ---------- */
 @media (max-width: 880px) {
   .console { grid-template-columns: minmax(0, 1fr); }
-  .stage { aspect-ratio: 5 / 4; }
+  .stage { aspect-ratio: 5 / 4; max-height: 68dvh; }
   .side { order: 2; }
 }
 @media (max-width: 520px) {
@@ -472,7 +499,7 @@
   .brand { font-size: .95rem; }
   .pipline { flex: 1 1 60px; min-width: 48px; gap: 2px; }
   .bar .soft { padding: .3rem .5rem; font-size: .78rem; white-space: nowrap; }
-  .stage { aspect-ratio: 4 / 5; max-height: 62dvh; }
+  .stage { aspect-ratio: 4 / 5; max-height: 72dvh; }
   .objective { max-width: 62%; font-size: .78rem; }
   .pad { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); }
   .timeline { grid-template-columns: minmax(0, 1fr); }
