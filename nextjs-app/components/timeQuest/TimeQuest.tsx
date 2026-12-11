@@ -1,188 +1,252 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { TimeStop } from '@/lib/timeQuest'
 import styles from './TimeQuest.module.css'
+import mapFile from '../../public/time-quest/maps.json'
+import { WorldCanvas, type Marker, type WorldHandle } from './WorldCanvas'
+import { decodeMap, type MapFile, type StationMap } from './world'
+import { ARCS, arcFor } from './chapters'
+import { FIELD_NOTES, OBJECTS } from './fieldNotes'
+import { challengeFor, gateKindFor } from './puzzles'
+import { Encounter, FindCard, Gate, Journal } from './Panels'
+import {
+  FINDS_PER_STATION, FIND_KINDS, countFinds, foundAt, hasFind, load, loadCalm, save, saveCalm, withFind,
+  type FindKind, type Progress,
+} from './progress'
 
-type Point = [number, number]
-const START: Point = [20,10]
-const SAGE: Point = [4,4]
-const KEY = 'ozar-time-quest-v1'
-const same = (a: Point,b: Point) => a[0] === b[0] && a[1] === b[1]
-const equal = (a: Point,b: Point) => Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]) <= 1
-const HUES = [
-  ['#364044','#797454','#e5b976','#eab88b'], ['#25384c','#37727a','#7ccdc7','#a1d3d3'],
-  ['#253b3b','#42704c','#a6c783','#b0c383'], ['#34334f','#797aa4','#f5c996','#dcaac5'],
-  ['#45413e','#926f53','#f0c780','#e8a77d'], ['#332e52','#766288','#ddb6ef','#c098d3'],
-  ['#213b46','#3d7887','#73d7d4','#a0d3d0'], ['#302e49','#6c5887','#d7ace8','#aaafd9'],
-  ['#41334a','#8a6275','#f7afa8','#edb088'], ['#223c47','#537682','#a1ded6','#a7c3a7'],
-  ['#37364c','#7b7796','#eec68e','#babbdf'],
-]
-const MOVES: Record<string,Point> = { ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0] }
+const FILE = mapFile as unknown as MapFile
+type Sheet = null | { kind: 'encounter' } | { kind: 'gate' } | { kind: 'find'; find: FindKind } | { kind: 'journal' }
 
-function Sprite({p, traveler=false, color}: {p:Point;traveler?:boolean;color:string}) {
-  return <g transform={`translate(${p[0]*10},${p[1]*10})`}>
-    <rect x="1" y="9" width="8" height="2" fill="#121429" opacity=".6"/>
-    <path d="M2 9V6h1V2h1V1h3v1h1v4h1v3H7v2H6V9H4v2H3V9z" fill="#161528"/>
-    <path d="M4 2h3v3H4z" fill="#ffcf9b"/>
-    {traveler ? <path d="M3 2h5V1H6V0H4v1H3zM3 5h5v4H3z" fill={color}/> : <path d="M3 3V1h1V0h3v1h1v2H7V2H4v1zM3 5h5v4H3z" fill={color}/>}
-    <path d="M5 4h1v1H5z" fill="#57363b"/>
-    {!traveler && <path d="M8 6h2v3H8z" fill="#ffe2a0"/>}
-  </g>
+const EMPTY: Progress = { done: 0, current: 0, finished: false, found: {} }
+const COLLECT_WORD: Record<FindKind, string> = {
+  clue: 'אספתם רמז לחידה', lore: 'נקודת עניין נפתחה', object: 'מצאתם פריט מהתקופה',
+  find1: 'מציאה! משהו שהיה בצד הדרך', find2: 'מציאה נוספת בצד הדרך',
 }
 
-function Field({stop,index,player}: {stop:TimeStop;index:number;player:Point}) {
-  const [base,mid,gold,light] = HUES[index % HUES.length]
-  return <svg className={styles.map} viewBox="0 0 240 140" shapeRendering="crispEdges" aria-hidden="true">
-    <rect width="240" height="140" fill={base}/>
-    {Array.from({length:136},(_,i)=>{
-      const x = (i*67)%240, y=(i*37)%140
-      return <path key={i} d={`M${x} ${y}h${i%5+2}v2h-${i%5+2}z`} fill={i%3===0?gold:mid} opacity={i%3===0?.18:.47}/>
-    })}
-    {stop.art==='river' && <>
-      <path d="M0 78h30v6h44v-6h49v-10h28v-8h30v-8h59v35h-38v8h-31v10h-59v8H68v-5H25v-5H0z" fill="#286579"/>
-      {[10,28,46,65,86,103,132,155,174,196,211,223].map((x,i)=><path key={x} d={`M${x} ${(i<7?97:77)+(i%4)*-3}h9v1h-9z`} fill="#85dada" opacity=".66"/>)}
-    </>}
-    <path d="M40 43H21V57H31V66H184V106H212V116H174V76H25V70H14V39H40Z" fill={mid}/>
-    <path d="M25 61h158v7H25zM177 66h7v43h-7zM181 104h29v6h-29z" fill={light} opacity=".17"/>
-    <path d="M27 47h30v3H27zM194 114h31v3h-31z" fill="#1e1b2d" opacity=".65"/>
-    {[[7,10],[27,99],[77,10],[116,107],[129,12],[204,17],[215,92],[80,94],[150,116],[7,117]].map(([x,y],i)=>{
-      if (stop.art==='camp') return <g key={i} transform={`translate(${x},${y})`}>
-        <path d="M0 15h4V10h3V5h3V1h4v4h3v5h3v5h4v5H0z" fill="#282538"/><path d="M3 15h4v-5h3V5h4v5h4v5h3v3H3z" fill={i%2?mid:gold}/><path d="M10 12h4v6h-4z" fill="#352839"/>
-      </g>
-      if ((stop.art==='city'||stop.art==='study') && (i%3!==1)) return <g key={i} transform={`translate(${x},${y})`}>
-        <path d="M0 22V8h3V4h4V1h12v3h4v4h4v14z" fill="#242538"/><path d="M3 19V8h4V5h13v3h4v11z" fill={mid}/><path d="M6 7h15v2H6zM8 12h3v3H8zM17 12h3v3h-3z" fill={gold}/><path d="M12 14h4v5h-4z" fill="#35243b"/>
-      </g>
-      return <g key={i} transform={`translate(${x},${y})`}>
-        <path d="M9 20v-4H4v-4H1V7h3V4h4V0h8v4h5v4h3v5h-4v4h-6v3z" fill={i%2?'#263f42':'#243439'}/>
-        <path d="M5 8h4V4h8v4h4v4h-7v4h-3v-4H5z" fill={mid}/><path d="M10 5h4v2h-4z" fill={light}/>
-      </g>
-    })}
-    <path d="M34 38V32h4v-3h14v3h4v6h-3v-3H37v3z" fill={gold}/>
-    <path d="M43 28h4v-3h-4zm-3-4h3v-3h-3zm7 0h3v-3h-3z" fill="#fff2be"/>
-    <Sprite p={SAGE} color={gold}/>
-    <Sprite p={player} traveler color="#9bf7e5"/>
-    <path d="M0 0h240v2H0zm0 138h240v2H0zM0 0h2v140H0zm238 0h2v140h-2z" fill="#171827"/>
-  </svg>
-}
+export function TimeQuest({ stops }: { stops: TimeStop[] }) {
+  const ids = useMemo(() => stops.map(stop => stop.id), [stops])
+  const [quiet, setQuiet] = useState<boolean | null>(null)
+  const [ready, setReady] = useState(false)
+  const [progress, setProgress] = useState<Progress>(EMPTY)
+  const [index, setIndex] = useState(0)
+  const [sheet, setSheet] = useState<Sheet>(null)
+  const [near, setNear] = useState<{ kind: string; label: string } | null>(null)
+  const [status, setStatus] = useState('')
+  const [solved, setSolved] = useState(false)
+  const world = useRef<WorldHandle>(null)
+  const summary = useRef<HTMLHeadingElement>(null)
 
-export function TimeQuest({stops}: {stops: TimeStop[]}) {
-  const [ready,setReady]=useState(false)
-  const [level,setLevel]=useState(0)
-  const [done,setDone]=useState(0)
-  const [player,setPlayer]=useState<Point>(START)
-  const [met,setMet]=useState(false)
-  const [choice,setChoice]=useState<number|null>(null)
-  const [finished,setFinished]=useState(false)
-  const mapFocus=useRef<HTMLDivElement>(null)
-  const summary=useRef<HTMLHeadingElement>(null)
-  const task=useRef<HTMLHeadingElement>(null)
-  const stop=stops[level]
-  const passed=choice===stop.correct
-  const close=equal(player,SAGE)
+  const stop = stops[index]
+  const map: StationMap = useMemo(() => decodeMap(stop.period, FILE.maps[stop.period]), [stop.period])
+  useEffect(() => { setQuiet(loadCalm()) }, [])
 
-  useEffect(()=>{
-    try {
-      const raw=JSON.parse(localStorage.getItem(KEY) || '{}')
-      if (Number.isInteger(raw.done) && raw.done>=0 && raw.done<=stops.length) {
-        setDone(raw.done)
-        setLevel(Math.min(raw.done,stops.length-1))
-        setFinished(raw.done===stops.length)
-      }
-    } catch { /* Storage is optional. */ }
-    setReady(true)
-  },[stops.length])
+  const nextArt = useMemo(() => {
+    const next = stops[index + 1]
+    return next ? FILE.maps[next.period].art : undefined
+  }, [stops, index])
+  const arc = arcFor(stop.period)
+  const gateKind = gateKindFor(index)
+  const challenge = useMemo(() => challengeFor(stops, index), [stops, index])
+  const finds = foundAt(progress, stop.id)
+  const complete = index < progress.done
 
-  function remember(count:number) {
-    setDone(count)
-    try { localStorage.setItem(KEY,JSON.stringify({done:count})) } catch { /* Storage is optional. */ }
-  }
-  function move(delta:Point) {
-    if (met) return
-    setPlayer(p=>{
-      const next:Point=[Math.max(1,Math.min(22,p[0]+delta[0])),Math.max(1,Math.min(12,p[1]+delta[1]))]
-      return same(next,SAGE)?p:next
+  useEffect(() => {
+    setProgress(previous => {
+      const stored = load(ids)
+      setIndex(stored.current)
+      return stored.done || Object.keys(stored.found).length ? stored : previous
     })
-  }
-  function meet() {
-    setPlayer([5,4]); setMet(true)
-    requestAnimationFrame(()=>task.current?.focus())
-  }
-  function go(index:number) {
-    setLevel(index); setMet(false); setChoice(null); setPlayer(START); setFinished(false)
-    requestAnimationFrame(()=>mapFocus.current?.focus())
-  }
-  function advance() {
-    if (!passed) return
-    if (level===stops.length-1) {
-      setFinished(true)
-      requestAnimationFrame(()=>summary.current?.focus())
-    } else go(level+1)
+    setReady(true)
+  }, [ids])
+
+  useEffect(() => { setSolved(index < progress.done); setSheet(null); setNear(null) }, [index, progress.done])
+
+  const record = useCallback((next: Progress) => { setProgress(next); save(next) }, [])
+
+  const collect = useCallback((id: string) => {
+    const kind = id as FindKind
+    if (!FIND_KINDS.includes(kind)) return
+    setProgress(current => {
+      if (hasFind(current, stop.id, kind)) return current
+      const next = withFind(current, stop.id, kind)
+      save(next)
+      return next
+    })
+    setStatus(COLLECT_WORD[kind])
+  }, [stop.id])
+
+  const interact = useCallback((id: string) => {
+    if (id === 'guide') { setSheet({ kind: 'encounter' }); return }
+    const kind = id as FindKind
+    if (kind === 'lore' || kind === 'object') {
+      setProgress(current => { const next = withFind(current, stop.id, kind); save(next); return next })
+      setSheet({ kind: 'find', find: kind })
+    }
+  }, [stop.id])
+
+  const markers: Marker[] = useMemo(() => ([
+    { id: 'clue', kind: 'clue' as const, at: map.poi.clue, label: 'רמז לחידה' },
+    { id: 'lore', kind: 'lore' as const, at: map.poi.lore, label: FIELD_NOTES[stop.period].name },
+    { id: 'object', kind: 'object' as const, at: map.poi.object, label: OBJECTS[stop.period].title },
+    { id: 'find1', kind: 'find' as const, at: map.poi.find1, label: 'מציאה בצד הדרך' },
+    { id: 'find2', kind: 'find' as const, at: map.poi.find2, label: 'מציאה נוספת' },
+  ]).map(marker => ({ ...marker, taken: finds.includes(marker.id as FindKind) })), [map, stop.period, finds])
+
+  function finishStation() {
+    const done = Math.max(progress.done, index + 1)
+    const last = index === stops.length - 1
+    record({ ...progress, done, current: last ? index : index + 1, finished: last && done === stops.length })
+    setSheet(null)
+    if (last) requestAnimationFrame(() => summary.current?.focus())
+    else { setIndex(index + 1); setStatus('השער נפתח. התחנה הבאה.') }
   }
 
-  return <div className={styles.quest} dir="rtl" lang="he">
-    <div className={styles.wrap}>
-      <header className={styles.hero}>
-        <div className={styles.eyebrow}><span className={styles.diamond} aria-hidden/> אוצר חכמים <span> / </span> ארקייד היסטורי</div>
-        <h1>שערי <em>הזמן</em></h1>
-        <p>מהאוהל של שרה ועד ירושלים של הרב קוק. פגשו דמויות מהמאגר, פתרו את האתגרים ואספו חותמות לאורך הדורות.</p>
-      </header>
-      <div className={styles.counters}>
-        <span>חותמות מסע <strong dir="ltr">{String(done).padStart(2,'0')} / {stops.length}</strong></span>
-        <progress value={done} max={stops.length} aria-label="חותמות מסע"/>
-        <button type="button" className={styles.reset} disabled={!ready||done===0} onClick={()=>{if(window.confirm('לאפס את חותמות המסע ולהתחיל מחדש?')){remember(0);go(0)}}}>איפוס</button>
-      </div>
-      {finished ? <section className={styles.win}>
+  function afterEncounter() {
+    setSolved(true)
+    if (gateKind && !complete) { setSheet({ kind: 'gate' }); setStatus('השאלה נפתרה — נותר שער הזמן') }
+    else finishStation()
+  }
+
+  function goTo(next: number) {
+    setIndex(next)
+    const moved = { ...progress, current: next }
+    record(moved)
+    requestAnimationFrame(() => world.current?.focus())
+  }
+
+  const objective = !ready ? 'טוען את העולם…'
+    : solved ? (gateKind && sheet?.kind === 'gate' ? 'פתחו את שער הזמן' : 'השער נפתח — אפשר להמשיך')
+      : finds.includes('clue') ? `יש רמז ביד. לכו אל ${stop.name}`
+        : `מצאו רמז ולכו אל ${stop.name}`
+
+  if (progress.finished && index === stops.length - 1 && progress.done === stops.length) {
+    return <div className={styles.quest} dir="rtl" lang="he"><div className={styles.wrap}>
+      <section className={styles.win}>
         <div aria-hidden className={styles.emblem}>◆</div>
-        <h2 ref={summary} tabIndex={-1}>כל שערי הזמן נפתחו!</h2>
-        <p>אספתם {stops.length} חותמות. עכשיו אפשר לשוב לתחנה שאהבתם או להמשיך לגלות את המאגר.</p>
-        <a className={styles.primary} href="/he/sages">כל החכמים באתר</a>
-      </section> : <div className={styles.console}>
-        <section className={styles.stage} aria-label="מפת התחנה">
-          <div className={styles.stageBar}><span>תחנה {level+1} / {stops.length}</span><span>{stop.era}</span></div>
-          <div className={styles.screen} tabIndex={0} ref={mapFocus} aria-label="מפה: חצים לתנועה; אנטר לשיחה כשמתקרבים"
-            onKeyDown={e=>{
-              if(e.target!==e.currentTarget||!ready||met)return
-              const delta=Object.hasOwn(MOVES,e.key)?MOVES[e.key]:undefined
-              if(delta){e.preventDefault();move(delta)}
-              else if(e.key==='Enter'&&close){e.preventDefault();meet()}
-            }}>
-            <Field stop={stop} index={level} player={player} />
+        <h2 ref={summary} tabIndex={-1}>כל שערי הזמן נפתחו</h2>
+        <p>אחת־עשרה תחנות, {countFinds(progress)} גילויים מתוך {stops.length * FINDS_PER_STATION}. אפשר לחזור לכל תחנה ולחפש את מה שנשאר.</p>
+        {/* The point of the journey is the catalogue: every meeting ends as a link
+            into it, with what was found at that station beside it. */}
+        <ol className={styles.winList}>
+          {stops.map((met, i) => <li key={met.id}>
+            <a href={`/he/sage/${encodeURIComponent(met.id)}`}>
+              <b>{met.name}</b>
+              <span>{met.era}{met.years ? ` · ${met.years}` : ''}</span>
+            </a>
+            <span className={styles.winFinds} aria-label={`${foundAt(progress, met.id).length} מתוך ${FINDS_PER_STATION}`}>
+              {FIND_KINDS.map(kind => <i key={kind} data-on={hasFind(progress, met.id, kind) || undefined} />)}
+            </span>
+            <button type="button" className={styles.soft} onClick={() => goTo(i)}>לבקר שוב</button>
+          </li>)}
+        </ol>
+        <div className={styles.winRow}>
+          <button type="button" className={styles.primary} onClick={() => goTo(0)}>לחזור לתחנה הראשונה</button>
+          <a className={styles.soft} href="/he/sages">כל החכמים במאגר ←</a>
+        </div>
+      </section>
+    </div></div>
+  }
+
+  return <div className={styles.quest} dir="rtl" lang="he" data-calm={quiet === true || undefined}>
+    <div className={styles.wrap}>
+      <div className={styles.bar}>
+        <span className={styles.brand}>שערי <em>הזמן</em></span>
+        <ol className={styles.pipline} aria-label={`התקדמות: ${progress.done} מתוך ${stops.length}`}>
+          {stops.map((s, i) => <li key={s.id} data-on={i < progress.done || undefined} data-here={i === index || undefined} title={s.era} />)}
+        </ol>
+        <button type="button" className={styles.soft} onClick={() => setSheet({ kind: 'journal' })}>יומן <b dir="ltr">{countFinds(progress)}</b></button>
+        <button type="button" className={styles.soft} aria-pressed={quiet === true}
+          title="מצב תנועה מופחתת: ההליכה מיידית והמצלמה אינה גולשת"
+          onClick={() => { const next = quiet === true ? false : true; setQuiet(next); saveCalm(next) }}>
+          {quiet === true ? '●' : '○'} תנועה מופחתת
+        </button>
+        <button type="button" className={styles.soft} disabled={!ready || (!progress.done && !countFinds(progress))}
+          onClick={() => { if (window.confirm('לאפס את המסע ולהתחיל מהתחנה הראשונה?')) { record(EMPTY); setIndex(0) } }}>איפוס</button>
+      </div>
+
+      <div className={styles.console}>
+        <div className={styles.stageWrap}>
+          <WorldCanvas
+            handle={world}
+            key={stop.period}
+            map={map}
+            nextArt={nextArt}
+            quiet={quiet ?? undefined}
+            period={stop.period}
+            guideName={stop.name}
+            guideHint={stop.scene}
+            markers={markers}
+            frozen={sheet !== null}
+            onCollect={collect}
+            onInteract={interact}
+            onNearChange={setNear}
+            onStatus={setStatus}
+          />
+          <div className={styles.hudTop}>
+            <span className={styles.chip}><b dir="ltr">{String(index + 1).padStart(2, '0')}</b> {stop.scene}</span>
+            <span className={styles.chipSoft}>{stop.era}</span>
           </div>
-          <div className={styles.deck}>
-            <div className={styles.dpad} dir="ltr" aria-label="כפתורי תנועה">
-              {Object.entries(MOVES).map(([key,delta],i)=><button key={key} type="button" className={styles['arrow'+i]} disabled={met||!ready} aria-label={['למעלה','למטה','שמאלה','ימינה'][i]} onClick={()=>move(delta)}>{['↑','↓','←','→'][i]}</button>)}
-            </div>
-            <p>{close && !met ? 'הגעתם! לחצו על כפתור המפגש.' : 'זזים בחצים או בכפתורי המפה. אפשר גם לגשת ישר למפגש.'}</p>
-            {!met && <button type="button" className={styles.primary} disabled={!ready} onClick={meet}>{close?'פתיחת המפגש':'לגשת למפגש'}</button>}
+          <p className={styles.objective}><span aria-hidden>❯</span> {objective}</p>
+          {near && <div className={styles.prompt}>
+            <button type="button" className={styles.primary} onClick={() => interact(near.kind === 'guide' ? 'guide' : near.kind)}>
+              {near.kind === 'guide' ? `לדבר עם ${near.label}` : `לבחון: ${near.label}`}
+            </button>
+            <span className={styles.promptKey} aria-hidden>Enter</span>
+          </div>}
+          <p className={styles.live} role="status" aria-live="polite">{status}</p>
+        </div>
+
+        <aside className={styles.side}>
+          <p className={styles.micro}>{arc.title}</p>
+          <p className={styles.arcQuestion}>{arc.question}</p>
+          <h2 className={styles.sceneName}>{stop.scene}</h2>
+          <ul className={styles.tasks}>
+            <li data-on={finds.includes('clue') || undefined}><b>◆</b> רמז לחידה</li>
+            <li data-on={finds.includes('lore') || undefined}><b>✦</b> {finds.includes('lore') ? FIELD_NOTES[stop.period].name : 'נקודת עניין'}</li>
+            <li data-on={finds.includes('object') || undefined}><b>▧</b> {finds.includes('object') ? OBJECTS[stop.period].title : 'פריט מהתקופה'}</li>
+            <li data-on={(finds.includes('find1') && finds.includes('find2')) || undefined}>
+              <b>✶</b> מציאות בצד הדרך <span dir="ltr">{[finds.includes('find1'), finds.includes('find2')].filter(Boolean).length}/2</span>
+            </li>
+            <li data-on={solved || undefined}><b>⌘</b> {gateKind ? 'מפגש ושער הזמן' : 'מפגש עם הדמות'}</li>
+          </ul>
+          <div className={styles.sideActions}>
+            <button type="button" className={styles.primary} onClick={() => world.current?.walkTo(map.poi.guide, () => interact('guide'))}>
+              אל המפגש ←
+            </button>
+            {solved && <button type="button" className={styles.primary} onClick={finishStation}>
+              {index === stops.length - 1 ? 'לסיום המסע' : 'לתחנה הבאה ←'}
+            </button>}
           </div>
-        </section>
-        <section className={styles.panel} aria-label="יומן המסע">
-          <p className={styles.micro}>יומן מסע · {stop.era}</p>
-          {met ? <>
-            <h2 tabIndex={-1} ref={task}>{stop.name}</h2>
-            {Boolean(stop.years||stop.place) && <p className={styles.detail}>{[stop.years,stop.place].filter(Boolean).join(' · ')}</p>}
-            <p>{stop.bio}</p>
-            <a className={styles.source} href={`/he/sage/${encodeURIComponent(stop.id)}`}>כרטיס הדמות במאגר ←</a>
-            <h3>{stop.question}</h3>
-            <div className={styles.answers}>
-              {stop.choices.map((answer,i)=><button type="button" key={answer} disabled={passed} data-result={choice===i?(passed?'correct':'retry'):undefined}
-                onClick={()=>{setChoice(i);if(i===stop.correct)remember(Math.max(done,level+1))}}>{answer}</button>)}
-            </div>
-            <p role="status" className={styles.feedback}>{passed ? '✓ ' + stop.note : choice!==null ? 'עוד לא. קראו את השאלה ונסו שוב.' : ''}</p>
-            {passed && <button type="button" className={styles.primary} onClick={advance}>{level===stops.length-1?'לסיום המסע':'לשער הבא ←'}</button>}
-          </> : <>
-            <h2>{stop.scene}</h2>
-            <p>הדמות מחכה ליד השער המואר. הגיעו אליה כדי לפתוח את יומן התקופה ואת החידה.</p>
-            <div className={styles.mapKey}><span><i/> אתם</span><span><i/> דמות לפגישה</span></div>
-          </>}
-        </section>
-      </div>}
-      <nav className={styles.timeline} aria-label="תחנות לפי תקופות">
-        <div className={styles.micro}>ציר הזמן</div>
-        <ol>{stops.map((s,i)=><li key={s.id}><button type="button" aria-current={i===level&&!finished?'step':undefined} disabled={!ready||i>done} onClick={()=>go(i)}><b>{String(i+1).padStart(2,'0')}</b> {s.era}{i<done&&<span aria-label="הושלם"> ✓</span>}</button></li>)}</ol>
+          <p className={styles.help}>חצים או WASD להליכה · הקשה על המפה הולכת לשם · Enter פותח · Escape עוצר</p>
+        </aside>
+      </div>
+
+      <nav className={styles.timeline} aria-label="תחנות המסע">
+        {ARCS.map(group => <section key={group.key} data-active={arc.key === group.key || undefined}>
+          <h3>{group.title}</h3>
+          <ol>{stops.map((s, i) => group.periods.includes(s.period) && <li key={s.id}>
+            <button type="button" aria-current={i === index ? 'step' : undefined} disabled={!ready || i > progress.done} onClick={() => goTo(i)}>
+              <b dir="ltr">{String(i + 1).padStart(2, '0')}</b> {s.era}
+              {i < progress.done && <span aria-label="הושלם"> ✓</span>}
+            </button>
+          </li>)}</ol>
+        </section>)}
       </nav>
-      <footer className={styles.foot}>העולמות המאוירים להמחשה. פרטי הדמויות והשיוך לתקופות לקוחים מכרטיסי אוצר חכמים. ההתקדמות נשמרת בדפדפן הזה בלבד.</footer>
+
+      <footer className={styles.foot}>
+        העולמות מאוירים לשם המחשה ואינם שחזור של מקום היסטורי. שמות הדמויות, השנים והתקופות לקוחים מכרטיסי אוצר חכמים.
+        ההתקדמות נשמרת בדפדפן הזה בלבד. <a className={styles.source} href="/he/sages">לכל כרטיסי החכמים ←</a>
+      </footer>
     </div>
+
+    {sheet?.kind === 'encounter' && <Encounter stop={stop} hasClue={finds.includes('clue')}
+      onSolved={afterEncounter} onClose={() => { setSheet(null); world.current?.focus() }} />}
+    {sheet?.kind === 'gate' && <Gate challenge={challenge} stops={stops}
+      onSolved={finishStation} onClose={() => { setSheet(null); world.current?.focus() }} />}
+    {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find}
+      onClose={() => { setSheet(null); world.current?.focus() }} />}
+    {sheet?.kind === 'journal' && <Journal stops={stops} progress={progress} index={index}
+      onClose={() => setSheet(null)} onJump={goTo} />}
   </div>
 }
