@@ -1,233 +1,252 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { TimeStop } from '@/lib/timeQuest'
 import styles from './TimeQuest.module.css'
-
-import { RetroWorld } from './RetroWorld'
-import { DIRECTIONS, TRAILS, closestFloor, directionFor, nearby, routeFloor, walkable, type Facing, type Point } from './routes'
-
-import { readProgress } from './progress'
-import { OrderTrial } from './OrderTrial'
+import mapFile from '../../public/time-quest/maps.json'
+import { WorldCanvas, type Marker, type WorldHandle } from './WorldCanvas'
+import { decodeMap, type MapFile, type StationMap } from './world'
 import { ARCS, arcFor } from './chapters'
 import { FIELD_NOTES, OBJECTS } from './fieldNotes'
+import { challengeFor, gateKindFor } from './puzzles'
+import { Encounter, FindCard, Gate, Journal } from './Panels'
+import {
+  FINDS_PER_STATION, FIND_KINDS, countFinds, foundAt, hasFind, load, loadCalm, save, saveCalm, withFind,
+  type FindKind, type Progress,
+} from './progress'
 
-const KEY = 'ozar-time-quest-v1'
+const FILE = mapFile as unknown as MapFile
+type Sheet = null | { kind: 'encounter' } | { kind: 'gate' } | { kind: 'find'; find: FindKind } | { kind: 'journal' }
 
-export function TimeQuest({stops}: {stops: TimeStop[]}) {
-  const [ready,setReady]=useState(false)
-  const [level,setLevel]=useState(0)
-  const [done,setDone]=useState(0)
-  const [player,setPlayer]=useState<Point>(TRAILS[stops[0].period].start)
-  const [facing,setFacing]=useState<Facing>('west')
-  const [step,setStep]=useState(0)
-  const [visited,setVisited]=useState(false)
-  const [met,setMet]=useState(false)
-  const [noteSeen,setNoteSeen]=useState(false)
-  const [auto,setAuto]=useState(false)
-  const [route,setRoute]=useState<Point[]>([])
-  const [zoom,setZoom]=useState(false)
-  const [journal,setJournal]=useState(false)
-  const [discoveries,setDiscoveries]=useState<string[]>([])
-  const [objects,setObjects]=useState<string[]>([])
-  const [showObject,setShowObject]=useState(false)
-  const pos=useRef<Point>(TRAILS[stops[0].period].start)
-  const travel=useRef<ReturnType<typeof setInterval>|null>(null)
-  const hold=useRef<ReturnType<typeof setInterval>|null>(null)
-  const noteHeading=useRef<HTMLHeadingElement>(null)
-  const [choice,setChoice]=useState<number|null>(null)
-  const [finished,setFinished]=useState(false)
-  const mapFocus=useRef<HTMLDivElement>(null)
-  const summary=useRef<HTMLHeadingElement>(null)
-  const task=useRef<HTMLHeadingElement>(null)
-  const stop=stops[level]
-  const arc=arcFor(stop.period)
-  const note=FIELD_NOTES[stop.period]
-  const object=OBJECTS[stop.period]
-  const trail=TRAILS[stop.period]
-  const passed=choice===stop.correct
-  const close=nearby(player,trail.guide,2)
+const EMPTY: Progress = { done: 0, current: 0, finished: false, found: {} }
+const COLLECT_WORD: Record<FindKind, string> = {
+  clue: 'אספתם רמז לחידה', lore: 'נקודת עניין נפתחה', object: 'מצאתם פריט מהתקופה',
+  find1: 'מציאה! משהו שהיה בצד הדרך', find2: 'מציאה נוספת בצד הדרך',
+}
 
-  useEffect(()=>{
-    try {
-      const raw=readProgress(JSON.parse(localStorage.getItem(KEY)||'{}'),stops.map(stop=>stop.id))
-      setDiscoveries(raw.discoveries);setObjects(raw.objects);setDone(raw.done)
-      setLevel(raw.current);pos.current=TRAILS[stops[raw.current].period].start;setPlayer(pos.current)
-      setFinished(raw.finished)
-    } catch { /* Storage is optional. */ }
+export function TimeQuest({ stops }: { stops: TimeStop[] }) {
+  const ids = useMemo(() => stops.map(stop => stop.id), [stops])
+  const [quiet, setQuiet] = useState<boolean | null>(null)
+  const [ready, setReady] = useState(false)
+  const [progress, setProgress] = useState<Progress>(EMPTY)
+  const [index, setIndex] = useState(0)
+  const [sheet, setSheet] = useState<Sheet>(null)
+  const [near, setNear] = useState<{ kind: string; label: string } | null>(null)
+  const [status, setStatus] = useState('')
+  const [solved, setSolved] = useState(false)
+  const world = useRef<WorldHandle>(null)
+  const summary = useRef<HTMLHeadingElement>(null)
+
+  const stop = stops[index]
+  const map: StationMap = useMemo(() => decodeMap(stop.period, FILE.maps[stop.period]), [stop.period])
+  useEffect(() => { setQuiet(loadCalm()) }, [])
+
+  const nextArt = useMemo(() => {
+    const next = stops[index + 1]
+    return next ? FILE.maps[next.period].art : undefined
+  }, [stops, index])
+  const arc = arcFor(stop.period)
+  const gateKind = gateKindFor(index)
+  const challenge = useMemo(() => challengeFor(stops, index), [stops, index])
+  const finds = foundAt(progress, stop.id)
+  const complete = index < progress.done
+
+  useEffect(() => {
+    setProgress(previous => {
+      const stored = load(ids)
+      setIndex(stored.current)
+      return stored.done || Object.keys(stored.found).length ? stored : previous
+    })
     setReady(true)
-  },[stops])
+  }, [ids])
 
-  useEffect(()=>{
-    const release=()=>{if(hold.current!==null)clearInterval(hold.current);hold.current=null}
-    window.addEventListener('blur',release)
-    document.addEventListener('visibilitychange',release)
-    return ()=>{if(travel.current!==null)clearInterval(travel.current);release();window.removeEventListener('blur',release);document.removeEventListener('visibilitychange',release)}
-  },[])
-  function releaseHold(){if(hold.current!==null)clearInterval(hold.current);hold.current=null}
-  function stopWalk() {
-    if(travel.current!==null)clearInterval(travel.current)
-    travel.current=null
-    setAuto(false);setRoute([])
-  }
-  function position(next:Point,face:Facing) {
-    pos.current=next; setPlayer(next); setFacing(face); setStep(n=>n+1)
-    if(nearby(next,trail.clue,0))setVisited(true)
-  }
-  function walk(target:Point,onArrival:()=>void=()=>{}) {
-    if(!ready||met)return
-    releaseHold();stopWalk()
-    const steps=routeFloor(trail,pos.current,closestFloor(trail,target))
-    if(!steps.length)return
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      position(steps[steps.length-1],'west'); onArrival(); return
+  useEffect(() => { setSolved(index < progress.done); setSheet(null); setNear(null) }, [index, progress.done])
+
+  const record = useCallback((next: Progress) => { setProgress(next); save(next) }, [])
+
+  const collect = useCallback((id: string) => {
+    const kind = id as FindKind
+    if (!FIND_KINDS.includes(kind)) return
+    setProgress(current => {
+      if (hasFind(current, stop.id, kind)) return current
+      const next = withFind(current, stop.id, kind)
+      save(next)
+      return next
+    })
+    setStatus(COLLECT_WORD[kind])
+  }, [stop.id])
+
+  const interact = useCallback((id: string) => {
+    if (id === 'guide') { setSheet({ kind: 'encounter' }); return }
+    const kind = id as FindKind
+    if (kind === 'lore' || kind === 'object') {
+      setProgress(current => { const next = withFind(current, stop.id, kind); save(next); return next })
+      setSheet({ kind: 'find', find: kind })
     }
-    setAuto(true);setRoute(steps)
-    let cursor=1
-    travel.current=setInterval(()=>{
-      if(cursor>=steps.length){stopWalk();onArrival();return}
-      const p=pos.current,next=steps[cursor++]
-      position(next,next[0]!==p[0]?(next[0]>p[0]?'east':'west'):(next[1]>p[1]?'south':'north'))
-    },68)
-  }
-  function inspect() {
-    setNoteSeen(true);setShowObject(false);setJournal(true)
-    if(!discoveries.includes(stop.id)){const next=[...discoveries,stop.id];setDiscoveries(next);save(done,next)}
-    requestAnimationFrame(()=>noteHeading.current?.focus())
+  }, [stop.id])
+
+  const markers: Marker[] = useMemo(() => ([
+    { id: 'clue', kind: 'clue' as const, at: map.poi.clue, label: 'רמז לחידה' },
+    { id: 'lore', kind: 'lore' as const, at: map.poi.lore, label: FIELD_NOTES[stop.period].name },
+    { id: 'object', kind: 'object' as const, at: map.poi.object, label: OBJECTS[stop.period].title },
+    { id: 'find1', kind: 'find' as const, at: map.poi.find1, label: 'מציאה בצד הדרך' },
+    { id: 'find2', kind: 'find' as const, at: map.poi.find2, label: 'מציאה נוספת' },
+  ]).map(marker => ({ ...marker, taken: finds.includes(marker.id as FindKind) })), [map, stop.period, finds])
+
+  function finishStation() {
+    const done = Math.max(progress.done, index + 1)
+    const last = index === stops.length - 1
+    record({ ...progress, done, current: last ? index : index + 1, finished: last && done === stops.length })
+    setSheet(null)
+    if (last) requestAnimationFrame(() => summary.current?.focus())
+    else { setIndex(index + 1); setStatus('השער נפתח. התחנה הבאה.') }
   }
 
-  function examineObject(){
-    const next=objects.includes(stop.id)?objects:[...objects,stop.id]
-    setObjects(next);save(done,discoveries,next);setShowObject(true);setJournal(true)
-    requestAnimationFrame(()=>noteHeading.current?.focus())
-  }
-  function save(count:number,notes=discoveries,inventory=objects,current=level,completed=finished) {
-    try { localStorage.setItem(KEY,JSON.stringify({done:count,discoveries:notes,objects:inventory,current,finished:completed})) } catch { /* Storage is optional. */ }
-  }
-  function remember(count:number) {setDone(count);save(count,discoveries,objects,Math.min(count,stops.length-1),count===stops.length)}
-  function move(delta:Point,face:Facing) {
-    if (met) return
-    stopWalk()
-    const p=pos.current
-    const next:Point=[p[0]+delta[0],p[1]+delta[1]]
-    if (!walkable(trail,next)) return
-    position(next,face)
-  }
-  function meet() {
-    releaseHold();stopWalk()
-    const neighbor=Object.values(DIRECTIONS).map(d=>[trail.guide[0]+d.delta[0],trail.guide[1]+d.delta[1]] as Point).find(p=>walkable(trail,p)) ?? trail.guide
-    position(neighbor,'west');setMet(true);setJournal(false)
-    requestAnimationFrame(()=>task.current?.focus())
-  }
-  function go(index:number,reset=false) {
-    if(!reset)save(done,discoveries,objects,index,false)
-    releaseHold();stopWalk();pos.current=TRAILS[stops[index].period].start;setLevel(index);setMet(false);setChoice(null);setPlayer(pos.current);setFacing('west');setVisited(false);setNoteSeen(false);setShowObject(false);setJournal(false);setStep(0);setFinished(false)
-    requestAnimationFrame(()=>mapFocus.current?.focus())
-  }
-  function advance() {
-    if (!passed) return
-    if (level===stops.length-1) {
-      setFinished(true);save(stops.length,discoveries,objects,level,true)
-      requestAnimationFrame(()=>summary.current?.focus())
-    } else go(level+1)
+  function afterEncounter() {
+    setSolved(true)
+    if (gateKind && !complete) { setSheet({ kind: 'gate' }); setStatus('השאלה נפתרה — נותר שער הזמן') }
+    else finishStation()
   }
 
-  return <div className={styles.quest} dir="rtl" lang="he">
-    <div className={styles.wrap}>
-      <header className={styles.hero}>
-        <div className={styles.marquee} aria-hidden><b>11</b><span>שערים למסע</span></div>
-        <div className={styles.eyebrow}><span className={styles.diamond} aria-hidden/> אוצר חכמים <span> / </span> משחק הרפתקה</div>
-        <h1>שערי <em>הזמן</em></h1>
-        <p>אחת־עשרה תקופות, משרה ועד הרב קוק. צאו לדרך, מצאו פריטים ופתחו את שערי הזמן.</p>
-      </header>
-      <div className={styles.counters}>
-        <span>חותמות מסע <strong dir="ltr">{String(done).padStart(2,'0')} / {stops.length}</strong></span>
-        <progress value={done} max={stops.length} aria-label="חותמות מסע"/>
-        <button type="button" className={styles.reset} disabled={!ready||(done===0&&discoveries.length===0&&objects.length===0)} onClick={()=>{if(window.confirm('לאפס את החותמות והגילויים ולהתחיל מחדש?')){setDone(0);setDiscoveries([]);setObjects([]);save(0,[],[],0,false);go(0,true)}}}>איפוס</button>
-      </div>
-      {finished ? <section className={styles.win}>
+  function goTo(next: number) {
+    setIndex(next)
+    const moved = { ...progress, current: next }
+    record(moved)
+    requestAnimationFrame(() => world.current?.focus())
+  }
+
+  const objective = !ready ? 'טוען את העולם…'
+    : solved ? (gateKind && sheet?.kind === 'gate' ? 'פתחו את שער הזמן' : 'השער נפתח — אפשר להמשיך')
+      : finds.includes('clue') ? `יש רמז ביד. לכו אל ${stop.name}`
+        : `מצאו רמז ולכו אל ${stop.name}`
+
+  if (progress.finished && index === stops.length - 1 && progress.done === stops.length) {
+    return <div className={styles.quest} dir="rtl" lang="he"><div className={styles.wrap}>
+      <section className={styles.win}>
         <div aria-hidden className={styles.emblem}>◆</div>
-        <h2 ref={summary} tabIndex={-1}>כל שערי הזמן נפתחו!</h2>
-        <p>אספתם {stops.length} חותמות, {discoveries.length} נקודות חקירה ו־{objects.length} פריטים. אפשר לחזור לתחנות ולגלות את השאר.</p>
-        <a className={styles.primary} href="/he/sages">כל החכמים באתר</a>
-      </section> : <div className={styles.console}>
-        <section className={styles.stage} aria-label="מפת התחנה">
-          <div className={styles.screen} tabIndex={0} ref={mapFocus} aria-label="מפה: חצים לתנועה; אנטר לשיחה כשמתקרבים" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight W A S D Enter Escape"
-            onKeyDown={e=>{
-              if(e.target!==e.currentTarget||!ready||met)return
-              const dir=directionFor(e.key)
-              if(dir){e.preventDefault();move(dir.delta,dir.face)}
-              else if(e.key==='Enter'&&close){e.preventDefault();meet()}
-              else if(e.key==='Escape'){stopWalk()}
-            }}>
-            <RetroWorld key={stop.period} stop={stop} trail={trail} route={route} zoom={zoom} index={level} player={player} facing={facing} step={step} visited={visited} near={close} canExplore={ready&&!met} noteSeen={noteSeen||discoveries.includes(stop.id)} objectSeen={objects.includes(stop.id)}
-              onFloor={p=>walk(p)} onGuide={()=>walk(trail.guide,meet)} onClue={()=>walk(trail.clue,()=>setVisited(true))} onLandmark={()=>walk(trail.exhibit,inspect)} onObject={()=>walk(trail.object,examineObject)} />
-          </div>
-          <div className={styles.deck}>
-            <button type="button" title="שינוי קנה המידה של המפה" className={styles.zoom} aria-pressed={zoom} onClick={()=>setZoom(!zoom)}>{zoom?'מבט רחב':'מבט מקרוב'} <span aria-hidden>{zoom?'−':'+'}</span></button>
-            <div className={styles.dpad} dir="ltr" aria-label="כפתורי תנועה">
-              {Object.entries(DIRECTIONS).map(([key,dir],i)=><button key={key} type="button" className={styles['arrow'+i]} disabled={met||!ready} aria-label={['למעלה','למטה','שמאלה','ימינה'][i]} onPointerDown={e=>{if(e.pointerType==='mouse'&&e.button!==0)return;releaseHold();e.currentTarget.setPointerCapture(e.pointerId);move(dir.delta,dir.face);hold.current=setInterval(()=>move(dir.delta,dir.face),145)}}
-                onPointerUp={releaseHold} onPointerCancel={releaseHold} onLostPointerCapture={releaseHold}
-                onClick={e=>{if(e.detail===0)move(dir.delta,dir.face)}}>{['↑','↓','←','→'][i]}</button>)}
-            </div>
-            <p aria-live="polite">{auto ? 'בדרך…' : visited && !met ? 'אספתם רמז מהדרך. הוא מחכה ביומן המסע.' : 'הקישו על סמל במפה או השתמשו בחצים'}</p>
-            {!met && <div className={styles.actions}><button type="button" className={styles.primary} disabled={!ready} onClick={meet}>{close?'פתיחת המפגש':'לגשת למפגש'}</button>
-              <button type="button" className={styles.soft} onClick={()=>{setJournal(!journal);if(!journal)requestAnimationFrame(()=>noteHeading.current?.focus())}} aria-expanded={journal}>יומן חוקר</button></div>}
-          </div>
-        </section>
-        <section className={styles.panel} aria-label="יומן המסע">
-          <p className={styles.micro}>{arc.title} <span aria-hidden>·</span> {stop.era}</p>
-          <p className={styles.chapterQuestion}>{arc.question}</p>
-          <div className={styles.chapter}><b dir="ltr">{String(level+1).padStart(2,'0')}</b><span>תחנה מתוך {stops.length}</span></div>
-          {met ? <>
-            <button type="button" className={styles.backMap} onClick={()=>{setMet(false);setChoice(null);requestAnimationFrame(()=>mapFocus.current?.focus())}}>חזרה למפה</button>
-            <h2 tabIndex={-1} ref={task}>{stop.name}</h2>
-            {Boolean(stop.years||stop.place) && <p className={styles.detail}>{[stop.years,stop.place].filter(Boolean).join(' · ')}</p>}
-            <p>{stop.bio}</p>
-            <a className={styles.source} href={`/he/sage/${encodeURIComponent(stop.id)}`}>כרטיס הדמות במאגר ←</a>
-            <h3>{stop.question}</h3>
-            {visited&&!passed&&<details className={styles.hint}><summary>הרמז שמצאתם בדרך</summary><p>{stop.note}</p></details>}
-            <div className={styles.answers}>
-              {stop.choices.map((answer,i)=><button type="button" key={answer} disabled={passed} data-result={choice===i?(passed?'correct':'retry'):undefined}
-                onClick={()=>{setChoice(i);if(i===stop.correct)remember(Math.max(done,level+1))}}>{answer}</button>)}
-            </div>
-            <p role="status" className={styles.feedback}>{passed ? '✓ ' + stop.note : choice!==null ? 'עוד לא. קראו את השאלה ונסו שוב.' : ''}</p>
-            {passed && <button type="button" className={styles.primary} onClick={advance}>{level===stops.length-1?'לסיום המסע':'לשער הבא ←'}</button>}
-          </> : <>
-            <h2 tabIndex={-1} ref={noteHeading}>{journal?'יומן החוקר':stop.scene}</h2>
-            {journal ? <>
-              <div className={styles.journalTabs}>
-                <button type="button" aria-pressed={!showObject} className={styles.soft} onClick={()=>setShowObject(false)}>נקודת עניין</button>
-                {objects.includes(stop.id)&&<button type="button" aria-pressed={showObject} className={styles.soft} onClick={()=>setShowObject(true)}>פריט שנמצא</button>}
-              </div>
-              {showObject ? <><p className={styles.exhibit}>▧ {object.title}</p><p>{object.detail}</p></> : <>
-              <p className={styles.exhibit}>✦ {note.name}</p>
-              <p>{note.lens}</p>
-              <p className={styles.compare}>{note.compare}</p>
-              <a className={styles.source} href={`/he/sage/${note.id}`}>להמשך החקירה: {note.label} ←</a></>}
-            </> : <>
-              <p>המפה פתוחה. בחרו במפגש, חפשו רמז או גלו את הסיפור שמאחורי אחד המקומות באיור.</p>
-              <ul className={styles.missions}>
-                <li><button type="button" onClick={()=>walk(trail.guide,meet)}><b>!</b><span>מפגש עם דמות מהתקופה</span><span>←</span></button></li>
-                <li><button type="button" onClick={()=>walk(trail.exhibit,inspect)}><b>✦</b><span>{noteSeen||discoveries.includes(stop.id)?'חקרתם: ':''}{note.name}</span><span>←</span></button></li>
-                <li><button type="button" onClick={()=>walk(trail.object,examineObject)}><b>▧</b><span>{objects.includes(stop.id)?object.title:'פריט מהתקופה'}</span><span>←</span></button></li>
-                <li>{visited ? <p className={styles.found}>✓ {stop.note}</p> : <button type="button" onClick={()=>walk(trail.clue,()=>setVisited(true))}><b>◆</b><span>מציאת רמז לחידה</span><span>←</span></button>}</li>
-              </ul>
-            </>}
-          </>}
-        </section>
-      </div>}
-      <nav className={styles.timeline} aria-label="תחנות לפי תקופות">
-        <div className={styles.micro}>ציר הזמן <span className={styles.totalNotes}>✦ {discoveries.length+objects.length} / {stops.length*2} גילויים</span></div>
-        <div className={styles.arcs}>
-          {ARCS.map(group=><section key={group.key} className={styles.arc} data-active={arc.key===group.key}>
-            <h2>{group.title}</h2>
-            <ol>{stops.map((s,i)=>group.periods.includes(s.period)&&<li key={s.id}><button type="button" aria-current={i===level&&!finished?'step':undefined} disabled={!ready||i>done} onClick={()=>go(i)}><b>{String(i+1).padStart(2,'0')}</b> {s.era}{i<done&&<span aria-label="הושלם"> ✓</span>}</button></li>)}</ol>
-          </section>)}
+        <h2 ref={summary} tabIndex={-1}>כל שערי הזמן נפתחו</h2>
+        <p>אחת־עשרה תחנות, {countFinds(progress)} גילויים מתוך {stops.length * FINDS_PER_STATION}. אפשר לחזור לכל תחנה ולחפש את מה שנשאר.</p>
+        {/* The point of the journey is the catalogue: every meeting ends as a link
+            into it, with what was found at that station beside it. */}
+        <ol className={styles.winList}>
+          {stops.map((met, i) => <li key={met.id}>
+            <a href={`/he/sage/${encodeURIComponent(met.id)}`}>
+              <b>{met.name}</b>
+              <span>{met.era}{met.years ? ` · ${met.years}` : ''}</span>
+            </a>
+            <span className={styles.winFinds} aria-label={`${foundAt(progress, met.id).length} מתוך ${FINDS_PER_STATION}`}>
+              {FIND_KINDS.map(kind => <i key={kind} data-on={hasFind(progress, met.id, kind) || undefined} />)}
+            </span>
+            <button type="button" className={styles.soft} onClick={() => goTo(i)}>לבקר שוב</button>
+          </li>)}
+        </ol>
+        <div className={styles.winRow}>
+          <button type="button" className={styles.primary} onClick={() => goTo(0)}>לחזור לתחנה הראשונה</button>
+          <a className={styles.soft} href="/he/sages">כל החכמים במאגר ←</a>
         </div>
+      </section>
+    </div></div>
+  }
+
+  return <div className={styles.quest} dir="rtl" lang="he" data-calm={quiet === true || undefined}>
+    <div className={styles.wrap}>
+      <div className={styles.bar}>
+        <span className={styles.brand}>שערי <em>הזמן</em></span>
+        <ol className={styles.pipline} aria-label={`התקדמות: ${progress.done} מתוך ${stops.length}`}>
+          {stops.map((s, i) => <li key={s.id} data-on={i < progress.done || undefined} data-here={i === index || undefined} title={s.era} />)}
+        </ol>
+        <button type="button" className={styles.soft} onClick={() => setSheet({ kind: 'journal' })}>יומן <b dir="ltr">{countFinds(progress)}</b></button>
+        <button type="button" className={styles.soft} aria-pressed={quiet === true}
+          title="מצב תנועה מופחתת: ההליכה מיידית והמצלמה אינה גולשת"
+          onClick={() => { const next = quiet === true ? false : true; setQuiet(next); saveCalm(next) }}>
+          {quiet === true ? '●' : '○'} תנועה מופחתת
+        </button>
+        <button type="button" className={styles.soft} disabled={!ready || (!progress.done && !countFinds(progress))}
+          onClick={() => { if (window.confirm('לאפס את המסע ולהתחיל מהתחנה הראשונה?')) { record(EMPTY); setIndex(0) } }}>איפוס</button>
+      </div>
+
+      <div className={styles.console}>
+        <div className={styles.stageWrap}>
+          <WorldCanvas
+            handle={world}
+            key={stop.period}
+            map={map}
+            nextArt={nextArt}
+            quiet={quiet ?? undefined}
+            period={stop.period}
+            guideName={stop.name}
+            guideHint={stop.scene}
+            markers={markers}
+            frozen={sheet !== null}
+            onCollect={collect}
+            onInteract={interact}
+            onNearChange={setNear}
+            onStatus={setStatus}
+          />
+          <div className={styles.hudTop}>
+            <span className={styles.chip}><b dir="ltr">{String(index + 1).padStart(2, '0')}</b> {stop.scene}</span>
+            <span className={styles.chipSoft}>{stop.era}</span>
+          </div>
+          <p className={styles.objective}><span aria-hidden>❯</span> {objective}</p>
+          {near && <div className={styles.prompt}>
+            <button type="button" className={styles.primary} onClick={() => interact(near.kind === 'guide' ? 'guide' : near.kind)}>
+              {near.kind === 'guide' ? `לדבר עם ${near.label}` : `לבחון: ${near.label}`}
+            </button>
+            <span className={styles.promptKey} aria-hidden>Enter</span>
+          </div>}
+          <p className={styles.live} role="status" aria-live="polite">{status}</p>
+        </div>
+
+        <aside className={styles.side}>
+          <p className={styles.micro}>{arc.title}</p>
+          <p className={styles.arcQuestion}>{arc.question}</p>
+          <h2 className={styles.sceneName}>{stop.scene}</h2>
+          <ul className={styles.tasks}>
+            <li data-on={finds.includes('clue') || undefined}><b>◆</b> רמז לחידה</li>
+            <li data-on={finds.includes('lore') || undefined}><b>✦</b> {finds.includes('lore') ? FIELD_NOTES[stop.period].name : 'נקודת עניין'}</li>
+            <li data-on={finds.includes('object') || undefined}><b>▧</b> {finds.includes('object') ? OBJECTS[stop.period].title : 'פריט מהתקופה'}</li>
+            <li data-on={(finds.includes('find1') && finds.includes('find2')) || undefined}>
+              <b>✶</b> מציאות בצד הדרך <span dir="ltr">{[finds.includes('find1'), finds.includes('find2')].filter(Boolean).length}/2</span>
+            </li>
+            <li data-on={solved || undefined}><b>⌘</b> {gateKind ? 'מפגש ושער הזמן' : 'מפגש עם הדמות'}</li>
+          </ul>
+          <div className={styles.sideActions}>
+            <button type="button" className={styles.primary} onClick={() => world.current?.walkTo(map.poi.guide, () => interact('guide'))}>
+              אל המפגש ←
+            </button>
+            {solved && <button type="button" className={styles.primary} onClick={finishStation}>
+              {index === stops.length - 1 ? 'לסיום המסע' : 'לתחנה הבאה ←'}
+            </button>}
+          </div>
+          <p className={styles.help}>חצים או WASD להליכה · הקשה על המפה הולכת לשם · Enter פותח · Escape עוצר</p>
+        </aside>
+      </div>
+
+      <nav className={styles.timeline} aria-label="תחנות המסע">
+        {ARCS.map(group => <section key={group.key} data-active={arc.key === group.key || undefined}>
+          <h3>{group.title}</h3>
+          <ol>{stops.map((s, i) => group.periods.includes(s.period) && <li key={s.id}>
+            <button type="button" aria-current={i === index ? 'step' : undefined} disabled={!ready || i > progress.done} onClick={() => goTo(i)}>
+              <b dir="ltr">{String(i + 1).padStart(2, '0')}</b> {s.era}
+              {i < progress.done && <span aria-label="הושלם"> ✓</span>}
+            </button>
+          </li>)}</ol>
+        </section>)}
       </nav>
-      <OrderTrial stops={stops} />
-      <footer className={styles.foot}><a className={styles.source} href="/he/sages">לכל כרטיסי החכמים במאגר ←</a><br/>העולמות המאוירים להמחשה. פרטי הדמויות והשיוך לתקופות לקוחים מכרטיסי אוצר חכמים. ההתקדמות נשמרת בדפדפן הזה בלבד.</footer>
+
+      <footer className={styles.foot}>
+        העולמות מאוירים לשם המחשה ואינם שחזור של מקום היסטורי. שמות הדמויות, השנים והתקופות לקוחים מכרטיסי אוצר חכמים.
+        ההתקדמות נשמרת בדפדפן הזה בלבד. <a className={styles.source} href="/he/sages">לכל כרטיסי החכמים ←</a>
+      </footer>
     </div>
+
+    {sheet?.kind === 'encounter' && <Encounter stop={stop} hasClue={finds.includes('clue')}
+      onSolved={afterEncounter} onClose={() => { setSheet(null); world.current?.focus() }} />}
+    {sheet?.kind === 'gate' && <Gate challenge={challenge} stops={stops}
+      onSolved={finishStation} onClose={() => { setSheet(null); world.current?.focus() }} />}
+    {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find}
+      onClose={() => { setSheet(null); world.current?.focus() }} />}
+    {sheet?.kind === 'journal' && <Journal stops={stops} progress={progress} index={index}
+      onClose={() => setSheet(null)} onJump={goTo} />}
   </div>
 }

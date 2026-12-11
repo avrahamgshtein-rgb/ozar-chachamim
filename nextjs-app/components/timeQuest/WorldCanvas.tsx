@@ -1,0 +1,502 @@
+'use client'
+
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type RefObject } from 'react'
+import type { Period } from '@/lib/types'
+import styles from './TimeQuest.module.css'
+import { SCENES, MARKER_COLOUR, type MarkerKind } from './scenes'
+import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, buildSheet, frameOf, type Sheet } from './figures'
+import {
+  WORLD_H, WORLD_W, camera, cellOf, clearLine, directionFor, distance, facingOf, findPath,
+  moveBy, nearestFloor, smoothPath, standable, viewSize, type Facing, type Point, type StationMap,
+} from './world'
+
+export type Marker = { id: string; kind: MarkerKind; at: Point; label: string; taken: boolean }
+export type WorldHandle = {
+  walkTo: (target: Point, onArrive?: () => void) => void
+  stop: () => void
+  focus: () => void
+  position: () => Point
+}
+
+type Props = {
+  handle: RefObject<WorldHandle | null>
+  map: StationMap
+  nextArt?: string
+  /** The game's own reduced-motion switch; undefined follows the system setting. */
+  quiet?: boolean
+  period: Period
+  guideName: string
+  guideHint: string
+  markers: Marker[]
+  frozen: boolean
+  onCollect: (id: string) => void
+  /** The player reached something worth opening: 'guide', or a marker's id. */
+  onInteract: (id: string) => void
+  onNearChange: (what: { kind: 'guide' | MarkerKind; label: string } | null) => void
+  onStatus: (text: string) => void
+}
+
+const SPEED = 46 // world pixels a second
+const TOUCH = 11 // how close counts as reaching something
+const TALK = 17
+
+/** One picture per station, kept for the session: walking back costs no fetch. */
+const ART = new Map<string, HTMLImageElement>()
+function artwork(name: string) {
+  const held = ART.get(name)
+  if (held) return held
+  const image = new Image()
+  image.decoding = 'async'
+  image.src = `/time-quest/retro-v2/${name}.webp`
+  ART.set(name, image)
+  return image
+}
+
+type Mote = { x: number; y: number; vx: number; vy: number; life: number; max: number }
+
+export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, markers, frozen, onCollect, onInteract, onNearChange, onStatus }: Props) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const shellRef = useRef<HTMLDivElement>(null)
+  const [view, setView] = useState({ w: 240, h: 135 })
+  const [ready, setReady] = useState(false)
+  const [calm, setCalm] = useState(false)
+
+  const scene = SCENES[period]
+  const art = useRef<HTMLImageElement | null>(null)
+  const sheets = useRef<{ player: Sheet; guide: Sheet } | null>(null)
+  const pos = useRef<Point>(map.spawn)
+  const face = useRef<Facing>('west')
+  const walkPhase = useRef(0)
+  const moving = useRef(false)
+  const cam = useRef<Point>({ x: 0, y: 0 })
+  const held = useRef(new Set<string>())
+  const route = useRef<Point[]>([])
+  const arrive = useRef<(() => void) | null>(null)
+  const motes = useRef<Mote[]>([])
+  const dust = useRef<Mote[]>([])
+  const markerRef = useRef(markers)
+  const frozenRef = useRef(frozen)
+  const nearRef = useRef<string | null>(null)
+  const calmRef = useRef(false)
+  const clock = useRef(0)
+  const intro = useRef(0)
+  const nudge = useRef({ dx: 0, dy: 0, t: 0 })
+
+  markerRef.current = markers
+  frozenRef.current = frozen
+  calmRef.current = calm
+
+  useEffect(() => {
+    // The system setting is the default; the game's own switch overrides it, so a
+    // visitor can calm the motion without changing anything on their device.
+    if (quiet !== undefined) { setCalm(quiet); return }
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setCalm(query.matches)
+    sync()
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [quiet])
+
+  // The stage decides how wide a slice of the world is on screen: a narrow phone
+  // sees less of it, so the traveller never shrinks to a speck.
+  useEffect(() => {
+    const shell = shellRef.current
+    if (!shell) return
+    const measure = () => {
+      const box = shell.getBoundingClientRect()
+      if (box.width > 0) setView(viewSize(box.width, box.height || box.width * 0.5625))
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(shell)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => { sheets.current = { player: buildSheet(PLAYER_STYLE), guide: buildSheet(scene.guide) } }, [scene])
+
+  useEffect(() => {
+    setReady(false)
+    pos.current = map.spawn
+    face.current = 'west'
+    route.current = []
+    arrive.current = null
+    nearRef.current = null
+    motes.current = []
+    dust.current = []
+    cam.current = camera(map.poi.guide, view.w, view.h)
+    intro.current = 1.5
+    const image = artwork(map.art)
+    const show = () => { art.current = image; setReady(true) }
+    if (image.complete) show(); else { image.onload = show; image.onerror = () => setReady(true) }
+    // The next station's picture is fetched while this one is being walked, so a
+    // gate opens onto a drawn world rather than onto a blank frame.
+    if (nextArt) setTimeout(() => artwork(nextArt), 400)
+    return () => { image.onload = null }
+    // The camera is seeded once per station; a later resize re-clamps it in the loop.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map])
+
+  const walkTo = useCallback((target: Point, onArrive?: () => void) => {
+    const goal = nearestFloor(map, target)
+    if (calmRef.current) {
+      pos.current = goal
+      route.current = []
+      onArrive?.()
+      return
+    }
+    const path = smoothPath(map, pos.current, findPath(map, pos.current, goal))
+    if (!path.length) {
+      if (clearLine(map, pos.current, goal)) { route.current = [goal]; arrive.current = onArrive ?? null }
+      return
+    }
+    route.current = path
+    arrive.current = onArrive ?? null
+  }, [map])
+
+  useImperativeHandle(handle, () => ({
+    walkTo,
+    stop: () => { route.current = []; arrive.current = null },
+    focus: () => canvasRef.current?.focus(),
+    position: () => pos.current,
+  }), [walkTo])
+
+  /** One fixed update of the world: input, movement, camera, air. */
+  const advance = useCallback((dt: number) => {
+    const calmNow = calmRef.current
+    let dx = 0, dy = 0
+    if (!frozenRef.current) {
+      for (const key of held.current) {
+        const dir = directionFor(key)
+        if (dir) { dx += dir.dx; dy += dir.dy }
+      }
+      // A short tap on an arrow key can begin and end inside one frame. Every press
+      // is given a floor of movement, so tapping a direction takes a real step
+      // instead of doing nothing at all.
+      if (!dx && !dy && nudge.current.t > 0) {
+        nudge.current.t = Math.max(0, nudge.current.t - dt)
+        dx = nudge.current.dx
+        dy = nudge.current.dy
+      }
+    }
+    if (dx || dy) { route.current = []; arrive.current = null }
+    let step = SPEED * dt
+    if (dx || dy) {
+      const length = Math.hypot(dx, dy) || 1
+      const before = pos.current
+      pos.current = moveBy(map, pos.current, (dx / length) * step, (dy / length) * step)
+      moving.current = distance(before, pos.current) > 0.01
+      if (moving.current) face.current = facingOf(dx, dy, face.current)
+    } else if (route.current.length) {
+      while (step > 0 && route.current.length) {
+        const next = route.current[0]
+        const gap = distance(pos.current, next)
+        if (gap <= step) { pos.current = next; route.current.shift(); step -= gap }
+        else {
+          const nx = (next.x - pos.current.x) / gap, ny = (next.y - pos.current.y) / gap
+          face.current = facingOf(nx, ny, face.current)
+          pos.current = { x: pos.current.x + nx * step, y: pos.current.y + ny * step }
+          step = 0
+        }
+      }
+      moving.current = true
+      if (!route.current.length) { const done = arrive.current; arrive.current = null; done?.() }
+    } else moving.current = false
+
+    walkPhase.current = moving.current ? walkPhase.current + dt * 7.5 : 0
+    if (moving.current && !calmNow && Math.random() < dt * 9) {
+      dust.current.push({ x: pos.current.x + (Math.random() - .5) * 4, y: pos.current.y, vx: (Math.random() - .5) * 4, vy: -3 - Math.random() * 4, life: 0, max: .45 })
+    }
+
+    // Camera. A station opens on the person you came to meet and glides back to
+    // the traveller, so the first thing seen is a place and a destination; after
+    // that it follows, eased, so a single step does not swim the whole picture.
+    // Look ahead: the camera leans the way the traveller faces, so the road in
+    // front is on screen instead of the ground already walked.
+    const lead = calmNow ? 0 : view.w * .14
+    const aim = {
+      x: pos.current.x + (face.current === 'east' ? lead : face.current === 'west' ? -lead : 0),
+      y: pos.current.y + (face.current === 'south' ? lead * .4 : face.current === 'north' ? -lead * .4 : 0),
+    }
+    const want = camera(aim, view.w, view.h)
+    if (dx || dy || route.current.length) intro.current = 0
+    if (calmNow) { cam.current = want; intro.current = 0 }
+    else if (intro.current > 0) {
+      intro.current = Math.max(0, intro.current - dt)
+      const t = 1 - intro.current / 1.5
+      const ease = t * t * (3 - 2 * t)
+      const from = camera(map.poi.guide, view.w, view.h)
+      cam.current = { x: from.x + (want.x - from.x) * ease, y: from.y + (want.y - from.y) * ease }
+    } else {
+      const ease = 1 - Math.pow(0.0016, dt)
+      cam.current = { x: cam.current.x + (want.x - cam.current.x) * ease, y: cam.current.y + (want.y - cam.current.y) * ease }
+    }
+
+    if (!calmNow) {
+      if (motes.current.length < scene.airCount && Math.random() < dt * 22) {
+        motes.current.push({
+          x: cam.current.x + Math.random() * view.w, y: cam.current.y + Math.random() * view.h,
+          vx: scene.air === 'rain' ? -4 : (Math.random() - .3) * 7,
+          vy: scene.air === 'ember' ? -6 - Math.random() * 5 : scene.air === 'rain' ? 42 : (Math.random() - .5) * 5,
+          life: 0, max: 2 + Math.random() * 2.5,
+        })
+      }
+      for (const m of motes.current) { m.x += m.vx * dt; m.y += m.vy * dt; m.life += dt }
+      motes.current = motes.current.filter(m => m.life < m.max)
+      for (const d of dust.current) { d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 26 * dt; d.life += dt }
+      dust.current = dust.current.filter(d => d.life < d.max)
+    }
+
+    // What is within reach, and what that should say on screen.
+    let found: { kind: 'guide' | MarkerKind; label: string; id: string } | null = null
+    if (distance(pos.current, map.poi.guide) <= TALK) found = { kind: 'guide', label: guideName, id: 'guide' }
+    for (const marker of markerRef.current) {
+      if (marker.taken) continue
+      if (distance(pos.current, marker.at) > TOUCH) continue
+      if (marker.kind === 'clue' || marker.kind === 'find') { onCollect(marker.id); continue }
+      if (!found) found = { kind: marker.kind, label: marker.label, id: marker.id }
+    }
+    const signature = found ? found.id : null
+    if (signature !== nearRef.current) {
+      nearRef.current = signature
+      onNearChange(found ? { kind: found.kind, label: found.label } : null)
+    }
+  }, [map, view.w, view.h, scene, guideName, onCollect, onNearChange])
+
+  /** One frame. Everything is drawn in world pixels into a tiny buffer, then the browser blows it up. */
+  const draw = useCallback(() => {
+    const canvas = canvasRef.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
+    const { w, h } = view
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h }
+    ctx.imageSmoothingEnabled = false
+    const cx = Math.round(cam.current.x), cy = Math.round(cam.current.y)
+    ctx.clearRect(0, 0, w, h)
+    if (art.current) ctx.drawImage(art.current, cx, cy, w, h, 0, 0, w, h)
+    else { ctx.fillStyle = '#1d2228'; ctx.fillRect(0, 0, w, h) }
+
+    const sx = (x: number) => Math.round(x - cx)
+    const sy = (y: number) => Math.round(y - cy)
+    const time = clock.current
+
+    // Footprints first: hard contact shadows, like the reference art.
+    const shadow = (x: number, y: number, r: number, alpha: number) => {
+      ctx.fillStyle = `rgba(22,17,28,${alpha})`
+      ctx.beginPath(); ctx.ellipse(sx(x), sy(y), r, Math.max(1, r * .42), 0, 0, Math.PI * 2); ctx.fill()
+    }
+
+    type Item = { y: number; paint: () => void }
+    const items: Item[] = []
+
+    for (const marker of markerRef.current) {
+      if (marker.taken) continue
+      const [bright, dark, spark] = MARKER_COLOUR[marker.kind]
+      const bob = calmRef.current ? 0 : Math.round(Math.sin(time * 2.4 + marker.at.x) * 1.4)
+      items.push({
+        y: marker.at.y, paint: () => {
+          shadow(marker.at.x, marker.at.y, 4, .3)
+          const mx = sx(marker.at.x), my = sy(marker.at.y) - 11 + bob
+          const halo = ctx.createRadialGradient(mx, my, 1, mx, my, 13)
+          halo.addColorStop(0, bright); halo.addColorStop(1, 'rgba(0,0,0,0)')
+          ctx.globalCompositeOperation = 'lighter'
+          ctx.globalAlpha = calmRef.current ? .3 : .26 + Math.sin(time * 3 + marker.at.x) * .1
+          ctx.fillStyle = halo; ctx.fillRect(mx - 13, my - 13, 26, 26)
+          ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'
+          // A facet cut gem: wide at the shoulders, pointed top and bottom.
+          ctx.fillStyle = dark
+          for (let i = 0; i < 5; i++) ctx.fillRect(mx - 1 - i, my - 4 + i, 3 + i * 2, 1)
+          for (let i = 0; i < 4; i++) ctx.fillRect(mx - 4 + i, my + 1 + i, 9 - i * 2, 1)
+          ctx.fillStyle = bright
+          for (let i = 0; i < 4; i++) ctx.fillRect(mx - 1 - i, my - 3 + i, 2 + i * 2, 1)
+          for (let i = 0; i < 3; i++) ctx.fillRect(mx - 3 + i, my + 1 + i, 7 - i * 2, 1)
+          ctx.fillStyle = spark
+          ctx.fillRect(mx - 1, my - 2, 2, 3); ctx.fillRect(mx - 2, my - 1, 1, 1)
+        },
+      })
+    }
+
+    const sheet = sheets.current
+    const guideFace: Facing = pos.current.x > map.poi.guide.x ? 'east' : 'west'
+    if (sheet) {
+      items.push({
+        y: map.poi.guide.y, paint: () => {
+          shadow(map.poi.guide.x, map.poi.guide.y, 6, .4)
+          const idle = calmRef.current ? 0 : (Math.floor(time * 1.6) % 2)
+          ctx.drawImage(frameOf(sheet.guide, guideFace, idle === 1 ? 1 : 0),
+            sx(map.poi.guide.x) - SHEET_W / 2, sy(map.poi.guide.y) - SHEET_H + 3)
+        },
+      })
+      items.push({
+        y: pos.current.y + .5, paint: () => {
+          shadow(pos.current.x, pos.current.y, 6, .45)
+          const frame = moving.current ? Math.floor(walkPhase.current) % 4 : 0
+          ctx.drawImage(frameOf(sheet.player, face.current, frame),
+            sx(pos.current.x) - SHEET_W / 2, sy(pos.current.y) - SHEET_H + 3)
+        },
+      })
+    }
+    items.sort((a, b) => a.y - b.y)
+    for (const item of items) item.paint()
+
+    for (const d of dust.current) {
+      ctx.fillStyle = `rgba(247,233,205,${Math.max(0, .5 - d.life)})`
+      ctx.fillRect(sx(d.x), sy(d.y), 1, 1)
+    }
+
+    // Light: a wash for the century, a pool around the meeting, then the corners.
+    ctx.globalCompositeOperation = 'soft-light'
+    ctx.fillStyle = scene.tint
+    ctx.globalAlpha = scene.tintAlpha
+    ctx.fillRect(0, 0, w, h)
+    ctx.globalAlpha = 1
+    ctx.globalCompositeOperation = 'lighter'
+    const gx = sx(map.poi.guide.x), gy = sy(map.poi.guide.y) - 10
+    if (gx > -60 && gx < w + 60) {
+      const pulse = calmRef.current ? 26 : 26 + Math.sin(time * 1.8) * 4
+      const pool = ctx.createRadialGradient(gx, gy, 2, gx, gy, pulse)
+      pool.addColorStop(0, scene.glow); pool.addColorStop(1, 'rgba(0,0,0,0)')
+      ctx.globalAlpha = .34; ctx.fillStyle = pool; ctx.fillRect(gx - pulse, gy - pulse, pulse * 2, pulse * 2)
+      ctx.globalAlpha = 1
+    }
+    ctx.globalCompositeOperation = 'source-over'
+
+    for (const m of motes.current) {
+      const fade = Math.min(1, Math.min(m.life, m.max - m.life) * 3)
+      ctx.fillStyle = scene.airColour
+      ctx.globalAlpha = .55 * fade
+      if (scene.air === 'rain') ctx.fillRect(sx(m.x), sy(m.y), 1, 3)
+      else ctx.fillRect(sx(m.x), sy(m.y), m.life % .9 < .45 ? 1 : 2, 1)
+    }
+    ctx.globalAlpha = 1
+
+    const edge = ctx.createRadialGradient(w / 2, h / 2, h * .28, w / 2, h / 2, h * .82)
+    edge.addColorStop(0, 'rgba(0,0,0,0)')
+    edge.addColorStop(1, `rgba(10,8,16,${scene.vignette})`)
+    ctx.fillStyle = edge
+    ctx.fillRect(0, 0, w, h)
+
+    // The whole station in the corner: where you are, where the camera looks and
+    // what is still waiting. Drawn here so it stays as crisp as the world.
+    const mw = 40, mh = Math.round(mw * WORLD_H / WORLD_W), mx = w - mw - 4, my = h - mh - 4
+    const to = (p: Point) => [mx + Math.round(p.x / WORLD_W * mw), my + Math.round(p.y / WORLD_H * mh)] as const
+    ctx.fillStyle = 'rgba(12,16,20,.62)'
+    ctx.fillRect(mx - 1, my - 1, mw + 2, mh + 2)
+    ctx.strokeStyle = 'rgba(236,214,160,.5)'
+    ctx.lineWidth = 1
+    ctx.strokeRect(mx - .5, my - .5, mw + 1, mh + 1)
+    ctx.strokeStyle = 'rgba(255,255,255,.34)'
+    ctx.strokeRect(mx + Math.round(cx / WORLD_W * mw) + .5, my + Math.round(cy / WORLD_H * mh) + .5,
+      Math.max(2, Math.round(w / WORLD_W * mw)), Math.max(2, Math.round(h / WORLD_H * mh)))
+    for (const marker of markerRef.current) {
+      if (marker.taken) continue
+      const [spot] = [to(marker.at)]
+      ctx.fillStyle = MARKER_COLOUR[marker.kind][0]
+      ctx.fillRect(spot[0], spot[1], 2, 2)
+    }
+    const guideDot = to(map.poi.guide)
+    ctx.fillStyle = '#ffd36b'
+    ctx.fillRect(guideDot[0] - 1, guideDot[1] - 1, 3, 3)
+    const me = to(pos.current)
+    ctx.fillStyle = '#16302d'
+    ctx.fillRect(me[0] - 1, me[1] - 1, 4, 4)
+    ctx.fillStyle = '#5ef0d2'
+    ctx.fillRect(me[0], me[1], 2, 2)
+  }, [view, map, scene])
+
+  useEffect(() => {
+    let raf = 0
+    let last = performance.now()
+    const tick = (now: number) => {
+      const dt = Math.min(.05, (now - last) / 1000)
+      last = now
+      clock.current += dt
+      advance(dt)
+      draw()
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [advance, draw])
+
+  useEffect(() => {
+    const release = () => held.current.clear()
+    window.addEventListener('blur', release)
+    document.addEventListener('visibilitychange', release)
+    return () => { window.removeEventListener('blur', release); document.removeEventListener('visibilitychange', release) }
+  }, [])
+
+  const tap = (event: React.PointerEvent<HTMLCanvasElement>) => {
+    if (frozen) return
+    const box = event.currentTarget.getBoundingClientRect()
+    const wx = cam.current.x + ((event.clientX - box.left) / box.width) * view.w
+    const wy = cam.current.y + ((event.clientY - box.top) / box.height) * view.h
+    const target = { x: wx, y: wy }
+    canvasRef.current?.focus()
+    // Tapping a landmark walks there and opens it on arrival, so reaching
+    // something is one press and not two.
+    if (distance(target, map.poi.guide) <= TALK + 6) { walkTo(map.poi.guide, () => onInteract('guide')); onStatus('בדרך אל המפגש…'); return }
+    const landmark = markerRef.current.find(m => !m.taken && distance(target, m.at) <= TOUCH + 6)
+    if (landmark) {
+      walkTo(landmark.at, () => { if (landmark.kind !== 'clue' && landmark.kind !== 'find') onInteract(landmark.id) })
+      onStatus(`בדרך אל ${landmark.label}…`)
+      return
+    }
+    walkTo(target)
+    onStatus(standable(map, wx, wy) ? 'בדרך…' : 'אין שם מעבר — נלך לנקודה הקרובה ביותר')
+  }
+
+  return <div className={styles.stage} ref={shellRef} data-ready={ready || undefined}>
+    <canvas
+      ref={canvasRef}
+      className={styles.canvas}
+      tabIndex={0}
+      role="application"
+      aria-label={`מפת ${guideHint}. חצים או WASD להליכה, אנטר לדבר, Escape לעצור.`}
+      aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight W A S D Enter Escape"
+      onPointerDown={tap}
+      onKeyDown={event => {
+        if (event.key === 'Tab') return
+        if (directionFor(event.key)) {
+          event.preventDefault()
+          held.current.add(event.key.toLowerCase())
+          const dir = directionFor(event.key)!
+          const same = nudge.current.dx === dir.dx && nudge.current.dy === dir.dy
+          // Repeated taps add up instead of replacing one another, so a player who
+          // prefers tapping covers ground as fast as one who holds the key.
+          nudge.current = { dx: dir.dx, dy: dir.dy, t: Math.min(.35, (same ? nudge.current.t : 0) + .11) }
+          route.current = []
+        } else if (event.key === 'Enter' || event.key === ' ') {
+          const here = distance(pos.current, map.poi.guide) <= TALK ? 'guide' : nearRef.current
+          if (here) { event.preventDefault(); onInteract(here) }
+        } else if (event.key === 'Escape') { route.current = []; arrive.current = null; onStatus('עצרנו') }
+      }}
+      onKeyUp={event => held.current.delete(event.key.toLowerCase())}
+      onBlur={() => held.current.clear()}
+    />
+    <PressPad
+      onPress={key => { held.current.add(key); route.current = []; const dir = directionFor(key); if (dir) nudge.current = { dx: dir.dx, dy: dir.dy, t: .11 } }}
+      onRelease={key => held.current.delete(key)}
+      disabled={frozen}
+    />
+  </div>
+}
+
+/** The thumb controls. Held, not tapped, so a long street costs one press. */
+function PressPad({ onPress, onRelease, disabled }: { onPress: (key: string) => void; onRelease: (key: string) => void; disabled: boolean }) {
+  const keys: [string, string, string][] = [
+    ['arrowup', '▲', 'למעלה'], ['arrowleft', '◀', 'שמאלה'], ['arrowdown', '▼', 'למטה'], ['arrowright', '▶', 'ימינה'],
+  ]
+  return <div className={styles.pad} dir="ltr" aria-hidden={disabled}>
+    {keys.map(([key, glyph, label]) => <button
+      key={key} type="button" className={styles[`pad_${key}`]} aria-label={label} disabled={disabled}
+      onPointerDown={event => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); onPress(key) }}
+      onPointerUp={() => onRelease(key)}
+      onPointerCancel={() => onRelease(key)}
+      onLostPointerCapture={() => onRelease(key)}
+      onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onPress(key) } }}
+      onKeyUp={event => { if (event.key === 'Enter' || event.key === ' ') onRelease(key) }}
+    >{glyph}</button>)}
+  </div>
+}
+
+export const worldBounds = { WORLD_W, WORLD_H, cellOf }
