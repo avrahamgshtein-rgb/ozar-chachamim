@@ -172,6 +172,10 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
   const walkTo = useCallback((target: Point, onArrive?: () => void) => {
     const goal = nearestFloor(map, target)
     if (calmRef.current) {
+      // He still turns to face where he went. Without this a visitor on reduced
+      // motion sees the traveller in profile for the whole game, whichever way he
+      // sends him, because nothing else sets the facing (seen in the browser).
+      face.current = facingOf(goal.x - pos.current.x, goal.y - pos.current.y, face.current)
       pos.current = goal
       route.current = []
       // The companion arrives with him. Left to walk after a traveller who jumped,

@@ -2,6 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { HEROES, HERO_KEYS, type HeroKey } from './heroes'
+import dynamic from 'next/dynamic'
+
+// Only a child who presses the gate pays for it: nothing of the sums is in the page
+// until then, and the game's own bundle is unchanged for everyone else.
+const NumberGate = dynamic(() => import('./NumberGate'), { ssr: false })
 import type { TimeStop } from '@/lib/timeQuest'
 import styles from './TimeQuest.module.css'
 import mapFile from '../../public/time-quest/maps.json'
@@ -32,6 +37,7 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
   // choice it holds, or none, which puts the two travellers on the screen.
   const [heroKey, setHeroKey] = useState<HeroKey | null>(null)
   const [picking, setPicking] = useState(false)
+  const [numbers, setNumbers] = useState(false)
   const [ready, setReady] = useState(false)
   const [progress, setProgress] = useState<Progress>(EMPTY)
   const [index, setIndex] = useState(0)
@@ -168,12 +174,15 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
         <button type="button" className={styles.soft} aria-pressed={quiet === true}
           title="מצב תנועה מופחתת: ההליכה מיידית והמצלמה אינה גולשת"
           onClick={() => { const next = quiet === true ? false : true; setQuiet(next); saveCalm(next) }}>
-          {quiet === true ? '●' : '○'} תנועה<span className={styles.wide}> מופחתת</span>
+          {quiet === true ? '●' : '○'}<span className={styles.narrow}> תנועה</span><span className={styles.wide}> מופחתת</span>
         </button>
         <button type="button" className={styles.soft} onClick={() => setPicking(true)}
           title="להחליף בין שאלתי והמגיד לשירה והמספרת">{hero.name}<span className={styles.wide}> ו{hero.companion}</span></button>
+        <button type="button" className={styles.soft} onClick={() => setNumbers(true)}
+          title="שער המספרים: תרגילי חיבור וחיסור בלי מילים"
+          aria-label="שער המספרים: תרגילי חיבור וחיסור"><b dir="ltr">+ −</b></button>
         <button type="button" className={styles.soft} disabled={!ready || (!progress.done && !countFinds(progress))}
-          onClick={() => { if (window.confirm('לאפס את המסע ולהתחיל מהתחנה הראשונה?')) { record(EMPTY); setIndex(0) } }}>איפוס</button>
+          onClick={() => { if (window.confirm('לאפס את המסע ולהתחיל מהתחנה הראשונה?')) { record(EMPTY); setIndex(0) } }} aria-label="איפוס המסע"><span className={styles.narrow}>איפוס</span><span className={styles.sign} aria-hidden="true">↺</span></button>
       </div>
 
       <div className={styles.console}>
@@ -223,6 +232,7 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
             </div>
             {picking && <button type="button" className={styles.soft} onClick={() => setPicking(false)}>להישאר עם {hero.name}</button>}
           </div> : null}
+          {numbers && <NumberGate onClose={() => setNumbers(false)} />}
         </div>
 
         <aside className={styles.side}>
