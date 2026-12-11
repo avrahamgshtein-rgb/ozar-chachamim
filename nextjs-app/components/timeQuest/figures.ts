@@ -29,6 +29,33 @@ export type FigureStyle = {
   skin: string
   beard: string
   prop: Prop
+  /** Bare hair instead of a cloth head covering: the two children. */
+  hair?: string
+  /** A small cap over the hair or the hood: a kippah, a fez. */
+  cap?: string
+  capTrim?: string
+  /** A hood framing the face, as the Maggid and the Narrator wear in the books. */
+  hood?: string
+  hoodTrim?: string
+  /** Round spectacles, which are half of what makes the Maggid himself. */
+  glasses?: string
+  /** A pack on the back or a bag at the hip. */
+  pack?: string
+  packStrap?: string
+  /** A collar at the neck. */
+  collar?: string
+  /** Trousers or stockings, where they are not the robe's own shade. */
+  legs?: string
+  /** No beard: a child, or a woman. */
+  smooth?: boolean
+  /** A beard that falls over the robe, as the books draw the Maggid. */
+  longBeard?: boolean
+  /** The shaded side of that beard. Without it the beard is a flat plate. */
+  beardShade?: string
+  /** Hair that falls to the shoulders, as the books draw Shira. Needs `hair`. */
+  longHair?: boolean
+  /** The embroidery down the front of a robe, as the Narrator's cloak carries. */
+  robeTrim?: string
 }
 
 const OUTLINE = '#1a1526'
@@ -60,34 +87,68 @@ function legs(ctx: CanvasRenderingContext2D, s: FigureStyle, frame: number, narr
   const left = narrow ? CX - 2 : CX - 4
   const right = narrow ? CX : CX + 2
   const shin = FOOT - hem + 1
-  px(ctx, s.shade, left, hem + Math.max(0, swing), 2, Math.max(1, shin - Math.abs(swing)))
-  px(ctx, s.shade, right, hem + Math.max(0, -swing), 2, Math.max(1, shin - Math.abs(swing)))
+  const cloth = s.legs ?? s.shade
+  px(ctx, cloth, left, hem + Math.max(0, swing), 2, Math.max(1, shin - Math.abs(swing)))
+  px(ctx, cloth, right, hem + Math.max(0, -swing), 2, Math.max(1, shin - Math.abs(swing)))
   px(ctx, BOOT, left, FOOT - Math.max(0, -swing), 2, 1 + Math.max(0, -swing))
   px(ctx, BOOT, right, FOOT - Math.max(0, swing), 2, 1 + Math.max(0, swing))
 }
 
 function head(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, top: number) {
+  const crown = s.hair ?? s.head
+  const trim = s.hair ? s.hair : s.headTrim
+  const chin = s.smooth ? s.skin : s.beard
   if (facing === 'north') {
-    px(ctx, s.head, CX - 4, top, 8, 7)
-    px(ctx, s.headTrim, CX - 4, top + 6, 8, 1)
-    px(ctx, s.beard, CX - 3, top + 7, 6, 2)
+    px(ctx, crown, CX - 4, top, 8, 7)
+    px(ctx, trim, CX - 4, top + 6, 8, 1)
+    px(ctx, chin, CX - 3, top + 7, 6, 2)
+    if (s.cap) { px(ctx, s.cap, CX - 3, top - 1, 6, 2); if (s.capTrim) px(ctx, s.capTrim, CX - 3, top + 1, 6, 1) }
+    if (s.hood) { px(ctx, s.hood, CX - 5, top - 2, 10, 4); if (s.hoodTrim) px(ctx, s.hoodTrim, CX - 5, top + 2, 10, 1) }
     return
   }
   const narrow = facing !== 'south'
   const half = narrow ? 3 : 4
-  // Face first, then the covering over the brow: three rows of cloth leave five
-  // rows of face, which is the difference between a person and a cream block.
+  // Face first, then whatever sits over the brow: three rows of covering leave
+  // five rows of face, which is the difference between a person and a block.
   px(ctx, s.skin, CX - half + 1, top + 3, half * 2 - 2, 6)
-  px(ctx, s.beard, CX - half + 1, top + 7, half * 2 - 2, 3)
-  px(ctx, s.head, CX - half, top, half * 2, 3)
-  px(ctx, s.headTrim, CX - half, top + 2, half * 2, 1)
-  px(ctx, s.head, CX + half - 1, top + 2, 1, 4) // the cloth falling behind the ear
+  px(ctx, chin, CX - half + 1, top + 7, half * 2 - 2, 3)
+  px(ctx, crown, CX - half, top, half * 2, 3)
+  px(ctx, trim, CX - half, top + 2, half * 2, 1)
+  px(ctx, crown, CX + half - 1, top + 2, 1, 4) // the cloth, or a curl, behind the ear
+  if (s.hair) {
+    // A child's hair is not a smooth cap: two curls break the silhouette.
+    px(ctx, s.hair, CX - half - 1, top + 1, 1, 3)
+    px(ctx, s.hair, CX + half, top + 1, 1, 3)
+  }
+  if (s.cap) {
+    px(ctx, s.cap, CX - half + 1, top - 1, half * 2 - 2, 2)
+    if (s.capTrim) px(ctx, s.capTrim, CX - half + 1, top + 1, half * 2 - 2, 1)
+  }
+  if (s.hood) {
+    // A pointed hood: a peak above the crown and two edges down past the cheeks.
+    px(ctx, s.hood, CX - 1, top - 4, 2, 2)
+    px(ctx, s.hood, CX - half - 1, top - 2, half * 2 + 2, 3)
+    px(ctx, s.hood, CX - half - 1, top + 1, 1, 7)
+    px(ctx, s.hood, CX + half, top + 1, 1, 7)
+    if (s.hoodTrim) {
+      px(ctx, s.hoodTrim, CX - half - 1, top + 1, 1, 1)
+      px(ctx, s.hoodTrim, CX + half, top + 1, 1, 1)
+      px(ctx, s.hoodTrim, CX - half - 1, top + 7, 1, 1)
+      px(ctx, s.hoodTrim, CX + half, top + 7, 1, 1)
+    }
+  }
   if (facing === 'south') {
     px(ctx, OUTLINE, CX - 2, top + 5, 1, 1)
     px(ctx, OUTLINE, CX + 1, top + 5, 1, 1)
+    if (s.glasses) {
+      px(ctx, s.glasses, CX - 3, top + 4, 3, 1); px(ctx, s.glasses, CX, top + 4, 3, 1)
+      px(ctx, s.glasses, CX - 3, top + 6, 3, 1); px(ctx, s.glasses, CX, top + 6, 3, 1)
+      px(ctx, s.glasses, CX - 3, top + 5, 1, 1); px(ctx, s.glasses, CX + 2, top + 5, 1, 1)
+    }
   } else {
     px(ctx, OUTLINE, CX - 1, top + 5, 1, 1)
     px(ctx, s.skin, CX - half, top + 5, 1, 2) // the nose is what says "in profile"
+    if (s.glasses) { px(ctx, s.glasses, CX - 2, top + 4, 3, 1); px(ctx, s.glasses, CX - 2, top + 6, 3, 1) }
   }
 }
 
@@ -134,6 +195,66 @@ function carry(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, to
   }
 }
 
+/**
+ * A beard that falls past the chin and over the robe. It is drawn after the robe,
+ * so it lies on the cloth, and it tapers to a point rather than ending in a block,
+ * which at this size is the difference between a beard and a bib. From behind
+ * there is none to see.
+ */
+function beardFall(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, shoulder: number) {
+  if (facing === 'north') return
+  const rows = 10
+  // In profile the face sits to the left, so the beard hangs a pixel that way.
+  const centre = facing === 'south' ? CX : CX - 1
+  for (let i = 0; i < rows; i++) {
+    const t = i / (rows - 1)
+    const half = Math.max(1, Math.round(3 - t * 2))
+    px(ctx, s.beard, centre - half, shoulder + i, half * 2, 1)
+    // A shadow down one side keeps it from reading as a flat white plate. It has
+    // to be a tone of the beard: the head trim is the cap's red, and a red line
+    // down a white beard is what it looks like (seen in the browser).
+    if (half > 1 && s.beardShade) px(ctx, s.beardShade, centre + half - 1, shoulder + i, 1, 1)
+  }
+}
+
+/**
+ * Hair that falls past the shoulders. Drawn after the robe so it lies on the dress,
+ * and from behind as one fall down the back rather than two sides, because that is
+ * what a back view shows.
+ */
+function hairFall(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, shoulder: number) {
+  if (!s.hair) return
+  const rows = 7
+  if (facing === 'north') {
+    px(ctx, s.hair, CX - 4, shoulder, 8, rows - 2)
+    px(ctx, s.hair, CX - 3, shoulder + rows - 2, 6, 2)
+    return
+  }
+  const half = facing === 'south' ? 4 : 3
+  for (let i = 0; i < rows; i++) {
+    // Two pixels a side: the outermost falls outside the dress and becomes the
+    // figure's own outline, so one is invisible and three leave only two pixels of
+    // dress showing between the falls (both measured off the canvas). It narrows
+    // to a curl at the end instead of stopping square.
+    const w = i < rows - 3 ? 2 : 1
+    px(ctx, s.hair, CX - half - 1, shoulder + i, w, 1)
+    px(ctx, s.hair, CX + half + 1 - w, shoulder + i, w, 1)
+  }
+}
+
+/**
+ * The embroidered opening of a cloak: a band of the lighter cloth down the front,
+ * edged in the trim. Nothing from behind, where a cloak has no opening.
+ */
+function robeBand(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, shoulder: number) {
+  if (!s.robeTrim || facing === 'north') return
+  if (facing === 'south') {
+    if (s.collar) px(ctx, s.collar, CX - 1, shoulder + 1, 2, 5)
+    px(ctx, s.robeTrim, CX - 2, shoulder + 1, 1, 5)
+    px(ctx, s.robeTrim, CX + 1, shoulder + 1, 1, 5)
+  } else px(ctx, s.robeTrim, CX - 2, shoulder + 1, 1, 5)
+}
+
 function paint(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, frame: number) {
   const narrow = facing === 'west' || facing === 'east'
   const bob = frame % 2 === 1 ? -1 : 0
@@ -141,9 +262,19 @@ function paint(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, fr
   const shoulder = headTop + 10
   const hem = FOOT - 4
   legs(ctx, s, frame, narrow, hem)
+  if (s.pack) {
+    // Behind the robe, so the strap crosses the chest and the bag sits at the back.
+    const side = facing === 'west' ? CX + 3 : CX - 7
+    px(ctx, s.pack, side, shoulder + 2, 4, 7)
+    if (s.packStrap) px(ctx, s.packStrap, side, shoulder + 4, 4, 1)
+  }
   robe(ctx, s, shoulder, hem, narrow)
+  if (s.collar) px(ctx, s.collar, CX - (narrow ? 3 : 4), shoulder, narrow ? 6 : 8, 1)
   px(ctx, s.sash, CX - (narrow ? 4 : 5), shoulder + 6, narrow ? 8 : 10, 1)
   arms(ctx, s, facing, frame, shoulder)
+  if (s.robeTrim) robeBand(ctx, s, facing, shoulder)
+  if (s.longHair) hairFall(ctx, s, facing, shoulder)
+  if (s.longBeard) beardFall(ctx, s, facing, shoulder)
   head(ctx, s, facing, headTop)
   carry(ctx, s, facing, shoulder)
 }

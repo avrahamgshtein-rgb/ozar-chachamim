@@ -9,7 +9,7 @@ import { makeCrowd, stepCrowd, type Walker } from './crowd'
 import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
 import {
   WORLD_H, WORLD_W, camera, cellOf, clearLine, directionFor, distance, facingOf, findPath,
-  moveBy, nearestFloor, smoothPath, standable, viewSize, type Facing, type Point, type StationMap,
+  followStep, mateSpot, moveBy, nearestFloor, smoothPath, standable, viewSize, type Facing, type Point, type StationMap,
 } from './world'
 
 export type Marker = { id: string; kind: MarkerKind; at: Point; label: string; taken: boolean }
@@ -29,6 +29,9 @@ type Props = {
   period: Period
   guideName: string
   guideHint: string
+  /** The traveller the visitor chose, and the guide of his book who walks beside him. */
+  hero: FigureStyle
+  mate: FigureStyle
   markers: Marker[]
   frozen: boolean
   onCollect: (id: string) => void
@@ -67,7 +70,7 @@ function artwork(name: string) {
 
 type Mote = { x: number; y: number; vx: number; vy: number; life: number; max: number }
 
-export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, markers, frozen, onCollect, onInteract, onNearChange, onStatus }: Props) {
+export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, hero, mate, markers, frozen, onCollect, onInteract, onNearChange, onStatus }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const shellRef = useRef<HTMLDivElement>(null)
   const [view, setView] = useState({ w: 240, h: 135 })
@@ -76,11 +79,17 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
 
   const scene = SCENES[period]
   const art = useRef<HTMLImageElement | null>(null)
-  const sheets = useRef<{ player: Sheet; guide: Sheet } | null>(null)
+  const sheets = useRef<{ player: Sheet; guide: Sheet; mate: Sheet } | null>(null)
   const pos = useRef<Point>(map.spawn)
   const face = useRef<Facing>('west')
   const walkPhase = useRef(0)
   const moving = useRef(false)
+  // The companion is a second walker who keeps station a pace behind the traveller.
+  const mateAt = useRef<Point>(map.spawn)
+  const mateFace = useRef<Facing>('west')
+  const matePhase = useRef(0)
+  const mateMoving = useRef(false)
+  const mateRoute = useRef<Point[]>([])
   const cam = useRef<Point>({ x: 0, y: 0 })
   const held = useRef(new Set<string>())
   const route = useRef<Point[]>([])
@@ -127,12 +136,17 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     return () => observer.disconnect()
   }, [])
 
-  useEffect(() => { sheets.current = { player: buildSheet(PLAYER_STYLE), guide: buildSheet(scene.guide) } }, [scene])
+  useEffect(() => {
+    sheets.current = { player: buildSheet(hero), guide: buildSheet(scene.guide), mate: buildSheet(mate) }
+  }, [scene, hero, mate])
 
   useEffect(() => {
     setReady(false)
     pos.current = map.spawn
     face.current = 'west'
+    mateAt.current = mateSpot(map, map.spawn)
+    mateFace.current = 'west'
+    mateRoute.current = []
     route.current = []
     arrive.current = null
     nearRef.current = null
@@ -160,6 +174,10 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     if (calmRef.current) {
       pos.current = goal
       route.current = []
+      // The companion arrives with him. Left to walk after a traveller who jumped,
+      // he is simply lost: in reduced motion there is no walk for him to finish.
+      mateAt.current = mateSpot(map, goal, mateAt.current)
+      mateRoute.current = []
       onArrive?.()
       return
     }
@@ -220,6 +238,18 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       moving.current = true
       if (!route.current.length) { const done = arrive.current; arrive.current = null; done?.() }
     } else moving.current = false
+
+    // The companion keeps a pace behind: he walks a route to the traveller and
+    // stands when he is close enough, so the pair reads as two people walking
+    // together rather than one sprite dragging another.
+    {
+      const step = followStep(map, mateAt.current, mateRoute.current, pos.current, dt, SPEED)
+      mateAt.current = step.pos
+      mateMoving.current = step.moved
+      // Walking, he faces the way he goes; standing, he looks where the traveller looks.
+      mateFace.current = step.moved ? facingOf(step.dx, step.dy, mateFace.current) : face.current
+      matePhase.current = step.moved ? matePhase.current + dt * 7.5 : 0
+    }
 
     walkPhase.current = moving.current ? walkPhase.current + dt * 7.5 : 0
     if (moving.current && !calmNow && Math.random() < dt * 9) {
@@ -378,6 +408,15 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
           const idle = calmRef.current ? 0 : (Math.floor(time * 1.6) % 2)
           ctx.drawImage(frameOf(sheet.guide, guideFace, idle === 1 ? 1 : 0),
             sx(map.poi.guide.x) - SHEET_W / 2, sy(map.poi.guide.y) - SHEET_H + 3)
+        },
+      })
+      items.push({
+        y: mateAt.current.y + .4, paint: () => {
+          shadow(mateAt.current.x, mateAt.current.y, 6, .42)
+          const idle = calmRef.current ? 0 : (Math.floor(time * 1.3) % 2)
+          const frame = mateMoving.current ? Math.floor(matePhase.current) % 4 : (idle === 1 ? 1 : 0)
+          ctx.drawImage(frameOf(sheet.mate, mateFace.current, frame),
+            sx(mateAt.current.x) - SHEET_W / 2, sy(mateAt.current.y) - SHEET_H + 3)
         },
       })
       items.push({

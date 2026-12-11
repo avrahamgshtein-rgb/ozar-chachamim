@@ -204,3 +204,70 @@ export function viewSize(stageW: number, stageH: number): { w: number; h: number
   const h = Math.max(99, Math.min(WORLD_H, Math.round((w * stageH) / Math.max(1, stageW) / 2) * 2))
   return { w, h: Math.min(h, WORLD_H) }
 }
+
+/**
+ * How close behind the traveller his companion walks, in world pixels. A figure is
+ * 18 px wide: at thirteen the companion stood inside the traveller's own sprite and
+ * was invisible (seen in the browser), so the gap has to clear the figure itself.
+ */
+export const MATE_GAP = 22
+
+/**
+ * One step of the companion's walk. He navigates to the traveller exactly as a
+ * passer-by navigates his round - a route over the walk mask, walked segment by
+ * segment - because the simpler rules all failed in play: a straight line wedges
+ * him in the kerb of a street that bends, a short memory of the traveller's
+ * footsteps is lost the moment he is blocked once, and stepping through moveBy
+ * refuses every move, since its body clearance is stricter than the smoother that
+ * drew the route (measured: he never left the spawn). The route points come from
+ * the mask, so walking the segments needs no second check. `route` is his state
+ * and is rewritten in place; he re-plans only when he has none or the traveller
+ * has left its end, so the search runs a few times a second, not every frame.
+ */
+export function followStep(
+  map: StationMap, mate: Point, route: Point[], target: Point, dt: number, speed: number,
+): { pos: Point; moved: boolean; dx: number; dy: number } {
+  const away = Math.hypot(target.x - mate.x, target.y - mate.y)
+  if (away <= MATE_GAP) { route.length = 0; return { pos: mate, moved: false, dx: 0, dy: 0 } }
+  const end = route[route.length - 1]
+  if (!end || Math.hypot(end.x - target.x, end.y - target.y) > MATE_GAP * .7) {
+    const path = findPath(map, mate, target)
+    route.length = 0
+    if (path) for (const point of smoothPath(map, mate, path)) route.push(point)
+  }
+  let pos = mate
+  // A companion left far behind - the traveller was carried to a landmark - hurries.
+  let step = dt * speed * (away > MATE_GAP * 3 ? 1.5 : 1)
+  let dx = 0, dy = 0
+  while (step > 0 && route.length) {
+    // He stops a pace short rather than treading on the traveller's heels.
+    if (Math.hypot(target.x - pos.x, target.y - pos.y) <= MATE_GAP) break
+    const next = route[0]
+    const gap = Math.hypot(next.x - pos.x, next.y - pos.y)
+    if (gap < 0.01) { route.shift(); continue }
+    dx = (next.x - pos.x) / gap
+    dy = (next.y - pos.y) / gap
+    if (gap <= step) { pos = { x: next.x, y: next.y }; route.shift(); step -= gap }
+    else { pos = { x: pos.x + dx * step, y: pos.y + dy * step }; step = 0 }
+  }
+  return { pos, moved: Math.hypot(pos.x - mate.x, pos.y - mate.y) > 0.01, dx, dy }
+}
+
+
+/**
+ * Where the companion stands when the traveller does not walk there but arrives at
+ * once - reduced motion, or a new station. A pace behind, on ground he can stand
+ * on, preferring the side he is already on so he does not jump across the street.
+ */
+export function mateSpot(map: StationMap, at: Point, from?: Point): Point {
+  const bias = from ? Math.atan2(from.y - at.y, from.x - at.x) : Math.PI
+  for (let turn = 0; turn < 8; turn++) {
+    for (const sign of [1, -1]) {
+      const angle = bias + sign * turn * (Math.PI / 4)
+      const spot = { x: at.x + Math.cos(angle) * MATE_GAP, y: at.y + Math.sin(angle) * MATE_GAP }
+      if (standable(map, spot.x, spot.y)) return spot
+      if (turn === 0) break
+    }
+  }
+  return nearestFloor(map, at)
+}

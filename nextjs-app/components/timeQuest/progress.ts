@@ -89,3 +89,15 @@ export function saveCalm(value: boolean | null) {
     else localStorage.setItem(CALM_KEY, value ? 'on' : 'off')
   } catch { /* Storage is optional. */ }
 }
+
+/** Which of the books' two travellers the visitor is playing. */
+const HERO_KEY = 'ozar-time-quest-hero'
+export function loadHero(): 'saltiel' | 'shira' | null {
+  try {
+    const raw = localStorage.getItem(HERO_KEY)
+    return raw === 'saltiel' || raw === 'shira' ? raw : null
+  } catch { return null }
+}
+export function saveHero(value: 'saltiel' | 'shira') {
+  try { localStorage.setItem(HERO_KEY, value) } catch { /* Storage is optional. */ }
+}

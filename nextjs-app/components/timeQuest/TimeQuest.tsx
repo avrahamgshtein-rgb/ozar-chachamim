@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { HEROES, HERO_KEYS, type HeroKey } from './heroes'
 import type { TimeStop } from '@/lib/timeQuest'
 import styles from './TimeQuest.module.css'
 import mapFile from '../../public/time-quest/maps.json'
@@ -11,7 +12,7 @@ import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import { challengeFor, gateKindFor } from './puzzles'
 import { Encounter, FindCard, Gate, Journal } from './Panels'
 import {
-  FINDS_PER_STATION, FIND_KINDS, countFinds, foundAt, hasFind, load, loadCalm, save, saveCalm, withFind,
+  FINDS_PER_STATION, FIND_KINDS, countFinds, foundAt, hasFind, load, loadCalm, loadHero, save, saveCalm, saveHero, withFind,
   type FindKind, type Progress,
 } from './progress'
 
@@ -27,6 +28,10 @@ const COLLECT_WORD: Record<FindKind, string> = {
 export function TimeQuest({ stops }: { stops: TimeStop[] }) {
   const ids = useMemo(() => stops.map(stop => stop.id), [stops])
   const [quiet, setQuiet] = useState<boolean | null>(null)
+  // Who the visitor walks as. null until the browser is read; then either the
+  // choice it holds, or none, which puts the two travellers on the screen.
+  const [heroKey, setHeroKey] = useState<HeroKey | null>(null)
+  const [picking, setPicking] = useState(false)
   const [ready, setReady] = useState(false)
   const [progress, setProgress] = useState<Progress>(EMPTY)
   const [index, setIndex] = useState(0)
@@ -38,8 +43,12 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
   const summary = useRef<HTMLHeadingElement>(null)
 
   const stop = stops[index]
+  // Until the browser has been read, and until a choice is made, the first of the
+  // two pairs stands in: the world always has a traveller and a companion in it.
+  const hero = HEROES[heroKey ?? 'saltiel']
+  const tie = stop.book[hero.route]
   const map: StationMap = useMemo(() => decodeMap(stop.period, FILE.maps[stop.period]), [stop.period])
-  useEffect(() => { setQuiet(loadCalm()) }, [])
+  useEffect(() => { setQuiet(loadCalm()); setHeroKey(loadHero()) }, [])
 
   const nextArt = useMemo(() => {
     const next = stops[index + 1]
@@ -159,8 +168,10 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
         <button type="button" className={styles.soft} aria-pressed={quiet === true}
           title="מצב תנועה מופחתת: ההליכה מיידית והמצלמה אינה גולשת"
           onClick={() => { const next = quiet === true ? false : true; setQuiet(next); saveCalm(next) }}>
-          {quiet === true ? '●' : '○'} תנועה מופחתת
+          {quiet === true ? '●' : '○'} תנועה<span className={styles.wide}> מופחתת</span>
         </button>
+        <button type="button" className={styles.soft} onClick={() => setPicking(true)}
+          title="להחליף בין שאלתי והמגיד לשירה והמספרת">{hero.name}<span className={styles.wide}> ו{hero.companion}</span></button>
         <button type="button" className={styles.soft} disabled={!ready || (!progress.done && !countFinds(progress))}
           onClick={() => { if (window.confirm('לאפס את המסע ולהתחיל מהתחנה הראשונה?')) { record(EMPTY); setIndex(0) } }}>איפוס</button>
       </div>
@@ -176,6 +187,8 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
             period={stop.period}
             guideName={stop.name}
             guideHint={stop.scene}
+            hero={hero.figure}
+            mate={hero.mate}
             markers={markers}
             frozen={sheet !== null}
             onCollect={collect}
@@ -195,6 +208,21 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
             <span className={styles.promptKey} aria-hidden>Enter</span>
           </div>}
           <p className={styles.live} role="status" aria-live="polite">{status}</p>
+          {(heroKey === null && ready) || picking ? <div className={styles.choose} role="dialog" aria-modal="false" aria-label="בחירת דמות">
+            <p className={styles.chooseTitle}>במי לצאת לדרך?</p>
+            <div className={styles.chooseRow}>
+              {HERO_KEYS.map(key => {
+                const h = HEROES[key]
+                return <button type="button" key={key} className={styles.chooseCard} data-on={key === heroKey || undefined}
+                  onClick={() => { setHeroKey(key); saveHero(key); setPicking(false) }}>
+                  <span className={styles.chooseName}>{h.name} <em>ו{h.companion}</em></span>
+                  <span className={styles.chooseText}>{h.blurb}</span>
+                  <span className={styles.chooseBook}>מתוך «{h.book}»</span>
+                </button>
+              })}
+            </div>
+            {picking && <button type="button" className={styles.soft} onClick={() => setPicking(false)}>להישאר עם {hero.name}</button>}
+          </div> : null}
         </div>
 
         <aside className={styles.side}>
@@ -218,6 +246,11 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
               {index === stops.length - 1 ? 'לסיום המסע' : 'לתחנה הבאה ←'}
             </button>}
           </div>
+          {tie && <a className={styles.tie} href={tie.href}>
+            <span className={styles.tieHead}>{tie.exact ? `${hero.name} פגשה אותה בספר` : `באותה תקופה אצל ${hero.name}`}</span>
+            <span className={styles.tieName}>{tie.exact ? '' : `${tie.n}. `}{tie.title}</span>
+            <span className={styles.tieWhen}>{tie.when}</span>
+          </a>}
           <p className={styles.help}>חצים או WASD להליכה · הקשה על המפה הולכת לשם · Enter פותח · Escape עוצר</p>
         </aside>
       </div>
