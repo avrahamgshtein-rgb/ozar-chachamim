@@ -15,7 +15,22 @@ export const WORLD_H = 360
 
 export type Point = { x: number; y: number }
 export type Cell = [number, number]
-export type Facing = 'north' | 'south' | 'west' | 'east'
+export type Facing =
+  | 'east' | 'southeast' | 'south' | 'southwest' | 'west' | 'northwest' | 'north' | 'northeast'
+/**
+ * The eight headings in order, anticlockwise from east on the screen's own axes
+ * (y grows downwards, so the next one after east is southeast). The order is the
+ * definition: `ALL_FACINGS[i]` is the heading at `i * 45` degrees, and both the
+ * turn and the sprite sheet are built from that.
+ */
+export const ALL_FACINGS: Facing[] =
+  ['east', 'southeast', 'south', 'southwest', 'west', 'northwest', 'north', 'northeast']
+const SECTOR = Math.PI / 4
+/** A unit vector for a heading: what the camera leans along, and nothing else. */
+export const headingVector = (facing: Facing) => {
+  const angle = ALL_FACINGS.indexOf(facing) * SECTOR
+  return { x: Math.cos(angle), y: Math.sin(angle) }
+}
 export type PoiKind = 'guide' | 'clue' | 'lore' | 'object' | 'find1' | 'find2'
 export const POI_KINDS: PoiKind[] = ['guide', 'clue', 'lore', 'object', 'find1', 'find2']
 
@@ -116,10 +131,28 @@ const KEY_DIRECTIONS: Record<string, { dx: number; dy: number; face: Facing }> =
   arrowright: { dx: 1, dy: 0, face: 'east' }, d: { dx: 1, dy: 0, face: 'east' },
 }
 export const directionFor = (key: string) => KEY_DIRECTIONS[key.toLowerCase()]
+/**
+ * Which of the eight headings a movement reads as.
+ *
+ * With four headings a diagonal walk had to be drawn as a side view or a front
+ * view, and a path that leaned a degree either way of the boundary flipped the
+ * sprite every frame. Eight headings give the diagonal its own drawing, and the
+ * turn holds: a heading is kept while the movement is still within 0.62 of a
+ * sector of it, so crossing a boundary is one turn and not a flutter. 0.62 is
+ * over half a sector (nothing would hold below that) and under one (a heading
+ * that could not be left).
+ */
 export function facingOf(dx: number, dy: number, fallback: Facing): Facing {
   if (!dx && !dy) return fallback
-  if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? 'east' : 'west'
-  return dy > 0 ? 'south' : 'north'
+  const angle = Math.atan2(dy, dx)
+  const held = ALL_FACINGS.indexOf(fallback)
+  if (held >= 0) {
+    let off = angle - held * SECTOR
+    while (off > Math.PI) off -= Math.PI * 2
+    while (off < -Math.PI) off += Math.PI * 2
+    if (Math.abs(off) < SECTOR * 0.62) return fallback
+  }
+  return ALL_FACINGS[((Math.round(angle / SECTOR) % 8) + 8) % 8]
 }
 
 /** A* over the walkable cells; eight directions, with corner cutting refused. */
@@ -193,6 +226,12 @@ export function camera(target: Point, viewW: number, viewH: number): Point {
   }
 }
 
+/**
+ * The tallest slice of the world any stage shows. The figure is 28 px, so this
+ * is what keeps him at about a sixth of the height whatever the stage's shape.
+ */
+export const VIEW_H_CAP = 190
+
 /** How wide a slice of the world to show. Narrower on a phone, so the player stays large. */
 export function viewSize(stageW: number, stageH: number): { w: number; h: number } {
   // How much of the street is on screen. The reference art shows a whole
@@ -200,9 +239,25 @@ export function viewSize(stageW: number, stageH: number): { w: number; h: number
   // character reads as a person inside it rather than a portrait standing on it.
   // These windows put the traveller at about a ninth of the stage height, which
   // is where he sits in that game.
-  const w = stageW < 520 ? 268 : stageW < 820 ? 340 : 420
-  const h = Math.max(99, Math.min(WORLD_H, Math.round((w * stageH) / Math.max(1, stageW) / 2) * 2))
-  return { w, h: Math.min(h, WORLD_H) }
+  // Narrowed on 2026-12-11, at the owner's ask for a bigger zoom: the traveller
+  // was about a ninth of the stage height and is now about a sixth, which is a
+  // person you can see the face of rather than a figure in a landscape.
+  const aspect = stageH / Math.max(1, stageW)
+  let w = stageW < 520 ? 196 : stageW < 820 ? 244 : 300
+  let h = Math.round((w * aspect) / 2) * 2
+  // A tall stage used to be zoomed OUT by this: the window was taken from the
+  // width and the height followed the shape, so a portrait phone showed almost
+  // the whole world and the traveller came out smaller there than on a desktop
+  // (measured: 348 of the 360 rows at 360x640). The height is capped and the
+  // width recomputed from it, so whichever way the stage is shaped the walker
+  // keeps about a sixth of its height.
+  if (h > VIEW_H_CAP) {
+    h = VIEW_H_CAP
+    w = Math.round(h / Math.max(.35, aspect) / 2) * 2
+  }
+  h = Math.max(96, Math.min(WORLD_H, h))
+  w = Math.max(120, Math.min(WORLD_W, w))
+  return { w, h }
 }
 
 /**

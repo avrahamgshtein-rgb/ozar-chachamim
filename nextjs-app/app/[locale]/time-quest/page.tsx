@@ -3,7 +3,7 @@ import { notFound, redirect } from 'next/navigation'
 import { SiteTopBar } from '@/components/layout/SiteTopBar'
 import { TimeQuest } from '@/components/timeQuest/TimeQuest'
 import { isValidLocale } from '@/lib/i18n'
-import { getSageById } from '@/lib/serverData'
+import { getAllSages, getSageById } from '@/lib/serverData'
 import { buildTimeQuest } from '@/lib/timeQuest'
 import { absoluteUrl } from '@/lib/siteUrl'
 
@@ -20,7 +20,7 @@ export default async function TimeQuestPage({params}: {params: Promise<{locale: 
   return <div className="h-dvh overflow-y-auto">
     <SiteTopBar locale="he" path="/time-quest" />
     <main id="main">
-      <TimeQuest stops={buildTimeQuest(getSageById)} />
+      <TimeQuest stops={buildTimeQuest(getSageById, getAllSages)} />
     </main>
   </div>
 }

@@ -259,11 +259,15 @@ export function placeProps(
   for (let cy = 1; cy < map.rows - 1; cy++) {
     for (let cx = 1; cx < map.cols - 1; cx++) {
       if (!slot(cx, cy)) continue
-      if (hash(seed, cx, cy) % 100 >= 17) continue
-      if (anchors.some(([ax, ay]) => Math.abs(ax - cx) < 7 && Math.abs(ay - cy) < 5)) continue
+      // Raised from 17 in 100 on 2026-12-11, at the owner's ask for a fuller
+      // world, and the clusters allowed closer together with it. A prop still
+      // only ever stands on a cell the player cannot enter, so a busier kerb
+      // cannot narrow a road or hide a landmark.
+      if (hash(seed, cx, cy) % 100 >= 27) continue
+      if (anchors.some(([ax, ay]) => Math.abs(ax - cx) < 5 && Math.abs(ay - cy) < 4)) continue
       anchors.push([cx, cy])
       add(out, cx, cy)
-      const extra = hash(seed + 31, cx, cy) % 3
+      const extra = hash(seed + 31, cx, cy) % 4
       let put = 0
       for (const [dx, dy] of [[2, 0], [-2, 0], [3, 1], [-3, -1], [1, -1]] as const) {
         if (put >= extra) break

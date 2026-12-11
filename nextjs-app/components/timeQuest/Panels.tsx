@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { Period } from '@/lib/types'
-import type { TimeStop } from '@/lib/timeQuest'
+import type { QuestLocal, TimeStop } from '@/lib/timeQuest'
 import styles from './TimeQuest.module.css'
 import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import { CHALLENGE_LABEL, explain, orderMatches, sourceOf, type Challenge } from './puzzles'
@@ -146,6 +146,26 @@ export function FindCard({ stop, kind, onClose }: { stop: TimeStop; kind: FindKi
       <p className={styles.compare}>{note.compare}</p>
       <a className={styles.source} href={`/he/sage/${note.id}`}>להמשך החקירה: {note.label} ←</a>
     </>}
+  </Sheet>
+}
+
+/**
+ * What another sage of the century says when the traveller walks up to them.
+ *
+ * Every word of it is the roster's: the name, the years, the place and the
+ * opening sentence of the entry. The game puts nothing in their mouth, so what
+ * is shown here is the same text their page carries, and the link goes there.
+ */
+export function LocalCard({ local, era, onClose }: {
+  local: QuestLocal; era: string; onClose: () => void
+}) {
+  const facts = [local.years, local.place].filter(Boolean).join(' · ')
+  return <Sheet title={local.name} badge={era} onClose={onClose}>
+    {facts && <p className={styles.compare}>{facts}</p>}
+    <p className={styles.speech}>{local.bio}</p>
+    <a className={styles.source} href={`/he/sage/${local.id}`}>
+      {local.feminine ? 'לדף שלה באוצר חכמים' : 'לדף שלו באוצר חכמים'} ←
+    </a>
   </Sheet>
 }
 

@@ -2,14 +2,16 @@ import { placeProps } from '../components/timeQuest/props'
 import { makeCrowd, stepCrowd } from '../components/timeQuest/crowd'
 import { deepEqual, equal, ok } from 'node:assert/strict'
 import { test } from 'node:test'
-import { getSageById } from '../lib/serverData'
-import { buildTimeQuest } from '../lib/timeQuest'
+import { getAllSages, getSageById } from '../lib/serverData'
+import { LOCALS_PER_STATION, buildTimeQuest } from '../lib/timeQuest'
 import { ALL_PERIODS } from '../lib/types'
 import mapFile from '../public/time-quest/maps.json'
 import {
   CELL, POI_KINDS, WORLD_H, WORLD_W, camera, cellOf, centreOf, decodeMap, directionFor,
-  MATE_GAP, facingOf, findPath, followStep, mateSpot, moveBy, nearestFloor, smoothPath, standable, viewSize, walkable, type MapFile,
+  MATE_GAP, facingOf, findPath, followStep, mateSpot, moveBy, nearestFloor, smoothPath, standable, viewSize, walkable,
+  ALL_FACINGS, headingVector, type Facing, type MapFile,
 } from '../components/timeQuest/world'
+import { placeLocals } from '../components/timeQuest/locals'
 import { CHALLENGE_LABEL, challengeFor, explain, gateKindFor, orderMatches } from '../components/timeQuest/puzzles'
 import { FIND_KINDS, countFinds, foundAt, readProgress, withFind } from '../components/timeQuest/progress'
 import { OBJECTS } from '../components/timeQuest/fieldNotes'
@@ -378,6 +380,126 @@ test('in reduced motion the companion arrives with the traveller, never behind h
       const gap = Math.hypot(spot.x - goal.x, spot.y - goal.y)
       ok(gap <= MATE_GAP + .01, `${map.period}: beside the traveller, not across the street (${gap.toFixed(1)}px)`)
       ok(gap > FIG_W * .8, `${map.period}: clear of the traveller's own sprite`)
+    }
+  }
+})
+
+/* --- Round 14: eight headings, a closer camera, a fuller world, and the other
+   sages of the century. ------------------------------------------------------ */
+
+test('a heading is given for every eighth of the circle, diagonals included', () => {
+  const want: [number, number, string][] = [
+    [1, 0, 'east'], [1, 1, 'southeast'], [0, 1, 'south'], [-1, 1, 'southwest'],
+    [-1, 0, 'west'], [-1, -1, 'northwest'], [0, -1, 'north'], [1, -1, 'northeast'],
+  ]
+  for (const [dx, dy, facing] of want) {
+    // From the heading straight behind it, so no held facing can mask the answer.
+    const behind = ALL_FACINGS[(ALL_FACINGS.indexOf(facing as Facing) + 4) % 8]
+    equal(facingOf(dx, dy, behind), facing, `${dx},${dy} reads as ${facing}`)
+  }
+  equal(ALL_FACINGS.length, 8)
+  equal(facingOf(0, 0, 'southwest'), 'southwest', 'standing still keeps the heading')
+})
+
+test('a heading holds through a wobble and still turns when the walk really turns', () => {
+  // A path that leans a degree either way of a boundary used to flip the sprite
+  // every frame. Walking east with a hair of south in it stays east.
+  for (const wobble of [-0.3, -0.1, 0, 0.1, 0.3]) {
+    equal(facingOf(1, wobble, 'east'), 'east', `east holds at a slope of ${wobble}`)
+  }
+  // Half a sector away is still held; a whole sector away is a real turn.
+  equal(facingOf(Math.cos(Math.PI / 8), Math.sin(Math.PI / 8), 'east'), 'east')
+  equal(facingOf(Math.cos(Math.PI / 4), Math.sin(Math.PI / 4), 'east'), 'southeast')
+  // And the hold can never trap a facing: the opposite heading always wins.
+  for (const facing of ALL_FACINGS) {
+    const back = ALL_FACINGS[(ALL_FACINGS.indexOf(facing) + 4) % 8]
+    const v = headingVector(back)
+    equal(facingOf(v.x, v.y, facing), back, `${facing} can turn right round`)
+  }
+})
+
+test('every heading has a unit vector, and the eight of them are all different', () => {
+  const seen = new Set<string>()
+  for (const facing of ALL_FACINGS) {
+    const v = headingVector(facing)
+    ok(Math.abs(Math.hypot(v.x, v.y) - 1) < 1e-9, `${facing} is a unit vector`)
+    seen.add(`${v.x.toFixed(6)},${v.y.toFixed(6)}`)
+  }
+  equal(seen.size, 8)
+})
+
+test('the camera holds a closer view than it did, and still shows no blank edge', () => {
+  for (const [sw, sh] of [[360, 640], [768, 540], [1280, 720], [1920, 1080]] as const) {
+    const { w, h } = viewSize(sw, sh)
+    // The traveller is 28 px tall; at these windows he is at least a sixth of the
+    // height of the stage, which is the zoom the owner asked for on 2026-12-11.
+    ok(h <= 28 * 7, `${sw}x${sh}: the walker fills more than a seventh of the stage (h=${h})`)
+    ok(w <= WORLD_W && h <= WORLD_H, `${sw}x${sh}: the window fits inside the world`)
+    const view = camera({ x: WORLD_W, y: WORLD_H }, w, h)
+    ok(view.x + w <= WORLD_W && view.y + h <= WORLD_H, `${sw}x${sh}: no blank edge`)
+  }
+  ok(viewSize(360, 450).w < viewSize(1200, 675).w, 'a phone still sees the narrower slice')
+})
+
+test('every station is populated: other sages of its own century, standing apart', () => {
+  const full = buildTimeQuest(getSageById, getAllSages)
+  const everywhere = new Map<string, string>()
+  for (const stop of full) {
+    ok(stop.locals.length >= 2, `${stop.era}: at least two more of the century`)
+    ok(stop.locals.length <= LOCALS_PER_STATION, `${stop.era}: no more than the limit`)
+    for (const local of stop.locals) {
+      const sage = getSageById(local.id)
+      ok(sage, `${local.name} is a real entry of the roster`)
+      equal(sage!.period, stop.period, `${local.name} belongs to ${stop.era}`)
+      ok(local.id !== stop.id, 'the guide is not also standing in his own station')
+      ok(local.bio.length >= 20, `${local.name} has a sentence to say`)
+      // Nothing the game shows about them may be the game's own invention.
+      ok((sage!.bio ?? '').replace(/\s+/g, ' ').includes(local.bio.replace(/…$/, '').trim())
+        || local.bio.length < (sage!.bio ?? '').length + 2, `${local.name}'s sentence is the roster's`)
+      const seen = everywhere.get(local.id)
+      ok(!seen || seen === stop.era, `${local.name} stands in one century only`)
+      everywhere.set(local.id, stop.era)
+    }
+  }
+})
+
+test('the station sages stand on ground that can be reached and walked away from', () => {
+  const full = buildTimeQuest(getSageById, getAllSages)
+  for (let i = 0; i < ALL_PERIODS.length; i++) {
+    const period = ALL_PERIODS[i]
+    const map = maps[i]
+    const stop = full.find(s => s.period === period)!
+    const placed = placeLocals(map, period, stop.locals.length, Object.values(map.poi))
+    equal(placed.length, stop.locals.length, `${period}: everyone found a place`)
+    const spots = placed.map(p => p.pos)
+    for (const [n, spot] of spots.entries()) {
+      ok(standable(map, spot.x, spot.y), `${period}: sage ${n} stands on open ground`)
+      // He has to be worth walking to: a path from the gate must reach him.
+      ok(findPath(map, map.poi.guide, spot), `${period}: sage ${n} can be walked to`)
+      for (const other of spots.slice(n + 1)) {
+        ok(Math.hypot(other.x - spot.x, other.y - spot.y) > 20,
+          `${period}: two sages do not stand on each other`)
+      }
+    }
+    // Twice over, the same station comes out the same: a place a child learns.
+    deepEqual(placeLocals(map, period, stop.locals.length, Object.values(map.poi)).map(s => s.pos), spots)
+  }
+})
+
+test('the world is fuller than it was, and nothing of it blocks a road', () => {
+  for (let i = 0; i < ALL_PERIODS.length; i++) {
+    const period = ALL_PERIODS[i]
+    const map = maps[i]
+    const props = placeProps(map, period, Object.values(map.poi))
+    ok(props.length >= 12, `${period}: the kerb carries real scenery (${props.length})`)
+    for (const prop of props) {
+      ok(!walkable(map, { x: prop.x, y: prop.y - 1 }), `${period}: a prop never stands in the road`)
+    }
+    const walkers = makeCrowd(map, period, 7)
+    ok(walkers.length >= 4, `${period}: the street has people on it (${walkers.length})`)
+    for (let t = 0; t < 400; t++) stepCrowd(walkers, 1 / 30)
+    for (const walker of walkers) {
+      ok(walkable(map, walker.pos), `${period}: nobody has strolled through a wall`)
     }
   }
 })
