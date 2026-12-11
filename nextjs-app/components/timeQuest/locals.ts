@@ -55,6 +55,14 @@ const POSES: Facing[] = ['south', 'southwest', 'southeast', 'south']
  * are considered in is hashed, so the spots are spread but fixed: a station
  * looks the same on every visit, as its props and its passers-by do.
  */
+/**
+ * How much room a sage leaves around a point of interest. The world asks whoever
+ * stands within 17 px of the traveller, and the host is asked first, so anyone
+ * closer than this to her is mute. Two and a half times that range leaves the
+ * ring clear even when the traveller stands between them.
+ */
+export const CLEAR_OF_POI = 44
+
 export function placeLocals(
   map: StationMap,
   period: Period,
@@ -81,10 +89,14 @@ export function placeLocals(
   // Two passes: the first keeps them properly apart, and the second, only if a
   // small station could not hold them all, settles for half the distance rather
   // than leaving a century with fewer people in it than the roster offers.
+  // The room left around a point of interest does NOT relax with it. It used to,
+  // and on the first station that put Leah seventeen pixels from the host: the
+  // host wins any prompt inside her own talking range, so Leah could be walked
+  // up to and never spoken to. A sage nobody can ask is worse than one fewer.
   for (const gap of [apart, apart / 2]) {
     for (const { p } of order) {
       if (out.length >= count) break
-      if (keepClearOf.some(q => Math.hypot(q.x - p.x, q.y - p.y) < gap)) continue
+      if (keepClearOf.some(q => Math.hypot(q.x - p.x, q.y - p.y) < CLEAR_OF_POI)) continue
       if (out.some(s => Math.hypot(s.pos.x - p.x, s.pos.y - p.y) < gap)) continue
       const n = out.length
       out.push({

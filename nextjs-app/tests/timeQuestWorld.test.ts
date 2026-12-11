@@ -11,7 +11,7 @@ import {
   MATE_GAP, facingOf, findPath, followStep, mateSpot, moveBy, nearestFloor, smoothPath, standable, viewSize, walkable,
   ALL_FACINGS, headingVector, type Facing, type MapFile,
 } from '../components/timeQuest/world'
-import { placeLocals } from '../components/timeQuest/locals'
+import { CLEAR_OF_POI, placeLocals } from '../components/timeQuest/locals'
 import { CHALLENGE_LABEL, challengeFor, explain, gateKindFor, orderMatches } from '../components/timeQuest/puzzles'
 import { FIND_KINDS, countFinds, foundAt, readProgress, withFind } from '../components/timeQuest/progress'
 import { OBJECTS } from '../components/timeQuest/fieldNotes'
@@ -479,6 +479,12 @@ test('the station sages stand on ground that can be reached and walked away from
       for (const other of spots.slice(n + 1)) {
         ok(Math.hypot(other.x - spot.x, other.y - spot.y) > 20,
           `${period}: two sages do not stand on each other`)
+      }
+      // A sage inside the host's talking range can never be asked: the host is
+      // asked first. This is the rule that broke on the first station.
+      for (const poi of Object.values(map.poi)) {
+        ok(Math.hypot(poi.x - spot.x, poi.y - spot.y) >= CLEAR_OF_POI,
+          `${period}: sage ${n} stands clear of every point of interest`)
       }
     }
     // Twice over, the same station comes out the same: a place a child learns.

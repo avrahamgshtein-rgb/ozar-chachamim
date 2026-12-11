@@ -235,6 +235,19 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
             </div>
             {picking && <button type="button" className={styles.soft} onClick={() => setPicking(false)}>להישאר עם {hero.name}</button>}
           </div> : null}
+          {/* Every answer comes back inside the frame the question was asked in.
+              These used to open over the whole page, which is what made the game
+              read as a web page with a canvas in it rather than as a place. */}
+      {sheet?.kind === 'encounter' && <Encounter stop={stop} hasClue={finds.includes('clue')}
+        onSolved={afterEncounter} onClose={() => { setSheet(null); world.current?.focus() }} />}
+      {sheet?.kind === 'gate' && <Gate challenge={challenge} stops={stops}
+        onSolved={finishStation} onClose={() => { setSheet(null); world.current?.focus() }} />}
+      {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find}
+        onClose={() => { setSheet(null); world.current?.focus() }} />}
+      {sheet?.kind === 'local' && stop.locals[sheet.index] &&
+        <LocalCard local={stop.locals[sheet.index]} era={stop.era} onClose={() => setSheet(null)} />}
+      {sheet?.kind === 'journal' && <Journal stops={stops} progress={progress} index={index}
+        onClose={() => setSheet(null)} onJump={goTo} />}
           {numbers && <NumberGate onClose={() => setNumbers(false)} />}
         </div>
 
@@ -286,15 +299,5 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
       </footer>
     </div>
 
-    {sheet?.kind === 'encounter' && <Encounter stop={stop} hasClue={finds.includes('clue')}
-      onSolved={afterEncounter} onClose={() => { setSheet(null); world.current?.focus() }} />}
-    {sheet?.kind === 'gate' && <Gate challenge={challenge} stops={stops}
-      onSolved={finishStation} onClose={() => { setSheet(null); world.current?.focus() }} />}
-    {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find}
-      onClose={() => { setSheet(null); world.current?.focus() }} />}
-    {sheet?.kind === 'local' && stop.locals[sheet.index] &&
-      <LocalCard local={stop.locals[sheet.index]} era={stop.era} onClose={() => setSheet(null)} />}
-    {sheet?.kind === 'journal' && <Journal stops={stops} progress={progress} index={index}
-      onClose={() => setSheet(null)} onJump={goTo} />}
   </div>
 }

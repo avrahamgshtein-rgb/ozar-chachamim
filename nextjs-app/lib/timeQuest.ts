@@ -2,10 +2,11 @@ import { bookTies, type BookTie } from './questBookTie'
 import type { RouteKey } from './kidsJourney'
 import { ALL_PERIODS, ERA_LABELS, type Period, type Sage } from './types'
 import { labelParts } from './displayName'
+import { portraitCredit, portraitOf } from './portraits'
 import { formatYearRangeFor } from './utils'
 
 type Encounter = { id: string; scene: string; question: string; choices: [string, string, string]; correct: 0 | 1 | 2; note: string; art: 'camp' | 'hills' | 'city' | 'river' | 'study' }
-export type TimeStop = Encounter & { period: Period; era: string; name: string; years: string; place: string; bio: string; feminine: boolean; book: Partial<Record<RouteKey, BookTie>>; locals: QuestLocal[] }
+export type TimeStop = Encounter & { period: Period; era: string; name: string; years: string; place: string; bio: string; feminine: boolean; book: Partial<Record<RouteKey, BookTie>>; locals: QuestLocal[]; portrait: QuestFace | null }
 
 /**
  * Another sage of the same century, standing somewhere in the station.
@@ -19,6 +20,8 @@ export type TimeStop = Encounter & { period: Period; era: string; name: string; 
  */
 export type QuestLocal = {
   id: string; name: string; years: string; place: string; bio: string; feminine: boolean
+  /** His face from his podcast episode, when the site has one; see `portraitFor`. */
+  portrait: QuestFace | null
 }
 /** How many of them a station holds. A period with fewer sages simply has fewer. */
 export const LOCALS_PER_STATION = 4
@@ -69,6 +72,7 @@ function localsFor(period: Period, exclude: string, all: Sage[]): QuestLocal[] {
     place: sage.location ?? '',
     bio: opening(sage.bio, 190),
     feminine: (sage.tags ?? []).includes('נשים'),
+    portrait: portraitFor(sage.id),
   }))
 }
 
@@ -84,6 +88,19 @@ const STOPS: Record<Period, Encounter> = {
   rishonim: {id:'600',scene:'כתבי יד בפוסטאט',question:'מי היה אביו של רבי אברהם בן מימון?',choices:['רבי משה בן מימון','רבנו בחיי בן אשר','רבי יהודה הלוי'],correct:0,note:'רבי אברהם היה בנו של רבי משה בן מימון, הרמב״ם.',art:'city'},
   acharonim: {id:'443',scene:'מדרגות האבן של צפת',question:'איזה ספר הלכה כתב רבי יוסף קארו?',choices:['משנה ברורה','קיצור שולחן ערוך','שולחן ערוך'],correct:2,note:'רבי יוסף קארו חיבר את ״בית יוסף״ ואת ״שולחן ערוך״.',art:'hills'},
   modern: {id:'134',scene:'דרך אל ירושלים',question:'איזה מספרי ההגות הבאים מבוסס על כתבי הרב קוק?',choices:['חובות הלבבות','אורות הקודש','מסילת ישרים'],correct:1,note:'״אורות הקודש״ נערך מכתבי הרב קוק בידי הרב דוד כהן, המכונה הנזיר.',art:'city'},
+}
+
+/**
+ * A face for a card drawn inside the world. 48 px is under the site's 96 px
+ * mark, so it is decorative: the name is read beside it, the alt is empty and
+ * the episode credit rides on the title. The caption is never written by hand
+ * here — a photograph must not carry the illustration wording.
+ */
+export type QuestFace = { src: string; title: string }
+
+function portraitFor(id: string): QuestFace | null {
+  const portrait = portraitOf(id)
+  return portrait ? { src: portrait.srcSm, title: portraitCredit(portrait, 'he') } : null
 }
 
 export function buildTimeQuest(
@@ -104,7 +121,7 @@ export function buildTimeQuest(
       // with her, as the rest of the site does.
       feminine: (sage.tags ?? []).includes('נשים'), book: bookTies(encounter.id, period, getSage),
       bio: opening(sage.bio, 255),
-      locals: localsFor(period, encounter.id, all),
+      locals: localsFor(period, encounter.id, all), portrait: portraitFor(encounter.id),
     }
   })
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { Period } from '@/lib/types'
-import type { QuestLocal, TimeStop } from '@/lib/timeQuest'
+import type { QuestFace, QuestLocal, TimeStop } from '@/lib/timeQuest'
 import styles from './TimeQuest.module.css'
 import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import { CHALLENGE_LABEL, explain, orderMatches, sourceOf, type Challenge } from './puzzles'
@@ -12,8 +12,14 @@ const FIND_TITLE: Record<FindKind, string> = {
   clue: 'רמז לחידה', lore: 'נקודת עניין', object: 'פריט מהתקופה', find1: 'מציאה בצד הדרך', find2: 'מציאה נוספת',
 }
 
-/** A window inside the world: closed with Escape, and focus comes back where it was. */
-function Sheet({ title, badge, onClose, children, wide }: { title: string; badge?: string; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
+/**
+ * A window inside the world: closed with Escape, and focus comes back where it
+ * was. It is drawn inside the stage, not over the page, so that an answer comes
+ * back in the same frame the question was asked in — see the note on the round
+ * in TIME_QUEST_ITERATIONS.md. The page itself is never dimmed and never
+ * locked, which is why there is no scroll lock here.
+ */
+function Sheet({ title, badge, onClose, children, wide, face }: { title: string; badge?: string; onClose: () => void; children: React.ReactNode; wide?: boolean; face?: QuestFace | null }) {
   const box = useRef<HTMLDivElement>(null)
   const shut = useRef(onClose)
   shut.current = onClose
@@ -31,17 +37,15 @@ function Sheet({ title, badge, onClose, children, wide }: { title: string; badge
       if (event.shiftKey && (document.activeElement === first || document.activeElement === box.current)) { event.preventDefault(); last.focus() }
     }
     document.addEventListener('keydown', key, true)
-    const scroller = document.scrollingElement as HTMLElement | null
-    const held = scroller?.style.overflow
-    if (scroller) scroller.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', key, true)
-      if (scroller) scroller.style.overflow = held ?? ''
-    }
+    return () => document.removeEventListener('keydown', key, true)
   }, [])
   return <div className={styles.sheetWrap} role="dialog" aria-modal="true" aria-label={title}>
     <div className={wide ? `${styles.sheet} ${styles.sheetWide}` : styles.sheet} ref={box} tabIndex={-1}>
       <div className={styles.sheetHead}>
+        {/* Decorative at this size: the name is read right beside it, so the alt
+            is empty and the episode credit rides on the title. */}
+        {face && <img className={styles.face} src={face.src} alt="" title={face.title}
+          width={48} height={48} loading="lazy" decoding="async" />}
         {badge && <span className={styles.badge}>{badge}</span>}
         <h2>{title}</h2>
         <button type="button" className={styles.close} onClick={onClose} aria-label="סגירה (Escape)">✕</button>
@@ -60,7 +64,7 @@ export function Encounter({ stop, hasClue, onSolved, onClose }: {
   const solved = choice === stop.correct
   const lines = [stop.bio, stop.question].filter(Boolean)
   useEffect(() => { if (solved) onSolved() }, [solved, onSolved])
-  return <Sheet title={stop.name} badge={stop.era} onClose={onClose}>
+  return <Sheet title={stop.name} badge={stop.era} onClose={onClose} face={stop.portrait}>
     {Boolean(stop.years || stop.place) && <p className={styles.detail}>{[stop.years, stop.place].filter(Boolean).join(' · ')}</p>}
     <p className={styles.quoteFrom}>מתוך כרטיס המאגר</p>
     <p className={styles.speech}>{lines[0]}</p>
@@ -160,7 +164,7 @@ export function LocalCard({ local, era, onClose }: {
   local: QuestLocal; era: string; onClose: () => void
 }) {
   const facts = [local.years, local.place].filter(Boolean).join(' · ')
-  return <Sheet title={local.name} badge={era} onClose={onClose}>
+  return <Sheet title={local.name} badge={era} onClose={onClose} face={local.portrait}>
     {facts && <p className={styles.compare}>{facts}</p>}
     <p className={styles.speech}>{local.bio}</p>
     <a className={styles.source} href={`/he/sage/${local.id}`}>
