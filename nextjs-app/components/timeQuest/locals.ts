@@ -1,5 +1,5 @@
 import type { Period } from '@/lib/types'
-import type { FigureStyle } from './figures'
+import { asWoman, type FigureStyle } from './figures'
 import { SCENES } from './scenes'
 import { CELL, type Facing, type Point, type StationMap, standable } from './world'
 
@@ -63,6 +63,15 @@ const POSES: Facing[] = ['south', 'southwest', 'southeast', 'south']
  */
 export const CLEAR_OF_POI = 44
 
+/**
+ * `who[i].feminine` dresses the i-th sage as a woman.
+ *
+ * The roster says who is a woman (the tag נשים, read in `lib/timeQuest.ts`), and
+ * fifteen of the sages standing in the eleven stations are. Before 2026-12-11
+ * the costume was picked by century alone, so all fifteen were drawn with a
+ * beard. The list is optional and short lists simply run out: a station that
+ * says nothing about anyone gets what it got before.
+ */
 export function placeLocals(
   map: StationMap,
   period: Period,
@@ -70,6 +79,7 @@ export function placeLocals(
   keepClearOf: Point[],
   seed = 23,
   apart = 52,
+  who: { feminine: boolean }[] = [],
 ): Standing[] {
   if (count <= 0) return []
   const open: Point[] = []
@@ -102,7 +112,7 @@ export function placeLocals(
       out.push({
         pos: p,
         face: POSES[hash(seed + 5, n) % POSES.length],
-        style: dress[n % dress.length],
+        style: who[n]?.feminine ? asWoman(dress[n % dress.length]) : dress[n % dress.length],
         index: n,
       })
     }

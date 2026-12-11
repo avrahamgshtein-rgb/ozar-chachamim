@@ -4,6 +4,7 @@ import { deepEqual, equal, ok } from 'node:assert/strict'
 import { test } from 'node:test'
 import { getAllSages, getSageById } from '../lib/serverData'
 import { SUN, lampFor, washSprite } from '../components/timeQuest/light'
+import { SCENES } from '../components/timeQuest/scenes'
 import { LOCALS_PER_STATION, buildTimeQuest } from '../lib/timeQuest'
 import { ALL_PERIODS } from '../lib/types'
 import mapFile from '../public/time-quest/maps.json'
@@ -18,10 +19,13 @@ import {
   critterArt, makeBirds, placeCritters, stepBirds, stepCritters,
 } from '../components/timeQuest/critters'
 import { CHALLENGE_LABEL, challengeFor, explain, gateKindFor, orderMatches } from '../components/timeQuest/puzzles'
-import { FIND_KINDS, countFinds, foundAt, readProgress, withFind } from '../components/timeQuest/progress'
+import {
+  FINDS_PER_STATION, FIND_KINDS, countFinds, countMet, foundAt, hasMet, metAt, readProgress,
+  stationShare, withFind, withMet, type Progress,
+} from '../components/timeQuest/progress'
 import { OBJECTS } from '../components/timeQuest/fieldNotes'
 import { HEROES, HERO_KEYS } from '../components/timeQuest/heroes'
-import { FIG_W } from '../components/timeQuest/figures'
+import { FIG_W, asWoman } from '../components/timeQuest/figures'
 import { KIDS_ROUTES } from '../lib/kidsJourney'
 
 const FILE = mapFile as unknown as MapFile
@@ -751,4 +755,107 @@ test('the wash stays inside the sprite, and reads top to bottom', () => {
   equal(stops[3][1], lamp.under)
   ok(stops[1][1].endsWith(',0)') && stops[2][1].endsWith(',0)'), 'the middle of a figure is left alone')
   ok(stops[0][0] === 0 && stops[3][0] === 1 && stops[1][0] < stops[2][0], 'the stops run in order')
+})
+
+// --------------------------------------- the meetings, and who is a woman
+
+test('every meeting is a task, and a station can be left part done', () => {
+  const full = buildTimeQuest(getSageById, getAllSages)
+  let progress: Progress = { done: 0, current: 0, finished: false, found: {}, met: {} }
+  const stop = full[0]
+
+  // Nothing done at all. The host has not been answered either, so 0.
+  equal(stationShare(progress, stop.id, stop.locals.length, false).percent, 0)
+  // The gate opens on the host alone - that is unchanged - and the traveller
+  // may walk on at once. What he gets for it is a small share, not the station.
+  const opened = stationShare(progress, stop.id, stop.locals.length, true)
+  equal(opened.total, FINDS_PER_STATION + 1 + stop.locals.length)
+  equal(opened.done, 1)
+  ok(opened.percent > 0 && opened.percent < 25,
+    `the host alone is a start and not a station (${opened.percent}%)`)
+
+  for (const kind of FIND_KINDS) progress = withFind(progress, stop.id, kind)
+  for (const local of stop.locals) progress = withMet(progress, stop.id, local.id)
+  const all = stationShare(progress, stop.id, stop.locals.length, true)
+  equal(all.done, all.total)
+  equal(all.percent, 100, 'spoke to everyone and found everything')
+
+  // Twice is once.
+  const again = withMet(progress, stop.id, stop.locals[0].id)
+  equal(again, progress, 'a sage already met is not counted twice')
+  equal(metAt(progress, stop.id).length, stop.locals.length)
+
+  // A meeting kept from a station whose twelve have since changed must not push
+  // the count past the total: the save holds ids, and the roster moves.
+  const stray = withMet(progress, stop.id, 'a-sage-who-moved-away')
+  ok(stationShare(stray, stop.id, stop.locals.length, true).percent <= 100, 'never over 100')
+
+  // And every station really has people to meet, or the task would be a lie.
+  for (const s of full) ok(s.locals.length >= 2, `${s.era}: has sages to talk to`)
+})
+
+test('meetings survive a reload, and a save from before them still opens', () => {
+  const ids = ALL_PERIODS.map((_, i) => `s${i}`)
+  const saved = {
+    v: 3, done: 2, current: 1, finished: false,
+    found: { s0: ['clue', 'lore'] },
+    met: { s0: ['41', '594'], s1: ['7'], 'not-a-station': ['9'], s2: 'nonsense' },
+  }
+  const read = readProgress(saved, ids)
+  deepEqual(read.met.s0, ['41', '594'])
+  deepEqual(read.met.s1, ['7'])
+  equal(read.met['not-a-station'], undefined, 'a station that is not in the journey is dropped')
+  equal(read.met.s2, undefined, 'and so is anything that is not a list')
+  ok(hasMet(read, 's0', '41') && !hasMet(read, 's0', '7'))
+  equal(countMet(read), 3)
+
+  // A save written before this version has no meetings at all and must still
+  // open with every station it had earned.
+  const old = readProgress({ v: 2, done: 4, current: 3, found: { s0: ['object'] } }, ids)
+  deepEqual(old.met, {})
+  equal(old.done, 4, 'nothing already earned is lost')
+  equal(stationShare(old, 's0', 12, true).done, 2, 'the find and the host still count')
+})
+
+test('a woman is drawn as a woman, in her century own cloth', () => {
+  const full = buildTimeQuest(getSageById, getAllSages)
+  const hosts = full.filter(s => s.feminine)
+  ok(hosts.length >= 4, `women host stations (${hosts.length})`)
+  const women = full.reduce((n, s) => n + s.locals.filter(l => l.feminine).length, 0)
+  ok(women >= 10, `and stand in them (${women})`)
+
+  for (const period of ALL_PERIODS) {
+    const man = SCENES[period].guide
+    const woman = asWoman(man)
+    ok(woman.smooth === true, `${period}: no beard`)
+    ok(!woman.longBeard, `${period}: and certainly not a long one`)
+    equal(woman.beard, man.skin, `${period}: nothing of a beard can show`)
+    ok(woman.longHair === true && !!woman.hair, `${period}: the covering falls to the shoulders`)
+    equal(woman.hood, undefined, `${period}: a hood would draw the head twice`)
+    // The century's cloth is hers too: the costume says nothing about the person.
+    equal(woman.robe, man.robe, `${period}: same robe`)
+    equal(woman.shade, man.shade)
+    equal(woman.sash, man.sash)
+    equal(woman.skin, man.skin)
+    equal(woman.prop, man.prop)
+  }
+
+  // And the standing figures follow the roster, not the century.
+  const stop = full.find(s => s.locals.some(l => l.feminine))!
+  const map = maps[ALL_PERIODS.indexOf(stop.period)]
+  const placed = placeLocals(map, stop.period, stop.locals.length,
+    Object.values(map.poi), 23, 52, stop.locals)
+  let drawn = 0
+  for (const figure of placed) {
+    const local = stop.locals[figure.index]
+    if (!local) continue
+    equal(figure.style.smooth === true, local.feminine,
+      `${local.name}: drawn as ${local.feminine ? 'a woman' : 'a man'}`)
+    if (local.feminine) drawn++
+  }
+  ok(drawn >= 1, `${stop.era}: at least one woman is actually placed`)
+  // Nothing passed in at all is what it always was: no station is broken by it.
+  const plain = placeLocals(map, stop.period, stop.locals.length, Object.values(map.poi))
+  deepEqual(plain.map(s => s.pos), placed.map(s => s.pos), 'the spots do not move')
+  ok(plain.every(s => s.style.smooth !== true), 'and without the roster nobody is a woman')
 })

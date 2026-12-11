@@ -12,7 +12,7 @@ import { SUN, SUN_ANGLE, lampFor, washSprite } from './light'
 import { PROP_H, PROP_W, placeProps, propSprite, type PlacedProp } from './props'
 import { makeCrowd, stepCrowd, type Walker } from './crowd'
 import { placeLocals, type Standing } from './locals'
-import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
+import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, asWoman, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
 import {
   TILE_W, WORLD_H, WORLD_W, camera, cellOf, clearLine, directionFor, distance, facingOf, findPath,
   worldH, worldW,
@@ -42,7 +42,11 @@ type Props = {
   mate: FigureStyle
   markers: Marker[]
   /** The other sages of this century, in the order the station's list holds them. */
-  locals: { name: string }[]
+  locals: { name: string; feminine: boolean }[]
+  /** Which of them the traveller has already spoken to; their sign changes. */
+  met: boolean[]
+  /** The host of this century is a woman: four of the eleven are. */
+  guideFeminine: boolean
   frozen: boolean
   onCollect: (id: string) => void
   /** The player reached something worth opening: 'guide', or a marker's id. */
@@ -126,7 +130,7 @@ function artwork(name: string) {
 
 type Mote = { x: number; y: number; vx: number; vy: number; life: number; max: number }
 
-export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, hero, mate, markers, locals, frozen, onCollect, onInteract, onNearChange, onStatus }: Props) {
+export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, guideFeminine, hero, mate, markers, locals, met, frozen, onCollect, onInteract, onNearChange, onStatus }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const shellRef = useRef<HTMLDivElement>(null)
   /** Where the camera stood for the frame now on the canvas; see questView. */
@@ -187,6 +191,8 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
   // without this would be the previous century's.
   const localsRef = useRef(locals)
   localsRef.current = locals
+  const metRef = useRef(met)
+  metRef.current = met
 
   markerRef.current = markers
   frozenRef.current = frozen
@@ -219,7 +225,14 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
   }, [])
 
   useEffect(() => {
-    sheets.current = { player: buildSheet(hero), guide: buildSheet(scene.guide), mate: buildSheet(mate) }
+    // Sarah, Miriam, Deborah and Huldah host four of the eleven stations, and
+    // until 2026-12-11 all four were drawn in the century's robe with a beard,
+    // because the costume was chosen by century and never by person.
+    sheets.current = {
+      player: buildSheet(hero),
+      guide: buildSheet(guideFeminine ? asWoman(scene.guide) : scene.guide),
+      mate: buildSheet(mate),
+    }
   }, [scene, hero, mate])
 
   useEffect(() => {
@@ -261,7 +274,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // They keep away from the guide, from every marker and from the spot the
     // traveller starts on, so nobody has to be walked around to begin.
     standing.current = placeLocals(map, period, locals.length,
-      [...Object.values(map.poi), pos.current])
+      [...Object.values(map.poi), pos.current], 23, 52, locals)
     // A way to find them from a browser check, as the tower's faces have. It is
     // inert in production: colour matching against a sunlit illustration is not a
     // reliable way to locate a figure, and guessing where one stands is no test.
@@ -301,10 +314,17 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
         // wash on it, magnified. A browser check of light has to compare the two
         // at a size a person can see; measuring the pixels where he stands reads
         // the painting behind him as well as him.
-        host.questLit = (scale = 8) => {
-          const made = sheets.current?.player
+        host.questLit = (scale = 8, who = 'player') => {
+          // 'player', 'guide', 'mate', or 'local:<n>' for one of the century's
+          // own sages: a browser check of how somebody is DRAWN needs the sprite
+          // at a size a person can see, not a figure nineteen pixels tall in a
+          // sunlit field.
+          const at = who.startsWith('local:') ? Number(who.slice(6)) : -1
+          const made = at >= 0
+            ? (standing.current[at] ? walkerSheet(standing.current[at].style) : null)
+            : sheets.current?.[who as 'player' | 'guide' | 'mate']
           if (!made) return null
-          const raw = frameOf(made, face.current, 0)
+          const raw = frameOf(made, at >= 0 ? 'south' : face.current, 0)
           const show = document.createElement('canvas')
           show.width = SHEET_W * 2 * scale + scale * 2
           show.height = SHEET_H * scale
@@ -319,7 +339,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
           show.style.cssText = 'position:fixed;z-index:99999;left:8px;top:8px;border:2px solid #fff'
           show.setAttribute('data-quest-lit', String(scale))
           document.body.appendChild(show)
-          return { lamp, light: map.light }
+          return { lamp, light: map.light, who }
         }
       }
     }
@@ -628,16 +648,30 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
           shadow(sage.pos.x, sage.pos.y, 6, .4)
           ctx.drawImage(lit(frameOf(look, sage.face, 0)),
             sx(sage.pos.x) - SHEET_W / 2, sy(sage.pos.y) - SHEET_H + 3)
-          const lift = Math.round(Math.sin(time * 2.4 + sage.index) * 1.2)
+          // Spoken to already? The sign stops bobbing and turns from the gold
+          // "..." into a green tick, so a child can see from across the street
+          // who is still waiting to be asked - which is the whole point of
+          // counting the meetings towards finishing the station.
+          const done = metRef.current[sage.index] === true
+          const lift = done ? 0 : Math.round(Math.sin(time * 2.4 + sage.index) * 1.2)
           const bx = sx(sage.pos.x) - 3, by = sy(sage.pos.y) - SHEET_H - 1 + lift
           ctx.fillStyle = '#20263a'
           ctx.fillRect(bx - 1, by - 1, 9, 6)
-          ctx.fillStyle = '#ffe27a'
+          ctx.fillStyle = done ? '#8fd694' : '#ffe27a'
           ctx.fillRect(bx, by, 7, 4)
           ctx.fillStyle = '#20263a'
-          ctx.fillRect(bx + 1, by + 2, 1, 1)
-          ctx.fillRect(bx + 3, by + 2, 1, 1)
-          ctx.fillRect(bx + 5, by + 2, 1, 1)
+          if (done) {
+            // A tick: three pixels down and three back up, inside a 7x4 sign.
+            ctx.fillRect(bx + 1, by + 1, 1, 1)
+            ctx.fillRect(bx + 2, by + 2, 1, 1)
+            ctx.fillRect(bx + 3, by + 3, 1, 1)
+            ctx.fillRect(bx + 4, by + 2, 1, 1)
+            ctx.fillRect(bx + 5, by + 1, 1, 1)
+          } else {
+            ctx.fillRect(bx + 1, by + 2, 1, 1)
+            ctx.fillRect(bx + 3, by + 2, 1, 1)
+            ctx.fillRect(bx + 5, by + 2, 1, 1)
+          }
         },
       })
     }
