@@ -23,8 +23,15 @@ export type QuestLocal = {
   /** His face from his podcast episode, when the site has one; see `portraitFor`. */
   portrait: QuestFace | null
 }
-/** How many of them a station holds. A period with fewer sages simply has fewer. */
-export const LOCALS_PER_STATION = 4
+/**
+ * How many of the century's sages stand in its station.
+ *
+ * Raised from 4 on 2026-12-11, when a station became a town of two streets and
+ * the owner asked for its people to come from the dataset. It is a ceiling, not
+ * a quota: the roster holds 151 Rishonim and 3 of the Exodus, so a short
+ * century simply shows everyone it has and nobody is invented to fill a street.
+ */
+export const LOCALS_PER_STATION = 12
 
 /** First sentence, else a cut at a word boundary: the card has room for one. */
 function opening(raw: string | undefined, limit: number): string {
@@ -49,7 +56,7 @@ function spread<T>(list: T[], want: number): T[] {
   return out
 }
 
-function localsFor(period: Period, exclude: string, all: Sage[]): QuestLocal[] {
+function localsFor(period: Period, exclude: string, all: Sage[], want: number): QuestLocal[] {
   const ready = all.filter(sage =>
     sage.period === period && sage.id !== exclude && !!sage.label
     && (sage.bio ?? '').replace(/\s+/g, ' ').trim().length >= 40)
@@ -57,11 +64,11 @@ function localsFor(period: Period, exclude: string, all: Sage[]): QuestLocal[] {
   // The ones the site has researched come first, since their page is worth the
   // walk; the rest only top the list up when a short century has too few.
   const studied = ready.filter(sage => sage.has_research).sort(byId)
-  const chosen = spread(studied, LOCALS_PER_STATION)
-  if (chosen.length < LOCALS_PER_STATION) {
+  const chosen = spread(studied, want)
+  if (chosen.length < want) {
     const have = new Set(chosen.map(sage => sage.id))
     for (const sage of ready.slice().sort(byId)) {
-      if (chosen.length >= LOCALS_PER_STATION) break
+      if (chosen.length >= want) break
       if (!have.has(sage.id)) { chosen.push(sage); have.add(sage.id) }
     }
   }
@@ -121,7 +128,8 @@ export function buildTimeQuest(
       // with her, as the rest of the site does.
       feminine: (sage.tags ?? []).includes('נשים'), book: bookTies(encounter.id, period, getSage),
       bio: opening(sage.bio, 255),
-      locals: localsFor(period, encounter.id, all), portrait: portraitFor(encounter.id),
+      locals: localsFor(period, encounter.id, all, LOCALS_PER_STATION),
+      portrait: portraitFor(encounter.id),
     }
   })
 }
