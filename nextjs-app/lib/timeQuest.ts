@@ -1,9 +1,11 @@
+import { bookTies, type BookTie } from './questBookTie'
+import type { RouteKey } from './kidsJourney'
 import { ALL_PERIODS, ERA_LABELS, type Period, type Sage } from './types'
 import { labelParts } from './displayName'
 import { formatYearRangeFor } from './utils'
 
 type Encounter = { id: string; scene: string; question: string; choices: [string, string, string]; correct: 0 | 1 | 2; note: string; art: 'camp' | 'hills' | 'city' | 'river' | 'study' }
-export type TimeStop = Encounter & { period: Period; era: string; name: string; years: string; place: string; bio: string; feminine: boolean }
+export type TimeStop = Encounter & { period: Period; era: string; name: string; years: string; place: string; bio: string; feminine: boolean; book: Partial<Record<RouteKey, BookTie>> }
 
 const STOPS: Record<Period, Encounter> = {
   patriarchs: {id:'448',scene:'אור באוהל',question:'מי בנה של שרה לפי ספר בראשית?',choices:['יעקב','יצחק','יוסף'],correct:1,note:'שרה ילדה את יצחק. ראו בראשית כ״א.',art:'camp'},
@@ -33,7 +35,7 @@ export function buildTimeQuest(getSage: (id: string) => Sage | null): TimeStop[]
       place: sage.location ?? '',
       // The roster marks a woman with the whole tag נשים, and the game's Hebrew agrees
       // with her, as the rest of the site does.
-      feminine: (sage.tags ?? []).includes('נשים'), bio: first || (bio.length > 250 ? bio.slice(0,245).replace(/\s+\S*$/, '') + '…' : bio),
+      feminine: (sage.tags ?? []).includes('נשים'), book: bookTies(encounter.id, period, getSage), bio: first || (bio.length > 250 ? bio.slice(0,245).replace(/\s+\S*$/, '') + '…' : bio),
     }
   })
 }

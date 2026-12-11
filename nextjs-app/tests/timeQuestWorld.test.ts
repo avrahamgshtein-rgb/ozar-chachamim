@@ -8,11 +8,14 @@ import { ALL_PERIODS } from '../lib/types'
 import mapFile from '../public/time-quest/maps.json'
 import {
   CELL, POI_KINDS, WORLD_H, WORLD_W, camera, cellOf, centreOf, decodeMap, directionFor,
-  facingOf, findPath, moveBy, nearestFloor, standable, viewSize, walkable, type MapFile,
+  MATE_GAP, facingOf, findPath, followStep, mateSpot, moveBy, nearestFloor, smoothPath, standable, viewSize, walkable, type MapFile,
 } from '../components/timeQuest/world'
 import { CHALLENGE_LABEL, challengeFor, explain, gateKindFor, orderMatches } from '../components/timeQuest/puzzles'
 import { FIND_KINDS, countFinds, foundAt, readProgress, withFind } from '../components/timeQuest/progress'
 import { OBJECTS } from '../components/timeQuest/fieldNotes'
+import { HEROES, HERO_KEYS } from '../components/timeQuest/heroes'
+import { FIG_W } from '../components/timeQuest/figures'
+import { KIDS_ROUTES } from '../lib/kidsJourney'
 
 const FILE = mapFile as unknown as MapFile
 const stops = buildTimeQuest(getSageById)
@@ -247,6 +250,127 @@ test('passers-by walk routes that stay on the road, and keep to it as they move'
     for (let i = 0; i < 600; i++) stepCrowd(crowd, 1 / 30)
     for (const person of crowd) {
       ok(walkable(map, person.pos), `${map.period}: a passer-by walked off the road`)
+    }
+  }
+})
+
+test('each of the books\' two travellers walks with the guide of his own book, and the four look different', () => {
+  equal(HERO_KEYS.length, 2)
+  const seen = new Set<string>()
+  for (const key of HERO_KEYS) {
+    const hero = HEROES[key]
+    equal(hero.key, key)
+    const route = KIDS_ROUTES.find(r => r.key === hero.route)
+    ok(route, `${key} belongs to a route of the children's journey`)
+    // The names are the books' own, not a new invention.
+    equal(hero.name, route!.traveller)
+    equal(hero.companion, route!.guide)
+    for (const [who, style] of [['figure', hero.figure], ['mate', hero.mate]] as const) {
+      const print = JSON.stringify(style)
+      ok(!seen.has(print), `${key}.${who} is dressed unlike everyone else`)
+      seen.add(print)
+      ok(style.robe !== style.skin, `${key}.${who} is not one flat colour`)
+    }
+    // A child has no beard and a guide is not a child: the two read apart at a glance.
+    ok(hero.figure.smooth === true, `${hero.name} is drawn as a child`)
+    ok(hero.figure.hair, `${hero.name} has hair rather than a cloth covering`)
+    ok(hero.mate.hood, `${hero.companion} wears the hood of the books' pictures`)
+  }
+})
+
+test('a station points at a chapter of the books only when one really stands there', () => {
+  for (const stop of stops) {
+    for (const [routeKey, tie] of Object.entries(stop.book)) {
+      const route = KIDS_ROUTES.find(r => r.key === routeKey)
+      ok(route, 'the tie names a route of the journey')
+      const station = route!.stations.find(st => st.n === tie.n)
+      ok(station, `${routeKey}-${tie.n} is a real chapter`)
+      equal(tie.title, station!.title)
+      equal(tie.when, station!.when)
+      ok(tie.href.includes(String(tie.n)), 'the link leads to that chapter')
+      // "She met her in the book" is only ever said of the very same sage.
+      const names = station!.who.some(p => p.id === stop.id)
+      equal(tie.exact, names, `${stop.name}: an exact tie means the chapter is about him`)
+      if (!tie.exact) {
+        const sameEra = station!.who.some(p => p.id && getSageById(p.id)?.period === stop.period)
+        ok(sameEra, `${stop.name}: a tie by period really shares the period`)
+      }
+    }
+  }
+  // The two the books share with the quest are tied by name, not by era.
+  const miriam = stops.find(s => s.period === 'exodus')!
+  equal(miriam.book.shira?.exact, true)
+  const devorah = stops.find(s => s.period === 'judges')!
+  equal(devorah.book.shira?.exact, true)
+})
+
+test('the companion walks with the traveller, through a bend, and stops a pace short', () => {
+  for (const map of maps) {
+    const target = nearestFloor(map, map.poi.guide)
+    const path = smoothPath(map, map.spawn, findPath(map, map.spawn, target) ?? [])
+    ok(path.length, `${map.period}: there is a way to the guide`)
+    let walker = map.spawn
+    let mate = map.spawn
+    const route: { x: number; y: number }[] = []
+    let leg = 0
+    // They stand together first, as they do when a station opens.
+    for (let i = 0; i < 90; i++) followStep(map, mate, route, walker, 1 / 60, 46)
+    let worst = 0
+    for (let i = 0; i < 2400; i++) {
+      if (leg < path.length) {
+        const next = path[leg]
+        const gap = Math.hypot(next.x - walker.x, next.y - walker.y)
+        const take = Math.min(46 / 60, gap)
+        if (gap <= take + 0.001) { walker = next; leg++ }
+        else walker = { x: walker.x + ((next.x - walker.x) / gap) * take, y: walker.y + ((next.y - walker.y) / gap) * take }
+      }
+      mate = followStep(map, mate, route, walker, 1 / 60, 46).pos
+      // Walking a route means no body-clearance check on the way, so the ground
+      // under him is what proves the route was legal.
+      ok(walkable(map, mate), `${map.period}: the companion keeps to the road`)
+      if (i > 60) worst = Math.max(worst, Math.hypot(walker.x - mate.x, walker.y - mate.y))
+    }
+    // He walks WITH the traveller, inside the same camera window - not somewhere
+    // behind it, which is where a straight-line follow left him.
+    ok(worst < 48, `${map.period}: he keeps up (worst gap ${worst.toFixed(1)}px)`)
+    const gap = Math.hypot(walker.x - mate.x, walker.y - mate.y)
+    ok(gap <= MATE_GAP + 1, `${map.period}: he arrives beside the traveller (${gap.toFixed(1)}px)`)
+    ok(gap > FIG_W * .8, `${map.period}: he stands clear of the traveller (${gap.toFixed(1)}px)`)
+    equal(followStep(map, mate, route, walker, 1 / 60, 46).moved, false)
+  }
+})
+
+test('a companion who is set down anywhere on the street finds his way back', () => {
+  // He is never carried with the traveller, so he must be able to cross the scene.
+  for (const map of maps) {
+    const target = nearestFloor(map, map.poi.guide)
+    let worstLeft = 0
+    for (const corner of [{ x: 8, y: 8 }, { x: WORLD_W - 8, y: 8 }, { x: 8, y: WORLD_H - 8 }, { x: WORLD_W - 8, y: WORLD_H - 8 }]) {
+      let mate = nearestFloor(map, corner)
+      if (!findPath(map, mate, target)) continue // a yard cut off from the street
+      const route: { x: number; y: number }[] = []
+      for (let i = 0; i < 3000; i++) {
+        mate = followStep(map, mate, route, target, 1 / 60, 46).pos
+        ok(walkable(map, mate), `${map.period}: he crosses the scene on the road`)
+      }
+      const gap = Math.hypot(target.x - mate.x, target.y - mate.y)
+      worstLeft = Math.max(worstLeft, gap)
+      ok(gap <= MATE_GAP + 1, `${map.period}: he crosses the scene and arrives (${gap.toFixed(1)}px)`)
+    }
+    ok(worstLeft >= 0)
+  }
+})
+
+test('in reduced motion the companion arrives with the traveller, never behind him', () => {
+  // The traveller does not walk there, he is simply put there, so a companion who
+  // has to walk after him is lost: there are no frames of walking to catch up in.
+  for (const map of maps) {
+    for (const goal of [map.spawn, nearestFloor(map, map.poi.guide), ...POI_KINDS.map(k => map.poi[k]).filter(Boolean)]) {
+      const spot = mateSpot(map, goal)
+      ok(standable(map, spot.x, spot.y), `${map.period}: he lands on ground he can stand on`)
+      const gap = Math.hypot(spot.x - goal.x, spot.y - goal.y)
+      ok(gap <= MATE_GAP + .01, `${map.period}: beside the traveller, not across the street (${gap.toFixed(1)}px)`)
+      ok(gap > FIG_W * .8, `${map.period}: clear of the traveller's own sprite`)
     }
   }
 })
