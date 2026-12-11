@@ -3,6 +3,8 @@ import { makeCrowd, stepCrowd } from '../components/timeQuest/crowd'
 import { deepEqual, equal, ok } from 'node:assert/strict'
 import { test } from 'node:test'
 import { getAllSages, getSageById } from '../lib/serverData'
+import { SUN, lampFor, washSprite } from '../components/timeQuest/light'
+import { SCENES } from '../components/timeQuest/scenes'
 import { LOCALS_PER_STATION, buildTimeQuest } from '../lib/timeQuest'
 import { ALL_PERIODS } from '../lib/types'
 import mapFile from '../public/time-quest/maps.json'
@@ -17,10 +19,13 @@ import {
   critterArt, makeBirds, placeCritters, stepBirds, stepCritters,
 } from '../components/timeQuest/critters'
 import { CHALLENGE_LABEL, challengeFor, explain, gateKindFor, orderMatches } from '../components/timeQuest/puzzles'
-import { FIND_KINDS, countFinds, foundAt, readProgress, withFind } from '../components/timeQuest/progress'
+import {
+  FINDS_PER_STATION, FIND_KINDS, countFinds, countMet, foundAt, hasMet, metAt, readProgress,
+  stationShare, withFind, withMet, type Progress,
+} from '../components/timeQuest/progress'
 import { OBJECTS } from '../components/timeQuest/fieldNotes'
 import { HEROES, HERO_KEYS } from '../components/timeQuest/heroes'
-import { FIG_W } from '../components/timeQuest/figures'
+import { FIG_W, asWoman } from '../components/timeQuest/figures'
 import { KIDS_ROUTES } from '../lib/kidsJourney'
 
 const FILE = mapFile as unknown as MapFile
@@ -667,4 +672,190 @@ test('birds cross the world and come round again', () => {
   for (const b of flock) {
     ok(b.x >= -21 && b.x <= WORLD_W + 21, 'a bird that left the world came back into it')
   }
+})
+
+// ------------------------------------------------------------- the hour
+
+test('every station carries the light its own painting was measured in', () => {
+  const warms: number[] = [], brights: number[] = []
+  for (const map of maps) {
+    const { warm, bright } = map.light
+    ok(Number.isFinite(warm) && Number.isFinite(bright), `${map.period}: the light is two numbers`)
+    // The eleven measured 27.1..86.2 warm and 103.8..135.0 bright. These bounds
+    // are wide enough that repainting a scene does not break the test, and tight
+    // enough that a missing or zeroed measurement does.
+    ok(warm > 10 && warm < 120, `${map.period}: warm ${warm} is a painting's, not a default`)
+    ok(bright > 60 && bright < 200, `${map.period}: bright ${bright}`)
+    warms.push(warm); brights.push(bright)
+  }
+  // The point of the whole thing: the stations are NOT all the same hour.
+  ok(Math.max(...warms) - Math.min(...warms) > 30, 'the centuries differ in warmth')
+  ok(Math.max(...brights) - Math.min(...brights) > 15, 'and in brightness')
+})
+
+test('the wash is light and not a repaint, and follows the hour', () => {
+  const warmest = maps.reduce((a, b) => (a.light.warm >= b.light.warm ? a : b))
+  const coolest = maps.reduce((a, b) => (a.light.warm <= b.light.warm ? a : b))
+  const brightest = maps.reduce((a, b) => (a.light.bright >= b.light.bright ? a : b))
+  const dimmest = maps.reduce((a, b) => (a.light.bright <= b.light.bright ? a : b))
+
+  const alphaOf = (rgba: string) => Number(rgba.slice(rgba.lastIndexOf(',') + 1, -1))
+  const hot = lampFor(warmest.light), cold = lampFor(coolest.light)
+  ok(hot.crown.startsWith('rgba(255,'), `${warmest.period} crowns gold`)
+  ok(cold.crown.startsWith('rgba(176,'), `${coolest.period} crowns cool`)
+  for (const map of maps) {
+    const lamp = lampFor(map.light)
+    // A nineteen-pixel figure cannot take a heavy wash: at 0.3 the traveller's
+    // blue tunic went brown. These ceilings are the whole safety of the effect.
+    ok(alphaOf(lamp.crown) <= 0.17, `${map.period}: the crown stays light (${lamp.crown})`)
+    ok(alphaOf(lamp.under) <= 0.2, `${map.period}: the shade stays light (${lamp.under})`)
+    ok(alphaOf(lamp.crown) > 0.02 && alphaOf(lamp.under) > 0.05, `${map.period}: and is actually there`)
+    ok(lamp.shadow >= 0.7 && lamp.shadow <= 1.25, `${map.period}: the shadow is never gone or black`)
+    ok(lamp.band[0] > 0 && lamp.band[0] < lamp.band[1] && lamp.band[1] < 1, `${map.period}: the clear band`)
+  }
+  ok(lampFor(brightest.light).shadow > lampFor(dimmest.light).shadow,
+    `${brightest.period} casts a harder shadow than ${dimmest.period}`)
+
+  // The sun is overhead: measured on all eleven, the dark falls below the light
+  // and the sideways signal is noise. A shadow that leans further sideways than
+  // down would be the old guessed value back again.
+  ok(SUN.y > SUN.x * 2, `the sun is overhead, not off to the side (${SUN.x}, ${SUN.y})`)
+})
+
+test('the wash stays inside the sprite, and reads top to bottom', () => {
+  // Node has no canvas, so the contract is checked against a recorder: what
+  // matters is that the wash is composited INSIDE the pixels that are there
+  // (`source-atop`), that it runs down the sprite and not across the screen,
+  // and that it is put back the way it found the context.
+  const stops: [number, string][] = []
+  const calls: string[] = []
+  let composite = 'source-over'
+  const ctx = {
+    set globalCompositeOperation(v: string) { composite = v; calls.push('composite:' + v) },
+    get globalCompositeOperation() { return composite },
+    fillStyle: null as unknown,
+    createLinearGradient(x0: number, y0: number, x1: number, y1: number) {
+      calls.push(`gradient:${x0},${y0},${x1},${y1}`)
+      return { addColorStop: (at: number, colour: string) => { stops.push([at, colour]) } }
+    },
+    fillRect: (x: number, y: number, w: number, h: number) => calls.push(`fill:${x},${y},${w},${h}`),
+    save: () => calls.push('save'),
+    restore: () => { composite = 'source-over'; calls.push('restore') },
+  }
+  const lamp = lampFor({ warm: 86, bright: 120 })
+  washSprite({ width: 18, height: 19, getContext: () => ctx as unknown as CanvasRenderingContext2D }, lamp)
+
+  ok(calls.includes('gradient:0,0,0,19'), 'the wash runs down the sprite, not across it')
+  ok(calls.includes('composite:source-atop'), 'and only inside the pixels already drawn')
+  ok(calls.indexOf('save') < calls.indexOf('composite:source-atop'), 'the context is saved first')
+  equal(calls[calls.length - 1], 'restore', 'and put back afterwards')
+  equal(calls.filter(c => c.startsWith('fill:')).length, 1, 'one fill, over the whole sprite')
+  equal(stops.length, 4, 'crown, clear, clear, shade')
+  equal(stops[0][1], lamp.crown)
+  equal(stops[3][1], lamp.under)
+  ok(stops[1][1].endsWith(',0)') && stops[2][1].endsWith(',0)'), 'the middle of a figure is left alone')
+  ok(stops[0][0] === 0 && stops[3][0] === 1 && stops[1][0] < stops[2][0], 'the stops run in order')
+})
+
+// --------------------------------------- the meetings, and who is a woman
+
+test('every meeting is a task, and a station can be left part done', () => {
+  const full = buildTimeQuest(getSageById, getAllSages)
+  let progress: Progress = { done: 0, current: 0, finished: false, found: {}, met: {} }
+  const stop = full[0]
+
+  // Nothing done at all. The host has not been answered either, so 0.
+  equal(stationShare(progress, stop.id, stop.locals.length, false).percent, 0)
+  // The gate opens on the host alone - that is unchanged - and the traveller
+  // may walk on at once. What he gets for it is a small share, not the station.
+  const opened = stationShare(progress, stop.id, stop.locals.length, true)
+  equal(opened.total, FINDS_PER_STATION + 1 + stop.locals.length)
+  equal(opened.done, 1)
+  ok(opened.percent > 0 && opened.percent < 25,
+    `the host alone is a start and not a station (${opened.percent}%)`)
+
+  for (const kind of FIND_KINDS) progress = withFind(progress, stop.id, kind)
+  for (const local of stop.locals) progress = withMet(progress, stop.id, local.id)
+  const all = stationShare(progress, stop.id, stop.locals.length, true)
+  equal(all.done, all.total)
+  equal(all.percent, 100, 'spoke to everyone and found everything')
+
+  // Twice is once.
+  const again = withMet(progress, stop.id, stop.locals[0].id)
+  equal(again, progress, 'a sage already met is not counted twice')
+  equal(metAt(progress, stop.id).length, stop.locals.length)
+
+  // A meeting kept from a station whose twelve have since changed must not push
+  // the count past the total: the save holds ids, and the roster moves.
+  const stray = withMet(progress, stop.id, 'a-sage-who-moved-away')
+  ok(stationShare(stray, stop.id, stop.locals.length, true).percent <= 100, 'never over 100')
+
+  // And every station really has people to meet, or the task would be a lie.
+  for (const s of full) ok(s.locals.length >= 2, `${s.era}: has sages to talk to`)
+})
+
+test('meetings survive a reload, and a save from before them still opens', () => {
+  const ids = ALL_PERIODS.map((_, i) => `s${i}`)
+  const saved = {
+    v: 3, done: 2, current: 1, finished: false,
+    found: { s0: ['clue', 'lore'] },
+    met: { s0: ['41', '594'], s1: ['7'], 'not-a-station': ['9'], s2: 'nonsense' },
+  }
+  const read = readProgress(saved, ids)
+  deepEqual(read.met.s0, ['41', '594'])
+  deepEqual(read.met.s1, ['7'])
+  equal(read.met['not-a-station'], undefined, 'a station that is not in the journey is dropped')
+  equal(read.met.s2, undefined, 'and so is anything that is not a list')
+  ok(hasMet(read, 's0', '41') && !hasMet(read, 's0', '7'))
+  equal(countMet(read), 3)
+
+  // A save written before this version has no meetings at all and must still
+  // open with every station it had earned.
+  const old = readProgress({ v: 2, done: 4, current: 3, found: { s0: ['object'] } }, ids)
+  deepEqual(old.met, {})
+  equal(old.done, 4, 'nothing already earned is lost')
+  equal(stationShare(old, 's0', 12, true).done, 2, 'the find and the host still count')
+})
+
+test('a woman is drawn as a woman, in her century own cloth', () => {
+  const full = buildTimeQuest(getSageById, getAllSages)
+  const hosts = full.filter(s => s.feminine)
+  ok(hosts.length >= 4, `women host stations (${hosts.length})`)
+  const women = full.reduce((n, s) => n + s.locals.filter(l => l.feminine).length, 0)
+  ok(women >= 10, `and stand in them (${women})`)
+
+  for (const period of ALL_PERIODS) {
+    const man = SCENES[period].guide
+    const woman = asWoman(man)
+    ok(woman.smooth === true, `${period}: no beard`)
+    ok(!woman.longBeard, `${period}: and certainly not a long one`)
+    equal(woman.beard, man.skin, `${period}: nothing of a beard can show`)
+    ok(woman.longHair === true && !!woman.hair, `${period}: the covering falls to the shoulders`)
+    equal(woman.hood, undefined, `${period}: a hood would draw the head twice`)
+    // The century's cloth is hers too: the costume says nothing about the person.
+    equal(woman.robe, man.robe, `${period}: same robe`)
+    equal(woman.shade, man.shade)
+    equal(woman.sash, man.sash)
+    equal(woman.skin, man.skin)
+    equal(woman.prop, man.prop)
+  }
+
+  // And the standing figures follow the roster, not the century.
+  const stop = full.find(s => s.locals.some(l => l.feminine))!
+  const map = maps[ALL_PERIODS.indexOf(stop.period)]
+  const placed = placeLocals(map, stop.period, stop.locals.length,
+    Object.values(map.poi), 23, 52, stop.locals)
+  let drawn = 0
+  for (const figure of placed) {
+    const local = stop.locals[figure.index]
+    if (!local) continue
+    equal(figure.style.smooth === true, local.feminine,
+      `${local.name}: drawn as ${local.feminine ? 'a woman' : 'a man'}`)
+    if (local.feminine) drawn++
+  }
+  ok(drawn >= 1, `${stop.era}: at least one woman is actually placed`)
+  // Nothing passed in at all is what it always was: no station is broken by it.
+  const plain = placeLocals(map, stop.period, stop.locals.length, Object.values(map.poi))
+  deepEqual(plain.map(s => s.pos), placed.map(s => s.pos), 'the spots do not move')
+  ok(plain.every(s => s.style.smooth !== true), 'and without the roster nobody is a woman')
 })

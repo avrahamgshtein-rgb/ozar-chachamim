@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useImperativeHandle, useRef, useState, type RefObject } from 'react'
+import { type RefObject, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import type { Period } from '@/lib/types'
 import styles from './TimeQuest.module.css'
 import { SCENES, MARKER_COLOUR, type MarkerKind } from './scenes'
@@ -8,10 +8,11 @@ import {
   BIRD_LIFT, CRITTER_H, CRITTER_W, type Bird, type Critter,
   critterSprite, makeBirds, placeCritters, stepBirds, stepCritters,
 } from './critters'
+import { SUN, SUN_ANGLE, lampFor, washSprite } from './light'
 import { PROP_H, PROP_W, placeProps, propSprite, type PlacedProp } from './props'
 import { makeCrowd, stepCrowd, type Walker } from './crowd'
 import { placeLocals, type Standing } from './locals'
-import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
+import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, asWoman, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
 import {
   TILE_W, WORLD_H, WORLD_W, camera, cellOf, clearLine, directionFor, distance, facingOf, findPath,
   worldH, worldW,
@@ -41,7 +42,11 @@ type Props = {
   mate: FigureStyle
   markers: Marker[]
   /** The other sages of this century, in the order the station's list holds them. */
-  locals: { name: string }[]
+  locals: { name: string; feminine: boolean }[]
+  /** Which of them the traveller has already spoken to; their sign changes. */
+  met: boolean[]
+  /** The host of this century is a woman: four of the eleven are. */
+  guideFeminine: boolean
   frozen: boolean
   onCollect: (id: string) => void
   /** The player reached something worth opening: 'guide', or a marker's id. */
@@ -71,14 +76,6 @@ const CROWD_COUNT = 7
 // and not a flock. They are three pixels of silhouette, so nine clutter nothing.
 const CRITTER_COUNT = 3
 const BIRD_COUNT = 9
-/**
- * Where the light comes from. Every station painting is lit from the upper left
- * (the highlights sit on the top-left of the rocks, the trunks and the animals)
- * and almost none of them paints a long cast shadow, so one direction serves all
- * eleven and contradicts none: shadows fall down and to the right.
- */
-const SUN = { x: .88, y: .47 }
-const SUN_ANGLE = Math.atan2(SUN.y, SUN.x)
 const GAIT_FLOOR = .45
 const TOUCH = 11 // how close counts as reaching something
 const TALK = 17
@@ -133,7 +130,7 @@ function artwork(name: string) {
 
 type Mote = { x: number; y: number; vx: number; vy: number; life: number; max: number }
 
-export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, hero, mate, markers, locals, frozen, onCollect, onInteract, onNearChange, onStatus }: Props) {
+export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, guideFeminine, hero, mate, markers, locals, met, frozen, onCollect, onInteract, onNearChange, onStatus }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const shellRef = useRef<HTMLDivElement>(null)
   /** Where the camera stood for the frame now on the canvas; see questView. */
@@ -194,6 +191,8 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
   // without this would be the previous century's.
   const localsRef = useRef(locals)
   localsRef.current = locals
+  const metRef = useRef(met)
+  metRef.current = met
 
   markerRef.current = markers
   frozenRef.current = frozen
@@ -226,7 +225,14 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
   }, [])
 
   useEffect(() => {
-    sheets.current = { player: buildSheet(hero), guide: buildSheet(scene.guide), mate: buildSheet(mate) }
+    // Sarah, Miriam, Deborah and Huldah host four of the eleven stations, and
+    // until 2026-12-11 all four were drawn in the century's robe with a beard,
+    // because the costume was chosen by century and never by person.
+    sheets.current = {
+      player: buildSheet(hero),
+      guide: buildSheet(guideFeminine ? asWoman(scene.guide) : scene.guide),
+      mate: buildSheet(mate),
+    }
   }, [scene, hero, mate])
 
   useEffect(() => {
@@ -268,13 +274,13 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // They keep away from the guide, from every marker and from the spot the
     // traveller starts on, so nobody has to be walked around to begin.
     standing.current = placeLocals(map, period, locals.length,
-      [...Object.values(map.poi), pos.current])
+      [...Object.values(map.poi), pos.current], 23, 52, locals)
     // A way to find them from a browser check, as the tower's faces have. It is
     // inert in production: colour matching against a sunlit illustration is not a
     // reliable way to locate a figure, and guessing where one stands is no test.
     if (process.env.NODE_ENV !== 'production') {
       const host = shellRef.current as
-        (HTMLDivElement & { questLocals?: unknown; questView?: unknown; questWalkTo?: unknown }) | null
+        (HTMLDivElement & { questLocals?: unknown; questView?: unknown; questWalkTo?: unknown; questLit?: unknown }) | null
       if (host) {
         host.dataset.questLocals = String(standing.current.length)
         host.questLocals = () => standing.current.map(sage => ({
@@ -304,6 +310,37 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
           frozen: frozenRef.current,
         })
         host.questWalkTo = devWalk
+        // Dev only: the traveller as he is drawn, beside the same frame with no
+        // wash on it, magnified. A browser check of light has to compare the two
+        // at a size a person can see; measuring the pixels where he stands reads
+        // the painting behind him as well as him.
+        host.questLit = (scale = 8, who = 'player') => {
+          // 'player', 'guide', 'mate', or 'local:<n>' for one of the century's
+          // own sages: a browser check of how somebody is DRAWN needs the sprite
+          // at a size a person can see, not a figure nineteen pixels tall in a
+          // sunlit field.
+          const at = who.startsWith('local:') ? Number(who.slice(6)) : -1
+          const made = at >= 0
+            ? (standing.current[at] ? walkerSheet(standing.current[at].style) : null)
+            : sheets.current?.[who as 'player' | 'guide' | 'mate']
+          if (!made) return null
+          const raw = frameOf(made, at >= 0 ? 'south' : face.current, 0)
+          const show = document.createElement('canvas')
+          show.width = SHEET_W * 2 * scale + scale * 2
+          show.height = SHEET_H * scale
+          const g = show.getContext('2d')
+          if (!g) return null
+          g.imageSmoothingEnabled = false
+          g.fillStyle = '#2a2f36'
+          g.fillRect(0, 0, show.width, show.height)
+          g.drawImage(raw, 0, 0, SHEET_W * scale, SHEET_H * scale)
+          g.drawImage(lit(raw) as CanvasImageSource,
+            SHEET_W * scale + scale * 2, 0, SHEET_W * scale, SHEET_H * scale)
+          show.style.cssText = 'position:fixed;z-index:99999;left:8px;top:8px;border:2px solid #fff'
+          show.setAttribute('data-quest-lit', String(scale))
+          document.body.appendChild(show)
+          return { lamp, light: map.light, who }
+        }
       }
     }
     return () => { image.onload = null }
@@ -488,6 +525,34 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     }
   }, [map, view.w, view.h, scene, guideName, onCollect, onNearChange])
 
+  /**
+   * The station's own light, and the sprites already washed in it.
+   *
+   * The wash is the same for every sprite in a station and never changes while
+   * the traveller is there, so each one is washed once and kept: the key is the
+   * source canvas itself, and the whole map is dropped when the station changes.
+   * Doing it per sprite rather than over the finished frame is deliberate - a
+   * gradient over the frame would crown the top of the SCREEN and shade its
+   * bottom, where what is wanted is the top and bottom of each figure.
+   */
+  const lamp = useMemo(() => lampFor(map.light), [map.light])
+  const washed = useRef(new Map<CanvasImageSource, HTMLCanvasElement>())
+  useEffect(() => { washed.current = new Map() }, [lamp])
+  const lit = useCallback((src: HTMLCanvasElement): CanvasImageSource => {
+    const had = washed.current.get(src)
+    if (had) return had
+    const copy = document.createElement('canvas')
+    copy.width = src.width
+    copy.height = src.height
+    const cg = copy.getContext('2d')
+    if (!cg) return src
+    cg.imageSmoothingEnabled = false
+    cg.drawImage(src, 0, 0)
+    washSprite(copy, lamp)
+    washed.current.set(src, copy)
+    return copy
+  }, [lamp])
+
   /** One frame. Everything is drawn in world pixels into a tiny buffer, then the browser blows it up. */
   const draw = useCallback(() => {
     const canvas = canvasRef.current
@@ -513,7 +578,9 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // a painted street into one lit place.
     const shadow = (x: number, y: number, r: number, alpha: number) => {
       const ox = Math.round(SUN.x * r * .62), oy = Math.round(SUN.y * r * .62)
-      ctx.fillStyle = `rgba(22,17,28,${alpha})`
+      // A bright hour casts a harder shadow than a dim one; `lamp.shadow` is
+      // 1.2 in Jerusalem at noon and 0.73 in the Geonim's lamplit market.
+      ctx.fillStyle = `rgba(22,17,28,${Math.min(.6, alpha * lamp.shadow)})`
       ctx.beginPath()
       ctx.ellipse(sx(x) + ox, sy(y) + oy, r * 1.5, Math.max(1, r * .4), SUN_ANGLE, 0, Math.PI * 2)
       ctx.fill()
@@ -531,7 +598,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       items.push({
         y: prop.y, paint: () => {
           shadow(prop.x, prop.y - 1, 5, .3)
-          const sprite = propSprite(period, prop.kind)
+          const sprite = lit(propSprite(period, prop.kind))
           const left = sx(prop.x) - PROP_W / 2, top = sy(prop.y) - PROP_H + 2
           if (!prop.flip) { ctx.drawImage(sprite, left, top); return }
           ctx.save(); ctx.translate(left + PROP_W, top); ctx.scale(-1, 1)
@@ -549,7 +616,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       items.push({
         y: beast.pos.y, paint: () => {
           shadow(beast.pos.x, beast.pos.y, 4, .26)
-          const sheet = critterSprite(beast.kind, beast.graze && !beast.aim)
+          const sheet = lit(critterSprite(beast.kind, beast.graze && !beast.aim))
           const frame = beast.aim && !calmRef.current ? Math.floor(beast.phase) % 2 : 0
           const left = sx(beast.pos.x) - CRITTER_W / 2
           const top = sy(beast.pos.y) - CRITTER_H + 1
@@ -579,18 +646,32 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       items.push({
         y: sage.pos.y, paint: () => {
           shadow(sage.pos.x, sage.pos.y, 6, .4)
-          ctx.drawImage(frameOf(look, sage.face, 0),
+          ctx.drawImage(lit(frameOf(look, sage.face, 0)),
             sx(sage.pos.x) - SHEET_W / 2, sy(sage.pos.y) - SHEET_H + 3)
-          const lift = Math.round(Math.sin(time * 2.4 + sage.index) * 1.2)
+          // Spoken to already? The sign stops bobbing and turns from the gold
+          // "..." into a green tick, so a child can see from across the street
+          // who is still waiting to be asked - which is the whole point of
+          // counting the meetings towards finishing the station.
+          const done = metRef.current[sage.index] === true
+          const lift = done ? 0 : Math.round(Math.sin(time * 2.4 + sage.index) * 1.2)
           const bx = sx(sage.pos.x) - 3, by = sy(sage.pos.y) - SHEET_H - 1 + lift
           ctx.fillStyle = '#20263a'
           ctx.fillRect(bx - 1, by - 1, 9, 6)
-          ctx.fillStyle = '#ffe27a'
+          ctx.fillStyle = done ? '#8fd694' : '#ffe27a'
           ctx.fillRect(bx, by, 7, 4)
           ctx.fillStyle = '#20263a'
-          ctx.fillRect(bx + 1, by + 2, 1, 1)
-          ctx.fillRect(bx + 3, by + 2, 1, 1)
-          ctx.fillRect(bx + 5, by + 2, 1, 1)
+          if (done) {
+            // A tick: three pixels down and three back up, inside a 7x4 sign.
+            ctx.fillRect(bx + 1, by + 1, 1, 1)
+            ctx.fillRect(bx + 2, by + 2, 1, 1)
+            ctx.fillRect(bx + 3, by + 3, 1, 1)
+            ctx.fillRect(bx + 4, by + 2, 1, 1)
+            ctx.fillRect(bx + 5, by + 1, 1, 1)
+          } else {
+            ctx.fillRect(bx + 1, by + 2, 1, 1)
+            ctx.fillRect(bx + 3, by + 2, 1, 1)
+            ctx.fillRect(bx + 5, by + 2, 1, 1)
+          }
         },
       })
     }
@@ -607,7 +688,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
           // without this the eye has nothing to tell "someone to talk to" from
           // "someone walking past" but the small bubble over the head.
           ctx.globalAlpha = .74
-          ctx.drawImage(frameOf(look, person.face, frame),
+          ctx.drawImage(lit(frameOf(look, person.face, frame)),
             sx(person.pos.x) - SHEET_W / 2, sy(person.pos.y) - SHEET_H + 3)
           ctx.globalAlpha = 1
         },
@@ -648,7 +729,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
         y: map.poi.guide.y, paint: () => {
           shadow(map.poi.guide.x, map.poi.guide.y, 6, .4)
           const idle = calmRef.current ? 0 : (Math.floor(time * 1.6) % 2)
-          ctx.drawImage(frameOf(sheet.guide, guideFace, idle === 1 ? 1 : 0),
+          ctx.drawImage(lit(frameOf(sheet.guide, guideFace, idle === 1 ? 1 : 0)),
             sx(map.poi.guide.x) - SHEET_W / 2, sy(map.poi.guide.y) - SHEET_H + 3)
         },
       })
@@ -657,7 +738,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
           shadow(mateAt.current.x, mateAt.current.y, 6, .42)
           const idle = calmRef.current ? 0 : (Math.floor(time * 1.3) % 2)
           const frame = mateMoving.current ? Math.floor(matePhase.current) % 4 : (idle === 1 ? 1 : 0)
-          ctx.drawImage(frameOf(sheet.mate, mateFace.current, frame),
+          ctx.drawImage(lit(frameOf(sheet.mate, mateFace.current, frame)),
             sx(mateAt.current.x) - SHEET_W / 2, sy(mateAt.current.y) - SHEET_H + 3)
         },
       })
@@ -665,7 +746,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
         y: pos.current.y + .5, paint: () => {
           shadow(pos.current.x, pos.current.y, 6, .45)
           const frame = moving.current ? Math.floor(walkPhase.current) % 4 : 0
-          ctx.drawImage(frameOf(sheet.player, face.current, frame),
+          ctx.drawImage(lit(frameOf(sheet.player, face.current, frame)),
             sx(pos.current.x) - SHEET_W / 2, sy(pos.current.y) - SHEET_H + 3)
         },
       })

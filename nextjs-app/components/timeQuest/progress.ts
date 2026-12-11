@@ -18,6 +18,17 @@ export interface Progress {
   current: number
   finished: boolean
   found: Record<string, FindKind[]>
+  /**
+   * Which of a station's own sages the traveller has actually stopped and
+   * spoken to, by roster id (v3, 2026-12-11).
+   *
+   * Added when the owner asked that the people of a century count towards
+   * finishing it: a station used to be done the moment its host was answered,
+   * however many of its twelve sages had been walked past. Ids and not
+   * positions, so a sage who moves in the street keeps his meeting, and a save
+   * from before this version simply has none.
+   */
+  met: Record<string, string[]>
 }
 
 const isKind = (value: unknown): value is FindKind => typeof value === 'string' && (FIND_KINDS as string[]).includes(value)
@@ -49,7 +60,19 @@ export function readProgress(raw: unknown, ids: string[]): Progress {
   if (Array.isArray(value.discoveries)) for (const id of value.discoveries) if (typeof id === 'string') add(id, 'lore')
   if (Array.isArray(value.objects)) for (const id of value.objects) if (typeof id === 'string') add(id, 'object')
 
-  return { done, current, finished, found }
+  const met: Record<string, string[]> = {}
+  if (value.met && typeof value.met === 'object') {
+    for (const [id, ids] of Object.entries(value.met as Record<string, unknown>)) {
+      if (!allowed.has(id) || !Array.isArray(ids)) continue
+      for (const sage of ids) {
+        if (typeof sage !== 'string') continue
+        const list = met[id] ?? (met[id] = [])
+        if (!list.includes(sage)) list.push(sage)
+      }
+    }
+  }
+
+  return { done, current, finished, found, met }
 }
 
 export const countFinds = (progress: Progress) => Object.values(progress.found).reduce((total, list) => total + list.length, 0)
@@ -61,9 +84,42 @@ export function withFind(progress: Progress, id: string, kind: FindKind): Progre
   return { ...progress, found: { ...progress.found, [id]: [...foundAt(progress, id), kind] } }
 }
 
+export const metAt = (progress: Progress, id: string): string[] => progress.met[id] ?? []
+export const hasMet = (progress: Progress, id: string, sage: string) => metAt(progress, id).includes(sage)
+export const countMet = (progress: Progress) =>
+  Object.values(progress.met).reduce((total, list) => total + list.length, 0)
+
+export function withMet(progress: Progress, id: string, sage: string): Progress {
+  if (hasMet(progress, id, sage)) return progress
+  return { ...progress, met: { ...progress.met, [id]: [...metAt(progress, id), sage] } }
+}
+
+/**
+ * How much of a station has been done, as a fraction of everything in it.
+ *
+ * Every task counts once and they all count the same: the five things to find,
+ * the meeting with the host, and one for each of the century's own sages. So
+ * the Patriarchs, whose roster holds seven others, are thirteen tasks, and the
+ * Tannaim, where twelve stand, are eighteen.
+ *
+ * The station still OPENS on the host alone - answering her is what unlocks the
+ * next century, exactly as before - and this is what the traveller did beyond
+ * that. A player may leave at 15% and come back for the rest.
+ */
+export function stationShare(
+  progress: Progress, id: string, locals: number, solved: boolean,
+): { done: number; total: number; percent: number } {
+  const total = FINDS_PER_STATION + 1 + Math.max(0, locals)
+  // A meeting whose sage is no longer in the station (the roster grew, the
+  // twelve picked for it changed) must not push the count past the total.
+  const seen = Math.min(metAt(progress, id).length, Math.max(0, locals))
+  const done = Math.min(total, foundAt(progress, id).length + seen + (solved ? 1 : 0))
+  return { done, total, percent: total > 0 ? Math.round((done / total) * 100) : 0 }
+}
+
 export function save(progress: Progress) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 2, ...progress }))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 3, ...progress }))
   } catch { /* Storage is optional; the game is still playable without it. */ }
 }
 
@@ -71,7 +127,7 @@ export function load(ids: string[]): Progress {
   try {
     return readProgress(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'), ids)
   } catch {
-    return { done: 0, current: 0, finished: false, found: {} }
+    return { done: 0, current: 0, finished: false, found: {}, met: {} }
   }
 }
 

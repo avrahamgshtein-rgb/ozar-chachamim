@@ -507,11 +507,44 @@ def verify(s):
     return errs
 
 
+def measure_light(img):
+    """The hour the painting is already in, as two numbers.
+
+    The game draws its people on top of a painting it did not make, and until
+    now it drew them in the same light whatever century they stood in. These two
+    numbers are read off the painting itself so the figures can be lit to match
+    it, and nothing about the hour is invented:
+
+      warm   mean red minus mean blue. Measured over the eleven: 27 in Safed
+             (the coolest) to 86 in the orchard (golden). Mean 61.
+      bright mean of the three channels, 104 in the Geonim's market to 135 in
+             Jerusalem. Mean 124.
+
+    Two other things were measured here on 2026-12-11 and are deliberately NOT
+    stored, because the paintings do not support them:
+
+      - **Which side the sun is on.** Right minus left brightness averages 1.3
+        over the eleven (six lean right, three left, two level), so there is no
+        side to light from, and mirroring a painting into a second street does
+        not reverse any light that needs correcting.
+      - **A shadow direction.** Sampling four pixels out from every bright pixel,
+        the dark falls BELOW the light in all eleven (+0.97 to +4.57) and the
+        horizontal signal is weak and mixed (-2.7 to +2.9). The sun is overhead
+        everywhere, which is what the game already draws, so the ground shadows
+        stay under the feet.
+    """
+    import numpy as np
+    a = np.asarray(img.convert('RGB').resize((W, H))).astype(float)
+    r, g, b = a[..., 0].mean(), a[..., 1].mean(), a[..., 2].mean()
+    return {'warm': round(r - b, 1), 'bright': round((r + g + b) / 3, 1)}
+
+
 def scene_json(s):
     t = lambda c: [int(c[0]), int(c[1])]
     mask = s['mask']
     return {
         'art': s['art'],
+        'light': measure_light(s['img']),
         'cols': COLS,
         'rows': ROWS,
         'mask': ''.join('1' if v else '0' for v in mask.reshape(-1)),

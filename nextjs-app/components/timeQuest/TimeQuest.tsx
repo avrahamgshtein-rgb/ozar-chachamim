@@ -17,7 +17,8 @@ import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import { challengeFor, gateKindFor } from './puzzles'
 import { Encounter, FindCard, Gate, Journal, LocalCard } from './Panels'
 import {
-  FINDS_PER_STATION, FIND_KINDS, countFinds, foundAt, hasFind, load, loadCalm, loadHero, save, saveCalm, saveHero, withFind,
+  FINDS_PER_STATION, FIND_KINDS, countFinds, foundAt, hasFind, hasMet, load, loadCalm, loadHero, metAt,
+  save, saveCalm, saveHero, stationShare, withFind, withMet,
   type FindKind, type Progress,
 } from './progress'
 
@@ -25,7 +26,7 @@ const FILE = mapFile as unknown as MapFile
 type Sheet = null | { kind: 'encounter' } | { kind: 'gate' } | { kind: 'find'; find: FindKind }
   | { kind: 'journal' } | { kind: 'local'; index: number }
 
-const EMPTY: Progress = { done: 0, current: 0, finished: false, found: {} }
+const EMPTY: Progress = { done: 0, current: 0, finished: false, found: {}, met: {} }
 const COLLECT_WORD: Record<FindKind, string> = {
   clue: 'אספתם רמז לחידה', lore: 'נקודת עניין נפתחה', object: 'מצאתם פריט מהתקופה',
   find1: 'מציאה! משהו שהיה בצד הדרך', find2: 'מציאה נוספת בצד הדרך',
@@ -66,6 +67,14 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
   const challenge = useMemo(() => challengeFor(stops, index), [stops, index])
   const finds = foundAt(progress, stop.id)
   const complete = index < progress.done
+  // Who of this century's own sages has been spoken to, and how much of the
+  // station that makes. The meeting with the host counts as one of the tasks,
+  // so a station is never shown at 0% once its gate is open.
+  const metHere = useMemo(
+    () => stop.locals.map(local => hasMet(progress, stop.id, local.id)),
+    [progress, stop.id, stop.locals])
+  const metCount = metHere.filter(Boolean).length
+  const share = stationShare(progress, stop.id, stop.locals.length, solved)
 
   useEffect(() => {
     setProgress(previous => {
@@ -94,7 +103,20 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
 
   const interact = useCallback((id: string) => {
     if (id === 'guide') { setSheet({ kind: 'encounter' }); return }
-    if (id.startsWith('local:')) { setSheet({ kind: 'local', index: Number(id.slice(6)) }); return }
+    if (id.startsWith('local:')) {
+      const at = Number(id.slice(6))
+      setSheet({ kind: 'local', index: at })
+      // Spoken to is spoken to: the card opening is the meeting, because that is
+      // where the catalogue's own sentence about the person is read.
+      const local = stop.locals[at]
+      if (local) setProgress(current => {
+        if (hasMet(current, stop.id, local.id)) return current
+        const next = withMet(current, stop.id, local.id)
+        save(next)
+        return next
+      })
+      return
+    }
     const kind = id as FindKind
     if (kind === 'lore' || kind === 'object') {
       setProgress(current => { const next = withFind(current, stop.id, kind); save(next); return next })
@@ -205,6 +227,8 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
             onCollect={collect}
             locals={stop.locals}
             onInteract={interact}
+            met={metHere}
+            guideFeminine={stop.feminine}
             onNearChange={setNear}
             onStatus={setStatus}
           />
@@ -263,7 +287,14 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
               <b>✶</b> מציאות בצד הדרך <span dir="ltr">{[finds.includes('find1'), finds.includes('find2')].filter(Boolean).length}/2</span>
             </li>
             <li data-on={solved || undefined}><b>⌘</b> {gateKind ? 'מפגש ושער הזמן' : 'מפגש עם הדמות'}</li>
+            {stop.locals.length > 0 && <li data-on={(metCount === stop.locals.length) || undefined}>
+              <b>☗</b> לדבר עם חכמי התקופה <span dir="ltr">{metCount}/{stop.locals.length}</span>
+            </li>}
           </ul>
+          <p className={styles.share} data-full={(share.percent === 100) || undefined}>
+            <span className={styles.shareBar}><span style={{ width: `${share.percent}%` }} /></span>
+            <span dir="ltr">{share.percent}%</span> מהתחנה
+          </p>
           <div className={styles.sideActions}>
             <button type="button" className={styles.primary} onClick={() => world.current?.walkTo(map.poi.guide, () => interact('guide'))}>
               אל המפגש ←
@@ -287,7 +318,15 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
           <ol>{stops.map((s, i) => group.periods.includes(s.period) && <li key={s.id}>
             <button type="button" aria-current={i === index ? 'step' : undefined} disabled={!ready || i > progress.done} onClick={() => goTo(i)}>
               <b dir="ltr">{String(i + 1).padStart(2, '0')}</b> {s.era}
-              {i < progress.done && <span aria-label="הושלם"> ✓</span>}
+              {i < progress.done && (() => {
+                // A station that is only open shows a tick; one whose century
+                // was walked through shows how much of it was really done, so
+                // the timeline says where there is still somebody to talk to.
+                const was = stationShare(progress, s.id, s.locals.length, true)
+                return was.percent === 100
+                  ? <span aria-label="הושלם במלואה"> ✓</span>
+                  : <span aria-label={`${was.percent} אחוז מהתחנה`} dir="ltr"> {was.percent}%</span>
+              })()}
             </button>
           </li>)}</ol>
         </section>)}

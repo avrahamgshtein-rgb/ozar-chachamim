@@ -281,6 +281,36 @@
 .tasks li[data-on] b { color: #8ee4a8; }
 .tasks li span { margin-inline-start: auto; font-size: .76rem; opacity: .8; }
 
+/* How much of the station is done: every find, the meeting with the host and
+   each of the century's own sages counts once. The station still opens on the
+   host alone, so the bar is what was done beyond that. */
+.share {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 .7rem;
+  font-size: .76rem;
+  color: var(--dim);
+}
+.share span[dir='ltr'] { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+.shareBar {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: #1b212a;
+  border: 1px solid #2a3139;
+  overflow: hidden;
+}
+.shareBar > span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #6d7a86, #8ee4a8);
+  transition: width .35s ease;
+}
+.share[data-full] { color: #8ee4a8; }
+.share[data-full] .shareBar > span { background: #8ee4a8; }
+
 .sideActions { display: grid; gap: .4rem; }
 .help { margin: .6rem 0 0; font-size: .72rem; color: #8b8372; line-height: 1.55; }
 

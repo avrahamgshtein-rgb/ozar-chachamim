@@ -385,3 +385,42 @@ export const PLAYER_STYLE: FigureStyle = {
   robe: '#2bb0a0', shade: '#17756c', light: '#7df3dd', sash: '#f0c267',
   head: '#f3e2bb', headTrim: '#c79a5c', skin: '#eab07c', beard: '#5a4336', prop: 'none',
 }
+
+/**
+ * The same person, drawn as a woman.
+ *
+ * Four of the eleven stations are hosted by a woman - Sarah, Miriam, Deborah
+ * and Huldah - and fifteen of the sages standing in the streets are women, and
+ * until now every one of them was drawn in the station's own robe **with a
+ * beard**, because the costume was chosen by century and never by person.
+ *
+ * What changes is only what this art already has words for, and it is costume
+ * and not a claim about anybody, exactly as the robe has always been:
+ *
+ * - `smooth`: no beard. Every other figure in the game has one, so its absence
+ *   is the strongest single mark at nineteen pixels.
+ * - a head covering that falls past the shoulders, drawn by giving `hair` the
+ *   cloth's own colour and asking for `longHair`: the fall is then the covering
+ *   falling, which is how the books draw the Narrator and how the roster's own
+ *   women are shown on the site.
+ * - the beard colour follows the skin, so nothing of it can show through.
+ *
+ * The robe, the sash, the century's palette and the prop are left exactly as
+ * they were: a woman of a century wears that century's cloth.
+ */
+export function asWoman(style: FigureStyle): FigureStyle {
+  const cloth = style.hood ?? style.head
+  return {
+    ...style,
+    smooth: true,
+    longBeard: false,
+    beard: style.skin,
+    hair: cloth,
+    head: cloth,
+    longHair: true,
+    // A hood frames the face instead of covering the head; the two together
+    // would draw the covering twice, so the fall replaces it.
+    hood: undefined,
+    hoodTrim: undefined,
+  }
+}
