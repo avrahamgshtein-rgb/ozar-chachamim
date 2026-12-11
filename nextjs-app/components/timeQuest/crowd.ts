@@ -73,7 +73,11 @@ export function makeCrowd(map: StationMap, period: Period, count = 3, seed = 11)
     const route = smoothPath(map, a, findPath(map, a, b))
     if (route.length < 3) continue
     out.push({
-      pos: { ...a },
+      // He starts ON the route, not at the cell it was computed from. Starting
+      // at `a` and aiming at route[1] skipped route[0] and walked a line nobody
+      // had checked; in a wide world with a one-cell seam between two streets
+      // that line went through a wall, which the crowd test caught.
+      pos: { ...route[0] },
       face: 'south',
       style: looks[out.length % looks.length],
       route,

@@ -13,7 +13,8 @@ import { makeCrowd, stepCrowd, type Walker } from './crowd'
 import { placeLocals, type Standing } from './locals'
 import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
 import {
-  WORLD_H, WORLD_W, camera, cellOf, clearLine, directionFor, distance, facingOf, findPath,
+  TILE_W, WORLD_H, WORLD_W, camera, cellOf, clearLine, directionFor, distance, facingOf, findPath,
+  worldH, worldW,
   followStep, headingVector, mateSpot, moveBy, nearestFloor, smoothPath, standable, viewSize,
   type Facing, type Point, type StationMap,
 } from './world'
@@ -95,6 +96,31 @@ function walkerSheet(style: FigureStyle): Sheet {
 
 /** One picture per station, kept for the session: walking back costs no fetch. */
 const ART = new Map<string, HTMLImageElement>()
+/**
+ * Lay the painting out as the town: one copy per tile the map is wide, every
+ * other one mirrored so the seam shares a column of pixels and the roads meet
+ * as a fork instead of a wall. Only sideways: see TOWN_TILES in world.ts.
+ */
+function composeTown(image: HTMLImageElement, map: StationMap): HTMLCanvasElement | null {
+  const ww = worldW(map), wh = worldH(map)
+  const canvas = document.createElement('canvas')
+  canvas.width = ww
+  canvas.height = wh
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return null
+  ctx.imageSmoothingEnabled = false
+  const span = Math.max(1, Math.round(ww / TILE_W))
+  for (let t = 0; t < span; t++) {
+    if (t % 2 === 0) { ctx.drawImage(image, t * TILE_W, 0, TILE_W, wh); continue }
+    ctx.save()
+    ctx.translate((t + 1) * TILE_W, 0)
+    ctx.scale(-1, 1)
+    ctx.drawImage(image, 0, 0, TILE_W, wh)
+    ctx.restore()
+  }
+  return canvas
+}
+
 function artwork(name: string) {
   const held = ART.get(name)
   if (held) return held
@@ -120,6 +146,13 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
 
   const scene = SCENES[period]
   const art = useRef<HTMLImageElement | null>(null)
+  /**
+   * The town: the painting laid out as many times as the map is wide, every
+   * other copy mirrored, composed once when the art arrives. Composing it here
+   * rather than drawing a tile at a time keeps the frame to a single blit, and
+   * rather than shipping a wider webp per station it costs nothing on the wire.
+   */
+  const town = useRef<HTMLCanvasElement | null>(null)
   const sheets = useRef<{ player: Sheet; guide: Sheet; mate: Sheet } | null>(null)
   const pos = useRef<Point>(map.spawn)
   const face = useRef<Facing>('west')
@@ -208,10 +241,15 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     nearRef.current = null
     motes.current = []
     dust.current = []
-    cam.current = camera(map.poi.guide, view.w, view.h)
+    cam.current = camera(map.poi.guide, view.w, view.h, worldW(map), worldH(map))
     intro.current = 1.5
     const image = artwork(map.art)
-    const show = () => { art.current = image; setReady(true) }
+    const show = () => {
+      art.current = image
+      town.current = composeTown(image, map)
+      mini.current = null
+      setReady(true)
+    }
     if (image.complete) show(); else { image.onload = show; image.onerror = () => setReady(true) }
     // The next station's picture is fetched while this one is being walked, so a
     // gate opens onto a drawn world rather than onto a blank frame.
@@ -219,11 +257,14 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // The street's furniture and its passers-by, both derived from the same walk
     // mask, so neither can ever stand where the player must go.
     props.current = placeProps(map, period, [map.poi.guide, ...Object.values(map.poi)])
-    crowd.current = makeCrowd(map, period, CROWD_COUNT)
+    // A town twice as wide needs twice as much going on in it, or the new
+    // streets are empty streets. The counts are per tile, not per station.
+    const span = Math.max(1, Math.round(worldW(map) / TILE_W))
+    crowd.current = makeCrowd(map, period, CROWD_COUNT * span)
     // Animals keep well clear of the meeting and of every marker: a goat in
     // front of the person you came to see is a worse street than an empty one.
-    critters.current = placeCritters(map, period, CRITTER_COUNT, Object.values(map.poi))
-    birds.current = makeBirds(BIRD_COUNT, WORLD_H)
+    critters.current = placeCritters(map, period, CRITTER_COUNT * span, Object.values(map.poi))
+    birds.current = makeBirds(BIRD_COUNT * span, worldH(map), 77, worldW(map))
     // They keep away from the guide, from every marker and from the spot the
     // traveller starts on, so nobody has to be walked around to begin.
     standing.current = placeLocals(map, period, locals.length,
@@ -391,14 +432,14 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       x: pos.current.x + look.x * lead,
       y: pos.current.y + look.y * lead * .4,
     }
-    const want = camera(aim, view.w, view.h)
+    const want = camera(aim, view.w, view.h, worldW(map), worldH(map))
     if (dx || dy || route.current.length) intro.current = 0
     if (calmNow) { cam.current = want; intro.current = 0 }
     else if (intro.current > 0) {
       intro.current = Math.max(0, intro.current - dt)
       const t = 1 - intro.current / 1.5
       const ease = t * t * (3 - 2 * t)
-      const from = camera(map.poi.guide, view.w, view.h)
+      const from = camera(map.poi.guide, view.w, view.h, worldW(map), worldH(map))
       cam.current = { x: from.x + (want.x - from.x) * ease, y: from.y + (want.y - from.y) * ease }
     } else {
       const ease = 1 - Math.pow(0.0016, dt)
@@ -432,7 +473,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     if (!calmRef.current) {
       stepCrowd(crowd.current, dt)
       stepCritters(critters.current, map, dt, clock.current)
-      stepBirds(birds.current, dt, WORLD_W)
+      stepBirds(birds.current, dt, worldW(map))
     }
     for (const marker of markerRef.current) {
       if (marker.taken) continue
@@ -459,11 +500,12 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     painted.current.x = cx
     painted.current.y = cy
     ctx.clearRect(0, 0, w, h)
-    if (art.current) ctx.drawImage(art.current, cx, cy, w, h, 0, 0, w, h)
+    if (town.current) ctx.drawImage(town.current, cx, cy, w, h, 0, 0, w, h)
     else { ctx.fillStyle = '#1d2228'; ctx.fillRect(0, 0, w, h) }
 
     const sx = (x: number) => Math.round(x - cx)
     const sy = (y: number) => Math.round(y - cy)
+    const ww = worldW(map), wh = worldH(map)
     const time = clock.current
 
     // Not a blob under the feet but a shadow thrown away from the sun, all of
@@ -722,18 +764,20 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
 
     // The whole station in the corner: where you are, where the camera looks and
     // what is still waiting. Drawn here so it stays as crisp as the world.
-    const mw = 40, mh = Math.round(mw * WORLD_H / WORLD_W), mx = w - mw - 4, my = h - mh - 4
-    const to = (p: Point) => [mx + Math.round(p.x / WORLD_W * mw), my + Math.round(p.y / WORLD_H * mh)] as const
+    // The map in the corner is the whole town, so it grows wider with it.
+    const mw = Math.round(40 * ww / wh / (WORLD_W / WORLD_H)), mh = Math.round(mw * wh / ww)
+    const mx = w - mw - 4, my = h - mh - 4
+    const to = (p: Point) => [mx + Math.round(p.x / ww * mw), my + Math.round(p.y / wh * mh)] as const
     // The station itself, shrunk once and kept: a map that looks like the place
     // promises that the place is real and larger than the window. A flat dark
     // rectangle promised nothing.
-    if (art.current && !mini.current) {
+    if (town.current && !mini.current) {
       const made = document.createElement('canvas')
       made.width = mw; made.height = mh
       const mg = made.getContext('2d')
       if (mg) {
         mg.imageSmoothingEnabled = false
-        mg.drawImage(art.current, 0, 0, WORLD_W, WORLD_H, 0, 0, mw, mh)
+        mg.drawImage(town.current, 0, 0, ww, wh, 0, 0, mw, mh)
         mini.current = made
       }
     }
@@ -748,8 +792,8 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     ctx.lineWidth = 1
     ctx.strokeRect(mx - .5, my - .5, mw + 1, mh + 1)
     ctx.strokeStyle = 'rgba(255,255,255,.34)'
-    ctx.strokeRect(mx + Math.round(cx / WORLD_W * mw) + .5, my + Math.round(cy / WORLD_H * mh) + .5,
-      Math.max(2, Math.round(w / WORLD_W * mw)), Math.max(2, Math.round(h / WORLD_H * mh)))
+    ctx.strokeRect(mx + Math.round(cx / ww * mw) + .5, my + Math.round(cy / wh * mh) + .5,
+      Math.max(2, Math.round(w / ww * mw)), Math.max(2, Math.round(h / wh * mh)))
     for (const marker of markerRef.current) {
       if (marker.taken) continue
       const [spot] = [to(marker.at)]

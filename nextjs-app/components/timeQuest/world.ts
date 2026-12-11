@@ -10,8 +10,57 @@ import type { Period } from '@/lib/types'
  * artwork itself, so the roads you can walk are the roads that were painted.
  */
 export const CELL = 8
-export const WORLD_W = 640
-export const WORLD_H = 360
+/**
+ * One painting: a single street, as the illustration draws it.
+ *
+ * A station's world is several of these side by side (see `TOWN_TILES`), so the
+ * world is as wide as its map says and never this constant. Read the width off
+ * the map with `worldW` and keep this for what it is: the size of one tile.
+ */
+export const TILE_W = 640
+export const TILE_H = 360
+
+/** Kept for the art and the tile arithmetic; a world is `worldW(map)` wide. */
+export const WORLD_W = TILE_W
+export const WORLD_H = TILE_H
+
+/** How wide and tall this station's world really is, in world pixels. */
+export const worldW = (map: { cols: number }) => map.cols * CELL
+export const worldH = (map: { rows: number }) => map.rows * CELL
+
+/**
+ * How a station becomes two streets instead of one.
+ *
+ * The art gives one painting per century and there is no second painting to put
+ * beside it. A copy flipped left to right joins the first seamlessly - the seam
+ * shares a column of pixels - and where a road runs out of the frame the two
+ * halves meet as a fork, so the result reads as a town with a junction rather
+ * than as the same picture twice. Two things were measured before settling on
+ * this, and both of them cut the idea down:
+ *
+ * - **Flipping top to bottom is out.** The art is isometric and lit from one
+ *   side, so an upside-down copy puts roofs under walls and the sun underneath.
+ *   It is a kaleidoscope, not a town. A town grows sideways only.
+ * - **Three copies are out.** The generator frames every world with a blocked
+ *   border, and the first seam is right edge to right edge, where the road does
+ *   reach. The second seam would be left edge to left edge, and not one of the
+ *   eleven paintings has an open cell within five columns of its left edge. A
+ *   third street could be drawn and never walked into.
+ *
+ * So a station is at most two streets, and only where the traveller can get
+ * from one to the other. The frame is the generator's guard against walking out
+ * of the world; at a seam he is not walking out but across, so up to
+ * `SEAM_REACH` cells of it are opened on the rows where the road already comes
+ * that close. If the far street still cannot be reached - three of the eleven
+ * paintings end in a building that stands across the seam - the station stays
+ * one street, because a street nobody can walk into is scenery with a cost.
+ *
+ * Measured on 2026-12-11 over all eleven: 8 join (Patriarchs, Exodus, Judges,
+ * Kings, Amoraim, Rishonim, Acharonim, modern), 3 do not (Second Temple,
+ * Tannaim, Geonim).
+ */
+export const SEAM_REACH = 4
+
 
 export type Point = { x: number; y: number }
 export type Cell = [number, number]
@@ -57,12 +106,98 @@ export type StationMap = {
 export const centreOf = ([cx, cy]: Cell): Point => ({ x: cx * CELL + CELL / 2, y: cy * CELL + CELL / 2 })
 export const cellOf = (p: Point): Cell => [Math.floor(p.x / CELL), Math.floor(p.y / CELL)]
 
-export function decodeMap(period: Period, raw: RawMap): StationMap {
+/** The mask as the generator wrote it: one painting, one street. */
+function oneStreet(period: Period, raw: RawMap): StationMap {
   const walk = new Uint8Array(raw.cols * raw.rows)
   for (let i = 0; i < walk.length; i++) walk[i] = raw.mask.charCodeAt(i) === 49 ? 1 : 0
   const poi = {} as Record<PoiKind, Point>
   for (const kind of POI_KINDS) poi[kind] = centreOf(raw.poi[kind])
   return { period, art: raw.art, cols: raw.cols, rows: raw.rows, walk, spawn: centreOf(raw.spawn), poi }
+}
+
+/** Every cell reachable on foot from a starting cell, four ways. */
+function reachable(walk: Uint8Array, cols: number, rows: number, from: Cell): Uint8Array {
+  const seen = new Uint8Array(cols * rows)
+  const start = from[1] * cols + from[0]
+  if (walk[start] !== 1) return seen
+  const queue = [start]
+  seen[start] = 1
+  for (let i = 0; i < queue.length; i++) {
+    const cy = Math.floor(queue[i] / cols), cx = queue[i] % cols
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      const nx = cx + dx, ny = cy + dy
+      if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue
+      const n = ny * cols + nx
+      if (seen[n] || walk[n] !== 1) continue
+      seen[n] = 1
+      queue.push(n)
+    }
+  }
+  return seen
+}
+
+/**
+ * The same street mirrored beside itself, with the seam opened where the road
+ * already reaches it. Returns null when the far street cannot be walked into.
+ */
+function twoStreets(one: StationMap, raw: RawMap): StationMap | null {
+  const C = raw.cols, rows = raw.rows, cols = C * 2
+  const walk = new Uint8Array(cols * rows)
+  for (let cy = 0; cy < rows; cy++) {
+    for (let cx = 0; cx < C; cx++) {
+      const open = one.walk[cy * C + cx]
+      walk[cy * cols + cx] = open
+      walk[cy * cols + cols - 1 - cx] = open
+    }
+  }
+  // Open the frame at the seam, on the rows where the road stops just short of
+  // it. Mirrored, so whatever is opened on one side is opened on the other.
+  for (let cy = 0; cy < rows; cy++) {
+    let gap = 0
+    while (gap <= SEAM_REACH && one.walk[cy * C + (C - 1 - gap)] !== 1) gap++
+    if (gap === 0 || gap > SEAM_REACH) continue
+    for (let k = 0; k < gap; k++) {
+      walk[cy * cols + (C - 1 - k)] = 1
+      walk[cy * cols + C + k] = 1
+    }
+  }
+  const spawn = cellOf(one.spawn)
+  const seen = reachable(walk, cols, rows, spawn)
+  let far = 0
+  for (let cy = 0; cy < rows; cy++) {
+    for (let cx = C; cx < cols; cx++) if (seen[cy * cols + cx]) far++
+  }
+  // A handful of cells across the seam is a doorway, not a street. Half the far
+  // side has to be walkable from here for it to be worth drawing.
+  let open = 0
+  for (let cy = 0; cy < rows; cy++) for (let cx = C; cx < cols; cx++) if (walk[cy * cols + cx] === 1) open++
+  if (far < open / 2) return null
+
+  // What he must find is spread through the town, so the second street is one
+  // he has a reason to walk. The meeting and the two roadside finds stay where
+  // the generator put them, so the opening of a station is unchanged.
+  const mirror = (p: Point): Point => ({ x: cols * CELL - 1 - p.x, y: p.y })
+  const FAR_SIDE: PoiKind[] = ['clue', 'lore', 'object']
+  const poi = {} as Record<PoiKind, Point>
+  for (const kind of POI_KINDS) {
+    const here = one.poi[kind]
+    if (!FAR_SIDE.includes(kind)) { poi[kind] = here; continue }
+    const there = mirror(here)
+    const [cx, cy] = cellOf(there)
+    poi[kind] = seen[cy * cols + cx] ? there : here
+  }
+  return { period: one.period, art: one.art, cols, rows, walk, spawn: one.spawn, poi }
+}
+
+/**
+ * The station's world. One painting where the seam will not open, two mirrored
+ * copies of it where it will; see SEAM_REACH above. Only the mask is widened -
+ * the artwork is drawn once per street at paint time, which costs one blit and
+ * not another webp per station.
+ */
+export function decodeMap(period: Period, raw: RawMap): StationMap {
+  const one = oneStreet(period, raw)
+  return twoStreets(one, raw) ?? one
 }
 
 export const walkableCell = (map: StationMap, cx: number, cy: number) =>
@@ -98,7 +233,13 @@ export function nearestFloor(map: StationMap, p: Point): Point {
  */
 const HALF = 2.4
 export function standable(map: StationMap, x: number, y: number) {
-  return walkable(map, { x: x - HALF, y: y - HALF }) && walkable(map, { x: x + HALF, y: y - HALF })
+  // The centre is tested as well as the four corners. The box is 4.8 px across
+  // and a cell is 8, so a point sitting on the junction of four cells puts all
+  // four corners in the neighbours and none in the cell it is actually in: with
+  // corners alone a walker could stand on a blocked cell, and in a corridor one
+  // cell wide - which is what a seam between two streets is - that happened.
+  return walkable(map, { x, y })
+    && walkable(map, { x: x - HALF, y: y - HALF }) && walkable(map, { x: x + HALF, y: y - HALF })
     && walkable(map, { x: x - HALF, y: y + HALF }) && walkable(map, { x: x + HALF, y: y + HALF })
 }
 
@@ -218,11 +359,20 @@ export function clearLine(map: StationMap, a: Point, b: Point) {
 export const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 export const near = (a: Point, b: Point, radius = 16) => distance(a, b) <= radius
 
-/** Camera window, clamped to the picture so no blank edge is ever shown. */
-export function camera(target: Point, viewW: number, viewH: number): Point {
+/**
+ * Camera window, clamped to the world so no blank edge is ever shown.
+ *
+ * The bounds are arguments and not the tile constants: a station is one street
+ * or two (see SEAM_REACH), and a camera clamped to one painting would stop dead
+ * halfway down a two-street town with the traveller walking off the frame.
+ */
+export function camera(
+  target: Point, viewW: number, viewH: number,
+  worldWidth = TILE_W, worldHeight = TILE_H,
+): Point {
   return {
-    x: Math.max(0, Math.min(WORLD_W - viewW, Math.round(target.x - viewW / 2))),
-    y: Math.max(0, Math.min(WORLD_H - viewH, Math.round(target.y - viewH / 2 + viewH * 0.08))),
+    x: Math.max(0, Math.min(worldWidth - viewW, Math.round(target.x - viewW / 2))),
+    y: Math.max(0, Math.min(worldHeight - viewH, Math.round(target.y - viewH / 2 + viewH * 0.08))),
   }
 }
 
@@ -230,7 +380,7 @@ export function camera(target: Point, viewW: number, viewH: number): Point {
  * The tallest slice of the world any stage shows. The figure is 28 px, so this
  * is what keeps him at about a sixth of the height whatever the stage's shape.
  */
-export const VIEW_H_CAP = 190
+export const VIEW_H_CAP = 248
 
 /** How wide a slice of the world to show. Narrower on a phone, so the player stays large. */
 export function viewSize(stageW: number, stageH: number): { w: number; h: number } {
@@ -240,10 +390,12 @@ export function viewSize(stageW: number, stageH: number): { w: number; h: number
   // These windows put the traveller at about a ninth of the stage height, which
   // is where he sits in that game.
   // Narrowed on 2026-12-11, at the owner's ask for a bigger zoom: the traveller
-  // was about a ninth of the stage height and is now about a sixth, which is a
-  // person you can see the face of rather than a figure in a landscape.
+  // was about a ninth of the stage height and became about a sixth. Widened
+  // again the same day, when the station grew from one street into a town and
+  // he asked to see more of it: he now stands at about an eighth, between the
+  // two, so the town reads as a place and his face is still a face.
   const aspect = stageH / Math.max(1, stageW)
-  let w = stageW < 520 ? 196 : stageW < 820 ? 244 : 300
+  let w = stageW < 520 ? 240 : stageW < 820 ? 300 : 372
   let h = Math.round((w * aspect) / 2) * 2
   // A tall stage used to be zoomed OUT by this: the window was taken from the
   // width and the height followed the shape, so a portrait phone showed almost
@@ -255,8 +407,8 @@ export function viewSize(stageW: number, stageH: number): { w: number; h: number
     h = VIEW_H_CAP
     w = Math.round(h / Math.max(.35, aspect) / 2) * 2
   }
-  h = Math.max(96, Math.min(WORLD_H, h))
-  w = Math.max(120, Math.min(WORLD_W, w))
+  h = Math.max(96, Math.min(TILE_H, h))
+  w = Math.max(120, Math.min(TILE_W, w))
   return { w, h }
 }
 

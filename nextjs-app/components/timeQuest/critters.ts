@@ -357,7 +357,7 @@ export const BIRD_LIFT = 18
  * and belong to the air, not to the ground, so they are deliberately not in the
  * depth list and never interact with anything.
  */
-export function makeBirds(count = 4, worldH = 360, seed = 77): Bird[] {
+export function makeBirds(count = 4, worldH = 360, seed = 77, worldW = 640): Bird[] {
   const out: Bird[] = []
   for (let i = 0; i < count; i++) {
     const right = ((hash(seed, i) >>> 2) & 1) === 1
@@ -365,7 +365,7 @@ export function makeBirds(count = 4, worldH = 360, seed = 77): Bird[] {
       // Spread down the whole world, not across the top of it: the camera is
       // only ever looking at a slice, and birds that all live in the first
       // seventy rows are birds nobody ever sees.
-      x: (hash(seed + 3, i) % 640),
+      x: (hash(seed + 3, i) % Math.max(1, worldW)),
       y: 20 + (hash(seed + 7, i) % Math.max(1, worldH - 40)),
       vx: (right ? 1 : -1) * (9 + (hash(seed + 11, i) % 7)),
       phase: (hash(seed + 15, i) % 600) / 100,
