@@ -1,3 +1,4 @@
+import type { StationLight } from './light'
 import type { Period } from '@/lib/types'
 
 /**
@@ -85,6 +86,8 @@ export const POI_KINDS: PoiKind[] = ['guide', 'clue', 'lore', 'object', 'find1',
 
 export type RawMap = {
   art: string
+  /** The hour this painting is already in; see `light.ts`. Written by the generator. */
+  light: StationLight
   cols: number
   rows: number
   mask: string
@@ -96,6 +99,7 @@ export type MapFile = { version: number; cell: number; world: [number, number]; 
 export type StationMap = {
   period: Period
   art: string
+  light: StationLight
   cols: number
   rows: number
   walk: Uint8Array
@@ -112,7 +116,7 @@ function oneStreet(period: Period, raw: RawMap): StationMap {
   for (let i = 0; i < walk.length; i++) walk[i] = raw.mask.charCodeAt(i) === 49 ? 1 : 0
   const poi = {} as Record<PoiKind, Point>
   for (const kind of POI_KINDS) poi[kind] = centreOf(raw.poi[kind])
-  return { period, art: raw.art, cols: raw.cols, rows: raw.rows, walk, spawn: centreOf(raw.spawn), poi }
+  return { period, art: raw.art, light: raw.light, cols: raw.cols, rows: raw.rows, walk, spawn: centreOf(raw.spawn), poi }
 }
 
 /** Every cell reachable on foot from a starting cell, four ways. */
@@ -186,7 +190,7 @@ function twoStreets(one: StationMap, raw: RawMap): StationMap | null {
     const [cx, cy] = cellOf(there)
     poi[kind] = seen[cy * cols + cx] ? there : here
   }
-  return { period: one.period, art: one.art, cols, rows, walk, spawn: one.spawn, poi }
+  return { period: one.period, art: one.art, light: one.light, cols, rows, walk, spawn: one.spawn, poi }
 }
 
 /**

@@ -3,6 +3,7 @@ import { makeCrowd, stepCrowd } from '../components/timeQuest/crowd'
 import { deepEqual, equal, ok } from 'node:assert/strict'
 import { test } from 'node:test'
 import { getAllSages, getSageById } from '../lib/serverData'
+import { SUN, lampFor, washSprite } from '../components/timeQuest/light'
 import { LOCALS_PER_STATION, buildTimeQuest } from '../lib/timeQuest'
 import { ALL_PERIODS } from '../lib/types'
 import mapFile from '../public/time-quest/maps.json'
@@ -667,4 +668,87 @@ test('birds cross the world and come round again', () => {
   for (const b of flock) {
     ok(b.x >= -21 && b.x <= WORLD_W + 21, 'a bird that left the world came back into it')
   }
+})
+
+// ------------------------------------------------------------- the hour
+
+test('every station carries the light its own painting was measured in', () => {
+  const warms: number[] = [], brights: number[] = []
+  for (const map of maps) {
+    const { warm, bright } = map.light
+    ok(Number.isFinite(warm) && Number.isFinite(bright), `${map.period}: the light is two numbers`)
+    // The eleven measured 27.1..86.2 warm and 103.8..135.0 bright. These bounds
+    // are wide enough that repainting a scene does not break the test, and tight
+    // enough that a missing or zeroed measurement does.
+    ok(warm > 10 && warm < 120, `${map.period}: warm ${warm} is a painting's, not a default`)
+    ok(bright > 60 && bright < 200, `${map.period}: bright ${bright}`)
+    warms.push(warm); brights.push(bright)
+  }
+  // The point of the whole thing: the stations are NOT all the same hour.
+  ok(Math.max(...warms) - Math.min(...warms) > 30, 'the centuries differ in warmth')
+  ok(Math.max(...brights) - Math.min(...brights) > 15, 'and in brightness')
+})
+
+test('the wash is light and not a repaint, and follows the hour', () => {
+  const warmest = maps.reduce((a, b) => (a.light.warm >= b.light.warm ? a : b))
+  const coolest = maps.reduce((a, b) => (a.light.warm <= b.light.warm ? a : b))
+  const brightest = maps.reduce((a, b) => (a.light.bright >= b.light.bright ? a : b))
+  const dimmest = maps.reduce((a, b) => (a.light.bright <= b.light.bright ? a : b))
+
+  const alphaOf = (rgba: string) => Number(rgba.slice(rgba.lastIndexOf(',') + 1, -1))
+  const hot = lampFor(warmest.light), cold = lampFor(coolest.light)
+  ok(hot.crown.startsWith('rgba(255,'), `${warmest.period} crowns gold`)
+  ok(cold.crown.startsWith('rgba(176,'), `${coolest.period} crowns cool`)
+  for (const map of maps) {
+    const lamp = lampFor(map.light)
+    // A nineteen-pixel figure cannot take a heavy wash: at 0.3 the traveller's
+    // blue tunic went brown. These ceilings are the whole safety of the effect.
+    ok(alphaOf(lamp.crown) <= 0.17, `${map.period}: the crown stays light (${lamp.crown})`)
+    ok(alphaOf(lamp.under) <= 0.2, `${map.period}: the shade stays light (${lamp.under})`)
+    ok(alphaOf(lamp.crown) > 0.02 && alphaOf(lamp.under) > 0.05, `${map.period}: and is actually there`)
+    ok(lamp.shadow >= 0.7 && lamp.shadow <= 1.25, `${map.period}: the shadow is never gone or black`)
+    ok(lamp.band[0] > 0 && lamp.band[0] < lamp.band[1] && lamp.band[1] < 1, `${map.period}: the clear band`)
+  }
+  ok(lampFor(brightest.light).shadow > lampFor(dimmest.light).shadow,
+    `${brightest.period} casts a harder shadow than ${dimmest.period}`)
+
+  // The sun is overhead: measured on all eleven, the dark falls below the light
+  // and the sideways signal is noise. A shadow that leans further sideways than
+  // down would be the old guessed value back again.
+  ok(SUN.y > SUN.x * 2, `the sun is overhead, not off to the side (${SUN.x}, ${SUN.y})`)
+})
+
+test('the wash stays inside the sprite, and reads top to bottom', () => {
+  // Node has no canvas, so the contract is checked against a recorder: what
+  // matters is that the wash is composited INSIDE the pixels that are there
+  // (`source-atop`), that it runs down the sprite and not across the screen,
+  // and that it is put back the way it found the context.
+  const stops: [number, string][] = []
+  const calls: string[] = []
+  let composite = 'source-over'
+  const ctx = {
+    set globalCompositeOperation(v: string) { composite = v; calls.push('composite:' + v) },
+    get globalCompositeOperation() { return composite },
+    fillStyle: null as unknown,
+    createLinearGradient(x0: number, y0: number, x1: number, y1: number) {
+      calls.push(`gradient:${x0},${y0},${x1},${y1}`)
+      return { addColorStop: (at: number, colour: string) => { stops.push([at, colour]) } }
+    },
+    fillRect: (x: number, y: number, w: number, h: number) => calls.push(`fill:${x},${y},${w},${h}`),
+    save: () => calls.push('save'),
+    restore: () => { composite = 'source-over'; calls.push('restore') },
+  }
+  const lamp = lampFor({ warm: 86, bright: 120 })
+  washSprite({ width: 18, height: 19, getContext: () => ctx as unknown as CanvasRenderingContext2D }, lamp)
+
+  ok(calls.includes('gradient:0,0,0,19'), 'the wash runs down the sprite, not across it')
+  ok(calls.includes('composite:source-atop'), 'and only inside the pixels already drawn')
+  ok(calls.indexOf('save') < calls.indexOf('composite:source-atop'), 'the context is saved first')
+  equal(calls[calls.length - 1], 'restore', 'and put back afterwards')
+  equal(calls.filter(c => c.startsWith('fill:')).length, 1, 'one fill, over the whole sprite')
+  equal(stops.length, 4, 'crown, clear, clear, shade')
+  equal(stops[0][1], lamp.crown)
+  equal(stops[3][1], lamp.under)
+  ok(stops[1][1].endsWith(',0)') && stops[2][1].endsWith(',0)'), 'the middle of a figure is left alone')
+  ok(stops[0][0] === 0 && stops[3][0] === 1 && stops[1][0] < stops[2][0], 'the stops run in order')
 })
