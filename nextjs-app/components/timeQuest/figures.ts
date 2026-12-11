@@ -52,6 +52,10 @@ export type FigureStyle = {
   longBeard?: boolean
   /** The shaded side of that beard. Without it the beard is a flat plate. */
   beardShade?: string
+  /** Hair that falls to the shoulders, as the books draw Shira. Needs `hair`. */
+  longHair?: boolean
+  /** The embroidery down the front of a robe, as the Narrator's cloak carries. */
+  robeTrim?: string
 }
 
 const OUTLINE = '#1a1526'
@@ -213,6 +217,44 @@ function beardFall(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing
   }
 }
 
+/**
+ * Hair that falls past the shoulders. Drawn after the robe so it lies on the dress,
+ * and from behind as one fall down the back rather than two sides, because that is
+ * what a back view shows.
+ */
+function hairFall(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, shoulder: number) {
+  if (!s.hair) return
+  const rows = 7
+  if (facing === 'north') {
+    px(ctx, s.hair, CX - 4, shoulder, 8, rows - 2)
+    px(ctx, s.hair, CX - 3, shoulder + rows - 2, 6, 2)
+    return
+  }
+  const half = facing === 'south' ? 4 : 3
+  for (let i = 0; i < rows; i++) {
+    // Two pixels a side: the outermost falls outside the dress and becomes the
+    // figure's own outline, so one is invisible and three leave only two pixels of
+    // dress showing between the falls (both measured off the canvas). It narrows
+    // to a curl at the end instead of stopping square.
+    const w = i < rows - 3 ? 2 : 1
+    px(ctx, s.hair, CX - half - 1, shoulder + i, w, 1)
+    px(ctx, s.hair, CX + half + 1 - w, shoulder + i, w, 1)
+  }
+}
+
+/**
+ * The embroidered opening of a cloak: a band of the lighter cloth down the front,
+ * edged in the trim. Nothing from behind, where a cloak has no opening.
+ */
+function robeBand(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, shoulder: number) {
+  if (!s.robeTrim || facing === 'north') return
+  if (facing === 'south') {
+    if (s.collar) px(ctx, s.collar, CX - 1, shoulder + 1, 2, 5)
+    px(ctx, s.robeTrim, CX - 2, shoulder + 1, 1, 5)
+    px(ctx, s.robeTrim, CX + 1, shoulder + 1, 1, 5)
+  } else px(ctx, s.robeTrim, CX - 2, shoulder + 1, 1, 5)
+}
+
 function paint(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, frame: number) {
   const narrow = facing === 'west' || facing === 'east'
   const bob = frame % 2 === 1 ? -1 : 0
@@ -230,6 +272,8 @@ function paint(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, fr
   if (s.collar) px(ctx, s.collar, CX - (narrow ? 3 : 4), shoulder, narrow ? 6 : 8, 1)
   px(ctx, s.sash, CX - (narrow ? 4 : 5), shoulder + 6, narrow ? 8 : 10, 1)
   arms(ctx, s, facing, frame, shoulder)
+  if (s.robeTrim) robeBand(ctx, s, facing, shoulder)
+  if (s.longHair) hairFall(ctx, s, facing, shoulder)
   if (s.longBeard) beardFall(ctx, s, facing, shoulder)
   head(ctx, s, facing, headTop)
   carry(ctx, s, facing, shoulder)

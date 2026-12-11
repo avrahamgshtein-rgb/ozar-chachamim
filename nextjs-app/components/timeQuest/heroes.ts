@@ -44,7 +44,7 @@ const SHIRA: FigureStyle = {
   head: '#c05a26', headTrim: '#96421a', skin: '#f2c096', beard: '#f2c096',
   hair: '#c9612a', legs: '#d9b08c',
   pack: '#5e3a86', packStrap: '#422660',
-  collar: '#f7f3ea', smooth: true, prop: 'none',
+  collar: '#f7f3ea', smooth: true, longHair: true, prop: 'none',
 }
 
 /** המספרת: the teal head covering and the teal cloak with its gold embroidery. */
@@ -52,7 +52,7 @@ const NARRATOR: FigureStyle = {
   robe: '#2f7f82', shade: '#1d5c60', light: '#5bb0b2', sash: '#d8a63c',
   head: '#2f7f82', headTrim: '#d8a63c', skin: '#e8b48c', beard: '#e8b48c',
   hood: '#2f7f82', hoodTrim: '#d8a63c',
-  legs: '#3d3a36', collar: '#f0e6d2', smooth: true, prop: 'scroll',
+  legs: '#3d3a36', collar: '#f0e6d2', robeTrim: '#d8a63c', smooth: true, prop: 'scroll',
 }
 
 export const HEROES: Record<HeroKey, Hero> = {
