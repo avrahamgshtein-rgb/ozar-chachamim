@@ -567,3 +567,166 @@
 
 /* The phone bar is one row and has no room for both names of the pair. */
 @media (max-width: 640px) { .wide { display: none; } }
+
+/* The bar is deliberately one row on a phone (a wrapped bar pushed the world down
+   the screen), so a new button has to be paid for in width, not in rows: when the
+   number gate joined, the row wanted 405 px of the 355 there are and the reset
+   button was pushed off the edge (measured at 375 px). Two labels become their
+   symbols there, which is what the gate's own button does anyway. */
+.sign { display: none; }
+@media (max-width: 520px) {
+  .narrow { display: none; }
+  .sign { display: inline; }
+}
+
+/* --- The number gate: addition and subtraction without a word --------------- */
+
+.numbers {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  background: rgba(10, 8, 18, .82);
+  backdrop-filter: blur(3px);
+}
+.numbersPanel {
+  position: relative;
+  width: min(100%, 420px);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 18px 16px 14px;
+  border-radius: 16px;
+  border: 2px solid rgba(216, 166, 60, .55);
+  background: linear-gradient(180deg, #1d1930, #141022);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .5);
+  outline: none;
+}
+.numbersClose {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .06);
+  color: #e8e3f2;
+  font-size: 15px;
+  cursor: pointer;
+}
+.numbersClose:hover { background: rgba(255, 255, 255, .13); }
+
+/* How far up the ladder, as dots: no number to read. */
+.rungs { display: flex; gap: 6px; }
+.rung {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .18);
+}
+.rung[data-on] { background: #d8a63c; border-color: #f0c870; }
+
+/* The sum itself. Big, high-contrast, and left-to-right like arithmetic. */
+.sum {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+}
+.sumNum, .sumAsk { font-size: clamp(38px, 11vw, 54px); color: #fdfbff; }
+.sumOp { font-size: clamp(28px, 8vw, 40px); color: #d8a63c; }
+.sumAsk { color: #6fd3a0; min-width: 1.1em; text-align: center; }
+
+/* The counters. A child who cannot yet add can count these. */
+.counters {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-height: 26px;
+}
+.countRow { display: flex; flex-wrap: wrap; gap: 4px; max-width: 170px; justify-content: center; }
+.countPlus { color: #d8a63c; font-weight: 800; font-size: 20px; line-height: 1; }
+.countPip {
+  /* An <i> is inline, and an inline box ignores width, height and the radius: the
+     counters came out as specks (seen in the browser). */
+  display: inline-block;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: #6ea8dc;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .2);
+}
+.countPip[data-add] { background: #7ec98f; }
+/* Taken away: still countable, but plainly gone. */
+.countPip[data-gone] {
+  background: rgba(255, 255, 255, .1);
+  box-shadow: none;
+  position: relative;
+}
+.countPip[data-gone]::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: -2px;
+  top: 6px;
+  width: 19px;
+  height: 2px;
+  background: #e2707a;
+  transform: rotate(-32deg);
+}
+
+.choices { display: flex; gap: 10px; }
+.choice {
+  width: 72px;
+  height: 62px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .07);
+  color: #fdfbff;
+  font-size: 30px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: transform .09s, background .14s, border-color .14s;
+}
+.choice:hover:not(:disabled) { background: rgba(255, 255, 255, .14); transform: translateY(-2px); }
+.choice:disabled { cursor: default; }
+.choice[data-right] { background: #2f8d5f; border-color: #6fd3a0; }
+.choice[data-wrong] { background: rgba(160, 50, 60, .4); border-color: #e2707a; color: rgba(255, 255, 255, .45); }
+
+.stars { display: flex; gap: 4px; font-size: 17px; line-height: 1; }
+.star { color: rgba(255, 255, 255, .16); }
+.star[data-on] { color: #f0c870; }
+
+.solved {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(232, 227, 242, .62);
+}
+.solvedMark { color: #6fd3a0; font-weight: 700; }
+.cap {
+  margin-inline-start: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 166, 60, .35);
+  color: #d8a63c;
+}
+
+@media (max-width: 430px) {
+  .choice { width: 64px; height: 56px; font-size: 26px; }
+  .countPip { width: 13px; height: 13px; }
+  .countPip[data-gone]::after { width: 17px; top: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choice { transition: none; }
+  .choice:hover:not(:disabled) { transform: none; }
+}

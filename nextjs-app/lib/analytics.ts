@@ -39,6 +39,8 @@ export type AnalyticsEvent =
   | 'pwa_install_choice'  // ... and answered the browser's prompt        { outcome: accepted|dismissed }
   | 'pwa_installed'       // the app was installed                        {}
   | 'pwa_open'            // the installed app was opened                 {}
+  | 'numbers_open'        // the number gate of Gates of Time was opened  {}
+  | 'numbers_solved'      // ... and a sum was answered right             { step: '1'..'7' }
 
 type Props = Record<string, string | number | boolean | null>
 
