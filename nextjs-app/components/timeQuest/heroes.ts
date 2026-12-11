@@ -35,7 +35,7 @@ const MAGGID: FigureStyle = {
   robe: '#5c5664', shade: '#3e3946', light: '#857f90', sash: '#2e2a37',
   head: '#b5343a', headTrim: '#8c2328', skin: '#e3ab80', beard: '#ddd6cc',
   cap: '#b5343a', capTrim: '#8c2328', hood: '#7d4cc2', hoodTrim: '#d8a63c',
-  glasses: '#241f2e', legs: '#464150', prop: 'staff',
+  glasses: '#241f2e', legs: '#464150', longBeard: true, beardShade: '#aba396', prop: 'staff',
 }
 
 /** שירה: the red curls and the deep red dress with its white collar. */

@@ -275,6 +275,13 @@ test('each of the books\' two travellers walks with the guide of his own book, a
     ok(hero.figure.smooth === true, `${hero.name} is drawn as a child`)
     ok(hero.figure.hair, `${hero.name} has hair rather than a cloth covering`)
     ok(hero.mate.hood, `${hero.companion} wears the hood of the books' pictures`)
+    // A beard that falls over the robe is drawn, so its shade must be a tone of
+    // the beard and never a colour borrowed from the head covering.
+    if (hero.mate.longBeard) {
+      ok(hero.mate.beardShade, `${hero.companion}'s beard has a shade of its own`)
+      ok(hero.mate.beardShade !== hero.mate.headTrim, `${hero.companion}'s beard is not shaded with his cap`)
+      ok(!hero.mate.smooth, `${hero.companion} is not smooth-faced and bearded at once`)
+    }
   }
 })
 

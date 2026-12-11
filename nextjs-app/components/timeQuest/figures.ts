@@ -48,6 +48,10 @@ export type FigureStyle = {
   legs?: string
   /** No beard: a child, or a woman. */
   smooth?: boolean
+  /** A beard that falls over the robe, as the books draw the Maggid. */
+  longBeard?: boolean
+  /** The shaded side of that beard. Without it the beard is a flat plate. */
+  beardShade?: string
 }
 
 const OUTLINE = '#1a1526'
@@ -187,6 +191,28 @@ function carry(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, to
   }
 }
 
+/**
+ * A beard that falls past the chin and over the robe. It is drawn after the robe,
+ * so it lies on the cloth, and it tapers to a point rather than ending in a block,
+ * which at this size is the difference between a beard and a bib. From behind
+ * there is none to see.
+ */
+function beardFall(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, shoulder: number) {
+  if (facing === 'north') return
+  const rows = 10
+  // In profile the face sits to the left, so the beard hangs a pixel that way.
+  const centre = facing === 'south' ? CX : CX - 1
+  for (let i = 0; i < rows; i++) {
+    const t = i / (rows - 1)
+    const half = Math.max(1, Math.round(3 - t * 2))
+    px(ctx, s.beard, centre - half, shoulder + i, half * 2, 1)
+    // A shadow down one side keeps it from reading as a flat white plate. It has
+    // to be a tone of the beard: the head trim is the cap's red, and a red line
+    // down a white beard is what it looks like (seen in the browser).
+    if (half > 1 && s.beardShade) px(ctx, s.beardShade, centre + half - 1, shoulder + i, 1, 1)
+  }
+}
+
 function paint(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, frame: number) {
   const narrow = facing === 'west' || facing === 'east'
   const bob = frame % 2 === 1 ? -1 : 0
@@ -204,6 +230,7 @@ function paint(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, fr
   if (s.collar) px(ctx, s.collar, CX - (narrow ? 3 : 4), shoulder, narrow ? 6 : 8, 1)
   px(ctx, s.sash, CX - (narrow ? 4 : 5), shoulder + 6, narrow ? 8 : 10, 1)
   arms(ctx, s, facing, frame, shoulder)
+  if (s.longBeard) beardFall(ctx, s, facing, shoulder)
   head(ctx, s, facing, headTop)
   carry(ctx, s, facing, shoulder)
 }
