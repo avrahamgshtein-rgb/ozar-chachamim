@@ -1,3 +1,5 @@
+import { placeProps } from '../components/timeQuest/props'
+import { makeCrowd, stepCrowd } from '../components/timeQuest/crowd'
 import { deepEqual, equal, ok } from 'node:assert/strict'
 import { test } from 'node:test'
 import { getSageById } from '../lib/serverData'
@@ -206,4 +208,45 @@ test('a find is recorded once, and the journal counts every kind a station can y
   progress = withFind(progress, ids[2], 'clue')
   equal(countFinds(progress), FIND_KINDS.length)
   equal(withFind(progress, ids[2], 'clue'), progress, 'nothing changes when a find is collected twice')
+})
+
+test('props line the kerb and never stand where the player must walk', () => {
+  // A prop is scenery. If one could land on a walkable cell it would be an
+  // invisible wall, and a landmark behind one would be unreachable.
+  for (const map of maps) {
+    const props = placeProps(map, map.period, Object.values(map.poi))
+    ok(props.length >= 6, `${map.period} has only ${props.length} props`)
+    for (const prop of props) {
+      ok(!walkable(map, { x: prop.x, y: prop.y }), `${map.period}: a prop stands on the road at ${prop.x},${prop.y}`)
+      for (const [kind, at] of Object.entries(map.poi)) {
+        const gap = Math.hypot(at.x - prop.x, at.y - prop.y)
+        ok(gap >= 26, `${map.period}: a prop hides ${kind} (${gap.toFixed(1)} px away)`)
+      }
+    }
+  }
+})
+
+test('the same street is furnished the same way on every visit', () => {
+  const map = maps[0]
+  const a = placeProps(map, map.period, Object.values(map.poi))
+  const b = placeProps(map, map.period, Object.values(map.poi))
+  deepEqual(a, b)
+})
+
+test('passers-by walk routes that stay on the road, and keep to it as they move', () => {
+  for (const map of maps) {
+    const crowd = makeCrowd(map, map.period)
+    ok(crowd.length >= 1, `${map.period} has nobody walking`)
+    for (const person of crowd) {
+      for (const step of person.route) {
+        ok(walkable(map, step), `${map.period}: a passer-by's route leaves the road`)
+      }
+      ok(Math.hypot(person.pos.x - map.poi.guide.x, person.pos.y - map.poi.guide.y) >= 40,
+        `${map.period}: a passer-by starts on top of the meeting`)
+    }
+    for (let i = 0; i < 600; i++) stepCrowd(crowd, 1 / 30)
+    for (const person of crowd) {
+      ok(walkable(map, person.pos), `${map.period}: a passer-by walked off the road`)
+    }
+  }
 })

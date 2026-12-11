@@ -149,7 +149,7 @@ function paint(ctx: CanvasRenderingContext2D, s: FigureStyle, facing: Facing, fr
 }
 
 /** Dark edge first, then a light edge where the sun falls, both one pixel wide. */
-function trace(ctx: CanvasRenderingContext2D) {
+export function trace(ctx: CanvasRenderingContext2D) {
   const a = ctx.getImageData(0, 0, SHEET_W, SHEET_H).data
   const solid = (x: number, y: number) =>
     x >= 0 && y >= 0 && x < SHEET_W && y < SHEET_H && a[(y * SHEET_W + x) * 4 + 3] > 8

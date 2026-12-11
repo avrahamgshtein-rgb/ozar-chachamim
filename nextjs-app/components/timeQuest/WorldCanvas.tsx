@@ -4,7 +4,9 @@ import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref
 import type { Period } from '@/lib/types'
 import styles from './TimeQuest.module.css'
 import { SCENES, MARKER_COLOUR, type MarkerKind } from './scenes'
-import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, buildSheet, frameOf, type Sheet } from './figures'
+import { PROP_H, PROP_W, placeProps, propSprite, type PlacedProp } from './props'
+import { makeCrowd, stepCrowd, type Walker } from './crowd'
+import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
 import {
   WORLD_H, WORLD_W, camera, cellOf, clearLine, directionFor, distance, facingOf, findPath,
   moveBy, nearestFloor, smoothPath, standable, viewSize, type Facing, type Point, type StationMap,
@@ -39,6 +41,17 @@ type Props = {
 const SPEED = 46 // world pixels a second
 const TOUCH = 11 // how close counts as reaching something
 const TALK = 17
+
+/** A passer-by's walk sheet, built once per costume and shared by every street. */
+const WALKERS = new Map<string, Sheet>()
+function walkerSheet(style: FigureStyle): Sheet {
+  const key = `${style.robe}${style.head}${style.skin}`
+  const held = WALKERS.get(key)
+  if (held) return held
+  const made = buildSheet(style)
+  WALKERS.set(key, made)
+  return made
+}
 
 /** One picture per station, kept for the session: walking back costs no fetch. */
 const ART = new Map<string, HTMLImageElement>()
@@ -81,6 +94,8 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
   const clock = useRef(0)
   const intro = useRef(0)
   const nudge = useRef({ dx: 0, dy: 0, t: 0 })
+  const props = useRef<PlacedProp[]>([])
+  const crowd = useRef<Walker[]>([])
 
   markerRef.current = markers
   frozenRef.current = frozen
@@ -131,6 +146,10 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // The next station's picture is fetched while this one is being walked, so a
     // gate opens onto a drawn world rather than onto a blank frame.
     if (nextArt) setTimeout(() => artwork(nextArt), 400)
+    // The street's furniture and its passers-by, both derived from the same walk
+    // mask, so neither can ever stand where the player must go.
+    props.current = placeProps(map, period, [map.poi.guide, ...Object.values(map.poi)])
+    crowd.current = makeCrowd(map, period)
     return () => { image.onload = null }
     // The camera is seeded once per station; a later resize re-clamps it in the loop.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -249,6 +268,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // What is within reach, and what that should say on screen.
     let found: { kind: 'guide' | MarkerKind; label: string; id: string } | null = null
     if (distance(pos.current, map.poi.guide) <= TALK) found = { kind: 'guide', label: guideName, id: 'guide' }
+    if (!calmRef.current) stepCrowd(crowd.current, dt)
     for (const marker of markerRef.current) {
       if (marker.taken) continue
       if (distance(pos.current, marker.at) > TOUCH) continue
@@ -287,6 +307,40 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
 
     type Item = { y: number; paint: () => void }
     const items: Item[] = []
+
+    // The street's own objects, sorted into the same depth list as the people, so
+    // the traveller passes behind a jar that stands below him and in front of one
+    // that stands above him. This is what the reference art does with its props.
+    for (const prop of props.current) {
+      if (prop.x < cx - PROP_W || prop.x > cx + w + PROP_W) continue
+      if (prop.y < cy - PROP_H || prop.y > cy + h + PROP_H) continue
+      items.push({
+        y: prop.y, paint: () => {
+          shadow(prop.x, prop.y - 1, 5, .3)
+          const sprite = propSprite(period, prop.kind)
+          const left = sx(prop.x) - PROP_W / 2, top = sy(prop.y) - PROP_H + 2
+          if (!prop.flip) { ctx.drawImage(sprite, left, top); return }
+          ctx.save(); ctx.translate(left + PROP_W, top); ctx.scale(-1, 1)
+          ctx.drawImage(sprite, 0, 0); ctx.restore()
+        },
+      })
+    }
+
+    for (const person of crowd.current) {
+      if (person.pos.x < cx - 24 || person.pos.x > cx + w + 24) continue
+      if (person.pos.y < cy - 32 || person.pos.y > cy + h + 32) continue
+      const look = walkerSheet(person.style)
+      items.push({
+        y: person.pos.y, paint: () => {
+          shadow(person.pos.x, person.pos.y, 5, .32)
+          const frame = person.moving ? Math.floor(person.phase) % 4 : 0
+          ctx.globalAlpha = .92
+          ctx.drawImage(frameOf(look, person.face, frame),
+            sx(person.pos.x) - SHEET_W / 2, sy(person.pos.y) - SHEET_H + 3)
+          ctx.globalAlpha = 1
+        },
+      })
+    }
 
     for (const marker of markerRef.current) {
       if (marker.taken) continue
@@ -337,6 +391,32 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     }
     items.sort((a, b) => a.y - b.y)
     for (const item of items) item.paint()
+
+    // The prompt stands in the world, over the thing it belongs to, the way the
+    // reference game puts its key cap beside what you can act on. It carries no
+    // words: a glyph reads at this size, Hebrew at five pixels tall does not, and
+    // the panel beside the map already says what waits there.
+    const talking = distance(pos.current, map.poi.guide) <= TALK
+    const nearMarker = talking ? null : markerRef.current.find(m => !m.taken && distance(pos.current, m.at) <= TOUCH + 4)
+    const at = talking ? map.poi.guide : nearMarker?.at
+    if (at) {
+      const bob = calmRef.current ? 0 : Math.round(Math.sin(time * 4.5) * 1.2)
+      const px0 = sx(at.x), py0 = sy(at.y) - (talking ? FIG_H + 8 : 20) + bob
+      ctx.fillStyle = 'rgba(16,13,22,.86)'
+      ctx.fillRect(px0 - 9, py0 - 7, 18, 12)
+      ctx.fillStyle = '#f0d98d'
+      ctx.fillRect(px0 - 9, py0 - 8, 18, 1); ctx.fillRect(px0 - 9, py0 + 5, 18, 1)
+      ctx.fillRect(px0 - 10, py0 - 7, 1, 12); ctx.fillRect(px0 + 9, py0 - 7, 1, 12)
+      // An enter key: the bar across the top, the shaft down, the arrow head left.
+      ctx.fillStyle = '#fff3cd'
+      ctx.fillRect(px0 - 1, py0 - 5, 6, 1)
+      ctx.fillRect(px0 + 4, py0 - 5, 1, 5)
+      ctx.fillRect(px0 - 4, py0 - 1, 9, 1)
+      for (let i = 0; i < 3; i++) ctx.fillRect(px0 - 4 + i, py0 - 1 - i, 1, 1 + i * 2)
+      ctx.fillStyle = '#f0d98d'
+      const tip = py0 + 8 + (calmRef.current ? 0 : Math.round(Math.sin(time * 4.5) * 1.2))
+      for (let i = 0; i < 3; i++) ctx.fillRect(px0 - 2 + i, tip + i, 5 - i * 2, 1)
+    }
 
     for (const d of dust.current) {
       ctx.fillStyle = `rgba(247,233,205,${Math.max(0, .5 - d.life)})`

@@ -195,7 +195,12 @@ export function camera(target: Point, viewW: number, viewH: number): Point {
 
 /** How wide a slice of the world to show. Narrower on a phone, so the player stays large. */
 export function viewSize(stageW: number, stageH: number): { w: number; h: number } {
-  const w = stageW < 520 ? 184 : stageW < 820 ? 224 : 272
+  // How much of the street is on screen. The reference art shows a whole
+  // neighbourhood at once - eight roofs, a road corner to corner - and the
+  // character reads as a person inside it rather than a portrait standing on it.
+  // These windows put the traveller at about a ninth of the stage height, which
+  // is where he sits in that game.
+  const w = stageW < 520 ? 268 : stageW < 820 ? 340 : 420
   const h = Math.max(99, Math.min(WORLD_H, Math.round((w * stageH) / Math.max(1, stageW) / 2) * 2))
   return { w, h: Math.min(h, WORLD_H) }
 }
