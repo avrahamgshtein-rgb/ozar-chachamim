@@ -39,6 +39,24 @@ function looks(period: Period): FigureStyle[] {
   ]
 }
 
+/**
+ * What the n-th sage of a station wears, woman or man. The one place this is
+ * decided: the street (`placeLocals`) and the dialogue card's picture both call
+ * it, so the figure a child walked up to and the face on the card can never be
+ * two different drawings.
+ */
+export function localStyle(period: Period, index: number, feminine = false): FigureStyle {
+  const dress = looks(period)
+  const base = dress[index % dress.length]
+  return feminine ? asWoman(base) : base
+}
+
+/** What a station's host wears: the century's guide, a woman when the roster says so. */
+export function hostStyle(period: Period, feminine: boolean): FigureStyle {
+  const guide = SCENES[period].guide
+  return feminine ? asWoman(guide) : guide
+}
+
 function hash(seed: number, n: number) {
   let h = (seed * 2246822519 + n * 374761393) >>> 0
   h = (h ^ (h >>> 13)) * 2654435761 >>> 0
@@ -94,7 +112,6 @@ export function placeLocals(
   }
   if (!open.length) return []
   const order = open.map((p, i) => ({ p, key: hash(seed, i) })).sort((a, b) => a.key - b.key)
-  const dress = looks(period)
   const out: Standing[] = []
   // Two passes: the first keeps them properly apart, and the second, only if a
   // small station could not hold them all, settles for half the distance rather
@@ -112,7 +129,7 @@ export function placeLocals(
       out.push({
         pos: p,
         face: POSES[hash(seed + 5, n) % POSES.length],
-        style: who[n]?.feminine ? asWoman(dress[n % dress.length]) : dress[n % dress.length],
+        style: localStyle(period, n, Boolean(who[n]?.feminine)),
         index: n,
       })
     }

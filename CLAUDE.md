@@ -262,8 +262,23 @@ A track for children aged 9–12, from the owner's two books (written by Avraham
 A retro isometric world a child walks through, century by century, meeting the
 sages who stand in each street. Its twenty rounds of design and what each one
 measured are in `nextjs-app/TIME_QUEST_ITERATIONS.md`; read that before changing
-it. Two things from round 20 (2026-12-12) belong here, because they touch the
-site's own machinery:
+it. Three things from rounds 20-21 (2026-12-12) belong here, because they touch
+the site's own machinery:
+
+- **The dialogue window** (round 21): a card opened facing a character (the
+  station's host or a sage in the street) is a conversation — the character's
+  picture large at the head, what the character says under it, and what the
+  player can say or do as a list at the foot. **The picture is the 384 px
+  portrait where there is one, and the character's own pixel figure from the
+  street where there is not** (77 of the game's 114 characters have a portrait).
+  The figure comes from `locals.ts::localStyle` / `hostStyle`, the same pure
+  functions `placeLocals` uses, so the picture and the street cannot drift
+  apart. The portrait is 144 to 288 px, so **the site's rule that a portrait of
+  96 px or more carries its episode credit applies**: the caption and the alt
+  come from `portraitCredit` / `portraitAlt` with the portrait object, never a
+  literal string, and `tests/timeQuestDialogue.test.ts` checks every photograph
+  in the game is never called "איור". The pixel figure is not a portrait: no
+  credit, and the canvas is `aria-hidden`.
 
 - **Read-aloud** (`components/timeQuest/readAloud.ts`, pure: what is said;
   `voice.ts`: the device's own Hebrew voice, as `ListenResearch` does it). The

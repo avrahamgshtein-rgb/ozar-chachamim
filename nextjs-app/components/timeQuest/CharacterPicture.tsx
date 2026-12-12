@@ -1,0 +1,61 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import styles from './TimeQuest.module.css'
+import { FIGURE_CROP, LARGE_QUERY, MEDIUM_QUERY, PICTURE_PX, figureScale, type Picture } from './dialogue'
+import { buildSheet, frameOf } from './figures'
+
+/** The largest picture the screen has room for; a phone gets the smallest. */
+function usePictureSize(): number {
+  const [size, setSize] = useState<number>(PICTURE_PX.narrow)
+  useEffect(() => {
+    const large = window.matchMedia(LARGE_QUERY)
+    const medium = window.matchMedia(MEDIUM_QUERY)
+    const sync = () => setSize(large.matches ? PICTURE_PX.large : medium.matches ? PICTURE_PX.medium : PICTURE_PX.narrow)
+    sync()
+    large.addEventListener('change', sync)
+    medium.addEventListener('change', sync)
+    return () => { large.removeEventListener('change', sync); medium.removeEventListener('change', sync) }
+  }, [])
+  return size
+}
+
+/** The character's own pixel figure, facing the player, at a whole-number scale. */
+function Figure({ picture, box }: { picture: Extract<Picture, { kind: 'figure' }>; box: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const scale = figureScale(box)
+  const side = FIGURE_CROP.size * scale
+  useEffect(() => {
+    const el = canvas.current
+    const ctx = el?.getContext('2d')
+    if (!el || !ctx) return
+    ctx.imageSmoothingEnabled = false
+    ctx.clearRect(0, 0, side, side)
+    const sprite = frameOf(buildSheet(picture.style), 'south', 0)
+    ctx.drawImage(sprite, -FIGURE_CROP.x * scale, -FIGURE_CROP.y * scale, sprite.width * scale, sprite.height * scale)
+  }, [picture.style, scale, side])
+  // Decorative: the name is read beside it, and a pixel figure is not a portrait.
+  return <canvas ref={canvas} className={styles.figureArt} width={side} height={side} aria-hidden
+    style={{ width: side, height: side }} data-figure-scale={scale} />
+}
+
+/**
+ * The picture at the head of a dialogue window. A portrait is the 384 px file
+ * with its episode credit under it (never a literal string: see lib/portraits.ts);
+ * a character with none is shown as the figure that stands in the street.
+ */
+export function CharacterPicture({ picture, accent }: { picture: Picture; accent: string }) {
+  const box = usePictureSize()
+  return <figure className={styles.dlgPic} style={{ ['--accent' as string]: accent }}
+    data-picture={picture.kind}>
+    <div className={styles.dlgFrame} style={{ width: box, height: box, minHeight: box, flex: "none" }}>
+      {picture.kind === 'portrait'
+        ? <img src={picture.src} alt={picture.alt} width={box} height={box} decoding="async"
+          data-portrait-kind={picture.photo ? 'photo' : 'illustration'} />
+        : <Figure picture={picture} box={box} />}
+    </div>
+    {picture.kind === 'portrait' && <figcaption>
+      <a href={picture.href} data-portrait-credit>{picture.credit}</a>
+    </figcaption>}
+  </figure>
+}
