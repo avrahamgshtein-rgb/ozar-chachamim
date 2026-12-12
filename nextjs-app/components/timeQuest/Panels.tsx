@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { Period } from '@/lib/types'
 import type { QuestLocal, TimeStop } from '@/lib/timeQuest'
 import { ERA_COLORS } from '@/lib/types'
@@ -13,6 +13,56 @@ import { CHALLENGE_LABEL, explain, orderMatches, sourceOf, type Challenge } from
 import { FIND_KINDS, type FindKind, type Progress, foundAt } from './progress'
 import { cardKey, questSpeech, type SpeechCard } from './readAloud'
 import { speakLines, stopSpeaking, useHebrewVoice, useSpeakingKey } from './voice'
+import { celebrateDelay, tapWhileTyping, typingAllowed, typingPlan, writtenPart } from './typewriter'
+
+/** What the window tells the lines written inside it: whether to type, and who finishes them. */
+const TypingContext = createContext<{ enabled: boolean; active: { current: (() => void) | null } }>({ enabled: false, active: { current: null } })
+
+/** The device's own reduced-motion setting, read when the window opens and followed after. */
+function useSystemReduced(): boolean {
+  const [reduced, setReduced] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setReduced(query.matches)
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [])
+  return reduced
+}
+
+/**
+ * What a character says, written letter by letter (typewriter.ts has the pace).
+ * The whole text is in the DOM from the first moment: a visually hidden copy is
+ * what a screen reader reads, and the letters that show are aria-hidden, so
+ * nothing is announced letter by letter (it is not a live region either). Once
+ * finished it is plain text. One timer, cleared on finish, skip and close.
+ */
+function Typed({ text }: { text: string }) {
+  const { enabled, active } = useContext(TypingContext)
+  const plan = useMemo(() => typingPlan(text), [text])
+  const total = plan.length
+  const [count, setCount] = useState(() => enabled ? 0 : total)
+  const typing = enabled && count < total
+  useEffect(() => {
+    // Voice or calm took over (or never off): the whole line, at once.
+    if (!enabled) { setCount(total); return }
+    if (count >= total) return
+    const id = setTimeout(() => setCount(c => c + 1), plan[count])
+    return () => clearTimeout(id)
+  }, [enabled, count, total, plan])
+  useEffect(() => {
+    if (!typing) return
+    const skip = () => setCount(total)
+    active.current = skip
+    return () => { if (active.current === skip) active.current = null }
+  }, [typing, total, active])
+  if (!typing) return <span data-typed="done">{text}</span>
+  const { written, rest } = writtenPart(text, count)
+  return <span data-typed="typing">
+    <span className={styles.srOnly}>{text}</span>
+    <span aria-hidden>{written}</span><span aria-hidden className={styles.untyped}>{rest}</span>
+  </span>
+}
 
 const FIND_TITLE: Record<FindKind, string> = {
   clue: 'רמז לחידה', lore: 'נקודת עניין', object: 'פריט מהתקופה', find1: 'מציאה בצד הדרך', find2: 'מציאה נוספת',
@@ -25,11 +75,27 @@ const FIND_TITLE: Record<FindKind, string> = {
  * in TIME_QUEST_ITERATIONS.md. The page itself is never dimmed and never
  * locked, which is why there is no scroll lock here.
  */
-function Sheet({ title, badge, onClose, children, wide, dialogue, speech }: { title: string; badge?: string; onClose: () => void; children: React.ReactNode; wide?: boolean; dialogue?: { picture: Picture; accent: string; meta: React.ReactNode; foot?: React.ReactNode }; speech?: SpeechCard }) {
+function Sheet({ title, badge, onClose, children, wide, dialogue, speech, quiet, autoRead }: { title: string; badge?: string; onClose: () => void; children: React.ReactNode; wide?: boolean; dialogue?: { picture: Picture; accent: string; meta: React.ReactNode; foot?: React.ReactNode; react?: { ok: boolean; n: number } | null }; speech?: SpeechCard; quiet?: boolean | null; autoRead?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const key = speech ? cardKey(speech) : null
   const hasVoice = useHebrewVoice()
   const speaking = useSpeakingKey() === key && key !== null
+  const systemReduced = useSystemReduced()
+  // Lines are written only when nothing says otherwise: not under either
+  // reduced-motion switch, and not while the voice leads (the read-aloud toggle
+  // or this card's own 🔊): a child following the voice must not chase letters.
+  const active = useRef<(() => void) | null>(null)
+  const typing = useMemo(() => ({ enabled: Boolean(dialogue) && typingAllowed({ systemReduced, quiet, voice: Boolean(autoRead) || speaking }), active }), [Boolean(dialogue), systemReduced, quiet, autoRead, speaking])
+  // One tap anywhere in the card finishes the line being written, and is not
+  // also a press of whatever it landed on (an answer, "continue").
+  const tap = (event: React.MouseEvent) => {
+    const target = event.target as HTMLElement
+    const r = tapWhileTyping(active.current !== null, {
+      isControl: Boolean(target.closest('button')), isLink: Boolean(target.closest('a')), keeps: Boolean(target.closest('[data-keeps-typing]')),
+    })
+    if (r.skip) active.current?.()
+    if (r.swallow) { event.stopPropagation(); event.preventDefault() }
+  }
   // Closing is where the voice stops (the ✕ and Escape both come through here),
   // not an effect cleanup: development's double mount would run that cleanup and
   // cancel speech the opening click had just started.
@@ -53,41 +119,43 @@ function Sheet({ title, badge, onClose, children, wide, dialogue, speech }: { ti
     return () => document.removeEventListener('keydown', key, true)
   }, [])
   return <div className={styles.sheetWrap} role="dialog" aria-modal="true" aria-label={title}>
-    <div className={`${styles.sheet}${wide ? ` ${styles.sheetWide}` : ''}${dialogue ? ` ${styles.dialogue}` : ''}`} ref={box} tabIndex={-1}>
+    <div className={`${styles.sheet}${wide ? ` ${styles.sheetWide}` : ''}${dialogue ? ` ${styles.dialogue}` : ''}`} ref={box} tabIndex={-1} onClickCapture={tap}>
       <div className={styles.sheetHead}>
         {badge && <span className={styles.badge}>{badge}</span>}
         <h2>{title}</h2>
-        {speech && key && hasVoice && <button type="button" className={styles.listen} aria-pressed={speaking}
+        {speech && key && hasVoice && <button type="button" data-keeps-typing className={styles.listen} aria-pressed={speaking}
           aria-label={speaking ? 'עצירת ההקראה' : 'הקראת הכרטיס בקול'}
           title={speaking ? 'עצירת ההקראה' : 'הקראת הכרטיס בקול'}
           // Pressed by a person, so the first word is spoken inside the click.
           onClick={() => { if (speaking) stopSpeaking(key); else speakLines(key, questSpeech(speech)) }}>
           <span aria-hidden>{speaking ? '⏹' : '🔊'}</span>
         </button>}
-        <button type="button" className={styles.close} onClick={close} aria-label="סגירה (Escape)">✕</button>
+        <button type="button" data-keeps-typing className={styles.close} onClick={close} aria-label="סגירה (Escape)">✕</button>
       </div>
       {dialogue
-        ? <>
+        ? <TypingContext.Provider value={typing}>
           <div className={styles.dlg} data-dlg>
-            <CharacterPicture picture={dialogue.picture} accent={dialogue.accent} />
+            <CharacterPicture picture={dialogue.picture} accent={dialogue.accent} react={dialogue.react} />
             <div className={styles.dlgMeta}>{dialogue.meta}</div>
             <div className={styles.dlgTalk}>{children}</div>
           </div>
           {dialogue.foot && <div className={styles.dlgFoot}>{dialogue.foot}</div>}
-        </>
+        </TypingContext.Provider>
         : <div className={styles.sheetBody}>{children}</div>}
     </div>
   </div>
 }
 
-export function Encounter({ stop, hasClue, onSolved, onClose, onAnswer, autoRead }: {
-  stop: TimeStop; hasClue: boolean; autoRead?: boolean; onSolved: () => void; onClose: () => void
+export function Encounter({ stop, hasClue, onSolved, onClose, onAnswer, autoRead, quiet }: {
+  stop: TimeStop; hasClue: boolean; autoRead?: boolean; quiet?: boolean | null; onSolved: () => void; onClose: () => void
   /** Each answer given to the host's question, right or wrong (for the game's own measurement). */
   onAnswer?: (ok: boolean) => void
 }) {
   const [line, setLine] = useState(0)
   const [choice, setChoice] = useState<number | null>(null)
   const [missed, setMissed] = useState(0)
+  // How the character answers back: n counts every answer so a second one replays it.
+  const [react, setReact] = useState<{ ok: boolean; n: number } | null>(null)
   const solved = choice === stop.correct
   const asked = useRef<HTMLHeadingElement>(null)
   // On a short stage the picture and the speech fill the window and the question
@@ -99,7 +167,16 @@ export function Encounter({ stop, hasClue, onSolved, onClose, onAnswer, autoRead
     if (el && box) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 8
   }, [line])
   const lines = [stop.bio, stop.question].filter(Boolean)
-  useEffect(() => { if (solved) onSolved() }, [solved, onSolved])
+  const systemReduced = useSystemReduced()
+  // The right answer is left on screen for the glow and the hop before the game
+  // moves on. The timer is deliberately not cleared when the card closes: a
+  // player who presses Escape in that moment has still solved the question.
+  useEffect(() => {
+    if (!solved) return
+    const wait = celebrateDelay(quiet, systemReduced)
+    if (wait === 0) { onSolved(); return }
+    setTimeout(onSolved, wait)
+  }, [solved])
   const style = useMemo(() => hostStyle(stop.period, stop.feminine), [stop.period, stop.feminine])
   const foot = line === 0
     ? <button type="button" className={styles.primary} onClick={() => {
@@ -113,7 +190,7 @@ export function Encounter({ stop, hasClue, onSolved, onClose, onAnswer, autoRead
         {stop.choices.map((answer, i) => <button
           key={answer} type="button" disabled={solved}
           data-result={choice === i ? (solved ? 'correct' : 'retry') : undefined}
-          onClick={() => { setChoice(i); if (i !== stop.correct) setMissed(n => n + 1); onAnswer?.(i === stop.correct) }}
+          onClick={() => { setChoice(i); setReact(r => ({ ok: i === stop.correct, n: (r?.n ?? 0) + 1 })); if (i !== stop.correct) setMissed(n => n + 1); onAnswer?.(i === stop.correct) }}
         >{answer}</button>)}
       </div>
       <p role="status" className={styles.feedback}>
@@ -134,11 +211,12 @@ export function Encounter({ stop, hasClue, onSolved, onClose, onAnswer, autoRead
     </>,
     // What the player can do, as a list at the foot of the window.
     foot,
+    react,
   }
-  return <Sheet title={stop.name} badge={stop.era} onClose={onClose} dialogue={dialogue} speech={{ kind: 'encounter', stop, step: line === 0 ? 'intro' : 'question' }}>
-    <p className={styles.speech}>{lines[0]}</p>
+  return <Sheet title={stop.name} badge={stop.era} onClose={onClose} dialogue={dialogue} quiet={quiet} autoRead={autoRead} speech={{ kind: 'encounter', stop, step: line === 0 ? 'intro' : 'question' }}>
+    <p className={styles.speech}><Typed text={lines[0]} /></p>
     {line !== 0 && <>
-      <h3 className={styles.ask} ref={asked}>{stop.question}</h3>
+      <h3 className={styles.ask} ref={asked}><Typed text={stop.question} /></h3>
       {hasClue && !solved && <p className={styles.clueLine}>◆ הרמז שאספתם: {stop.note}</p>}
     </>}
     <a className={styles.source} href={`/he/sage/${encodeURIComponent(stop.id)}`}>כרטיס הדמות במאגר ←</a>
@@ -215,8 +293,8 @@ export function FindCard({ stop, kind, onClose }: { stop: TimeStop; kind: FindKi
  * opening sentence of the entry. The game puts nothing in their mouth, so what
  * is shown here is the same text their page carries, and the link goes there.
  */
-export function LocalCard({ local, era, period, index, onClose }: {
-  local: QuestLocal; era: string; period: Period; index: number; onClose: () => void
+export function LocalCard({ local, era, period, index, onClose, quiet, autoRead }: {
+  local: QuestLocal; era: string; period: Period; index: number; onClose: () => void; quiet?: boolean | null; autoRead?: boolean
 }) {
   const facts = [local.years, local.place].filter(Boolean).join(' · ')
   // The figure is the one standing in the street: the same function dresses both.
@@ -226,8 +304,8 @@ export function LocalCard({ local, era, period, index, onClose }: {
     accent: ERA_COLORS[period],
     meta: facts ? <p className={styles.compare}>{facts}</p> : null,
   }
-  return <Sheet title={local.name} badge={era} onClose={onClose} dialogue={dialogue} speech={{ kind: 'local', local }}>
-    <p className={styles.speech}>{local.bio}</p>
+  return <Sheet title={local.name} badge={era} onClose={onClose} dialogue={dialogue} quiet={quiet} autoRead={autoRead} speech={{ kind: 'local', local }}>
+    <p className={styles.speech}><Typed text={local.bio} /></p>
     <a className={styles.source} href={`/he/sage/${local.id}`}>
       {local.feminine ? 'לדף שלה באוצר חכמים' : 'לדף שלו באוצר חכמים'} ←
     </a>
