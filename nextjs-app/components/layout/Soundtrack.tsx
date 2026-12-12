@@ -5,7 +5,8 @@
 // browser to them: the first tap when the browser waits for one, other sound on the page, a hidden
 // tab, the system's media controls, and the place in the track when the page is left.
 import { useEffect, useRef } from 'react'
-import { SOUNDTRACK, SoundtrackController, setSoundtrack } from '@/lib/soundtrack'
+import { usePathname } from 'next/navigation'
+import { SoundtrackController, TRACKS, setSoundtrack, trackForPath } from '@/lib/soundtrack'
 import { track } from '@/lib/analytics'
 import { isValidLocale, UI } from '@/lib/i18n'
 
@@ -17,12 +18,18 @@ function storage(kind: 'localStorage' | 'sessionStorage'): Storage | null {
 
 export function Soundtrack() {
   const ref = useRef<HTMLAudioElement>(null)
+  // The game's page has its own music. The pathname decides, so a visitor who
+  // walks into the game and out of it keeps one 🎵 choice and hears two tunes.
+  const wanted = trackForPath(usePathname() || '/')
+  const first = useRef(wanted)
+  const player = useRef<SoundtrackController | null>(null)
 
   useEffect(() => {
     const audio = ref.current
     if (!audio) return
     const lang = document.documentElement.lang.slice(0, 2)
     const c = new SoundtrackController(audio, {
+      track: first.current,
       prefs: storage('localStorage'),
       session: storage('sessionStorage'),
       later: (fn, ms) => window.setTimeout(fn, ms),
@@ -30,6 +37,7 @@ export function Soundtrack() {
       onToggle: on => track('music_toggle', { locale: lang || 'he', state: on ? 'on' : 'off' }),
     })
     setSoundtrack(c)
+    player.current = c
 
     // The browser waits for a tap: the first one anywhere starts the music, except a tap on the
     // 🎵 button itself, which toggles it (starting it here would let that click stop it again).
@@ -51,7 +59,7 @@ export function Soundtrack() {
       if (ms && playing && typeof MediaMetadata !== 'undefined') {
         try {
           ms.metadata = new MediaMetadata({
-            title: SOUNDTRACK.title,
+            title: TRACKS[c.getState().track].title,
             artist: UI[isValidLocale(lang) ? lang : 'he'].appTitle,
             artwork: [{ src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }],
           })
@@ -117,10 +125,16 @@ export function Soundtrack() {
       window.removeEventListener('pagehide', onLeave)
       c.savePlace()
       audio.pause()
+      player.current = null
       setSoundtrack(null)
     }
   }, [])
 
-  // preload="none": nothing is downloaded until the visitor turns the music on
-  return <audio ref={ref} src={SOUNDTRACK.src} preload="none" loop aria-hidden="true" className="hidden" />
+  // Client-side navigation into or out of the game swaps the file.
+  useEffect(() => { void player.current?.setTrack(wanted) }, [wanted])
+
+  // preload="none": nothing is downloaded until the visitor turns the music on.
+  // The src is the controller's (it swaps tracks), so React does not set it: a
+  // re-render must not reload the file under a playing track.
+  return <audio ref={ref} preload="none" loop aria-hidden="true" className="hidden" />
 }

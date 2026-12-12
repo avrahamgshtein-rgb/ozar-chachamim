@@ -15,10 +15,13 @@ import { decodeMap, type MapFile, type StationMap } from './world'
 import { ARCS, arcFor } from './chapters'
 import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import { challengeFor, gateKindFor } from './puzzles'
+import { track } from '@/lib/analytics'
+import { cardKey, questSpeech, type SpeechCard } from './readAloud'
+import { speakLines, stopSpeaking, useHebrewVoice } from './voice'
 import { Encounter, FindCard, Gate, Journal, LocalCard } from './Panels'
 import {
-  FINDS_PER_STATION, FIND_KINDS, countFinds, foundAt, hasFind, hasMet, load, loadCalm, loadHero, metAt,
-  save, saveCalm, saveHero, stationShare, withFind, withMet,
+  FINDS_PER_STATION, FIND_KINDS, countFinds, countMet, foundAt, hasFind, hasMet, load, loadCalm, loadHero, loadVoice, metAt,
+  save, saveCalm, saveHero, saveVoice, stationShare, withFind, withMet,
   type FindKind, type Progress,
 } from './progress'
 
@@ -47,7 +50,20 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
   const [near, setNear] = useState<{ kind: string; label: string; id: string } | null>(null)
   const [status, setStatus] = useState('')
   const [solved, setSolved] = useState(false)
+  const [voiceOn, setVoiceOn] = useState(false)
+  const hasVoice = useHebrewVoice()
   const world = useRef<WorldHandle>(null)
+  // What the game's own measurement has already sent in this page view, so a
+  // re-render (or React's second run of an effect in development) never counts twice.
+  const sent = useRef(new Set<string>())
+  const once = useCallback((key: string, send: () => void) => {
+    if (sent.current.has(key)) return
+    sent.current.add(key)
+    send()
+  }, [])
+  const progressRef = useRef<Progress>(EMPTY)
+  const voiceRef = useRef(false)
+  voiceRef.current = voiceOn && hasVoice
   const summary = useRef<HTMLHeadingElement>(null)
 
   const stop = stops[index]
@@ -56,7 +72,9 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
   const hero = HEROES[heroKey ?? 'saltiel']
   const tie = stop.book[hero.route]
   const map: StationMap = useMemo(() => decodeMap(stop.period, FILE.maps[stop.period]), [stop.period])
-  useEffect(() => { setQuiet(loadCalm()); setHeroKey(loadHero()) }, [])
+  useEffect(() => { setQuiet(loadCalm()); setHeroKey(loadHero()); setVoiceOn(loadVoice()) }, [])
+  useEffect(() => () => stopSpeaking(), [])
+  useEffect(() => { once('open', () => track('quest_open', { locale: 'he' })) }, [once])
 
   const nextArt = useMemo(() => {
     const next = stops[index + 1]
@@ -75,6 +93,14 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
     [progress, stop.id, stop.locals])
   const metCount = metHere.filter(Boolean).length
   const share = stationShare(progress, stop.id, stop.locals.length, solved)
+  progressRef.current = progress
+
+  // A station became the current one: counted once per station per page view,
+  // after the saved place was read (ready), so the first count is the real one.
+  useEffect(() => {
+    if (!ready) return
+    once(`station:${stop.period}`, () => track('quest_station', { period: stop.period }))
+  }, [ready, stop.period, once])
 
   useEffect(() => {
     setProgress(previous => {
@@ -85,7 +111,7 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
     setReady(true)
   }, [ids])
 
-  useEffect(() => { setSolved(index < progress.done); setSheet(null); setNear(null) }, [index, progress.done])
+  useEffect(() => { setSolved(index < progress.done); setSheet(null); setNear(null); stopSpeaking() }, [index, progress.done])
 
   const record = useCallback((next: Progress) => { setProgress(next); save(next) }, [])
 
@@ -101,14 +127,27 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
     setStatus(COLLECT_WORD[kind])
   }, [stop.id])
 
+  // Read a card aloud when the visitor has asked for that. Always called from
+  // the handler that opens the card (a click, a tap on the prompt button, Enter),
+  // not from an effect: iOS lets a page speak only inside a user gesture, and an
+  // effect runs after the gesture is over.
+  const readCard = useCallback((card: SpeechCard) => {
+    if (voiceRef.current) speakLines(cardKey(card), questSpeech(card))
+  }, [])
+
   const interact = useCallback((id: string) => {
-    if (id === 'guide') { setSheet({ kind: 'encounter' }); return }
+    if (id === 'guide') { setSheet({ kind: 'encounter' }); readCard({ kind: 'encounter', stop }); return }
     if (id.startsWith('local:')) {
       const at = Number(id.slice(6))
       setSheet({ kind: 'local', index: at })
       // Spoken to is spoken to: the card opening is the meeting, because that is
       // where the catalogue's own sentence about the person is read.
       const local = stop.locals[at]
+      if (local) readCard({ kind: 'local', local })
+      // The first meeting only: the same moment the progress records it.
+      if (local && !hasMet(progressRef.current, stop.id, local.id)) {
+        once(`meet:${stop.id}:${local.id}`, () => track('quest_meet', { period: stop.period }))
+      }
       if (local) setProgress(current => {
         if (hasMet(current, stop.id, local.id)) return current
         const next = withMet(current, stop.id, local.id)
@@ -121,8 +160,9 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
     if (kind === 'lore' || kind === 'object') {
       setProgress(current => { const next = withFind(current, stop.id, kind); save(next); return next })
       setSheet({ kind: 'find', find: kind })
+      readCard({ kind: 'find', stop, find: kind })
     }
-  }, [stop.id])
+  }, [stop, readCard, once])
 
   const markers: Marker[] = useMemo(() => ([
     { id: 'clue', kind: 'clue' as const, at: map.poi.clue, label: 'רמז לחידה' },
@@ -133,8 +173,14 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
   ]).map(marker => ({ ...marker, taken: finds.includes(marker.id as FindKind) })), [map, stop.period, finds])
 
   function finishStation() {
+    stopSpeaking()
     const done = Math.max(progress.done, index + 1)
     const last = index === stops.length - 1
+    if (last && done === stops.length) {
+      // `met` is a band, never the list: how many of the century sages were spoken to.
+      const n = countMet(progress)
+      once('finish', () => track('quest_finish', { stations: stops.length, met: n <= 20 ? '0-20' : n <= 50 ? '21-50' : n <= 85 ? '51-85' : '86+' }))
+    }
     record({ ...progress, done, current: last ? index : index + 1, finished: last && done === stops.length })
     setSheet(null)
     if (last) requestAnimationFrame(() => summary.current?.focus())
@@ -143,7 +189,7 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
 
   function afterEncounter() {
     setSolved(true)
-    if (gateKind && !complete) { setSheet({ kind: 'gate' }); setStatus('השאלה נפתרה — נותר שער הזמן') }
+    if (gateKind && !complete) { setSheet({ kind: 'gate' }); readCard({ kind: 'gate', challenge }); setStatus('השאלה נפתרה — נותר שער הזמן') }
     else finishStation()
   }
 
@@ -200,6 +246,17 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
           onClick={() => { const next = quiet === true ? false : true; setQuiet(next); saveCalm(next) }}>
           {quiet === true ? '●' : '○'}<span className={styles.narrow}> תנועה</span><span className={styles.wide}> מופחתת</span>
         </button>
+        {hasVoice && <button type="button" className={styles.soft} aria-pressed={voiceOn}
+          title="הקראה: כל כרטיס שנפתח מוקרא בקול של המכשיר"
+          aria-label={voiceOn ? 'הקראה: פעילה. לחצו לכיבוי' : 'הקראה: כבויה. לחצו להפעלה'}
+          onClick={() => {
+            const next = !voiceOn
+            setVoiceOn(next); saveVoice(next)
+            if (!next) stopSpeaking()
+            track('quest_voice', { state: next ? 'on' : 'off' })
+          }}>
+          {voiceOn ? '●' : '○'}<span> הקראה</span>
+        </button>}
         <button type="button" className={styles.soft} onClick={() => setPicking(true)}
           title="להחליף בין שאלתי והמגיד לשירה והמספרת">{hero.name}<span className={styles.wide}> ו{hero.companion}</span></button>
         <button type="button" className={styles.soft} onClick={() => setNumbers(true)}
@@ -263,9 +320,12 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
               These used to open over the whole page, which is what made the game
               read as a web page with a canvas in it rather than as a place. */}
       {sheet?.kind === 'encounter' && <Encounter stop={stop} hasClue={finds.includes('clue')}
-        onSolved={afterEncounter} onClose={() => { setSheet(null); world.current?.focus() }} />}
+        onSolved={afterEncounter} onClose={() => { setSheet(null); world.current?.focus() }}
+        onAnswer={ok => track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'host' })}
+        autoRead={voiceOn && hasVoice} />}
       {sheet?.kind === 'gate' && <Gate challenge={challenge} stops={stops}
-        onSolved={finishStation} onClose={() => { setSheet(null); world.current?.focus() }} />}
+        onSolved={finishStation} onClose={() => { setSheet(null); world.current?.focus() }}
+        onAnswer={ok => track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'gate' })} />}
       {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find}
         onClose={() => { setSheet(null); world.current?.focus() }} />}
       {sheet?.kind === 'local' && stop.locals[sheet.index] &&

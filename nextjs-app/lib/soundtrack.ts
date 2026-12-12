@@ -14,16 +14,45 @@
 // iOS ignores an element's volume: there the track plays at the level of the file (encoded 4 dB
 // under the original, see CLAUDE.md) and stops without a fade.
 
-export const SOUNDTRACK = {
-  src: '/audio/journey-of-the-sages.mp3',
-  title: 'Journey of the Sages',
-  /** Element volume where the browser allows one; the file itself is already mastered soft. */
-  volume: 0.6,
-  fadeMs: 1200,
-} as const
+export interface Track {
+  id: string
+  src: string
+  title: string
+  /** Element volume where the browser allows one; the files are already mastered soft. */
+  volume: number
+}
+
+/**
+ * Two tracks. The site's is the owner's own Suno recording, slow and warm,
+ * written for reading. The game's page plays its own: a chiptune, because a
+ * child walking a pixel world for twenty minutes needs something with a pulse,
+ * and because the reading music under a game sounds like a mistake. Both sit at
+ * the same measured loudness (-20.4 LUFS), so moving between them is not a step.
+ */
+export const TRACKS = {
+  site: { id: 'site', src: '/audio/journey-of-the-sages.mp3', title: 'Journey of the Sages', volume: 0.6 },
+  quest: { id: 'quest', src: '/audio/gates-of-time.mp3', title: 'Gates of Time', volume: 0.5 },
+} as const satisfies Record<string, Track>
+
+export type TrackId = keyof typeof TRACKS
+
+/** The site's track, and what everything that names one track still means. */
+export const SOUNDTRACK = { ...TRACKS.site, fadeMs: 1200 } as const
+
+/** Which track a page plays. Only the game has one of its own. */
+export function trackForPath(pathname: string): TrackId {
+  const rest = pathname.replace(/^\/(he|en|ru)(?=\/|$)/, '')
+  return rest === '/time-quest' || rest.startsWith('/time-quest/') ? 'quest' : 'site'
+}
 
 export const MUSIC_PREF_KEY = 'ozar-music'       // localStorage: '1' = the visitor wants music
 export const MUSIC_POS_KEY = 'ozar-music-at'     // sessionStorage: { t: seconds, at: epoch ms }
+
+/** Each track keeps its own place, so leaving the game and coming back to the
+ *  site continues the tune the site was playing. The site keeps the old key. */
+export function posKey(track: TrackId): string {
+  return track === 'site' ? MUSIC_POS_KEY : `${MUSIC_POS_KEY}:${track}`
+}
 const POS_TTL_MS = 30 * 60 * 1000                // an old place is not worth resuming
 const FADE_STEP_MS = 40
 
@@ -35,6 +64,8 @@ export interface AudioLike {
   pause(): void
   volume: number
   currentTime: number
+  /** Changing it swaps the track; the browser then reloads and seeks to 0. */
+  src: string
   readonly paused: boolean
 }
 
@@ -44,6 +75,8 @@ export interface StoreLike {
 }
 
 export interface SoundtrackState {
+  /** Which track is loaded: the page decides, not the visitor. */
+  track: TrackId
   /** The visitor wants music (the saved choice). */
   on: boolean
   /** Music is playing now. */
@@ -75,6 +108,8 @@ export function resumeAt(raw: string | null, now: number, duration = Infinity): 
 }
 
 export interface ControllerOptions {
+  /** The track the page starts on; the component changes it with setTrack. */
+  track?: TrackId
   prefs?: StoreLike | null      // localStorage
   session?: StoreLike | null    // sessionStorage
   now?: () => number
@@ -97,14 +132,18 @@ export class SoundtrackController {
   private listeners = new Set<() => void>()
   private snapshot: SoundtrackState
 
+  private trackId: TrackId
+
   constructor(private audio: AudioLike, private opts: ControllerOptions = {}) {
     this.on = safeGet(opts.prefs, MUSIC_PREF_KEY) === '1'
+    this.trackId = opts.track ?? 'site'
+    audio.src = TRACKS[this.trackId].src
     // iOS keeps volume at 1 whatever is set: no fades there
     audio.volume = 0.5
     this.canFade = Math.abs(audio.volume - 0.5) < 0.01
-    this.target = this.canFade ? SOUNDTRACK.volume : 1
+    this.target = this.canFade ? TRACKS[this.trackId].volume : 1
     audio.volume = this.target
-    const at = resumeAt(safeGet(opts.session, MUSIC_POS_KEY), this.now())
+    const at = resumeAt(safeGet(opts.session, posKey(this.trackId)), this.now())
     if (at > 0) {
       try { audio.currentTime = at } catch { /* not seekable yet: start from the top */ }
     }
@@ -119,12 +158,12 @@ export class SoundtrackController {
   getState = (): SoundtrackState => this.snapshot
 
   private compute(): SoundtrackState {
-    return { on: this.on, playing: this.playing, waiting: this.on && this.waiting && !this.playing, held: this.on && this.holds.size > 0 }
+    return { track: this.trackId, on: this.on, playing: this.playing, waiting: this.on && this.waiting && !this.playing, held: this.on && this.holds.size > 0 }
   }
   private emit() {
     const next = this.compute()
     const prev = this.snapshot
-    if (next.on === prev.on && next.playing === prev.playing && next.waiting === prev.waiting && next.held === prev.held) return
+    if (next.track === prev.track && next.on === prev.on && next.playing === prev.playing && next.waiting === prev.waiting && next.held === prev.held) return
     this.snapshot = next
     for (const fn of this.listeners) fn()
   }
@@ -183,7 +222,31 @@ export class SoundtrackController {
   /** Remember the place in the track for the next page of this visit. */
   savePlace() {
     const t = this.audio.currentTime
-    if (isFinite(t) && t > 0) safeSet(this.opts.session, MUSIC_POS_KEY, JSON.stringify({ t, at: this.now() }))
+    if (isFinite(t) && t > 0) safeSet(this.opts.session, posKey(this.trackId), JSON.stringify({ t, at: this.now() }))
+  }
+
+  /** Which track is loaded now. */
+  getTrack(): Track { return TRACKS[this.trackId] }
+
+  /**
+   * Walking into the game, or out of it. The place in the track being left is
+   * kept, the new one resumes where this visit left it, and the music carries
+   * on by itself if it was playing - the visitor pressed 🎵 once, not once per
+   * page. A browser that has not loaded the new file yet refuses the seek, and
+   * then the track simply starts at the top, which is what a game wants anyway.
+   */
+  async setTrack(id: TrackId): Promise<void> {
+    if (id === this.trackId) return
+    const wasPlaying = this.playing
+    this.savePlace()
+    if (this.playing) await this.stop()
+    this.trackId = id
+    this.audio.src = TRACKS[id].src
+    this.target = this.canFade ? TRACKS[id].volume : 1
+    const at = resumeAt(safeGet(this.opts.session, posKey(id)), this.now())
+    try { this.audio.currentTime = at } catch { /* the file is not loaded yet: from the top */ }
+    this.emit()
+    if (wasPlaying && this.on && this.holds.size === 0) await this.start()
   }
 
   /** Try to play now (on load, with the choice on). Never throws. */
