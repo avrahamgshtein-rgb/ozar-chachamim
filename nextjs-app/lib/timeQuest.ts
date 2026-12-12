@@ -2,7 +2,7 @@ import { bookTies, type BookTie } from './questBookTie'
 import type { RouteKey } from './kidsJourney'
 import { ALL_PERIODS, ERA_LABELS, type Period, type Sage } from './types'
 import { labelParts } from './displayName'
-import { portraitCredit, portraitOf } from './portraits'
+import { portraitAlt, portraitCredit, portraitOf } from './portraits'
 import { formatYearRangeFor } from './utils'
 
 type Encounter = { id: string; scene: string; question: string; choices: [string, string, string]; correct: 0 | 1 | 2; note: string; art: 'camp' | 'hills' | 'city' | 'river' | 'study' }
@@ -79,7 +79,7 @@ function localsFor(period: Period, exclude: string, all: Sage[], want: number): 
     place: sage.location ?? '',
     bio: opening(sage.bio, 190),
     feminine: (sage.tags ?? []).includes('נשים'),
-    portrait: portraitFor(sage.id),
+    portrait: portraitFor(sage.id, labelParts(sage.label).name),
   }))
 }
 
@@ -98,16 +98,23 @@ const STOPS: Record<Period, Encounter> = {
 }
 
 /**
- * A face for a card drawn inside the world. 48 px is under the site's 96 px
- * mark, so it is decorative: the name is read beside it, the alt is empty and
- * the episode credit rides on the title. The caption is never written by hand
- * here — a photograph must not carry the illustration wording.
+ * A character's picture for a card drawn inside the world: the podcast cover cut
+ * to head and shoulders. `src` (128 px) is the small one; `large` (384 px) is the
+ * dialogue window's. The caption and the alt are never written by hand here: they
+ * come from `portraitCredit` / `portraitAlt` with the portrait itself, so a
+ * photograph never carries the illustration wording. `href` is where the credit
+ * leads (the episode on the character's own page).
  */
-export type QuestFace = { src: string; title: string }
+export type QuestFace = { src: string; title: string; large: string; credit: string; alt: string; kind: 'illustration' | 'photo'; href: string }
 
-function portraitFor(id: string): QuestFace | null {
+export function portraitFor(id: string, name: string): QuestFace | null {
   const portrait = portraitOf(id)
-  return portrait ? { src: portrait.srcSm, title: portraitCredit(portrait, 'he') } : null
+  if (!portrait) return null
+  const credit = portraitCredit(portrait, 'he')
+  return {
+    src: portrait.srcSm, title: credit, large: portrait.src, credit, kind: portrait.kind,
+    alt: portraitAlt(name, 'he', portrait), href: `/he/sage/${encodeURIComponent(id)}#listen`,
+  }
 }
 
 export function buildTimeQuest(
@@ -129,7 +136,7 @@ export function buildTimeQuest(
       feminine: (sage.tags ?? []).includes('נשים'), book: bookTies(encounter.id, period, getSage),
       bio: opening(sage.bio, 255),
       locals: localsFor(period, encounter.id, all, LOCALS_PER_STATION),
-      portrait: portraitFor(encounter.id),
+      portrait: portraitFor(encounter.id, labelParts(sage.label).name),
     }
   })
 }

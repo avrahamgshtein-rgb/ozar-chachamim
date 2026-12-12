@@ -329,7 +329,7 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
       {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find}
         onClose={() => { setSheet(null); world.current?.focus() }} />}
       {sheet?.kind === 'local' && stop.locals[sheet.index] &&
-        <LocalCard local={stop.locals[sheet.index]} era={stop.era} onClose={() => setSheet(null)} />}
+        <LocalCard local={stop.locals[sheet.index]} era={stop.era} period={stop.period} index={sheet.index} onClose={() => setSheet(null)} />}
       {sheet?.kind === 'journal' && <Journal stops={stops} progress={progress} index={index}
         onClose={() => setSheet(null)} onJump={goTo} />}
           {numbers && <NumberGate onClose={() => setNumbers(false)} />}

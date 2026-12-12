@@ -11,8 +11,8 @@ import {
 import { SUN, SUN_ANGLE, lampFor, washSprite } from './light'
 import { PROP_H, PROP_W, placeProps, propSprite, type PlacedProp } from './props'
 import { makeCrowd, stepCrowd, type Walker } from './crowd'
-import { placeLocals, type Standing } from './locals'
-import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, asWoman, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
+import { hostStyle, placeLocals, type Standing } from './locals'
+import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
 import {
   TILE_W, WORLD_H, WORLD_W, camera, cellOf, clearLine, directionFor, distance, facingOf, findPath,
   worldH, worldW,
@@ -230,7 +230,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // because the costume was chosen by century and never by person.
     sheets.current = {
       player: buildSheet(hero),
-      guide: buildSheet(guideFeminine ? asWoman(scene.guide) : scene.guide),
+      guide: buildSheet(hostStyle(period, guideFeminine)),
       mate: buildSheet(mate),
     }
   }, [scene, hero, mate])
