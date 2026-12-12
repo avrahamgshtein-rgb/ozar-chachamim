@@ -36,7 +36,7 @@ function Figure({ picture, box }: { picture: Extract<Picture, { kind: 'figure' }
   }, [picture.style, scale, side])
   // Decorative: the name is read beside it, and a pixel figure is not a portrait.
   return <canvas ref={canvas} className={styles.figureArt} width={side} height={side} aria-hidden
-    style={{ width: side, height: side }} data-figure-scale={scale} />
+    style={{ width: side, height: side, ['--px' as string]: `${scale}px` }} data-figure-scale={scale} />
 }
 
 /**
@@ -44,15 +44,20 @@ function Figure({ picture, box }: { picture: Extract<Picture, { kind: 'figure' }
  * with its episode credit under it (never a literal string: see lib/portraits.ts);
  * a character with none is shown as the figure that stands in the street.
  */
-export function CharacterPicture({ picture, accent }: { picture: Picture; accent: string }) {
+export function CharacterPicture({ picture, accent, react }: { picture: Picture; accent: string; react?: { ok: boolean; n: number } | null }) {
   const box = usePictureSize()
   return <figure className={styles.dlgPic} style={{ ['--accent' as string]: accent }}
     data-picture={picture.kind}>
+    {/* The outer box answers back (a hop and a glow, or a small shake) and holds the
+        ring that lights as the window opens; two alternating animation names let
+        the same answer replay without remounting the picture. */}
+    <div className={styles.dlgReact} data-react={react ? `${react.ok ? 'yes' : 'no'}${react.n % 2 ? 'A' : 'B'}` : undefined}>
     <div className={styles.dlgFrame} style={{ width: box, height: box, minHeight: box, flex: "none" }}>
       {picture.kind === 'portrait'
         ? <img src={picture.src} alt={picture.alt} width={box} height={box} decoding="async"
           data-portrait-kind={picture.photo ? 'photo' : 'illustration'} />
         : <Figure picture={picture} box={box} />}
+    </div>
     </div>
     {picture.kind === 'portrait' && <figcaption>
       <a href={picture.href} data-portrait-credit>{picture.credit}</a>

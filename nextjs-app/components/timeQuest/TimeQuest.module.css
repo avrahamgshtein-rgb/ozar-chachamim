@@ -853,3 +853,61 @@
   .dlgTalk { overflow: auto; padding: .4rem .85rem .5rem 0; }
   .dlgFoot { grid-area: foot; padding: .55rem .85rem .8rem 0; }
 }
+
+/* ---------- the character is alive (round 22) ----------
+   Everything below is a CSS transform or an opacity change on an element that
+   already exists, so the compositor runs it and the world's loop pays nothing.
+   The frame's ring is a pseudo-element whose opacity is animated, never its
+   shadow. Reduced motion (the device's, and the game's own switch) turns all of
+   it off in the two blocks at the end. */
+.dlgReact { position: relative; border-radius: 8px; }
+.dlgReact::after {
+  content: ''; position: absolute; inset: 0; border-radius: 8px; pointer-events: none;
+  box-shadow: 0 0 12px 3px var(--accent, #d8a63c), inset 0 0 14px 2px var(--accent, #d8a63c);
+  opacity: 0;
+  animation: ringLit .45s ease-out both;
+}
+.dlgFrame { animation: picIn .26s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes picIn { from { opacity: 0; transform: scale(.92) } to { opacity: 1; transform: none } }
+@keyframes ringLit { 0% { opacity: 0 } 35% { opacity: .9 } 100% { opacity: 0 } }
+
+/* The portrait drifts a few percent over many seconds. */
+.dlgFrame img { transform-origin: 50% 40%; animation: portraitDrift 18s ease-in-out infinite alternate; will-change: transform; }
+@keyframes portraitDrift { from { transform: scale(1) } to { transform: scale(1.04) } }
+/* The pixel figure breathes one sprite pixel, in steps: a pixel figure moved by
+   a fraction of a pixel would blur. It sinks (the bottom of the crop is the
+   torso, so nothing is exposed there) and comes back, every 1.6 s. */
+.figureArt { animation: figureBreathe 1.6s steps(1, end) infinite; will-change: transform; }
+@keyframes figureBreathe { 0% { transform: none } 50% { transform: translateY(var(--px, 6px)) } }
+
+/* The answer: a right one glows in the station's colour and the picture hops once;
+   a wrong one is a small shake, once. Never a sound, never a colour of failure. */
+.dlgReact[data-react='yesA'] { animation: hopA .5s ease-out both; }
+.dlgReact[data-react='yesB'] { animation: hopB .5s ease-out both; }
+.dlgReact[data-react='noA'] { animation: shakeA .42s ease-in-out both; }
+.dlgReact[data-react='noB'] { animation: shakeB .42s ease-in-out both; }
+.dlgReact[data-react='yesA']::after { animation: glowA .8s ease-out both; }
+.dlgReact[data-react='yesB']::after { animation: glowB .8s ease-out both; }
+@keyframes hopA { 0%, 100% { transform: none } 35% { transform: translateY(-9px) } 65% { transform: translateY(1px) } }
+@keyframes hopB { 0%, 100% { transform: none } 35% { transform: translateY(-9px) } 65% { transform: translateY(1px) } }
+@keyframes shakeA { 0%, 100% { transform: none } 20% { transform: translateX(-4px) } 45% { transform: translateX(4px) } 70% { transform: translateX(-2px) } }
+@keyframes shakeB { 0%, 100% { transform: none } 20% { transform: translateX(-4px) } 45% { transform: translateX(4px) } 70% { transform: translateX(-2px) } }
+@keyframes glowA { 0% { opacity: 0 } 25% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes glowB { 0% { opacity: 0 } 25% { opacity: 1 } 100% { opacity: 0 } }
+
+/* A line being written: the unwritten part keeps its room (so nothing reflows as
+   it fills in) and a screen reader reads the visually hidden whole. */
+.untyped { visibility: hidden; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dlgFrame, .dlgFrame img, .figureArt, .dlgReact, .dlgReact::after,
+  .dlgReact[data-react]::after, .dlgReact[data-react] { animation: none !important; }
+}
+.quest[data-calm] .dlgFrame,
+.quest[data-calm] .dlgFrame img,
+.quest[data-calm] .figureArt,
+.quest[data-calm] .dlgReact,
+.quest[data-calm] .dlgReact::after,
+.quest[data-calm] .dlgReact[data-react]::after,
+.quest[data-calm] .dlgReact[data-react] { animation: none !important; }

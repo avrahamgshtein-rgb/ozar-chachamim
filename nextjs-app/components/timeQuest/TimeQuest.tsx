@@ -322,14 +322,14 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
       {sheet?.kind === 'encounter' && <Encounter stop={stop} hasClue={finds.includes('clue')}
         onSolved={afterEncounter} onClose={() => { setSheet(null); world.current?.focus() }}
         onAnswer={ok => track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'host' })}
-        autoRead={voiceOn && hasVoice} />}
+        autoRead={voiceOn && hasVoice} quiet={quiet} />}
       {sheet?.kind === 'gate' && <Gate challenge={challenge} stops={stops}
         onSolved={finishStation} onClose={() => { setSheet(null); world.current?.focus() }}
         onAnswer={ok => track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'gate' })} />}
       {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find}
         onClose={() => { setSheet(null); world.current?.focus() }} />}
       {sheet?.kind === 'local' && stop.locals[sheet.index] &&
-        <LocalCard local={stop.locals[sheet.index]} era={stop.era} period={stop.period} index={sheet.index} onClose={() => setSheet(null)} />}
+        <LocalCard local={stop.locals[sheet.index]} era={stop.era} period={stop.period} index={sheet.index} onClose={() => setSheet(null)} quiet={quiet} autoRead={voiceOn && hasVoice} />}
       {sheet?.kind === 'journal' && <Journal stops={stops} progress={progress} index={index}
         onClose={() => setSheet(null)} onJump={goTo} />}
           {numbers && <NumberGate onClose={() => setNumbers(false)} />}
