@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import type { Locale } from '@/lib/types'
 import { cn } from '@/lib/utils'
-import { getSoundtrack, onSoundtrackReady, SOUNDTRACK, type SoundtrackController, type SoundtrackState } from '@/lib/soundtrack'
+import { getSoundtrack, onSoundtrackReady, TRACKS, type SoundtrackController, type SoundtrackState } from '@/lib/soundtrack'
 
 const S = {
   name: { he: 'מוזיקת רקע', en: 'Background music', ru: 'Фоновая музыка' },
@@ -16,7 +16,7 @@ const S = {
   held: { he: 'מוזיקת הרקע מושהית בזמן ההשמעה', en: 'The music is paused while something else plays', ru: 'Музыка на паузе, пока звучит другое' },
 } satisfies Record<string, Record<Locale, string>>
 
-const OFF: SoundtrackState = { on: false, playing: false, waiting: false, held: false }
+const OFF: SoundtrackState = { track: 'site', on: false, playing: false, waiting: false, held: false }
 const noop = () => () => {}
 
 function useSoundtrack(): [SoundtrackController | null, SoundtrackState] {
@@ -56,7 +56,8 @@ export function SoundtrackToggle({ locale, className, withLabel = false, onDone 
       data-soundtrack-toggle=""
       onClick={press}
       aria-pressed={state.playing}
-      aria-label={`${S.name[locale]}: ${SOUNDTRACK.title}`}
+      // the track loaded here, since the game plays its own
+      aria-label={`${S.name[locale]}: ${TRACKS[state.track].title}`}
       title={hint}
       className={cn('inline-flex items-center gap-2', className, lit && 'text-gold-300')}
     >

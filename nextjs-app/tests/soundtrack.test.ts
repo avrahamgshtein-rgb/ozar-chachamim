@@ -8,7 +8,8 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import {
-  MUSIC_POS_KEY, MUSIC_PREF_KEY, SOUNDTRACK, SoundtrackController, resumeAt, type AudioLike, type StoreLike,
+  MUSIC_POS_KEY, MUSIC_PREF_KEY, SOUNDTRACK, SoundtrackController, TRACKS, posKey, resumeAt, trackForPath,
+  type AudioLike, type StoreLike,
 } from '../lib/soundtrack'
 
 let passed = 0
@@ -42,6 +43,11 @@ function section(name: string) {
 class FakeAudio implements AudioLike {
   private v = 1
   currentTime = 0
+  private file = ''
+  /** Setting it is a real track change: the browser reloads and rewinds. */
+  get src() { return this.file }
+  set src(x: string) { if (x === this.file) return; this.file = x; this.currentTime = 0; this.loads++ }
+  loads = 0
   paused = true
   plays = 0
   pauses = 0
@@ -98,7 +104,7 @@ test('a first visit is silent: nothing plays until the visitor presses 🎵', as
   await c.resume()
   await c.gesture()
   assert.equal(audio.plays, 0)
-  assert.deepEqual(c.getState(), { on: false, playing: false, waiting: false, held: false })
+  assert.deepEqual(c.getState(), { track: 'site', on: false, playing: false, waiting: false, held: false })
 })
 
 test('pressing 🎵 plays inside the click itself (iOS allows sound only there), fades in, and is remembered', async () => {
@@ -136,7 +142,7 @@ test('where the browser wants a tap first, it waits, and the first tap anywhere 
   const { audio, c } = setup({ on: true })
   audio.next = 'blocked'
   await c.resume()
-  assert.deepEqual(c.getState(), { on: true, playing: false, waiting: true, held: false })
+  assert.deepEqual(c.getState(), { track: 'site', on: true, playing: false, waiting: true, held: false })
   assert.ok(near(audio.volume, SOUNDTRACK.volume), 'not left at 0')
   audio.next = 'ok'
   await c.gesture()
@@ -150,7 +156,7 @@ test('a missing file or codec leaves the page silent and not waiting for a tap',
   const { audio, c } = setup({ on: true })
   audio.next = 'broken'
   await c.resume()
-  assert.deepEqual(c.getState(), { on: true, playing: false, waiting: false, held: false })
+  assert.deepEqual(c.getState(), { track: 'site', on: true, playing: false, waiting: false, held: false })
 })
 
 test('read-aloud and videos hold the music; it returns when the last of them ends', async () => {
@@ -158,7 +164,7 @@ test('read-aloud and videos hold the music; it returns when the last of them end
   await c.toggle()
   await c.hold('speech')
   assert.equal(audio.paused, true)
-  assert.deepEqual(c.getState(), { on: true, playing: false, waiting: false, held: true })
+  assert.deepEqual(c.getState(), { track: 'site', on: true, playing: false, waiting: false, held: true })
   await c.hold('media')
   await c.release('speech')
   assert.equal(audio.paused, true, 'still a video playing')
@@ -273,12 +279,73 @@ section('the page')
 const root = path.join(__dirname, '..')
 const src = (p: string) => fs.readFileSync(path.join(root, p), 'utf8')
 
-test('the track is in public/, an MP3, small enough for a phone, and the player does not fetch it before asked', () => {
-  const file = path.join(root, 'public', SOUNDTRACK.src)
-  assert.ok(fs.existsSync(file), `${SOUNDTRACK.src} is missing`)
-  const buf = fs.readFileSync(file)
-  assert.ok(buf.subarray(0, 3).toString() === 'ID3' || (buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0), 'not an MP3')
-  assert.ok(buf.length < 3.5 * 1024 * 1024, `${(buf.length / 1048576).toFixed(1)} MB: re-encode it smaller`)
+// --------------------------------------------- two tracks, one 🎵 choice
+
+test('only the game page asks for the game track', () => {
+  for (const p of ['/he/time-quest', '/en/time-quest', '/ru/time-quest', '/he/time-quest/', '/he/time-quest/x']) {
+    assert.equal(trackForPath(p), 'quest', p)
+  }
+  for (const p of ['/', '/he', '/he/sage/2', '/he/sages', '/he/kids', '/he/tower', '/en/time-quests', '/he/time-questions']) {
+    assert.equal(trackForPath(p), 'site', p)
+  }
+})
+
+test('walking into the game swaps the file, keeps the music on, and each track keeps its own place', async () => {
+  const { audio, c, session } = setup({ on: true })
+  await c.toggle()
+  assert.equal(audio.src, TRACKS.site.src, 'the site track is what a page plays')
+  audio.currentTime = 61.5
+
+  await c.setTrack('quest')
+  assert.equal(audio.src, TRACKS.quest.src, 'the game file is loaded')
+  assert.equal(c.getState().track, 'quest')
+  assert.equal(c.getTrack().title, TRACKS.quest.title)
+  assert.ok(c.getState().playing, 'the visitor pressed 🎵 once, not once per page')
+  assert.ok(near(audio.volume, TRACKS.quest.volume), `volume ${audio.volume}`)
+  assert.ok(resumeAt(session.getItem(posKey('site')), Date.now()) > 61, 'the site place was kept')
+
+  audio.currentTime = 12.25
+  await c.setTrack('site')
+  assert.equal(audio.src, TRACKS.site.src)
+  assert.ok(Math.abs(audio.currentTime - 61.5) < 0.01, 'the site tune carries on where it was')
+  assert.ok(resumeAt(session.getItem(posKey('quest')), Date.now()) > 12, "and the game's place was kept too")
+  assert.ok(near(audio.volume, TRACKS.site.volume))
+})
+
+test('the same track again changes nothing, and a swap while the music is off does not start it', async () => {
+  const { audio, c } = setup({ on: true })
+  await c.toggle()
+  const loads = audio.loads
+  await c.setTrack('site')
+  assert.equal(audio.loads, loads, 'no reload for the track that is already playing')
+
+  const off = setup()
+  await off.c.setTrack('quest')
+  assert.equal(off.audio.src, TRACKS.quest.src, 'the file follows the page')
+  assert.equal(off.c.getState().playing, false, 'but nothing plays for a visitor who never pressed 🎵')
+  assert.equal(off.audio.plays, 0)
+})
+
+test('a swap while something else is speaking stays silent until it finishes', async () => {
+  const { audio, c } = setup({ on: true })
+  await c.toggle()
+  await c.hold('speech')
+  const plays = audio.plays
+  await c.setTrack('quest')
+  assert.equal(audio.src, TRACKS.quest.src)
+  assert.equal(audio.plays, plays, 'the read-aloud still has the floor')
+  await c.release('speech')
+  assert.ok(c.getState().playing, 'and the game music comes in when it ends')
+})
+
+test('both tracks are in public/, MP3s, small enough for a phone, and the player does not fetch one before asked', () => {
+  for (const t of Object.values(TRACKS)) {
+    const file = path.join(root, 'public', t.src)
+    assert.ok(fs.existsSync(file), `${t.src} is missing`)
+    const buf = fs.readFileSync(file)
+    assert.ok(buf.subarray(0, 3).toString() === 'ID3' || (buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0), `${t.id}: not an MP3`)
+    assert.ok(buf.length < 3.5 * 1024 * 1024, `${t.id}: ${(buf.length / 1048576).toFixed(1)} MB: re-encode it smaller`)
+  }
   const player = src('components/layout/Soundtrack.tsx')
   assert.match(player, /preload="none"/)
   assert.doesNotMatch(player, /autoPlay|autoplay=/i, 'never autoplay')

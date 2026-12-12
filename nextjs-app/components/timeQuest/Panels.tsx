@@ -7,6 +7,8 @@ import styles from './TimeQuest.module.css'
 import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import { CHALLENGE_LABEL, explain, orderMatches, sourceOf, type Challenge } from './puzzles'
 import { FIND_KINDS, type FindKind, type Progress, foundAt } from './progress'
+import { cardKey, questSpeech, type SpeechCard } from './readAloud'
+import { speakLines, stopSpeaking, useHebrewVoice, useSpeakingKey } from './voice'
 
 const FIND_TITLE: Record<FindKind, string> = {
   clue: 'רמז לחידה', lore: 'נקודת עניין', object: 'פריט מהתקופה', find1: 'מציאה בצד הדרך', find2: 'מציאה נוספת',
@@ -19,10 +21,17 @@ const FIND_TITLE: Record<FindKind, string> = {
  * in TIME_QUEST_ITERATIONS.md. The page itself is never dimmed and never
  * locked, which is why there is no scroll lock here.
  */
-function Sheet({ title, badge, onClose, children, wide, face }: { title: string; badge?: string; onClose: () => void; children: React.ReactNode; wide?: boolean; face?: QuestFace | null }) {
+function Sheet({ title, badge, onClose, children, wide, face, speech }: { title: string; badge?: string; onClose: () => void; children: React.ReactNode; wide?: boolean; face?: QuestFace | null; speech?: SpeechCard }) {
   const box = useRef<HTMLDivElement>(null)
+  const key = speech ? cardKey(speech) : null
+  const hasVoice = useHebrewVoice()
+  const speaking = useSpeakingKey() === key && key !== null
+  // Closing is where the voice stops (the ✕ and Escape both come through here),
+  // not an effect cleanup: development's double mount would run that cleanup and
+  // cancel speech the opening click had just started.
+  const close = () => { stopSpeaking(); onClose() }
   const shut = useRef(onClose)
-  shut.current = onClose
+  shut.current = close
   useEffect(() => {
     box.current?.focus()
     // Escape listens on the document, not on the box: a stray focus must never
@@ -48,15 +57,24 @@ function Sheet({ title, badge, onClose, children, wide, face }: { title: string;
           width={48} height={48} loading="lazy" decoding="async" />}
         {badge && <span className={styles.badge}>{badge}</span>}
         <h2>{title}</h2>
-        <button type="button" className={styles.close} onClick={onClose} aria-label="סגירה (Escape)">✕</button>
+        {speech && key && hasVoice && <button type="button" className={styles.listen} aria-pressed={speaking}
+          aria-label={speaking ? 'עצירת ההקראה' : 'הקראת הכרטיס בקול'}
+          title={speaking ? 'עצירת ההקראה' : 'הקראת הכרטיס בקול'}
+          // Pressed by a person, so the first word is spoken inside the click.
+          onClick={() => { if (speaking) stopSpeaking(key); else speakLines(key, questSpeech(speech)) }}>
+          <span aria-hidden>{speaking ? '⏹' : '🔊'}</span>
+        </button>}
+        <button type="button" className={styles.close} onClick={close} aria-label="סגירה (Escape)">✕</button>
       </div>
       <div className={styles.sheetBody}>{children}</div>
     </div>
   </div>
 }
 
-export function Encounter({ stop, hasClue, onSolved, onClose }: {
-  stop: TimeStop; hasClue: boolean; onSolved: () => void; onClose: () => void
+export function Encounter({ stop, hasClue, onSolved, onClose, onAnswer, autoRead }: {
+  stop: TimeStop; hasClue: boolean; autoRead?: boolean; onSolved: () => void; onClose: () => void
+  /** Each answer given to the host's question, right or wrong (for the game's own measurement). */
+  onAnswer?: (ok: boolean) => void
 }) {
   const [line, setLine] = useState(0)
   const [choice, setChoice] = useState<number | null>(null)
@@ -64,12 +82,17 @@ export function Encounter({ stop, hasClue, onSolved, onClose }: {
   const solved = choice === stop.correct
   const lines = [stop.bio, stop.question].filter(Boolean)
   useEffect(() => { if (solved) onSolved() }, [solved, onSolved])
-  return <Sheet title={stop.name} badge={stop.era} onClose={onClose} face={stop.portrait}>
+  return <Sheet title={stop.name} badge={stop.era} onClose={onClose} face={stop.portrait} speech={{ kind: 'encounter', stop, step: line === 0 ? 'intro' : 'question' }}>
     {Boolean(stop.years || stop.place) && <p className={styles.detail}>{[stop.years, stop.place].filter(Boolean).join(' · ')}</p>}
     <p className={styles.quoteFrom}>מתוך כרטיס המאגר</p>
     <p className={styles.speech}>{lines[0]}</p>
     {line === 0
-      ? <button type="button" className={styles.primary} onClick={() => setLine(1)}>להמשיך בשיחה ←</button>
+      ? <button type="button" className={styles.primary} onClick={() => {
+        setLine(1)
+        // The question is spoken from this click, so iOS keeps the gesture; the
+        // intro's key differs, so its card cleanup never stops this one.
+        if (autoRead) { const q: SpeechCard = { kind: 'encounter', stop, step: 'question' }; speakLines(cardKey(q), questSpeech(q)) }
+      }}>להמשיך בשיחה ←</button>
       : <>
         <h3 className={styles.ask}>{stop.question}</h3>
         {hasClue && !solved && <p className={styles.clueLine}>◆ הרמז שאספתם: {stop.note}</p>}
@@ -77,7 +100,7 @@ export function Encounter({ stop, hasClue, onSolved, onClose }: {
           {stop.choices.map((answer, i) => <button
             key={answer} type="button" disabled={solved}
             data-result={choice === i ? (solved ? 'correct' : 'retry') : undefined}
-            onClick={() => { setChoice(i); if (i !== stop.correct) setMissed(n => n + 1) }}
+            onClick={() => { setChoice(i); if (i !== stop.correct) setMissed(n => n + 1); onAnswer?.(i === stop.correct) }}
           >{answer}</button>)}
         </div>
         <p role="status" className={styles.feedback}>
@@ -93,8 +116,10 @@ export function Encounter({ stop, hasClue, onSolved, onClose }: {
   </Sheet>
 }
 
-export function Gate({ challenge, stops, onSolved, onClose }: {
+export function Gate({ challenge, stops, onSolved, onClose, onAnswer }: {
   challenge: Challenge; stops: TimeStop[]; onSolved: () => void; onClose: () => void
+  /** Each answer given at the time gate, right or wrong. */
+  onAnswer?: (ok: boolean) => void
 }) {
   const [picked, setPicked] = useState<string[]>([])
   const [checked, setChecked] = useState(false)
@@ -107,12 +132,13 @@ export function Gate({ challenge, stops, onSolved, onClose }: {
   const pick = (id: string) => {
     if (solved) return
     if (challenge.kind === 'order') { setChecked(false); setPicked(list => list.includes(id) ? list : [...list, id]) }
-    else { setPicked([id]); setChecked(true) }
+    else { setPicked([id]); setChecked(true); onAnswer?.(id === challenge.correct) }
   }
   const wrong = checked && !solved
   const reason = wrong ? explain(stops, challenge, challenge.kind === 'order' ? picked.join(',') : picked[0]) : ''
 
-  return <Sheet title="שער הזמן" badge={CHALLENGE_LABEL[challenge.kind]} onClose={onClose} wide>
+  return <Sheet title="שער הזמן" badge={CHALLENGE_LABEL[challenge.kind]} onClose={onClose} wide
+    speech={{ kind: 'gate', challenge, cluesShown: clues }}>
     <p className={styles.speech}>{challenge.prompt}</p>
     {challenge.kind === 'match' && <p className={styles.cardItem}>▧ {challenge.card}</p>}
     {challenge.kind === 'who' && <ul className={styles.clues}>
@@ -133,7 +159,7 @@ export function Gate({ challenge, stops, onSolved, onClose }: {
       >{option.label}</button>)}
     </div>
     {challenge.kind === 'order' && !solved && <div className={styles.answers}>
-      <button type="button" className={styles.primary} disabled={picked.length !== challenge.correct.length} onClick={() => setChecked(true)}>לבדוק את הסדר</button>
+      <button type="button" className={styles.primary} disabled={picked.length !== challenge.correct.length} onClick={() => { setChecked(true); onAnswer?.(orderMatches(picked as Period[], challenge.correct)) }}>לבדוק את הסדר</button>
       <button type="button" className={styles.soft} disabled={!picked.length} onClick={() => { setChecked(false); setPicked(list => list.slice(0, -1)) }}>לבטל צעד</button>
     </div>}
     <p role="status" className={styles.feedback}>{solved ? '✓ השער נפתח.' : reason}</p>
@@ -144,7 +170,7 @@ export function FindCard({ stop, kind, onClose }: { stop: TimeStop; kind: FindKi
   const note = FIELD_NOTES[stop.period]
   const object = OBJECTS[stop.period]
   const lore = kind === 'lore'
-  return <Sheet title={lore ? note.name : object.title} badge={FIND_TITLE[kind]} onClose={onClose}>
+  return <Sheet title={lore ? note.name : object.title} badge={FIND_TITLE[kind]} onClose={onClose} speech={{ kind: 'find', stop, find: kind }}>
     <p className={styles.speech}>{lore ? note.lens : object.detail}</p>
     {lore && <>
       <p className={styles.compare}>{note.compare}</p>
@@ -164,7 +190,7 @@ export function LocalCard({ local, era, onClose }: {
   local: QuestLocal; era: string; onClose: () => void
 }) {
   const facts = [local.years, local.place].filter(Boolean).join(' · ')
-  return <Sheet title={local.name} badge={era} onClose={onClose} face={local.portrait}>
+  return <Sheet title={local.name} badge={era} onClose={onClose} face={local.portrait} speech={{ kind: 'local', local }}>
     {facts && <p className={styles.compare}>{facts}</p>}
     <p className={styles.speech}>{local.bio}</p>
     <a className={styles.source} href={`/he/sage/${local.id}`}>

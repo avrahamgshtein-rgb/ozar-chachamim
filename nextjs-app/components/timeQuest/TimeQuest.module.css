@@ -59,7 +59,7 @@
 .pipline li[data-here] { outline: 2px solid var(--teal); outline-offset: 1px; }
 
 /* ---------- buttons ---------- */
-.primary, .soft, .close {
+.primary, .soft, .close, .listen {
   font: inherit;
   cursor: pointer;
   border-radius: 7px;
@@ -422,6 +422,14 @@
   background: #222a34;
   color: var(--ink);
 }
+.listen {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0 .5rem;
+  background: #222a34;
+  color: var(--ink);
+}
+.listen[aria-pressed="true"] { background: var(--gold); color: #241a07; border-color: #8d6522; }
 .sheetBody { padding: .7rem .85rem 1rem; display: grid; gap: .55rem; }
 
 .detail { margin: 0; font-size: .82rem; color: var(--dim); }

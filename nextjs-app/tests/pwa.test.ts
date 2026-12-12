@@ -196,6 +196,9 @@ test('service worker: leaves chat, sign-in, other sites and non-GET requests alo
   // the background music streams in ranges (Safari plays media only from 206 answers): never cached
   assert.equal(await ask('/audio/journey-of-the-sages.mp3'), null)
   assert.equal(await ask('/audio/journey-of-the-sages.mp3', { headers: { range: 'bytes=0-' } }), null)
+  // and so is the game's own track, by the same rule and not by its name
+  assert.equal(await ask('/audio/gates-of-time.mp3'), null)
+  assert.equal(await ask('/audio/gates-of-time.mp3', { headers: { range: 'bytes=0-' } }), null)
   assert.equal(await ask('/sw.js'), null)
 })
 

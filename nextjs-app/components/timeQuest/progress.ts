@@ -157,3 +157,12 @@ export function loadHero(): 'saltiel' | 'shira' | null {
 export function saveHero(value: 'saltiel' | 'shira') {
   try { localStorage.setItem(HERO_KEY, value) } catch { /* Storage is optional. */ }
 }
+
+/** Whether the game reads each card aloud by itself. Off until a parent turns it on. */
+const VOICE_KEY = 'ozar-quest-voice'
+export function loadVoice(): boolean {
+  try { return localStorage.getItem(VOICE_KEY) === 'on' } catch { return false }
+}
+export function saveVoice(value: boolean) {
+  try { localStorage.setItem(VOICE_KEY, value ? 'on' : 'off') } catch { /* Storage is optional. */ }
+}

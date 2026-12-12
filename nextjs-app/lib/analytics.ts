@@ -41,6 +41,12 @@ export type AnalyticsEvent =
   | 'pwa_open'            // the installed app was opened                 {}
   | 'numbers_open'        // the number gate of Gates of Time was opened  {}
   | 'numbers_solved'      // ... and a sum was answered right             { step: '1'..'7' }
+  | 'quest_open'          // the game Gates of Time was opened            { locale }
+  | 'quest_station'       // a station became the current one (once per station per page view) { period }
+  | 'quest_meet'          // the card of a sage of the century opened for the first time { period }
+  | 'quest_answer'        // the host's question or the time gate was answered, right or wrong { period, ok: yes|no, kind: host|gate }
+  | 'quest_finish'        // the whole journey was finished                { stations, met: '0-20'|'21-50'|'51-85'|'86+' }
+  | 'quest_voice'         // the game's read-aloud switch was turned       { state: on|off }
 
 type Props = Record<string, string | number | boolean | null>
 
