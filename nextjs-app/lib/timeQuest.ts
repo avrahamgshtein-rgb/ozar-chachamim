@@ -4,6 +4,11 @@ import { ALL_PERIODS, ERA_LABELS, type Period, type Sage } from './types'
 import { labelParts } from './displayName'
 import { portraitAlt, portraitCredit, portraitOf } from './portraits'
 import { formatYearRangeFor } from './utils'
+import { capacityOf } from '../components/timeQuest/locals'
+import { decodeMap, type MapFile } from '../components/timeQuest/world'
+import mapFile from '../public/time-quest/maps.json'
+
+const MAPS = mapFile as unknown as MapFile
 
 type Encounter = { id: string; scene: string; question: string; choices: [string, string, string]; correct: 0 | 1 | 2; note: string; art: 'camp' | 'hills' | 'city' | 'river' | 'study' }
 export type TimeStop = Encounter & { period: Period; era: string; name: string; years: string; place: string; bio: string; feminine: boolean; book: Partial<Record<RouteKey, BookTie>>; locals: QuestLocal[]; portrait: QuestFace | null }
@@ -56,7 +61,29 @@ function spread<T>(list: T[], want: number): T[] {
   return out
 }
 
-function localsFor(period: Period, exclude: string, all: Sage[], want: number): QuestLocal[] {
+/**
+ * The street can hold only so many (see `capacityOf`), and what a station promises
+ * is what it holds. When the twelve are more than the ground takes, who stands is
+ * decided here by a rule and not left to the order:
+ *   1. a sage with a portrait first: a child meets a face (round 21);
+ *   2. then the better connected one (most links on the roster), the one whose
+ *      page leads on to the most others;
+ *   3. then the lower id, so the choice is the same on every build.
+ * The twelve were already spread across the century by `spread`, so the mix of
+ * early and late, men and women, is the roster's own; the rule only decides among
+ * them and invents nobody. A station that holds all of them keeps the order it
+ * had, so what each wears (`localStyle` is keyed by position) does not move there.
+ */
+export function fitToGround(list: Sage[], room: number, links: (id: string) => number = () => 0): Sage[] {
+  if (list.length <= room) return list
+  const rank = (sage: Sage) => [portraitOf(sage.id) ? 0 : 1, -links(sage.id), Number(sage.id) || 0]
+  return list.slice().sort((a, b) => {
+    const x = rank(a), y = rank(b)
+    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]
+  }).slice(0, Math.max(0, room))
+}
+
+function localsFor(period: Period, exclude: string, all: Sage[], want: number, links: (id: string) => number = () => 0): QuestLocal[] {
   const ready = all.filter(sage =>
     sage.period === period && sage.id !== exclude && !!sage.label
     && (sage.bio ?? '').replace(/\s+/g, ' ').trim().length >= 40)
@@ -64,7 +91,7 @@ function localsFor(period: Period, exclude: string, all: Sage[], want: number): 
   // The ones the site has researched come first, since their page is worth the
   // walk; the rest only top the list up when a short century has too few.
   const studied = ready.filter(sage => sage.has_research).sort(byId)
-  const chosen = spread(studied, want)
+  let chosen = spread(studied, want)
   if (chosen.length < want) {
     const have = new Set(chosen.map(sage => sage.id))
     for (const sage of ready.slice().sort(byId)) {
@@ -72,6 +99,8 @@ function localsFor(period: Period, exclude: string, all: Sage[], want: number): 
       if (!have.has(sage.id)) { chosen.push(sage); have.add(sage.id) }
     }
   }
+  const room = capacityOf(decodeMap(period, MAPS.maps[period]), period)
+  chosen = fitToGround(chosen, room, links)
   return chosen.map(sage => ({
     id: sage.id,
     name: labelParts(sage.label).name,
@@ -120,6 +149,7 @@ export function portraitFor(id: string, name: string): QuestFace | null {
 export function buildTimeQuest(
   getSage: (id: string) => Sage | null,
   getAll: () => Sage[] = () => [],
+  links: (id: string) => number = () => 0,
 ): TimeStop[] {
   const all = getAll()
   return ALL_PERIODS.map(period => {
@@ -135,7 +165,7 @@ export function buildTimeQuest(
       // with her, as the rest of the site does.
       feminine: (sage.tags ?? []).includes('נשים'), book: bookTies(encounter.id, period, getSage),
       bio: opening(sage.bio, 255),
-      locals: localsFor(period, encounter.id, all, LOCALS_PER_STATION),
+      locals: localsFor(period, encounter.id, all, LOCALS_PER_STATION, links),
       portrait: portraitFor(encounter.id, labelParts(sage.label).name),
     }
   })

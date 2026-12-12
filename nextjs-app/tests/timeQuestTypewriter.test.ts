@@ -12,7 +12,8 @@ const stops = buildTimeQuest(getSageById, getAllSages)
 const lines = stops.flatMap(s => [s.bio, s.question, ...s.locals.map(l => l.bio)]).filter(Boolean)
 
 test('the typed text is the text: every spoken line survives being cut and put back', () => {
-  ok(lines.length >= 120)
+  // 92 standing sages (round 23: a station promises only who its ground holds), 11 bios, 11 questions
+  ok(lines.length >= 110)
   for (const line of lines) {
     equal(typingUnits(line).join(''), line)
     for (const n of [0, 1, 7, 10_000]) {

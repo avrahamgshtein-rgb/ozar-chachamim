@@ -43,7 +43,7 @@ test('questSpeech reads each of the four card kinds from the real corpus', () =>
     ok(lines.length >= 2, `${name}: something is read`)
     ok(cardKey(card).length > 0)
   }
-  ok(cards.filter(c => c.card.kind === 'local').length >= 100, 'the standing sages are the real roster picks')
+  ok(cards.filter(c => c.card.kind === 'local').length >= 90, 'the standing sages are the real roster picks')
 })
 
 test('no spoken sentence is empty, over 240 characters, or holds a label, an arrow, a URL or a button word', () => {

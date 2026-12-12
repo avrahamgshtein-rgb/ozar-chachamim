@@ -92,7 +92,7 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
     () => stop.locals.map(local => hasMet(progress, stop.id, local.id)),
     [progress, stop.id, stop.locals])
   const metCount = metHere.filter(Boolean).length
-  const share = stationShare(progress, stop.id, stop.locals.length, solved)
+  const share = stationShare(progress, stop.id, stop.locals.map(l => l.id), solved)
   progressRef.current = progress
 
   // A station became the current one: counted once per station per page view,
@@ -382,7 +382,7 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
                 // A station that is only open shows a tick; one whose century
                 // was walked through shows how much of it was really done, so
                 // the timeline says where there is still somebody to talk to.
-                const was = stationShare(progress, s.id, s.locals.length, true)
+                const was = stationShare(progress, s.id, s.locals.map(l => l.id), true)
                 return was.percent === 100
                   ? <span aria-label="הושלם במלואה"> ✓</span>
                   : <span aria-label={`${was.percent} אחוז מהתחנה`} dir="ltr"> {was.percent}%</span>

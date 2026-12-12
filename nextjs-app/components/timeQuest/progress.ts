@@ -107,12 +107,18 @@ export function withMet(progress: Progress, id: string, sage: string): Progress 
  * that. A player may leave at 15% and come back for the rest.
  */
 export function stationShare(
-  progress: Progress, id: string, locals: number, solved: boolean,
+  progress: Progress, id: string, locals: number | string[], solved: boolean,
 ): { done: number; total: number; percent: number } {
-  const total = FINDS_PER_STATION + 1 + Math.max(0, locals)
+  // The ids of the sages who stand in the station now, when the caller has them
+  // (the game does): a meeting with a sage the station no longer holds stays in
+  // the saved file but is not counted towards a total that does not contain him.
+  const count = Array.isArray(locals) ? locals.length : Math.max(0, locals)
+  const total = FINDS_PER_STATION + 1 + count
   // A meeting whose sage is no longer in the station (the roster grew, the
   // twelve picked for it changed) must not push the count past the total.
-  const seen = Math.min(metAt(progress, id).length, Math.max(0, locals))
+  const seen = Array.isArray(locals)
+    ? metAt(progress, id).filter(sage => locals.includes(sage)).length
+    : Math.min(metAt(progress, id).length, count)
   const done = Math.min(total, foundAt(progress, id).length + seen + (solved ? 1 : 0))
   return { done, total, percent: total > 0 ? Math.round((done / total) * 100) : 0 }
 }

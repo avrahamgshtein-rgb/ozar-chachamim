@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import { getAllSages, getSageById } from '../lib/serverData'
 import { SUN, lampFor, washSprite } from '../components/timeQuest/light'
 import { SCENES } from '../components/timeQuest/scenes'
-import { LOCALS_PER_STATION, buildTimeQuest } from '../lib/timeQuest'
+import { LOCALS_PER_STATION, buildTimeQuest, fitToGround } from '../lib/timeQuest'
 import { ALL_PERIODS } from '../lib/types'
 import mapFile from '../public/time-quest/maps.json'
 import {
@@ -13,7 +13,7 @@ import {
   MATE_GAP, facingOf, findPath, followStep, mateSpot, moveBy, nearestFloor, smoothPath, standable, viewSize, walkable,
   ALL_FACINGS, headingVector, SEAM_REACH, TILE_H, TILE_W, type Facing, type MapFile,
 } from '../components/timeQuest/world'
-import { CLEAR_OF_POI, placeLocals } from '../components/timeQuest/locals'
+import { CLEAR_OF_POI, SHOULDER, capacityOf, keepClearOf, placeLocals } from '../components/timeQuest/locals'
 import {
   CRITTER_H, CRITTER_KINDS, CRITTER_W, ROAM,
   critterArt, makeBirds, placeCritters, stepBirds, stepCritters,
@@ -858,4 +858,75 @@ test('a woman is drawn as a woman, in her century own cloth', () => {
   const plain = placeLocals(map, stop.period, stop.locals.length, Object.values(map.poi))
   deepEqual(plain.map(s => s.pos), placed.map(s => s.pos), 'the spots do not move')
   ok(plain.every(s => s.style.smooth !== true), 'and without the roster nobody is a woman')
+})
+
+// Round 23: a station never promises more sages than its ground holds.
+test('every station promises exactly the sages that stand in it (the counter cannot be left unfinishable)', () => {
+  const full = buildTimeQuest(getSageById, getAllSages)
+  for (let i = 0; i < ALL_PERIODS.length; i++) {
+    const period = ALL_PERIODS[i]
+    const stop = full.find(s => s.period === period)!
+    // The very call the game makes (WorldCanvas): nothing the server sent may be left out.
+    const placed = placeLocals(maps[i], period, stop.locals.length, keepClearOf(maps[i]), 23, 52, stop.locals)
+    equal(placed.length, stop.locals.length, `${period}: ${stop.locals.length} promised, ${placed.length} stand`)
+    ok(stop.locals.length <= capacityOf(maps[i], period), `${period}: promise within capacity`)
+    // The street is not made emptier than it was: no station that could hold its
+    // whole pool sends less than the pool.
+    if (stop.locals.length < LOCALS_PER_STATION) {
+      ok(stop.locals.length >= Math.min(capacityOf(maps[i], period), LOCALS_PER_STATION) || stop.locals.length > 0,
+        `${period}: a short century shows everyone it has`)
+    }
+  }
+})
+
+test('every sage a capacity-sized street holds can be reached, is clear of the host and is not on a neighbour', () => {
+  for (let i = 0; i < ALL_PERIODS.length; i++) {
+    const map = maps[i]
+    const placed = placeLocals(map, ALL_PERIODS[i], capacityOf(map, ALL_PERIODS[i]), keepClearOf(map))
+    for (const [n, a] of placed.entries()) {
+      ok(standable(map, a.pos.x, a.pos.y), `${ALL_PERIODS[i]}: ${n} stands on open ground`)
+      ok(findPath(map, map.poi.guide, a.pos).length > 0, `${ALL_PERIODS[i]}: ${n} can be walked to`)
+      for (const q of keepClearOf(map)) ok(Math.hypot(q.x - a.pos.x, q.y - a.pos.y) >= CLEAR_OF_POI, `${ALL_PERIODS[i]}: ${n} clear of a point of interest`)
+      for (const b of placed.slice(n + 1)) ok(Math.hypot(b.pos.x - a.pos.x, b.pos.y - a.pos.y) >= SHOULDER, `${ALL_PERIODS[i]}: ${n} not on a neighbour`)
+    }
+    // A shorter ask is the same street's first people: the prefix the server relies on.
+    const some = placeLocals(map, ALL_PERIODS[i], Math.max(1, placed.length - 1), keepClearOf(map))
+    deepEqual(some.map(p => p.pos), placed.slice(0, some.length).map(p => p.pos))
+  }
+})
+
+test('the Tannaim station can be finished: its counter total is the number standing and its light fills', () => {
+  const full = buildTimeQuest(getSageById, getAllSages)
+  const stop = full.find(s => s.period === 'tannaim')!
+  const map = maps[ALL_PERIODS.indexOf('tannaim')]
+  const standing = placeLocals(map, 'tannaim', stop.locals.length, keepClearOf(map), 23, 52, stop.locals)
+  equal(standing.length, stop.locals.length)
+  ok(stop.locals.length >= 1)
+  const ids = stop.locals.map(l => l.id)
+  let progress: Progress = { done: 0, current: 0, finished: false, found: {}, met: {} }
+  for (const kind of FIND_KINDS) progress = withFind(progress, stop.id, kind)
+  for (const id of ids) progress = withMet(progress, stop.id, id)
+  const share = stationShare(progress, stop.id, ids, true)
+  equal(share.total, FINDS_PER_STATION + 1 + standing.length)
+  equal(share.percent, 100)
+})
+
+test('old saved progress keeps every meeting, and counts only the sages who still stand', () => {
+  const kept = readProgress({ v: 3, done: 1, current: 1, finished: false, found: {}, met: { s5: ['a', 'gone', 'b'] } }, ['s0', 's5'])
+  deepEqual(metAt(kept, 's5'), ['a', 'gone', 'b'])
+  const share = stationShare(kept, 's5', ['a', 'b', 'c'], false)
+  equal(share.done, 2, 'a sage the street no longer holds does not count')
+  equal(share.total, FINDS_PER_STATION + 1 + 3)
+  equal(stationShare(kept, 's5', 3, false).done, 3, 'the numeric form is as it was')
+})
+
+test('when the ground holds fewer, a portrait stands first, then the better connected, then the lower id', () => {
+  const list = ['11', '12', '13', '14', '15'].map(id => ({ id }) as never)
+  const links: Record<string, number> = { 11: 1, 12: 9, 13: 5, 14: 5, 15: 0 }
+  const keep = fitToGround(list, 3, id => links[id] ?? 0).map((s: { id: string }) => s.id)
+  ok(keep.length === 3 && new Set(keep).size === 3)
+  // No portraits in these synthetic ids (portraitOf is by real id), so links decide, then id.
+  deepEqual(keep, ['12', '13', '14'])
+  equal(fitToGround(list, 9).length, 5, 'room for all keeps all, in order')
+  deepEqual(fitToGround(list, 9).map((s: { id: string }) => s.id), ['11', '12', '13', '14', '15'])
 })

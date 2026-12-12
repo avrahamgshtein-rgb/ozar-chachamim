@@ -11,7 +11,7 @@ import {
 import { SUN, SUN_ANGLE, lampFor, washSprite } from './light'
 import { PROP_H, PROP_W, placeProps, propSprite, type PlacedProp } from './props'
 import { makeCrowd, stepCrowd, type Walker } from './crowd'
-import { hostStyle, placeLocals, type Standing } from './locals'
+import { hostStyle, keepClearOf, placeLocals, type Standing } from './locals'
 import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
 import {
   TILE_W, WORLD_H, WORLD_W, camera, cellOf, clearLine, directionFor, distance, facingOf, findPath,
@@ -274,7 +274,12 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // They keep away from the guide, from every marker and from the spot the
     // traveller starts on, so nobody has to be walked around to begin.
     standing.current = placeLocals(map, period, locals.length,
-      [...Object.values(map.poi), pos.current], 23, 52, locals)
+      keepClearOf(map), 23, 52, locals)
+    // The server sent only as many sages as `capacityOf` says this ground holds.
+    // If the two ever differ, a counter promises somebody the street lacks.
+    if (process.env.NODE_ENV !== 'production' && standing.current.length !== locals.length) {
+      console.error(`Time Quest: ${period} promised ${locals.length} sages and placed ${standing.current.length}`)
+    }
     // A way to find them from a browser check, as the tower's faces have. It is
     // inert in production: colour matching against a sunlit illustration is not a
     // reliable way to locate a figure, and guessing where one stands is no test.
@@ -501,11 +506,20 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // What is within reach, and what that should say on screen.
     let found: { kind: 'guide' | 'local' | MarkerKind; label: string; id: string } | null = null
     if (distance(pos.current, map.poi.guide) <= TALK) found = { kind: 'guide', label: guideName, id: 'guide' }
-    for (const sage of standing.current) {
-      if (found) break
-      if (distance(pos.current, sage.pos) > TALK) continue
-      const name = localsRef.current[sage.index]?.name
-      if (name) found = { kind: 'local', label: name, id: 'local:' + sage.index }
+    if (!found) {
+      // The one you walked up to is the NEAREST one, not the first in the list:
+      // a cramped street packs sages 22 px apart (round 23), so their talking
+      // ranges overlap and the first in the list could be the man behind you.
+      let best: Standing | null = null
+      let bestAway = Infinity
+      for (const sage of standing.current) {
+        const away = distance(pos.current, sage.pos)
+        if (away > TALK || away >= bestAway) continue
+        best = sage
+        bestAway = away
+      }
+      const name = best && localsRef.current[best.index]?.name
+      if (best && name) found = { kind: 'local', label: name, id: 'local:' + best.index }
     }
     if (!calmRef.current) {
       stepCrowd(crowd.current, dt)
