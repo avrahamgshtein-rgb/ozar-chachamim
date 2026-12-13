@@ -77,6 +77,56 @@ TRACE_CELLS = {
 # Seed edits after looking at the pictures: {period: {index: None (drop) | [gx, gy] (move)}}.
 SEED_EDITS = {}
 
+# Cells the growth took that the painting shows as something to climb on, not stand on (a plinth, a wall
+# top, a roof): {period: [[x0, y0, x1, y1], ...]}, inclusive cell rectangles, removed after growth.
+CUT = {
+    # the mosaic court's low bench wall (its end cap) and the cypress at its east corner
+    'tannaim': [[27, 16, 30, 16], [33, 14, 34, 18]],
+    # the library's pillar and lectern stand on the court's far edge (row 13); the stone block beside the sandy steps
+    'geonim': [[19, 13, 27, 13], [49, 23, 51, 25]],
+    # the two pedestals that carry the braziers below the Temple steps: the growth took their faces for floor
+    # (and the tops and faces of the low stepped wall along the lane, x 26-34, y 13-17)
+    'second-temple': [[18, 11, 21, 14], [22, 11, 25, 14], [31, 7, 36, 11], [26, 16, 31, 17], [31, 13, 34, 17]],
+}
+
+# Paved ground the painting shows beside the road that the road's own growth refuses (round 24).
+# The growth starts on the lane's grass and stops at the stone's hue, so in the three narrow streets
+# (second-temple, tannaim, geonim) the child walked a corridor a few cells across through a whole town.
+# Each entry is a seed polyline in CELL coordinates that runs from the road into one plaza or terrace,
+# grown on its own (its own reference colour, its own limits) and added to the road's region.
+# {period: [dict(seeds=[[cx, cy], ...], radius=, dist=, edge=), ...]}
+# radius > 0 makes the polyline itself a stretch of floor (r cells to each side, always accepted); dist=0 grows
+# nothing beyond it. Every entry was placed after looking at the painting (see --overlay, QUEST_SEEDS=1 draws them).
+EXTRA = {
+    'second-temple': [
+        # the paved court below the Temple steps, up to the foot of the stairs
+        dict(seeds=[[17, 16], [22, 16], [26, 14], [29, 14]], radius=1, dist=0),
+        # the stairs themselves and the landing at the door
+        dict(seeds=[[28, 13], [28, 10]], radius=1, dist=0),
+        dict(seeds=[[27, 9], [30, 9]], radius=0, dist=0),
+        # the sand right of the stairs, under the third pedestal
+        dict(seeds=[[30, 12], [36, 12]], radius=0, dist=0),
+    ],
+    'tannaim': [
+        # the mosaic court: its long diagonal and the way in from the road's top end
+        dict(seeds=[[19, 15], [21, 14], [22, 13]], radius=1, dist=0),
+        dict(seeds=[[23, 13], [27, 14], [30, 14], [34, 15]], radius=2, dist=0),
+        dict(seeds=[[31, 10], [29, 13], [28, 14]], radius=1, dist=0),
+        dict(seeds=[[22, 12], [26, 11], [31, 10]], radius=1, dist=0),
+    ],
+    'geonim': [
+        # the paved court in front of the library, from the road's top end
+        dict(seeds=[[19, 16], [20, 15], [23, 14], [26, 14]], radius=1, dist=0),
+        # the sandy steps that climb from the lane to the cobbles under the tree
+        dict(seeds=[[46, 24], [49, 23]], radius=1, dist=0),
+        # the cobbles under the tree, beside the lane
+        dict(seeds=[[58, 28], [58, 27], [61, 27]], radius=0, dist=0),
+        dict(seeds=[[54, 27], [54, 26], [56, 26]], radius=0, dist=0),
+        dict(seeds=[[60, 27], [60, 24]], radius=0, dist=0),
+        dict(seeds=[[59, 27], [59, 25]], radius=0, dist=0),
+    ],
+}
+
 # Global growth parameters; PARAMS overrides per scene.
 DEFAULTS = dict(
     dist=24.0,      # max Lab distance to the running median of the region
@@ -105,6 +155,11 @@ BORDER_TOP, BORDER_BOTTOM, BORDER_SIDE = 4, 1, 1
 POI_OVERRIDES = {
     # the picked corner (76, 39) is a roof-like terrace beyond the road's bend: enter on the road itself
     'amoraim': {'spawn': [72, 37]},
+    # the picked guide stands in the middle of the Temple court and its 44 px ring takes the whole court from the
+    # sages; at the court's west corner (beside the cypress) the ring leaves the court to them
+    'second-temple': {'guide': [17, 16]},
+    # likewise in the library's court
+    'geonim': {'guide': [25, 15]},
 }
 
 
@@ -168,10 +223,13 @@ def grid_to_cell(g):
     return min(max(cx, 0), COLS - 1), min(max(cy, 0), ROWS - 1)
 
 
-def raster_polyline(period):
+def raster_polyline(period, pts=None):
     cells = []
     seen = set()
-    pts = [grid_to_cell(p) for p in seed_points(period)]
+    if pts is None:
+        pts = [grid_to_cell(p) for p in seed_points(period)]
+    else:
+        pts = [tuple(p) for p in pts]
     for (x0, y0), (x1, y1) in zip(pts, pts[1:] if len(pts) > 1 else []):
         n = max(abs(x1 - x0), abs(y1 - y0), 1) * 2
         for k in range(n + 1):
@@ -459,10 +517,34 @@ def build_scene(period, art):
         wide &= border_mask()
         blobs = ndimage.binary_opening(wide, structure=ndimage.generate_binary_structure(2, 1), iterations=p['wide_open'])
         region = region | blobs
+    extras = []
+    for ex in EXTRA.get(period, []):
+        cells = raster_polyline(period, ex['seeds'])
+        r = ex.get('radius', 0)
+        if r > 0:
+            # a seed that is itself a stretch of floor, r cells to each side of the polyline (always accepted)
+            fat = set()
+            for x, y in cells:
+                for dy in range(-r, r + 1):
+                    for dx in range(-r, r + 1):
+                        if dx * dx + dy * dy <= r * r + 1 and 0 <= x + dx < COLS and 0 <= y + dy < ROWS:
+                            fat.add((x + dx, y + dy))
+            cells = sorted(fat)
+        if ex.get('dist', 1) > 0:
+            px = dict(p)
+            part, _ = grow(period, med, edge, cells, p=px, dist=ex.get('dist', p['dist']), edge_max=ex.get('edge', p['edge']))
+        else:
+            part = np.zeros((ROWS, COLS), dtype=bool)
+            for x, y in cells:
+                part[y, x] = True
+        region = region | (part & border_mask())
+        extras.append(cells)
+    for x0, y0, x1, y1 in CUT.get(period, []):
+        region[y0:y1 + 1, x0:x1 + 1] = False
     mask = clean(region, seed_cells, p)
     spawn, pois = place_pois(period, mask, seed_cells)
     return dict(period=period, art=art, mask=mask, spawn=spawn, pois=pois, seed_cells=seed_cells,
-                img=img, resized=resized, params=p)
+                img=img, resized=resized, params=p, extras=extras)
 
 
 def verify(s):
@@ -593,6 +675,9 @@ def overlay(s, outdir):
         d.line(pts, fill=(255, 0, 0, 255), width=2)
     for p in pts:
         d.ellipse([p[0] - 3, p[1] - 3, p[0] + 3, p[1] + 3], outline=(255, 0, 0, 255), width=2)
+    for cells in (s.get('extras', []) if os.environ.get('QUEST_SEEDS') else []):
+        for x, y in cells:
+            d.rectangle([(x + 0.5) * CELL * 2 - 2, (y + 0.5) * CELL * 2 - 2, (x + 0.5) * CELL * 2 + 2, (y + 0.5) * CELL * 2 + 2], fill=(0, 90, 255, 255))
     f = font(16)
     marks = [('S', s['spawn'], (0, 120, 255)), ('G', s['pois']['guide'], (255, 0, 255)), ('C', s['pois']['clue'], (255, 220, 0)),
              ('L', s['pois']['lore'], (255, 140, 0)), ('O', s['pois']['object'], (0, 230, 230)),
@@ -610,6 +695,7 @@ def main():
     ap.add_argument('--overlay', metavar='DIR')
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--only')
+    ap.add_argument('--out', metavar='FILE', help='write the result here instead of maps.json (experiments)')
     ap.add_argument('--set', action='append', default=[], metavar='PERIOD:key=val,key=val',
                     help='experiment: override growth parameters for one scene (not saved)')
     a = ap.parse_args()
@@ -650,14 +736,18 @@ def main():
         return 1
     if a.check:
         cur = open(OUT, encoding='utf-8', newline='').read() if os.path.exists(OUT) else None
+        # Windows checkouts may hold the file with CRLF; the content is what is compared
+        if cur is not None:
+            cur = cur.replace('\r\n', '\n')
         if cur != text:
             print('maps.json is out of date: run build_time_quest_maps.py')
             return 1
         print('maps.json is up to date (%d bytes)' % len(text.encode('utf-8')))
         return 0
-    with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
+    target = a.out or OUT
+    with open(target, 'w', encoding='utf-8', newline='\n') as f:
         f.write(text)
-    print('wrote %s (%d bytes)' % (OUT, len(text.encode('utf-8'))))
+    print('wrote %s (%d bytes)' % (target, len(text.encode('utf-8'))))
     return 0
 
 
