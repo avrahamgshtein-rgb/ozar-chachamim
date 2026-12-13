@@ -36,7 +36,7 @@ function test(name: string, fn: () => void) {
   }
 }
 
-const src = (rel: string) => readFileSync(path.join(__dirname, rel), 'utf8')
+const src = (rel: string) => readFileSync(path.join(__dirname, rel), 'utf8').replace(/\r\n/g, '\n')  // the working copy may be CRLF on Windows; git and the server hold LF
 const LOCALES: Locale[] = ['he', 'en', 'ru']
 const KINDS: PortraitKind[] = ['illustration', 'photo']
 

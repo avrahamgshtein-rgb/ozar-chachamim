@@ -19371,6 +19371,20 @@
    "line": "📜 רב פלטוי גאון באוצר חכמים — המחקר המלא: https://ozarchachamim.org/he/sage/667?utm_source=spotify&utm_medium=podcast"
   },
   {
+   "sage": "668",
+   "label": "רבי יעקב הלוי ממרויש (בעל שו״ת מן השמים)",
+   "name": "רבי יעקב הלוי ממרויש (בעל שו״ת מן השמים)",
+   "episode": "https://open.spotify.com/episode/4QsWZrvDU801NPau0KNLEb",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 רבי יעקב הלוי ממרויש (בעל שו״ת מן השמים) באוצר חכמים — המחקר המלא: https://ozarchachamim.org/he/sage/668?utm_source=spotify&utm_medium=podcast"
+  },
+  {
    "sage": "669",
    "label": "רבי אברהם סבע (בעל צרור המור)",
    "name": "רבי אברהם סבע (בעל צרור המור)",
@@ -19433,12 +19447,12 @@
    "episode": "https://open.spotify.com/episode/1EKJiVlFPRzq9U3HlgXXGq",
    "claims": {
     "kind": "f",
-    "research": false,
+    "research": true,
     "quiz": false,
     "teachers": false,
     "students": false
    },
-   "line": "📜 רחל אמנו באוצר חכמים — הדף שלה: https://ozarchachamim.org/he/sage/683?utm_source=spotify&utm_medium=podcast"
+   "line": "📜 רחל אמנו באוצר חכמים — המחקר המלא: https://ozarchachamim.org/he/sage/683?utm_source=spotify&utm_medium=podcast"
   },
   {
    "sage": "684",
@@ -19607,6 +19621,34 @@
     "students": false
    },
    "line": "📜 רב נחשון בר צדוק גאון באוצר חכמים — המחקר המלא: https://ozarchachamim.org/he/sage/702?utm_source=spotify&utm_medium=podcast"
+  },
+  {
+   "sage": "703",
+   "label": "אביי",
+   "name": "אביי",
+   "episode": "https://open.spotify.com/episode/3gANFGxzYFgI93pPK07cgy",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": true,
+    "students": false
+   },
+   "line": "📜 אביי באוצר חכמים — המחקר המלא ורבותיו: https://ozarchachamim.org/he/sage/703?utm_source=spotify&utm_medium=podcast"
+  },
+  {
+   "sage": "704",
+   "label": "רב אשי",
+   "name": "רב אשי",
+   "episode": "https://open.spotify.com/episode/4XMa7EqFNZUy6IgTHcckfd",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 רב אשי באוצר חכמים — המחקר המלא: https://ozarchachamim.org/he/sage/704?utm_source=spotify&utm_medium=podcast"
   }
  ],
  "unresolved": [

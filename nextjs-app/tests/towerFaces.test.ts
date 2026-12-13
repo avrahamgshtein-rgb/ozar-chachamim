@@ -40,7 +40,7 @@ function test(name: string, fn: () => void | Promise<void>) {
 const heading = (s: string) => queue.push(async () => { console.log(`\n${s}`) })
 
 const app = path.join(__dirname, '..')
-const src = (rel: string) => readFileSync(path.join(app, rel), 'utf8')
+const src = (rel: string) => readFileSync(path.join(app, rel), 'utf8').replace(/\r\n/g, '\n')  // the working copy may be CRLF on Windows; git and the server hold LF
 const LOCALES: Locale[] = ['he', 'en', 'ru']
 const near = (a: number, b: number, eps = 1e-9) => Math.abs(a - b) <= eps
 
@@ -449,7 +449,7 @@ test('a face that is not dimmed is pulled toward the camera for the depth test o
   // along the view ray (the same place on the screen), never past the near plane; the point's size still comes from the true depth
   assert.match(FACE_VERTEX, /gl_Position = projectionMatrix \* vec4\(mv\.xyz \* \(max\(depth - pull, 0\.6\) \/ depth\), 1\.0\);/)
   assert.ok(FACE_VERTEX.indexOf('float css') < FACE_VERTEX.indexOf('float pull'))
-  const layer = readFileSync(path.join(__dirname, '../components/tower/faceLayer.ts'), 'utf8')
+  const layer = readFileSync(path.join(__dirname, '../components/tower/faceLayer.ts'), 'utf8').replace(/\r\n/g, '\n')
   assert.match(layer, /shared\.uPull\.value = anyDim \? FOCUS_PULL : 0/)
 })
 

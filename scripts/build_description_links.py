@@ -204,9 +204,13 @@ console.log(JSON.stringify(out))
 
 def app_facts():
     local = os.path.join(APP, 'node_modules', '.bin', 'tsx')
-    cmd = [local] if os.path.exists(local) else [shutil.which('npx') or 'npx', '--yes', 'tsx']
-    code = FACTS_TS.replace('__APP__', APP)
-    r = subprocess.run(cmd + ['-e', code], cwd=APP, capture_output=True, text=True)
+    cli = os.path.join(APP, 'node_modules', 'tsx', 'dist', 'cli.mjs')
+    if os.name == 'nt' and os.path.exists(cli):
+        cmd = [shutil.which('node') or 'node', cli]    # .bin/tsx is a shell script on Windows, and a .cmd would pass the code through cmd.exe, which cuts it at the first newline
+    else:
+        cmd = [local] if os.path.exists(local) else [shutil.which('npx') or 'npx', '--yes', 'tsx']
+    code = FACTS_TS.replace('__APP__', APP.replace(os.sep, '/'))
+    r = subprocess.run(cmd + ['-e', code], cwd=APP, capture_output=True, text=True, encoding='utf-8')
     if r.returncode != 0:
         sys.exit('could not read the corpus through tsx:\n' + r.stderr[-2000:])
     return json.loads(r.stdout)

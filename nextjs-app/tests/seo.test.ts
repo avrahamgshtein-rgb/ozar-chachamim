@@ -307,7 +307,7 @@ test('no file of the app names a vercel.app address except lib/siteUrl.ts (movin
       if (d.isDirectory()) { if (!skipAnywhere.has(d.name) && !(inPublic && skipInPublic.has(d.name))) walk(p, inPublic); continue }
       if (!/\.(tsx?|mjs|js|json|html|webmanifest|css)$/.test(d.name)) continue
       if (inPublic && /^data.*\.json$/.test(d.name)) continue
-      if (fs.readFileSync(p, 'utf8').includes('vercel.app')) hits.push(path.relative(app, p))
+      if (fs.readFileSync(p, 'utf8').includes('vercel.app')) hits.push(path.relative(app, p).split(path.sep).join('/'))
     }
   }
   for (const top of ['app', 'components', 'lib', 'store', 'public', 'assets']) walk(path.join(app, top), top === 'public')
