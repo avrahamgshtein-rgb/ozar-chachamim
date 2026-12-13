@@ -3,7 +3,7 @@ import { notFound, redirect } from 'next/navigation'
 import { SiteTopBar } from '@/components/layout/SiteTopBar'
 import { TimeQuest } from '@/components/timeQuest/TimeQuest'
 import { isValidLocale } from '@/lib/i18n'
-import { getAllSages, getSageById } from '@/lib/serverData'
+import { getAllConnections, getAllSages, getSageById } from '@/lib/serverData'
 import { buildTimeQuest } from '@/lib/timeQuest'
 import { absoluteUrl } from '@/lib/siteUrl'
 
@@ -17,10 +17,16 @@ export default async function TimeQuestPage({params}: {params: Promise<{locale: 
   const {locale} = await params
   if (!isValidLocale(locale)) notFound()
   if (locale !== 'he') redirect('/he/time-quest')
+  // How many links each sage has on the roster: it orders who stands when a
+  // station's ground holds fewer sages than the century offers (lib/timeQuest.ts).
+  const degree = new Map<string, number>()
+  for (const link of getAllConnections()) {
+    for (const id of [link.source, link.target]) degree.set(id, (degree.get(id) ?? 0) + 1)
+  }
   return <div className="h-dvh overflow-y-auto">
     <SiteTopBar locale="he" path="/time-quest" />
     <main id="main">
-      <TimeQuest stops={buildTimeQuest(getSageById, getAllSages)} />
+      <TimeQuest stops={buildTimeQuest(getSageById, getAllSages, id => degree.get(id) ?? 0)} />
     </main>
   </div>
 }

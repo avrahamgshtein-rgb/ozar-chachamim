@@ -81,6 +81,9 @@ const POSES: Facing[] = ['south', 'southwest', 'southeast', 'south']
  */
 export const CLEAR_OF_POI = 44
 
+/** The least distance between two standing sages: a figure's width (FIG_W, 18) and four pixels over. */
+export const SHOULDER = 22
+
 /**
  * `who[i].feminine` dresses the i-th sage as a woman.
  *
@@ -135,5 +138,41 @@ export function placeLocals(
     }
     if (out.length >= count) break
   }
+  // A cramped station (the Tannaim street keeps only 24 cells clear of its six
+  // points of interest) is not full yet, because the hashed order wastes ground.
+  // Last, the cells are walked in reading order at the same floor as the second
+  // pass: it adds people only where they fit, never closer than `SHOULDER`
+  // (a figure's width and a hand's breadth: two never overlap, and the traveller
+  // can still stand within `TALK` of one without standing on the other), never
+  // nearer a point of interest, and never on a cell that is not `standable`.
+  if (out.length < count) {
+    for (const p of open) {
+      if (out.length >= count) break
+      if (keepClearOf.some(q => Math.hypot(q.x - p.x, q.y - p.y) < CLEAR_OF_POI)) continue
+      if (out.some(s => Math.hypot(s.pos.x - p.x, s.pos.y - p.y) < Math.min(apart / 2, SHOULDER))) continue
+      const n = out.length
+      out.push({
+        pos: p,
+        face: POSES[hash(seed + 5, n) % POSES.length],
+        style: localStyle(period, n, Boolean(who[n]?.feminine)),
+        index: n,
+      })
+    }
+  }
   return out
+}
+
+/** What a station keeps clear of: its points of interest and the spot the traveller starts on. */
+export function keepClearOf(map: StationMap): Point[] {
+  return [...Object.values(map.poi), map.spawn]
+}
+
+/**
+ * How many sages the ground of this station honestly holds, by the very call the
+ * game makes when it draws the street. The placement is a prefix sequence (asking
+ * for fewer returns the first of the same people), so `lib/timeQuest.ts` sends
+ * exactly this many and the counter, the station's light and the street agree.
+ */
+export function capacityOf(map: StationMap, period: Period): number {
+  return placeLocals(map, period, Number.MAX_SAFE_INTEGER, keepClearOf(map)).length
 }
