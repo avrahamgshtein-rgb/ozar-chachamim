@@ -50,9 +50,12 @@ interface Meta {
 }
 const meta: Meta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'))
 const book: KidsBook = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8'))
-const htmlBytes = fs.readFileSync(path.join(REPO, meta.source.file))
+// The meta file's hashes are of the LF text git stores and the server checks out. A Windows working copy may hold the same text with CRLF
+// (core.autocrlf), so every comparison here is made on the text with its line ends normalised to LF; the bytes of pictures are never touched.
+const lf = (b: Buffer): Buffer => (b.includes(13) ? Buffer.from(b.toString('utf8').replace(/\r\n/g, '\n'), 'utf8') : b)
+const htmlBytes = lf(fs.readFileSync(path.join(REPO, meta.source.file)))
 const html = htmlBytes.toString('utf8')
-const oracle = fs.readFileSync(path.join(REPO, meta.oracle.file), 'utf8')
+const oracle = lf(fs.readFileSync(path.join(REPO, meta.oracle.file))).toString('utf8')
 const sha256 = (b: Buffer | string) => crypto.createHash('sha256').update(b).digest('hex')
 
 const ids = ['copyright', 'parents', 'map', 'timeline', 'prologue', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'epilogue', 'glossary', 'passport']
@@ -375,8 +378,11 @@ function findPython(): string | null {
 const PY = findPython()
 
 function run(args: string[]) {
-  const r = spawnSync(PY!, ['-I', SCRIPT, '--book', 'saltiel', ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
-  return { status: r.status, out: r.stdout, err: r.stderr }
+  // -X utf8: on Windows Python would write its messages in the console's code page. The messages are compared with line ends and path
+  // separators as on Linux (CRLF -> LF, a backslash in a path -> a slash).
+  const r = spawnSync(PY!, ['-I', '-X', 'utf8', SCRIPT, '--book', 'saltiel', ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+  const unix = (s: string) => s.replace(/\r\n/g, '\n').replace(/\\/g, '/')
+  return { status: r.status, out: unix(r.stdout), err: unix(r.stderr) }
 }
 
 let tmp = ''
@@ -390,7 +396,21 @@ if (!PY) {
   const read = (p: string) => fs.readFileSync(p)
   const copyInputs = (to: string) => {
     fs.mkdirSync(path.join(to, 'data', 'kids-books'), { recursive: true })
-    for (const f of ['saltiel.meta.json', path.basename(meta.source.file), path.basename(meta.oracle.file)]) fs.copyFileSync(path.join(REPO, 'data', 'kids-books', f), path.join(to, 'data', 'kids-books', f))
+    for (const f of ['saltiel.meta.json', path.basename(meta.source.file), path.basename(meta.oracle.file)]) fs.writeFileSync(path.join(to, 'data', 'kids-books', f), lf(read(path.join(REPO, 'data', 'kids-books', f))))
+  }
+  // The committed files, as the generator expects them (LF), for a run of --check on them: the real tree itself when it already is LF.
+  const committedRoot = (): string => {
+    const crlf = [JSON_PATH, path.join(REPO, meta.source.file), path.join(REPO, meta.oracle.file), META_PATH].some(f => read(f).includes(13))
+    if (!crlf) return REPO
+    const mirror = path.join(tmp, 'committed')
+    copyInputs(mirror)
+    const jd = path.join(mirror, 'nextjs-app', 'content', 'kids-books')
+    fs.mkdirSync(jd, { recursive: true })
+    fs.writeFileSync(path.join(jd, 'saltiel.json'), lf(read(JSON_PATH)))
+    const id = path.join(mirror, 'nextjs-app', 'public', 'kids', 'books', 'saltiel')
+    fs.mkdirSync(id, { recursive: true })
+    for (const f of fs.readdirSync(IMG_DIR)) fs.copyFileSync(path.join(IMG_DIR, f), path.join(id, f))
+    return mirror
   }
   const writeMeta = (to: string, m: Meta) => fs.writeFileSync(path.join(to, 'data', 'kids-books', 'saltiel.meta.json'), JSON.stringify(m, null, 1) + '\n')
   const withSource = (to: string, edit: (s: string) => string) => {
@@ -404,7 +424,8 @@ if (!PY) {
   const fresh = path.join(tmp, 'fresh')
 
   test('the generator: --check on the committed files exits 0', () => {
-    const r = run(['--check'])
+    const root = committedRoot()
+    const r = root === REPO ? run(['--check']) : run(['--root', root, '--check'])
     assert.equal(r.status, 0, r.err || r.out)
     assert.match(r.out, /18 files match the build/)
   })
@@ -415,7 +436,7 @@ if (!PY) {
     assert.equal(r.status, 0, r.err || r.out)
     assert.match(r.out, /15 parts, 17 pictures; wrote 18 file\(s\)/)
     const j = path.join(fresh, 'nextjs-app', 'content', 'kids-books', 'saltiel.json')
-    assert.ok(read(j).equals(read(JSON_PATH)), 'the JSON differs from the committed one')
+    assert.ok(read(j).equals(lf(read(JSON_PATH))), 'the JSON differs from the committed one')
     const dir = path.join(fresh, 'nextjs-app', 'public', 'kids', 'books', 'saltiel')
     assert.deepEqual(fs.readdirSync(dir).sort(), fs.readdirSync(IMG_DIR).sort())
     for (const f of fs.readdirSync(IMG_DIR)) assert.ok(read(path.join(dir, f)).equals(read(path.join(IMG_DIR, f))), `${f} differs from the committed picture`)
@@ -431,7 +452,7 @@ if (!PY) {
     const r = run(['--root', fresh, '--check'])
     assert.equal(r.status, 1, r.err || r.out)
     assert.match(r.err, /differs: nextjs-app\/content\/kids-books\/saltiel\.json/)
-    fs.writeFileSync(j, read(JSON_PATH))
+    fs.writeFileSync(j, lf(read(JSON_PATH)))
   })
 
   test('the generator: --check exits 1 after a picture is altered or a stray file is added', () => {

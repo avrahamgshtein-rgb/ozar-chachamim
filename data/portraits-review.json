@@ -3294,6 +3294,19 @@
    ],
    "note": "AI infographic cover; the sage with his finger at his temple. The title plate and dates above (y<=108), the map labels at the right (x>=505), the lettering of the book spines below (y>=370) and the scholars at the left are outside; the map behind him shows a castle and a bridge, no text; the beard tip is cut at the bottom; no watermark"
   },
+  "668": {
+   "label": "רבי יעקב הלוי ממרויש (בעל שו״ת מן השמים)",
+   "episode": "4QsWZrvDU801NPau0KNLEb",
+   "title": "רבי יעקב ממרויש: מה קורה כשהשמיים לא מכריעים?",
+   "image": "55d02e5ddde74a9653ad13c9",
+   "kind": "illustration",
+   "crop": [
+    180,
+    25,
+    330
+   ],
+   "note": "AI illustration; one central figure, the whole head inside, the face in the upper half; no text, no cross, clear of the small star watermark in the bottom-right corner. Episode published after the 2026-10-18 review (the sage had no spotify_url then)."
+  },
   "669": {
    "label": "רבי אברהם סבע (בעל צרור המור)",
    "episode": "5IA3skcoCirYA0SxOQTtsO",
@@ -3436,6 +3449,32 @@
     305
    ],
    "note": "AI painting; the sage in a black cap at his desk with an astrolabe and the Almanach Perpetuum; the star chart with Hebrew letters at the top right starts at x=517, outside the box; the book titles below are outside the box"
+  },
+  "703": {
+   "label": "אביי",
+   "episode": "3gANFGxzYFgI93pPK07cgy",
+   "title": "אביי - היתום שצמח לגדול אמוראי בבל ולימד את סוד קידוש השם",
+   "image": "cfb97b2c4e4d8cb07dfdc049",
+   "kind": "illustration",
+   "crop": [
+    150,
+    95,
+    300
+   ],
+   "note": "AI illustration; one central figure, the whole head inside, the face in the upper half; no text, no cross, clear of the small star watermark in the bottom-right corner. Added with the sage (2026-12-07)."
+  },
+  "704": {
+   "label": "רב אשי",
+   "episode": "4XMa7EqFNZUy6IgTHcckfd",
+   "title": "רב אשי - הגאון שהקדיש שישים שנה לעריכת התלמוד הבבלי",
+   "image": "ab9a2ed7667e472ae0f01c51",
+   "kind": "illustration",
+   "crop": [
+    150,
+    75,
+    265
+   ],
+   "note": "AI illustration; one central figure, the whole head inside, the face in the upper half; no text, no cross, clear of the small star watermark in the bottom-right corner. Added with the sage (2026-12-07)."
   }
  },
  "_left_out": {
@@ -5480,12 +5519,6 @@
    "episode": "73xIseG97uujZEc6yfJXK5",
    "reason": "quality",
    "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
-  },
-  "668": {
-   "label": "רבי יעקב הלוי ממרויש (בעל שו״ת מן השמים)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
   },
   "670": {
    "label": "רבי אליעזר אשכנזי (בעל מעשי ה׳)",

@@ -225,7 +225,8 @@ test('npm test runs the five test files of the feature', () => {
   }
   for (const [script, file] of Object.entries(files)) {
     assert.equal(pkg.scripts[script], `tsx ${file}`, script)
-    assert.ok(pkg.scripts.test.includes(`npm run ${script}`), `${script} is not in npm test`)
+    // npm test is the runner that runs every test:* script (scripts/run-all-tests.mjs), or else a chain that names the script
+    assert.ok(pkg.scripts.test === 'node scripts/run-all-tests.mjs' || pkg.scripts.test.includes(`npm run ${script}`), `${script} is not in npm test`)
     assert.ok(fs.existsSync(path.join(app, file)), file)
   }
 })

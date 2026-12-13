@@ -42,7 +42,7 @@ const ATLAS_INDEX = path.join(APP, 'public', 'portraits', 'atlas.json')
 const MAX_BYTES = 400 * 1024
 const locales: Locale[] = ['he', 'en', 'ru']
 
-const indexText = fs.readFileSync(ATLAS_INDEX, 'utf8')
+const indexText = fs.readFileSync(ATLAS_INDEX, 'utf8').replace(/\r\n/g, '\n')  // the working copy may be CRLF on Windows; git and the server hold LF
 const atlas = JSON.parse(indexText) as PortraitAtlas
 const image = fs.readFileSync(ATLAS_IMAGE)
 
@@ -111,7 +111,7 @@ test('v is the first 8 hex digits of the sha256 of atlas.webp', () => {
 })
 
 test('the build checks every tile against its sage\'s own small file, and writes nothing when one is off', () => {
-  const src = fs.readFileSync(path.join(REPO, 'scripts', 'build_portraits.py'), 'utf8')
+  const src = fs.readFileSync(path.join(REPO, 'scripts', 'build_portraits.py'), 'utf8').replace(/\r\n/g, '\n')
   assert.match(src, /def check_atlas\(/)
   assert.match(src, /for m in check_atlas\(atlas, geom, ids, small\):\s*\n\s*log\.err\(m\)/, 'build_outputs must turn a bad tile into an error')
   assert.match(src, /\.sm\.webp|small\[i\]/)
@@ -173,12 +173,12 @@ test('a bare layout (buildTower) carries no face and no faces: the pure module i
   const bare = buildTower(getAllSages(), getAllConnections(), 'he')
   assert.equal(bare.faces, undefined)
   assert.ok(bare.nodes.every(n => !('face' in n)))
-  const towerSrc = fs.readFileSync(path.join(APP, 'lib', 'tower.ts'), 'utf8')
+  const towerSrc = fs.readFileSync(path.join(APP, 'lib', 'tower.ts'), 'utf8').replace(/\r\n/g, '\n')
   assert.doesNotMatch(towerSrc, /from '\.\/(portraits|towerFaces|towerServer)'|atlas\.json/, 'lib/tower.ts stays pure: no portrait data in it')
 })
 
 test('lib/tower.ts holds the TowerFaces interface and the two optional fields, as agreed', () => {
-  const src = fs.readFileSync(path.join(APP, 'lib', 'tower.ts'), 'utf8')
+  const src = fs.readFileSync(path.join(APP, 'lib', 'tower.ts'), 'utf8').replace(/\r\n/g, '\n')
   const block = /export interface TowerFaces \{([\s\S]*?)\n\}/.exec(src)
   assert.ok(block, 'no TowerFaces interface')
   for (const field of ['src: string', 'tile: number', 'cols: number', 'rows: number', 'w: number', 'h: number']) {
@@ -189,7 +189,7 @@ test('lib/tower.ts holds the TowerFaces interface and the two optional fields, a
 })
 
 test('towerServer attaches the faces to the layout and gives buildTowerRoad the original one', () => {
-  const src = fs.readFileSync(path.join(APP, 'lib', 'towerServer.ts'), 'utf8')
+  const src = fs.readFileSync(path.join(APP, 'lib', 'towerServer.ts'), 'utf8').replace(/\r\n/g, '\n')
   assert.match(src, /import atlasData from '\.\.\/public\/portraits\/atlas\.json'/)
   assert.match(src, /attachFaces\(data, atlasData as PortraitAtlas, hasPortrait\)/)
   assert.match(src, /buildTowerRoad\(data, sages, connections, locale\)/, 'the road reads the bare layout, not the one with faces')

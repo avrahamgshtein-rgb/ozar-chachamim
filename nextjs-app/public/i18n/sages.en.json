@@ -2923,5 +2923,15 @@
   "label": "Rav Nakhshon bar Zadok Gaon",
   "bio": "A ninth-century Gaon of Sura in Babylonia. His responsa deal with Jewish law, and a calendrical method is associated with his name.",
   "core_concept": "His calendrical tradition concerns leap years, lunar calculations, and the rules governing the Hebrew year."
+ },
+ "703": {
+  "label": "Abaye",
+  "bio": "Abaye, also called Nachmani, was one of the great sages of the fourth generation of the Babylonian Amoraim. He grew up in the house of Rabbah bar Nachmani and also studied under Rav Yosef bar Chiya, after whom he headed the Pumbedita yeshiva.",
+  "core_concept": "The disputes of Abaye and Rava are among the pillars of Talmudic study. In the tradition of the Sages, Abaye also cites the wisdom of his nurse, in the phrase “My mother told me”."
+ },
+ "704": {
+  "label": "Rav Ashi",
+  "bio": "Rav Ashi headed the study house at Mata Mehasya and was a central figure in the gathering and arrangement of the traditions of the Babylonian Amoraim. Bava Metzia 86a identifies Rav Ashi and Ravina as “the end of instruction”.",
+  "core_concept": "The core of the Amoraic traditions took shape over generations. Rav Ashi’s enterprise was a central stage in the process, not the end of all the work of editing the Babylonian Talmud."
  }
 }

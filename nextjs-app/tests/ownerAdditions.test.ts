@@ -748,12 +748,14 @@ test('680, 682, 684, 685, 660 and 638 each have a Hebrew, English and Russian re
   assert.deepEqual(bad, [])
 })
 
-test('the page knows: has_research for the six, and no research file and no flag for 681 and 683', () => {
+test('the page knows: has_research for the six, no research file and no flag for 681, and for 683 (Rachel) only the Hebrew Deep Research report added on 2026-12-11', () => {
   for (const id of PAPER_IDS) assert.equal(byId.get(id)?.has_research, true, id)
-  for (const id of ['681', '683']) {
-    assert.ok(!byId.get(id)!.has_research, `${id} has_research`)
-    for (const x of ['', '.en', '.ru']) assert.ok(!existsSync(join(RESEARCH, `${id}${x}.json`)), `${id}${x}.json exists; he has no paper in the owner's Drive`)
-  }
+  assert.ok(!byId.get('681')!.has_research, '681 has_research')
+  for (const x of ['', '.en', '.ru']) assert.ok(!existsSync(join(RESEARCH, `681${x}.json`)), `681${x}.json exists; he has no paper in the owner's Drive`)
+  // 683 had no paper when this batch was added (the owner's Drive held none); commit 18435a0 added a Hebrew NotebookLM report, with no translation yet
+  assert.equal(byId.get('683')!.has_research, true, '683 has_research')
+  assert.ok(existsSync(join(RESEARCH, '683.json')), '683.json is missing')
+  for (const x of ['.en', '.ru']) assert.ok(!existsSync(join(RESEARCH, `683${x}.json`)), `683${x}.json exists: update this test`)
 })
 
 test('each paper is credited: its Word file is in data/ and research_attribution.json gives it to the sage under his roster label', () => {
@@ -819,7 +821,7 @@ interface PlaylistRow { row: number; id: string; seconds: number; lang: string; 
 // renumbered by -16 (tests/ownerPhase3.test.ts pins the new top and the new numbering). Phase 4 (2026-11-16) put ten more at the top,
 // so the first 26 rows are dropped now and the rest renumbered by -26 (tests/ownerPhase4.test.ts pins the newest ten).
 const PHASE3_ROWS = 54 // Includes the 28-video December snapshot prefix.
-const playlist: PlaylistRow[] = readFileSync(join(REPO, 'data/youtube-playlist.tsv'), 'utf8').split('\n').filter(l => l.trim()).map(l => {
+const playlist: PlaylistRow[] = readFileSync(join(REPO, 'data/youtube-playlist.tsv'), 'utf8').split(/\r?\n/).filter(l => l.trim()).map(l => {
   const [row, id, seconds, lang, ...title] = l.split('\t')
   return { row: Number(row) - PHASE3_ROWS, id, seconds: Number(seconds), lang, title: title.join('\t') }
 }).filter(r => r.row >= 1)

@@ -51,6 +51,8 @@ const EPISODES: Record<string, string> = {
   '641': '0WLtimjKylLYG0OhH13fbv', '657': '4Abibma1mlPvzUY7LjQ3tF',
   // The December sync verified the owner's Paltoi Gaon episode.
   '667': '73xIseG97uujZEc6yfJXK5',
+  // 668 (Rabbi Yaakov of Marvege) gained his episode and a Hebrew research report on 2026-12-11 (commit 18435a0)
+  '668': '4QsWZrvDU801NPau0KNLEb',
 }
 // the owner's papers: 630, 631 and 634 with this batch, 638 and 660 with the one of 2026-10-27, and fifteen more on 2026-10-27 (phase 2a, the owner's
 // NotebookLM papers of 18 October on sages this batch added: 632, 635, 636, 639, 640, 641, 642, 643, 646, 647, 648, 651, 652, 657, 669;
@@ -155,11 +157,11 @@ test('the owner\'s episodes match the verified episode list for this batch', () 
   }
 })
 
-test('research files match the verified languages, with the original Hebrew-only report for Paltoi', () => {
+test('research files match the verified languages, with the original Hebrew-only reports for Paltoi (667) and Rabbi Yaakov of Marvege (668)', () => {
   const dir = join(__dirname, '../public/research')
   for (const id of IDS) {
     const files = ['', '.en', '.ru'].map(x => existsSync(join(dir, `${id}${x}.json`)))
-    const want = id === '667' ? [true, false, false] : WITH_PAPER.includes(id) ? [true, true, true] : [false, false, false]
+    const want = id === '667' || id === '668' ? [true, false, false] : WITH_PAPER.includes(id) ? [true, true, true] : [false, false, false]
     assert.deepEqual(files, want, id)
     assert.equal(Boolean(byId.get(id)!.has_research), want[0], `${id} has_research`)
   }

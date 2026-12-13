@@ -59,7 +59,7 @@ const CYRILLIC = /[Ѐ-ӿ]/
 
 // ---- the sources -------------------------------------------------------------------------------------------
 const playlist = new Map<number, { id: string; lang: Lang; title: string }>()
-for (const l of fs.readFileSync(path.join(REPO, 'data', 'youtube-playlist.tsv'), 'utf8').split('\n')) {
+for (const l of fs.readFileSync(path.join(REPO, 'data', 'youtube-playlist.tsv'), 'utf8').split(/\r?\n/)) {
   if (!l.trim()) continue
   const [n, id, , lang, title] = l.split('\t')
   playlist.set(Number(n), { id, lang: lang as Lang, title })

@@ -2021,6 +2021,12 @@
   "w": 384,
   "kind": "illustration"
  },
+ "668": {
+  "label": "רבי יעקב הלוי ממרויש (בעל שו״ת מן השמים)",
+  "episode": "4QsWZrvDU801NPau0KNLEb",
+  "w": 384,
+  "kind": "illustration"
+ },
  "669": {
   "label": "רבי אברהם סבע (בעל צרור המור)",
   "episode": "5IA3skcoCirYA0SxOQTtsO",
@@ -2084,6 +2090,18 @@
  "696": {
   "label": "רבי אברהם זכות",
   "episode": "0ESvrI7UNJYYdZRfKVMGrJ",
+  "w": 384,
+  "kind": "illustration"
+ },
+ "703": {
+  "label": "אביי",
+  "episode": "3gANFGxzYFgI93pPK07cgy",
+  "w": 384,
+  "kind": "illustration"
+ },
+ "704": {
+  "label": "רב אשי",
+  "episode": "4XMa7EqFNZUy6IgTHcckfd",
   "w": 384,
   "kind": "illustration"
  }
