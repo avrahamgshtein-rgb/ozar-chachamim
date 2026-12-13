@@ -27,7 +27,8 @@ for (const [id, [doc]] of Object.entries({'703': abaye, '704': ashi})) {
     assert.deepEqual((media[lang] as {id: string}[]).map(v => v.id), [vid])
   }
 }
-assert(!('he' in videos.sages['704']))
+assert.equal(videos.sages['704'].he[0].seconds, 857)
+assert.equal(videos.sages['704'].he[0].id, batch.youtube_reverification.id)
 for (const expected of batch.relationships) {
   assert.deepEqual(links.links.filter(e => e.source === expected.source && e.target === expected.target), [expected])
 }

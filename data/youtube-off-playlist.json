@@ -1,5 +1,5 @@
 {
- "_about": "Official owner uploads outside the sage playlist; watch metadata and embeddability verified 2026-12-04.",
+ "_about": "Official owner uploads independently verified and not in the checked-in playlist snapshot (original verification 2026-12-04).",
  "channel_id": "UCzTbziZCqE5QD7yZvNWFy0A",
  "sages": {
   "584": {
@@ -96,6 +96,12 @@
   "704": {
    "label": "רב אשי",
    "videos": [
+    {
+     "id": "fggU5IPA9bY",
+     "lang": "he",
+     "seconds": 857,
+     "title": "רב אשי - הגאון שהקדיש שישים שנה לעריכת התלמוד הבבלי"
+    },
     {
      "id": "d0rHqVbz25I",
      "lang": "en",
