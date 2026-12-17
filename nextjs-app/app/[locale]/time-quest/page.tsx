@@ -4,7 +4,7 @@ import { SiteTopBar } from '@/components/layout/SiteTopBar'
 import { TimeQuest } from '@/components/timeQuest/TimeQuest'
 import { isValidLocale } from '@/lib/i18n'
 import { getAllConnections, getAllSages, getSageById } from '@/lib/serverData'
-import { buildTimeQuest } from '@/lib/timeQuest'
+import { buildTimeQuest, meetableIds, teachingPairs } from '@/lib/timeQuest'
 import { absoluteUrl } from '@/lib/siteUrl'
 
 export const metadata: Metadata = {
@@ -23,10 +23,11 @@ export default async function TimeQuestPage({params}: {params: Promise<{locale: 
   for (const link of getAllConnections()) {
     for (const id of [link.source, link.target]) degree.set(id, (degree.get(id) ?? 0) + 1)
   }
+  const stops = buildTimeQuest(getSageById, getAllSages, id => degree.get(id) ?? 0)
   return <div className="h-dvh overflow-y-auto">
     <SiteTopBar locale="he" path="/time-quest" />
     <main id="main">
-      <TimeQuest stops={buildTimeQuest(getSageById, getAllSages, id => degree.get(id) ?? 0)} />
+      <TimeQuest stops={stops} pairs={teachingPairs(getAllConnections(), meetableIds(stops))} />
     </main>
   </div>
 }

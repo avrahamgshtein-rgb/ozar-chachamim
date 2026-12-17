@@ -12,6 +12,8 @@ import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import { CHALLENGE_LABEL, explain, orderMatches, sourceOf, type Challenge } from './puzzles'
 import { FIND_KINDS, type FindKind, type Progress, foundAt } from './progress'
 import { cardKey, questSpeech, type SpeechCard } from './readAloud'
+import { HallCanvas } from './HallCanvas'
+import { BUNDLE_ORDER, type HallState } from './hallTypes'
 import { speakLines, stopSpeaking, useHebrewVoice, useSpeakingKey } from './voice'
 import { celebrateDelay, tapWhileTyping, typingAllowed, typingPlan, writtenPart } from './typewriter'
 
@@ -330,5 +332,44 @@ export function Journal({ stops, progress, index, onClose, onJump }: {
         </li>
       })}
     </ol>
+  </Sheet>
+}
+
+/**
+ * The Beit Midrash: the house the collection builds, and the six bundles that
+ * build it. For a first-grader: one short idea a line, the numbers in an LTR
+ * span so Hebrew around them cannot reorder the digits.
+ */
+export function HallSheet({ hall, onClose, quiet, autoRead }: { hall: HallState; onClose: () => void; quiet?: boolean | null; autoRead?: boolean }) {
+  const reduced = useSystemReduced()
+  const byId = useMemo(() => new Map(hall.bundles.map(b => [b.id, b])), [hall.bundles])
+  const label = hall.whole ? 'בית המדרש שלם' : `בית המדרש: ${hall.completed} מתוך ${BUNDLE_ORDER.length} חלקים בנויים`
+  return <Sheet title="בית המדרש" badge={hall.whole ? '🏠 שלם' : undefined} onClose={onClose} quiet={quiet} autoRead={autoRead} speech={{ kind: 'hall', hall }}>
+    {/* The picture and the total share one row (a column beside the list on a wide card), so the six lines, the content, start above the fold. */}
+    <div className={styles.hallLayout}>
+    <div className={styles.hallTop}>
+      <div className={styles.hallArt}><HallCanvas built={hall.built} calm={Boolean(quiet) || reduced} label={label} /></div>
+      <p className={styles.hallTotal} data-whole={hall.whole ? '' : undefined}>
+        {hall.whole ? 'בית המדרש שלם! כל הכבוד!' : <>בנינו <bdi dir="ltr" className={styles.hallNum}>{hall.completed}/{BUNDLE_ORDER.length}</bdi> חלקים</>}
+      </p>
+    </div>
+    <ul className={styles.hallList} aria-label="שישה חלקים של בית המדרש">
+      {BUNDLE_ORDER.map(id => {
+        const b = byId.get(id)
+        if (!b) return null
+        return <li key={id} className={styles.hallItem} data-done={b.done ? '' : undefined}>
+          <span className={styles.hallMark} aria-hidden>{b.done ? '✓' : '○'}</span>
+          <span className={styles.hallBody}>
+            <b className={styles.hallName}>{b.title}</b>
+            <span className={styles.hallRule}>{b.rule}</span>
+          </span>
+          <span className={styles.hallCount}>
+            <span dir="ltr">{b.have}/{b.need}</span>
+            {b.done && <span className={styles.srOnly}> הושלם</span>}
+          </span>
+        </li>
+      })}
+    </ul>
+    </div>
   </Sheet>
 }
