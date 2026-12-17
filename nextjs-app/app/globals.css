@@ -371,6 +371,9 @@ h1, h2, h3 {
   .sage-page button,
   .sage-page iframe { display: none !important; }
 
+  /* Anything marked no-print stays off paper wherever it sits (the site footer is outside .sage-page). */
+  .no-print { display: none !important; }
+
   /* Folded lists ("ועוד 5") print in full, without their toggle. */
   .sage-page details > summary { display: none !important; }
   .sage-page details::details-content { content-visibility: visible !important; }
