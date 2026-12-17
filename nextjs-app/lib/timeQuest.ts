@@ -4,6 +4,7 @@ import { ALL_PERIODS, ERA_LABELS, type Connection, type Period, type Sage } from
 import type { TeachPair } from '../components/timeQuest/hallTypes'
 import { labelParts } from './displayName'
 import { portraitAlt, portraitCredit, portraitOf } from './portraits'
+import { isPerson } from './person'
 import { formatYearRangeFor } from './utils'
 import { capacityOf } from '../components/timeQuest/locals'
 import { decodeMap, type MapFile } from '../components/timeQuest/world'
@@ -87,6 +88,13 @@ export function fitToGround(list: Sage[], room: number, links: (id: string) => n
 function localsFor(period: Period, exclude: string, all: Sage[], want: number, links: (id: string) => number = () => 0): QuestLocal[] {
   const ready = all.filter(sage =>
     sage.period === period && sage.id !== exclude && !!sage.label
+    // A book, a topic, an event or a dynasty is not someone a child walks up to
+    // and asks. Two stood in the streets until 2026-12-18 — תרגום השבעים among
+    // the people of the Second Temple and שושלת אבוחצירא among the modern ones —
+    // each drawn as a bearded man in the century's robe, each with a sign saying
+    // "talk to" it and a card offering "his page". The street says what the rest
+    // of the site already says: see `isPerson`.
+    && isPerson(sage)
     && (sage.bio ?? '').replace(/\s+/g, ' ').trim().length >= 40)
   const byId = (a: Sage, b: Sage) => (Number(a.id) || 0) - (Number(b.id) || 0)
   // The ones the site has researched come first, since their page is worth the
@@ -157,6 +165,9 @@ export function buildTimeQuest(
     const encounter = STOPS[period]
     const sage = getSage(encounter.id)
     if (!sage || sage.period !== period) throw new Error('Time Quest: invalid catalog reference ' + encounter.id + ' (' + period + ')')
+    // A station's host is spoken to, so the same rule holds for the eleven: a
+    // book or a topic can never become one of them by a change in the roster.
+    if (!isPerson(sage)) throw new Error('Time Quest: ' + encounter.id + ' is not a person (' + (sage.chapter_type ?? '?') + ')')
     // Do not invent dates or identify the scene artwork as a documented place.
     return {
       ...encounter, period, era: ERA_LABELS[period].he, name: labelParts(sage.label).name,

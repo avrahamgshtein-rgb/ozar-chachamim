@@ -95,6 +95,19 @@ export interface Sage {
   coordinates?: { lat: number; lng: number }
   spotify_url?: string
   works?: string[]
+  /**
+   * What kind of entry this is in the spreadsheet's `סוג הפרק` column: a person,
+   * or a book, a topic, a historical event or a family of people. Twelve of the
+   * roster's entries are not a person (see `lib/person.ts`), and anything that
+   * speaks of an entry as a person — a possessive, "his teachers", a figure
+   * standing in a street — has to read this first.
+   *
+   * It reached `SageRecord` from the first day and was dropped on the way to
+   * `Sage`, because `lib/serverData.ts` and `lib/appShellDataLoader.ts` copy by
+   * an explicit field list and neither list named it. Carried through on
+   * 2026-12-18; both lists have it now, and they must keep it together.
+   */
+  chapter_type?: string
 }
 
 export interface Connection {
