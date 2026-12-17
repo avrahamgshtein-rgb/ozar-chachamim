@@ -6,6 +6,7 @@ import { SearchBar } from '@/components/ui/SearchBar'
 import { useAppStore } from '@/store/useAppStore'
 import { ERA_COLORS, ERA_LABELS, ALL_PERIODS } from '@/lib/types'
 import type { Locale, Period } from '@/lib/types'
+import { SUPPORT_TITLE } from '@/lib/projectSupport'
 import { UI, LOCALES, LOCALE_NAMES, LOCALE_SHORT } from '@/lib/i18n'
 import { AuthStatus } from '@/components/auth/AuthStatus'
 import { InstallApp } from '@/components/ui/InstallApp'
@@ -364,6 +365,10 @@ function MobileActionsMenu({ locale }: { locale: Locale }) {
 
       {open && (
         <div id={menuId} className="absolute top-full end-0 mt-2 w-56 z-50 glass rounded-xl border border-ink-700/50 shadow-glass-lg overflow-hidden animate-fade-in">
+          <a href={`/${locale}/support`} className={cn(item, 'border-b border-ink-700/40 text-gold-300')} onClick={close}>
+            <span aria-hidden className="w-4 text-center">♡</span>
+            {SUPPORT_TITLE[locale]}
+          </a>
           <button
             type="button"
             className={item}
