@@ -68,6 +68,12 @@ export const LOCATION_REGION_MAP: Array<[string, Region]> = [
   // Salonika, Bursa and Greece (the Ottoman Balkans, mizrach). Amsterdam and London stay without one: the file files neither the Netherlands
   // nor England (no 'הולנד' / 'אנגליה' keyword), and a Western Europe region is out of scope.
   ['פרנקפורט', 'ashkenaz'], ['פולדא', 'ashkenaz'], ['סרייבו', 'mizrach'],
+  // The podcast episodes of December 2026 brought eleven sages onto the roster (ids 705-715,
+  // data/podcast-additions-2026-12.json). These are their places that the file did not file yet.
+  // Checked on 2026-12-18: no sage already on the roster holds any of these words in his `location`,
+  // so no existing sage changes region. Emmaus and Narash get no map point (no coordinate in a source
+  // that was fetched), so their markers fall back to ארץ ישראל and to פומבדיתא.
+  ['אמאוס', 'eretz-israel'], ['נרש', 'mizrach'], ['איזביצה', 'east-europe'], ['ווהלין', 'east-europe'], ['בוקרשט', 'east-europe'], ['רומניה', 'east-europe'], ['איליה', 'east-europe'],
   ['ישראל', 'eretz-israel'],
 ]
 

@@ -3475,6 +3475,71 @@
     265
    ],
    "note": "AI illustration; one central figure, the whole head inside, the face in the upper half; no text, no cross, clear of the small star watermark in the bottom-right corner. Added with the sage (2026-12-07)."
+  },
+  "705": {
+   "label": "רבי נחוניא בן הקנה",
+   "episode": "4y9eQi5DIN5v1LjWnMcHjp",
+   "title": "רבי נחוניא בן הקנה - סודות המרכבה וכוחה של מידת הוויתור",
+   "image": "8f86b33c98e36ae66c4f50dd",
+   "kind": "illustration",
+   "crop": [
+    205,
+    78,
+    250
+   ],
+   "note": "רבי נחוניא בן הקנה teaching two pupils at a table in a stone hall; the two others sit at the left and right edges of the cover and are outside the crop"
+  },
+  "707": {
+   "label": "שמעון בן זומא",
+   "episode": "5K3irKY0i60IybGehnM6Ld",
+   "title": "שמעון בן זומא - החכם שלימד אותנו את סוד הגבורה, העושר האמיתי והכרת הטוב",
+   "image": "1de7edd9c707275816289648",
+   "kind": "illustration",
+   "crop": [
+    178,
+    42,
+    245
+   ],
+   "note": "a young scribe writing on a scroll at a low table, alone on the cover; the crop is head and shoulders, clear of the scroll and the lamp"
+  },
+  "708": {
+   "label": "רבה בר נחמני",
+   "episode": "4eoNCqwgkq1Vv9jGClgJi2",
+   "title": "רבה בר נחמני - האמורא שעקר הרים בתורה ונקרא להכריע במחלוקת בשמים",
+   "image": "a5b3e2189a5ae17c629d161d",
+   "kind": "illustration",
+   "crop": [
+    198,
+    78,
+    235
+   ],
+   "note": "רבה seated by the reeds teaching four listeners; all four sit at the edges and below, outside the crop"
+  },
+  "709": {
+   "label": "רבינא",
+   "episode": "7uYRWh4KH28itoy6gDUrIc",
+   "title": "רבינא - שני חכמים, שם אחד ומפעל חתימת התלמוד הבבלי",
+   "image": "5d14d35d5d535944280618e7",
+   "kind": "illustration",
+   "crop": [
+    240,
+    50,
+    250
+   ],
+   "note": "רבינא bent over a large book in a hall; the other scholars stand at both edges, outside the crop"
+  },
+  "710": {
+   "label": "רב פפא",
+   "episode": "77DDsZOfJMkR5HDY3ijwld",
+   "title": "רב פפא - האמורא העשיר שהפך את המחלוקת לאחדות ואת עושרו למפעל של תורה",
+   "image": "3071ffe347d7e8b16be9df45",
+   "kind": "illustration",
+   "crop": [
+    238,
+    108,
+    232
+   ],
+   "note": "רב פפא speaking at a table with four listeners around it; the crop keeps only him, clear of the hands and scrolls below"
   }
  },
  "_left_out": {
@@ -5664,6 +5729,72 @@
    "episode": "5z2DbAD3xrqmLxV5MVG0vj",
    "reason": "quality",
    "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
+  },
+  "706": {
+   "label": "שמעון בן עזאי",
+   "episode": "1q3nIHXL5JzLy8eAtxN0aO",
+   "reason": "symbol",
+   "note": "a ring of flame arcs around his head and shoulders, which reads as a halo at 384 px; left out by the rule that keeps a cross or a halo off the site, not for the figure, which is one clear man (the crop is recorded so an approval needs no second review)",
+   "crop": [
+    195,
+    70,
+    260
+   ],
+   "image": "f7c4b28bf6f67ba35f21be7c"
+  },
+  "711": {
+   "label": "רבי מרדכי יוסף ליינר (בעל מי השילוח)",
+   "episode": "3lH0q8ejVJjqej3zas5QOt",
+   "reason": "quality",
+   "note": "a collage: the cover is built of eight panels (a window, a procession, a camp, a book over a stream), and the head is the only part that can be cut clear of them, as for 686 and 641; the crop of the central figure is recorded",
+   "crop": [
+    180,
+    25,
+    210
+   ],
+   "image": "5e784fbe3b0c70263905c9ef"
+  },
+  "712": {
+   "label": "המלבי״ם (רבי מאיר ליבוש וייזר)",
+   "episode": "7aXY5JGcGKI08IxMUeq3hl",
+   "reason": "photo",
+   "note": "uncertain: a sepia studio portrait, a photograph or a picture made to look like one; the owner approved the photographs reviewed on 2026-10-18 and this cover is new, so it waits for his word (the crop is the one the reviewer drew)",
+   "crop": [
+    170,
+    15,
+    320
+   ],
+   "image": "554c0f5a8556e16adda9bcbf"
+  },
+  "713": {
+   "label": "רבי מנשה מאיליה",
+   "episode": "72ypszUflEbbUfkhdlRHTf",
+   "reason": "text",
+   "note": "no figure: the cover is the title page of אלפי מנשה, Hebrew print from edge to edge"
+  },
+  "714": {
+   "label": "יעקב גורדין",
+   "episode": "4FxzfdvhDGSoEIJxvh2xwb",
+   "reason": "photo",
+   "note": "a black-and-white photograph of the man himself, a close-up head, torn at the right; a woman stands at the lower left and the crop ends above her; new since the approval of 2026-10-18, so it waits for the owner",
+   "crop": [
+    40,
+    5,
+    455
+   ],
+   "image": "fec0dc4ae8f4a0e98d3d0c43"
+  },
+  "715": {
+   "label": "שבתי בן דב",
+   "episode": "18KEi7z4XY2lUkT5CwOVPQ",
+   "reason": "photo",
+   "note": "uncertain: a colour photograph of him reading at his desk, or a picture made to look like one; one clear figure, the watermark is outside the crop; new since the approval of 2026-10-18, so it waits for the owner",
+   "crop": [
+    185,
+    115,
+    265
+   ],
+   "image": "5a977eb95d3c551379eb2885"
   }
  }
 }
