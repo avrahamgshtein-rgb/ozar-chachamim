@@ -10,6 +10,43 @@ import { SiteTelemetry } from '@/components/layout/SiteTelemetry'
 import { Soundtrack } from '@/components/layout/Soundtrack'
 import { fontVariables, THEME_INIT_SCRIPT } from '../fonts'
 
+const SUPPORT_TITLE: Record<Locale, string> = {
+  he: 'תמכו באוצר חכמים',
+  en: 'Support Ozar Chachamim',
+  ru: 'Поддержите «Оцар Хахамим»',
+}
+
+const SUPPORT_LINKS = [
+  { label: 'bit', href: 'https://www.bitpay.co.il/app/me/04F61CB9-635D-10F9-040E-8AD9B0A05BEA1BF4' },
+  { label: 'PayPal', href: 'https://paypal.me/avgpaypal' },
+] as const
+
+function ProjectSupport({ locale }: { locale: Locale }) {
+  return (
+    <footer className="border-t border-ink-500/30 px-4 py-4 text-center">
+      <details className="mx-auto max-w-sm">
+        <summary className="mx-auto w-fit cursor-pointer rounded-lg border border-current px-4 py-2 text-sm font-semibold hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+          {SUPPORT_TITLE[locale]}
+        </summary>
+        <div className="mt-3 flex flex-wrap justify-center gap-3">
+          {SUPPORT_LINKS.map(({ label, href }) => (
+            <a
+              key={label}
+              href={href}
+              dir="ltr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-current px-4 py-2 text-sm font-semibold hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+      </details>
+    </footer>
+  )
+}
+
 interface LocaleLayoutProps {
   children: React.ReactNode
   params: Promise<{ locale: string }>
@@ -79,6 +116,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             link to the one page that links to all the sages. */}
         <a href={`/${validLocale}/sages`} className="skip-link">{SAGE_INDEX_TEXT[validLocale].skip}</a>
         {children}
+        <ProjectSupport locale={validLocale} />
         <SiteTelemetry />
         <Soundtrack />
       </body>
