@@ -8,6 +8,7 @@
  */
 import type { QuestLocal, TimeStop } from '@/lib/timeQuest'
 import { speakableText, splitSentences } from '@/lib/speech'
+import { stripIsolates } from '@/lib/utils'
 import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import type { Challenge } from './puzzles'
 import type { FindKind } from './progress'
@@ -48,7 +49,7 @@ const numbered = (options: string[]): string[] => options.flatMap((option, i) =>
 const asked = (question: string, options: string[]): string[] => [...pieces(question), ...numbered(options)]
 
 /** The years and the place, only what the card has: nothing when it has neither. */
-export const spokenDetail = (years: string, place: string): string => [years, place].filter(Boolean).join(', ')
+export const spokenDetail = (years: string, place: string): string => [stripIsolates(years), place].filter(Boolean).join(', ')
   // The roster writes a journey as "מרקש → ירושלים" and a life as "1921–1995":
   // a voice would skip the arrow and run the two years together.
   .replace(/\s*[→←]\s*/g, ' אל ')

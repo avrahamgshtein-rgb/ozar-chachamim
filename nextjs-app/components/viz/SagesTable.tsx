@@ -6,7 +6,7 @@ import { flushSync } from 'react-dom'
 import { ALL_PERIODS, ERA_COLORS, ERA_LABELS } from '@/lib/types'
 import type { Locale, Period, Sage } from '@/lib/types'
 import { useAppStore } from '@/store/useAppStore'
-import { cn, formatYearRangeFor } from '@/lib/utils'
+import { cn, formatYearRangeFor, stripIsolates } from '@/lib/utils'
 import { labelParts } from '@/lib/displayName'
 import { normalizeHe, fuzzyIncludes } from '@/lib/search'
 import { tr } from '@/lib/i18n'
@@ -292,7 +292,7 @@ export function SagesTable({ locale }: SagesTableProps) {
       tr(locale, 'מחקר', 'Research', 'Исследование'),
     ]
     const cell = (v: unknown) => {
-      const s = v == null ? '' : String(v)
+      const s = v == null ? '' : stripIsolates(String(v)) // a spreadsheet gets no bidi controls
       return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
     }
     const yes = tr(locale, 'כן', 'yes', 'да')

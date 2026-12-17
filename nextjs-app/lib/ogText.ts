@@ -7,8 +7,10 @@
 // reversed and its brackets mirrored, except runs of digits or Latin letters, which read left to
 // right inside a Hebrew line (as the Unicode algorithm does for a right-to-left paragraph).
 
+import { stripIsolates } from './utils'
+
 /** A run that stays left to right: digits or letters, joined by the separators Unicode keeps inside a number. */
-const LTR_RUN = /[0-9A-Za-zÀ-ɏЀ-ӿ]+(?:[.,:/+-][0-9A-Za-zÀ-ɏЀ-ӿ]+)*/g
+const LTR_RUN = /[0-9A-Za-zÀ-ɏЀ-ӿ]+(?:[.,:/+–-][0-9A-Za-zÀ-ɏЀ-ӿ]+)*/g
 
 const MIRROR: Record<string, string> = {
   '(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '<': '>', '>': '<', '«': '»', '»': '«',
@@ -21,6 +23,7 @@ export function isRtlText(text: string): boolean {
 
 /** One word of a right-to-left line, in the order its characters appear on screen from left to right. */
 export function visualWord(word: string): string {
+  word = stripIsolates(word)
   const segments: { text: string; ltr: boolean }[] = []
   let last = 0
   for (const m of word.matchAll(LTR_RUN)) {

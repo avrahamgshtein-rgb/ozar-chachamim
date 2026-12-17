@@ -15,6 +15,14 @@ function centuryOf(birth: number): number {
   return birth < 0 ? Math.ceil(-birth / 100) : Math.floor(birth / 100) + 1
 }
 
+export const LRI = '⁦'
+export const PDI = '⁩'
+
+/** The text without bidi isolates, for what is not a browser's layout: meta tags, canvas, Satori. */
+export function stripIsolates(text: string): string {
+  return text.replace(/[⁦-⁩]/g, '')
+}
+
 /**
  * Hebrew life-span label.
  *
@@ -39,8 +47,12 @@ export function formatYearRange(
 
   if (birth != null && death != null) {
     // One "לפנה״ס" at the end when the whole span is BCE, rather than on each year.
-    if (birth < 0 && death < 0) return `${Math.abs(birth)}–${Math.abs(death)} לפנה״ס`
-    return `${one(birth)}–${one(death)}`
+    // The numbers are isolated (LRI … PDI) so a browser draws them birth first: in a right-to-left
+    // line an en dash between two numbers resolves to RTL and would flip them (1718–1658). The
+    // Hebrew word stays outside the isolate. `dir="auto"` is no fix: with a Hebrew word in the
+    // string it resolves to RTL and flips the years again.
+    if (birth < 0 && death < 0) return `${LRI}${Math.abs(birth)}–${Math.abs(death)}${PDI} לפנה״ס`
+    return `${LRI}${one(birth)}–${one(death)}${PDI}`
   }
   if (birth != null) return `נ. ${one(birth)}`
   if (death != null) return `נפ. ${one(death)}`
