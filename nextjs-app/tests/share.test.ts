@@ -28,7 +28,12 @@ test('brackets in Hebrew are mirrored, so they still face the text', () => {
 
 test('numbers and Latin inside a Hebrew line stay left to right', () => {
   assert.equal(visualWord('ה-16'), '16-ה')
-  assert.equal(visualWord('1138–1204'), '1204–1138') // an en dash separates two numbers, as in a browser
+  // Years read 1138–1204 on the card, as the site now shows them: the site isolates the numbers (see
+  // tests/yearsBidi.test.ts), because a browser's own rule for an en dash between numbers in a Hebrew line
+  // flipped them to 1204–1138, which was a bug and not a rule to copy. Do not 'fix' this back.
+  assert.equal(visualWord('1138–1204'), '1138–1204')
+  assert.equal(visualWord('\u20661138–1204\u2069'), '1138–1204') // the isolates never reach Satori
+  assert.equal(visualWord('\u20661271–1391\u2069'), '1271–1391')
   assert.equal(visualWord('1138-1204'), '1138-1204') // a hyphen joins them into one number
   assert.equal(visualWord('(Rambam)'), '(Rambam)')
 })

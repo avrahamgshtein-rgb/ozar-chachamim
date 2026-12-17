@@ -9,7 +9,7 @@ import { sageSameAs } from '@/lib/sageSameAs'
 import { labelParts } from '@/lib/displayName'
 import { isValidLocale, UI, LOCALES, LOCALE_SHORT } from '@/lib/i18n'
 import { ERA_LABELS, ERA_COLORS } from '@/lib/types'
-import { formatYearRangeFor } from '@/lib/utils'
+import { formatYearRangeFor, stripIsolates } from '@/lib/utils'
 import { EraChip } from '@/components/ui/EraChip'
 import { ResearchReader } from '@/components/sages/ResearchReader'
 import { RelatedSages, type RelatedPersonView } from '@/components/sages/RelatedSages'
@@ -98,7 +98,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = loc === 'he' && raw.name_en ? `${name} — ${raw.name_en}` : name
   // A Hebrew bio is no description for an English or Russian page.
   const bioIsLocal = loc === 'he' || translatedFields(raw.id, loc).has('bio')
-  const summary = [name, tagline, era, years].filter(Boolean).join(' · ')
+  const summary = [name, tagline, era, stripIsolates(years)].filter(Boolean).join(' · ')
   const description = clip((bioIsLocal && (sage.bio || sage.core_concept)) || `${summary} — ${UI[loc].appTitle}`, 160)
 
   return {

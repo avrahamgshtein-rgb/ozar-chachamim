@@ -5,6 +5,7 @@ import { readFile } from 'fs/promises'
 import { join } from 'path'
 import type { Locale } from './types'
 import { isRtlText, rtlWords } from './ogText'
+import { stripIsolates } from './utils'
 
 export const OG = {
   ink: '#0b0907',
@@ -45,6 +46,7 @@ export async function ogAssets(loc: Locale) {
 export function OgLine({ text, size, color, font, weight, align }: {
   text: string; size: number; color: string; font: string; weight: number; align: 'start' | 'end' | 'center'
 }) {
+  text = stripIsolates(text) // the bidi isolates of a Hebrew year range are for browsers; Satori would draw them as boxes
   const common = { fontSize: size, color, fontFamily: font, fontWeight: weight, lineHeight: 1.18 }
   if (!isRtlText(text)) {
     const textAlign = align === 'center' ? 'center' : align === 'end' ? 'right' : 'left'
