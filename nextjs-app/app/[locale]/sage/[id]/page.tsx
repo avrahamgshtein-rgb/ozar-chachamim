@@ -27,6 +27,7 @@ import { AskSageButton } from '@/components/sages/AskSageButton'
 import { SinaiPathCard } from '@/components/viz/SinaiPathCard'
 import { PrintButton, ShareButton, ThemeToggle } from '@/components/sages/PageActions'
 import { SoundtrackToggle } from '@/components/ui/SoundtrackToggle'
+import { SUPPORT_TITLE } from '@/lib/projectSupport'
 import { SagePortrait } from '@/components/sages/SagePortrait'
 import { hasPortrait } from '@/lib/portraits'
 import { Toaster } from '@/components/sages/Toast'
@@ -321,6 +322,10 @@ export default async function SagePage({ params }: PageProps) {
             ) : heroText}
 
             <div className="no-print mt-6 flex flex-wrap gap-2">
+              <Link href={`/${loc}/support`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gold-500/40 px-4 py-2 text-sm font-semibold text-gold-300 hover:border-gold-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                <span aria-hidden>♡</span>
+                {SUPPORT_TITLE[loc]}
+              </Link>
               {researchDocs.length > 0 && (
                 <a href="#research"
                   className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors hover:brightness-125"

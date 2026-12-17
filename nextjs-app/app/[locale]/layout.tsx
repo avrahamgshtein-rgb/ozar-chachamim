@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { isValidLocale, getDirection, getHtmlLang, OG_LOCALES, UI } from '@/lib/i18n'
 import type { Locale } from '@/lib/types'
+import { SUPPORT_LINKS, SUPPORT_TITLE } from '@/lib/projectSupport'
 import { SITE_URL } from '@/lib/siteUrl'
 import { SAGE_INDEX_TEXT } from '@/lib/sageIndexText'
 import { verificationMetadata } from '@/lib/siteVerification'
@@ -10,16 +11,6 @@ import { SiteTelemetry } from '@/components/layout/SiteTelemetry'
 import { Soundtrack } from '@/components/layout/Soundtrack'
 import { fontVariables, THEME_INIT_SCRIPT } from '../fonts'
 
-const SUPPORT_TITLE: Record<Locale, string> = {
-  he: 'תמכו באוצר חכמים',
-  en: 'Support Ozar Chachamim',
-  ru: 'Поддержите «Оцар Хахамим»',
-}
-
-const SUPPORT_LINKS = [
-  { label: 'bit', href: 'https://www.bitpay.co.il/app/me/04F61CB9-635D-10F9-040E-8AD9B0A05BEA1BF4' },
-  { label: 'PayPal', href: 'https://paypal.me/avgpaypal' },
-] as const
 
 function ProjectSupport({ locale }: { locale: Locale }) {
   return (
