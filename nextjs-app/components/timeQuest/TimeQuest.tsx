@@ -18,7 +18,9 @@ import { challengeFor, gateKindFor } from './puzzles'
 import { track } from '@/lib/analytics'
 import { cardKey, questSpeech, type SpeechCard } from './readAloud'
 import { speakLines, stopSpeaking, useHebrewVoice } from './voice'
-import { Encounter, FindCard, Gate, Journal, LocalCard } from './Panels'
+import { Encounter, FindCard, Gate, HallSheet, Journal, LocalCard } from './Panels'
+import { deriveHall, hallWorld } from './beitMidrash'
+import { BUNDLE_ORDER, type BundleId, type TeachPair } from './hallTypes'
 import {
   FINDS_PER_STATION, FIND_KINDS, countFinds, countMet, foundAt, hasFind, hasMet, load, loadCalm, loadHero, loadVoice, metAt,
   save, saveCalm, saveHero, saveVoice, stationShare, withFind, withMet,
@@ -27,7 +29,7 @@ import {
 
 const FILE = mapFile as unknown as MapFile
 type Sheet = null | { kind: 'encounter' } | { kind: 'gate' } | { kind: 'find'; find: FindKind }
-  | { kind: 'journal' } | { kind: 'local'; index: number }
+  | { kind: 'journal' } | { kind: 'local'; index: number } | { kind: 'hall' }
 
 const EMPTY: Progress = { done: 0, current: 0, finished: false, found: {}, met: {} }
 const COLLECT_WORD: Record<FindKind, string> = {
@@ -35,7 +37,7 @@ const COLLECT_WORD: Record<FindKind, string> = {
   find1: 'מציאה! משהו שהיה בצד הדרך', find2: 'מציאה נוספת בצד הדרך',
 }
 
-export function TimeQuest({ stops }: { stops: TimeStop[] }) {
+export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: TeachPair[] }) {
   const ids = useMemo(() => stops.map(stop => stop.id), [stops])
   const [quiet, setQuiet] = useState<boolean | null>(null)
   // Who the visitor walks as. null until the browser is read; then either the
@@ -94,6 +96,38 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
   const metCount = metHere.filter(Boolean).length
   const share = stationShare(progress, stop.id, stop.locals.map(l => l.id), solved)
   progressRef.current = progress
+
+  // The Beit Midrash is never stored: it is derived from the progress above on
+  // every render (a host counts through `done`, a street sage through `met`).
+  const hallBase = useMemo(() => hallWorld(stops, pairs), [stops, pairs])
+  const hall = useMemo(() => deriveHall(progress, hallBase), [progress, hallBase])
+  // Which bundles were done at the last look. null until the saved game has been
+  // read: the first paint after a load is never a transition, so a child coming
+  // back to a finished house is not told he has just built it.
+  const hallSeen = useRef<Set<BundleId> | null>(null)
+  useEffect(() => {
+    if (!ready) return
+    const now = new Set(hall.bundles.filter(b => b.done).map(b => b.id))
+    const before = hallSeen.current
+    hallSeen.current = now
+    if (before === null) return
+    const built: string[] = []
+    for (const b of hall.bundles) {
+      if (!b.done || before.has(b.id)) continue
+      const slug: BundleId = b.id
+      track('quest_bundle', { bundle: slug })
+      built.push(b.title)
+    }
+    if (built.length) setStatus(hall.whole ? 'בית המדרש שלם!' : `נבנה בבית המדרש: ${built.join(', ')}`)
+  }, [ready, hall])
+  // The finished journey's screen returns early and has no stage to hold a sheet,
+  // so the house opens there in its own fixed layer.
+  const [winHall, setWinHall] = useState(false)
+  const openHall = () => {
+    setSheet({ kind: 'hall' })
+    track('quest_hall', { state: 'open' })
+    readCard({ kind: 'hall', hall })
+  }
 
   // A station became the current one: counted once per station per page view,
   // after the saved place was read (ready), so the first count is the real one.
@@ -227,8 +261,10 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
         </ol>
         <div className={styles.winRow}>
           <button type="button" className={styles.primary} onClick={() => goTo(0)}>לחזור לתחנה הראשונה</button>
+          <button type="button" className={styles.soft} onClick={() => { openHall(); setWinHall(true) }}>🕯 בית המדרש <b dir="ltr">{hall.completed}/{BUNDLE_ORDER.length}</b></button>
           <a className={styles.soft} href="/he/sages">כל החכמים במאגר ←</a>
         </div>
+        {winHall && <div className={styles.winSheet}><HallSheet hall={hall} onClose={() => { setWinHall(false); setSheet(null) }} quiet={quiet} autoRead={voiceOn && hasVoice} /></div>}
       </section>
     </div></div>
   }
@@ -240,6 +276,8 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
         <ol className={styles.pipline} aria-label={`התקדמות: ${progress.done} מתוך ${stops.length}`}>
           {stops.map((s, i) => <li key={s.id} data-on={i < progress.done || undefined} data-here={i === index || undefined} title={s.era} />)}
         </ol>
+        <button type="button" className={styles.soft} onClick={openHall} aria-label={`בית המדרש: ${hall.completed} מתוך ${BUNDLE_ORDER.length} חלקים`}
+          title="בית המדרש: חלקים שנבנים ממה שאספתם ומי שפגשתם"><span aria-hidden>🕯</span><span className={styles.wide}> בית המדרש</span> <b dir="ltr">{hall.completed}/{BUNDLE_ORDER.length}</b></button>
         <button type="button" className={styles.soft} onClick={() => setSheet({ kind: 'journal' })}>יומן <b dir="ltr">{countFinds(progress)}</b></button>
         <button type="button" className={styles.soft} aria-pressed={quiet === true}
           title="מצב תנועה מופחתת: ההליכה מיידית והמצלמה אינה גולשת"
@@ -330,6 +368,7 @@ export function TimeQuest({ stops }: { stops: TimeStop[] }) {
         onClose={() => { setSheet(null); world.current?.focus() }} />}
       {sheet?.kind === 'local' && stop.locals[sheet.index] &&
         <LocalCard local={stop.locals[sheet.index]} era={stop.era} period={stop.period} index={sheet.index} onClose={() => setSheet(null)} quiet={quiet} autoRead={voiceOn && hasVoice} />}
+      {sheet?.kind === 'hall' && <HallSheet hall={hall} onClose={() => { setSheet(null); world.current?.focus() }} quiet={quiet} autoRead={voiceOn && hasVoice} />}
       {sheet?.kind === 'journal' && <Journal stops={stops} progress={progress} index={index}
         onClose={() => setSheet(null)} onJump={goTo} />}
           {numbers && <NumberGate onClose={() => setNumbers(false)} />}

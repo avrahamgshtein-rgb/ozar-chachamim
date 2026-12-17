@@ -1,6 +1,7 @@
 import { bookTies, type BookTie } from './questBookTie'
 import type { RouteKey } from './kidsJourney'
-import { ALL_PERIODS, ERA_LABELS, type Period, type Sage } from './types'
+import { ALL_PERIODS, ERA_LABELS, type Connection, type Period, type Sage } from './types'
+import type { TeachPair } from '../components/timeQuest/hallTypes'
 import { labelParts } from './displayName'
 import { portraitAlt, portraitCredit, portraitOf } from './portraits'
 import { formatYearRangeFor } from './utils'
@@ -169,4 +170,35 @@ export function buildTimeQuest(
       portrait: portraitFor(encounter.id, labelParts(sage.label).name),
     }
   })
+}
+
+/** Everyone the traveller can speak to: each station's host and the sages in its street. */
+export function meetableIds(stops: TimeStop[]): string[] {
+  const ids = new Set<string>()
+  for (const stop of stops) {
+    ids.add(stop.id)
+    for (const local of stop.locals) ids.add(local.id)
+  }
+  return [...ids]
+}
+
+/**
+ * Who taught whom, among `ids`, exactly as the catalogue records it: a `teacher`
+ * link reads source-teaches-target, a `student` link the other way round. Nothing
+ * is inferred, and a pair with an end outside `ids` is dropped.
+ */
+export function teachingPairs(connections: Connection[], ids: Iterable<string>): TeachPair[] {
+  const known = new Set(ids)
+  const seen = new Set<string>()
+  const out: TeachPair[] = []
+  for (const link of connections) {
+    if (link.type !== 'teacher' && link.type !== 'student') continue
+    const [teacher, student] = link.type === 'teacher' ? [link.source, link.target] : [link.target, link.source]
+    if (teacher === student || !known.has(teacher) || !known.has(student)) continue
+    const key = teacher + '>' + student
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push([teacher, student])
+  }
+  return out
 }

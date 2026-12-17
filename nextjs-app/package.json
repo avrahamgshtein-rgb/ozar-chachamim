@@ -52,7 +52,7 @@
     "test:owner2": "tsx tests/ownerAdditions2.test.ts",
     "test:ownerphase3": "tsx tests/ownerPhase3.test.ts",
     "test:ownerphase4": "tsx tests/ownerPhase4.test.ts",
-    "test:timequest": "node --import tsx --test tests/timeQuest.test.ts tests/timeQuestWorld.test.ts tests/timeQuestVoice.test.ts tests/timeQuestEvents.test.ts tests/timeQuestDialogue.test.ts tests/timeQuestTypewriter.test.ts",
+    "test:timequest": "node --import tsx --test tests/timeQuest.test.ts tests/timeQuestWorld.test.ts tests/timeQuestVoice.test.ts tests/timeQuestEvents.test.ts tests/timeQuestDialogue.test.ts tests/timeQuestTypewriter.test.ts tests/timeQuestHall.test.ts tests/timeQuestHallArt.test.ts tests/timeQuestHallCard.test.ts",
     "test:numbers": "node --import tsx --test tests/numberGate.test.ts",
     "test:places": "tsx tests/placeRefinements.test.ts",
     "test:descriptionlinks": "tsx tests/descriptionLinks.test.ts",

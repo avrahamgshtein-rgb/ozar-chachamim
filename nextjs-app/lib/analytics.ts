@@ -46,6 +46,8 @@ export type AnalyticsEvent =
   | 'quest_meet'          // the card of a sage of the century opened for the first time { period }
   | 'quest_answer'        // the host's question or the time gate was answered, right or wrong { period, ok: yes|no, kind: host|gate }
   | 'quest_finish'        // the whole journey was finished                { stations, met: '0-20'|'21-50'|'51-85'|'86+' }
+  | 'quest_hall'          // the Beit Midrash card was opened                { state: open }
+  | 'quest_bundle'        // a bundle was completed in play, never on load { bundle: foundation|walls|shelves|lamp|window|roof }
   | 'quest_voice'         // the game's read-aloud switch was turned       { state: on|off }
 
 type Props = Record<string, string | number | boolean | null>
