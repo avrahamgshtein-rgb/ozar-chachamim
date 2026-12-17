@@ -364,7 +364,7 @@ function MobileActionsMenu({ locale }: { locale: Locale }) {
       </button>
 
       {open && (
-        <div id={menuId} className="absolute top-full end-0 mt-2 w-56 z-50 glass rounded-xl border border-ink-700/50 shadow-glass-lg overflow-hidden animate-fade-in">
+        <div id={menuId} className="absolute top-full end-0 mt-2 w-56 z-50 glass menu-solid rounded-xl border border-ink-700/50 shadow-glass-lg overflow-hidden animate-fade-in">
           <a href={`/${locale}/support`} className={cn(item, 'border-b border-ink-700/40 text-gold-300')} onClick={close}>
             <span aria-hidden className="w-4 text-center">♡</span>
             {SUPPORT_TITLE[locale]}
