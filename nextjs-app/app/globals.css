@@ -290,6 +290,18 @@ h1, h2, h3 {
   box-shadow: 0 2px 12px rgba(61, 40, 23, 0.08);
 }
 
+/* A dropdown menu is never see-through: .glass at 0.72 alpha let the chips row behind the mobile ⋯ menu
+   show through its first item. Same border, radius and shadow; only the fill is opaque. */
+.glass.menu-solid {
+  background: rgb(26, 20, 14);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+[data-theme='light'] .glass.menu-solid {
+  background: rgb(255, 252, 244);
+}
+
 [data-theme='light'] .glass-light {
   background: rgba(250, 244, 230, 0.85);
   border: 1px solid rgba(138, 106, 30, 0.18);
@@ -358,6 +370,9 @@ h1, h2, h3 {
   .sage-page .no-print,
   .sage-page button,
   .sage-page iframe { display: none !important; }
+
+  /* Anything marked no-print stays off paper wherever it sits (the site footer is outside .sage-page). */
+  .no-print { display: none !important; }
 
   /* Folded lists ("ועוד 5") print in full, without their toggle. */
   .sage-page details > summary { display: none !important; }

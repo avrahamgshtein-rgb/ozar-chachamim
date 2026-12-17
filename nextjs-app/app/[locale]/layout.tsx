@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { isValidLocale, getDirection, getHtmlLang, OG_LOCALES, UI } from '@/lib/i18n'
 import type { Locale } from '@/lib/types'
-import { SUPPORT_LINKS, SUPPORT_TITLE } from '@/lib/projectSupport'
+import { SUPPORT_FOOTER_LABEL, SUPPORT_LINK_NOTE, SUPPORT_LINKS, SUPPORT_TITLE } from '@/lib/projectSupport'
 import { SITE_URL } from '@/lib/siteUrl'
 import { SAGE_INDEX_TEXT } from '@/lib/sageIndexText'
 import { verificationMetadata } from '@/lib/siteVerification'
+import { ProjectSupportFooter } from '@/components/layout/ProjectSupportFooter'
 import { SkipLink } from '@/components/layout/SkipLink'
 import { SiteTelemetry } from '@/components/layout/SiteTelemetry'
 import { Soundtrack } from '@/components/layout/Soundtrack'
@@ -13,28 +14,36 @@ import { fontVariables, THEME_INIT_SCRIPT } from '../fonts'
 
 
 function ProjectSupport({ locale }: { locale: Locale }) {
+  const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400'
   return (
-    <footer className="border-t border-ink-500/30 px-4 py-4 text-center">
-      <details className="mx-auto max-w-sm">
-        <summary className="mx-auto w-fit cursor-pointer rounded-lg border border-current px-4 py-2 text-sm font-semibold hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
-          {SUPPORT_TITLE[locale]}
-        </summary>
-        <div className="mt-3 flex flex-wrap justify-center gap-3">
-          {SUPPORT_LINKS.map(({ label, href }) => (
-            <a
-              key={label}
-              href={href}
-              dir="ltr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg border border-current px-4 py-2 text-sm font-semibold hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              {label}
-            </a>
-          ))}
-        </div>
-      </details>
-    </footer>
+    <ProjectSupportFooter>
+      <footer aria-label={SUPPORT_FOOTER_LABEL[locale]} className="no-print border-t border-ink-500/30 px-4 py-4 text-center">
+        <details className="group mx-auto max-w-sm">
+          <summary
+            className={`mx-auto inline-flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-gold-500/40 px-4 py-2 text-sm font-semibold text-gold-300 transition-colors hover:border-gold-400 hover:bg-gold-500/10 [&::-webkit-details-marker]:hidden ${ring}`}
+          >
+            <span aria-hidden>♡</span>
+            {SUPPORT_TITLE[locale]}
+            <span aria-hidden className="text-xs transition-transform duration-200 motion-reduce:transition-none group-open:rotate-180">▾</span>
+          </summary>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {SUPPORT_LINKS.map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                dir="ltr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex min-h-11 items-center justify-center rounded-xl border border-gold-500/45 px-3 py-2 text-sm font-semibold text-gold-300 hover:bg-gold-500/10 ${ring}`}
+              >
+                {label}
+                <span className="sr-only">, {SUPPORT_LINK_NOTE[locale]}</span>
+              </a>
+            ))}
+          </div>
+        </details>
+      </footer>
+    </ProjectSupportFooter>
   )
 }
 
