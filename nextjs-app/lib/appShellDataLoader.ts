@@ -108,6 +108,9 @@ export async function loadAppShellData(): Promise<AppShellDataResult> {
       coordinates: record.coordinates,
       spotify_url: record.spotify_url,
       works: record.works,
+      // A book, a topic or an event is not a person: see lib/person.ts. The two
+      // copy lists must name this field together, or it is dropped on one side.
+      chapter_type: record.chapter_type,
     })
   }
 

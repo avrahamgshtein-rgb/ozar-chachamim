@@ -7,6 +7,7 @@ import { ALL_PERIODS } from '../lib/types'
 import { BUNDLE_RULES, deriveHall, hallWorld } from '../components/timeQuest/beitMidrash'
 import { BUNDLE_ORDER, type BundleId, type HallWorld } from '../components/timeQuest/hallTypes'
 import { FIND_KINDS, readProgress, type Progress } from '../components/timeQuest/progress'
+import { isPerson } from '../lib/person'
 
 // The page's own call (app/[locale]/time-quest/page.tsx).
 const degree = new Map<string, number>()
@@ -148,16 +149,21 @@ test('a host counts as met through done, a street sage through met', () => {
   equal(deriveHall(ghost, world).bundles.find(b => b.id === 'roof')!.have, 0)
 })
 
-test('the bundles do not depend on תרגום השבעים', () => {
-  const book = getAllSages().find(s => s.label.includes('תרגום השבעים'))
-  ok(book, 'the book is no longer on the roster; this guard can go')
-  const strip = (w: HallWorld): HallWorld => ({
-    stations: w.stations.map(s => ({ ...s, locals: s.locals.filter(l => l.id !== book.id) })),
-    pairs: w.pairs.filter(([a, b]) => a !== book.id && b !== book.id),
-  })
-  const stripped = strip(world)
-  const hall = deriveHall(maximal(stripped), stripped)
-  ok(hall.whole, 'removing the Septuagint breaks a bundle: ' + hall.bundles.filter(b => !b.done).map(b => b.id))
+test('no bundle rests on an entry that is not a person', () => {
+  // Until round 26 (2026-12-18) תרגום השבעים stood in the Second Temple street
+  // and שושלת אבוחצירא among the modern sages, so this test stripped the book
+  // out by hand and asked whether the hall could still be built. `localsFor`
+  // now keeps both out of the street (lib/person.ts, tests/timeQuestPerson.test.ts),
+  // so the check is the other way round: there is nothing here to strip.
+  const people = new Map(getAllSages().map(s => [s.id, s]))
+  const inHall = new Set<string>()
+  for (const s of world.stations) { inHall.add(s.hostId); for (const l of s.locals) inHall.add(l.id) }
+  for (const [a, b] of world.pairs) { inHall.add(a); inHall.add(b) }
+  const wrong = [...inHall].filter(id => { const s = people.get(id); return s && !isPerson(s) })
+  equal(wrong.map(id => `${id} ${people.get(id)!.label}`).join(' , '), '', 'the hall counts something that is not a person')
+  // And the hall is still buildable from what does stand.
+  const hall = deriveHall(maximal(world), world)
+  ok(hall.whole, 'a bundle cannot be filled: ' + hall.bundles.filter(b => !b.done).map(b => b.id))
 })
 
 test('old saves: what each version earned, and nothing written back', () => {
