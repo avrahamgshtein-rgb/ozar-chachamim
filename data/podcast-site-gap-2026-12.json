@@ -1,0 +1,2507 @@
+{
+ "_about": "השוואה בין פיד ה-RSS של הפודקאסט \"ספרי קודש והיסטוריה מוקלטים\" לבין הרוסטר של האתר. נוצר ב-2026-12-18 מתוך https://anchor.fm/s/d8cb2be4/podcast/rss (748 פריטים, lastBuildDate 17 Dec 2026). קובץ דוח בלבד - שום קוד באתר אינו קורא אותו.",
+ "_method": {
+  "episode_id": "לכל פריט בפיד נפתח ה-<link> שלו (podcasters.spotify.com) ונעקב אחרי ההפניות עד open.spotify.com/episode/<id>. כל 748 הפריטים נפתרו, וכל 748 המזהים שונים זה מזה.",
+  "crossmatch": "ההצלבה נעשתה לפי מזהה הפרק מול spotify_url של צמתי nextjs-app/public/data.json (444 ערכי spotify_url מסוג open.spotify.com/episode, 441 פרקים שונים; שלושה פרקים משותפים לשני חכמים). כל 441 המזהים המקושרים אכן נמצאו בפיד - אין באתר קישור לפרק שאינו בפיד.",
+  "fallback": "פרק שאין לו spotify_url תואם הוצלב לפי שם החכם שבכותרת מול תוויות הרוסטר, וכל התאמה אושרה ידנית (התאמות שווא כמו \"הרא\"ש\" בתוך \"הרבנות הראשית\" נפסלו).",
+  "classification": "הסיווג לפרק חכם מול ספר שמע / פרשת שבוע / הרב זיני נעשה לפי כותרת, ואומת בכך שכל 441 הפרקים המקושרים מהאתר נפלו בדיוק בקבוצת \"פרקי חכמים\" ואף לא אחד בשלוש האחרות.",
+  "sources_fetched": [
+   "https://anchor.fm/s/d8cb2be4/podcast/rss",
+   "nextjs-app/public/data.json",
+   "data/portraits-review.json",
+   "nextjs-app/public/research/"
+  ]
+ },
+ "counts": {
+  "feed_items": 748,
+  "sage_episodes": 502,
+  "sage_episodes_linked_by_spotify_url": 441,
+  "sage_episodes_sage_on_site_without_spotify_url": 26,
+  "sage_episodes_sage_on_site_other_episode_linked": 23,
+  "sage_episodes_missing_from_site": 12,
+  "not_sage_audiobook": 69,
+  "not_sage_parasha": 67,
+  "not_sage_zini": 82,
+  "not_sage_topic": 28
+ },
+ "missing_from_site": [
+  {
+   "feed_index": 0,
+   "title": "רבי נחוניא בן הקנה - סודות המרכבה וכוחה של מידת הוויתור",
+   "published": "Thu, 17 Dec 2026 13:02:20 GMT",
+   "episode_url": "https://open.spotify.com/episode/4y9eQi5DIN5v1LjWnMcHjp",
+   "episode_id": "4y9eQi5DIN5v1LjWnMcHjp",
+   "sage_name_from_title": "רבי נחוניא בן הקנה",
+   "note": "תנא בשלהי בית שני ולאחר החורבן; אין לו צומת ברוסטר",
+   "research_in_repo": false
+  },
+  {
+   "feed_index": 2,
+   "title": "שמעון בן עזאי - החכם שנפשו חשקה בתורה וגילה את סוד כבוד האדם",
+   "published": "Tue, 15 Dec 2026 17:22:29 GMT",
+   "episode_url": "https://open.spotify.com/episode/1q3nIHXL5JzLy8eAtxN0aO",
+   "episode_id": "1q3nIHXL5JzLy8eAtxN0aO",
+   "sage_name_from_title": "שמעון בן עזאי",
+   "note": "מחכמי יבנה, תלמידו־חברו של רבי עקיבא; אין לו צומת ברוסטר",
+   "research_in_repo": false
+  },
+  {
+   "feed_index": 3,
+   "title": "שמעון בן זומא - החכם שלימד אותנו את סוד הגבורה, העושר האמיתי והכרת הטוב",
+   "published": "Mon, 14 Dec 2026 17:23:38 GMT",
+   "episode_url": "https://open.spotify.com/episode/5K3irKY0i60IybGehnM6Ld",
+   "episode_id": "5K3irKY0i60IybGehnM6Ld",
+   "sage_name_from_title": "שמעון בן זומא",
+   "note": "מחכמי דור יבנה; אין לו צומת ברוסטר",
+   "research_in_repo": false
+  },
+  {
+   "feed_index": 5,
+   "title": "רבה בר נחמני - האמורא שעקר הרים בתורה ונקרא להכריע במחלוקת בשמים",
+   "published": "Thu, 10 Dec 2026 17:48:56 GMT",
+   "episode_url": "https://open.spotify.com/episode/4eoNCqwgkq1Vv9jGClgJi2",
+   "episode_id": "4eoNCqwgkq1Vv9jGClgJi2",
+   "sage_name_from_title": "רבה בר נחמני",
+   "note": "אמורא בבלי, 'עוקר הרים'; ברוסטר יש רק רבה בר בר חנה (8)",
+   "research_in_repo": false
+  },
+  {
+   "feed_index": 6,
+   "title": "רבינא - שני חכמים, שם אחד ומפעל חתימת התלמוד הבבלי",
+   "published": "Wed, 09 Dec 2026 19:14:16 GMT",
+   "episode_url": "https://open.spotify.com/episode/7uYRWh4KH28itoy6gDUrIc",
+   "episode_id": "7uYRWh4KH28itoy6gDUrIc",
+   "sage_name_from_title": "רבינא",
+   "note": "חותם התלמוד עם רב אשי; רב אשי נוסף לאחרונה (704), רבינא לא",
+   "research_in_repo": false
+  },
+  {
+   "feed_index": 7,
+   "title": "רב פפא - האמורא העשיר שהפך את המחלוקת לאחדות ואת עושרו למפעל של תורה",
+   "published": "Wed, 09 Dec 2026 18:19:02 GMT",
+   "episode_url": "https://open.spotify.com/episode/77DDsZOfJMkR5HDY3ijwld",
+   "episode_id": "77DDsZOfJMkR5HDY3ijwld",
+   "sage_name_from_title": "רב פפא",
+   "note": "אמורא בבלי מדור חמישי, מייסד הישיבה בנרש; ברוסטר רק בניו/שמות דומים (543, 551, 552, 615, 619)",
+   "research_in_repo": false
+  },
+  {
+   "feed_index": 23,
+   "title": "בעל \"מי השילוח\" - האדמו\"ר שהעז לשאול אם גם החטא הוא חלק מרצון ה'",
+   "published": "Tue, 17 Nov 2026 21:46:40 GMT",
+   "episode_url": "https://open.spotify.com/episode/3lH0q8ejVJjqej3zas5QOt",
+   "episode_id": "3lH0q8ejVJjqej3zas5QOt",
+   "sage_name_from_title": "רבי מרדכי יוסף ליינר (בעל מי השילוח)",
+   "note": "מייסד חסידות איזביצה; אין לו צומת ברוסטר",
+   "research_in_repo": false
+  },
+  {
+   "feed_index": 441,
+   "title": "פסקל לוי: שילוב מופלא של תורה, מדע וביטחון ישראל",
+   "published": "Sun, 28 Dec 2025 18:45:34 GMT",
+   "episode_url": "https://open.spotify.com/episode/1eeJ3ecsSuJ7qoJk5f4j2J",
+   "episode_id": "1eeJ3ecsSuJ7qoJk5f4j2J",
+   "sage_name_from_title": "פסקל לוי",
+   "note": "מדען ואיש רפא\"ל; דמות בת־זמננו. שנת פטירה אינה מופיעה בתיאור הפרק ולא אותרה במקור - לפי כלל הבעלים אין להפיק בלי שנת פטירה מאומתת",
+   "research_in_repo": false
+  },
+  {
+   "feed_index": 591,
+   "title": "משפט, גאולה ומהפכה: שבתי בן-דב",
+   "published": "Fri, 10 Oct 2025 13:55:47 GMT",
+   "episode_url": "https://open.spotify.com/episode/18KEi7z4XY2lUkT5CwOVPQ",
+   "episode_id": "18KEi7z4XY2lUkT5CwOVPQ",
+   "sage_name_from_title": "שבתי בן־דב",
+   "note": "הוגה ציוני־דתי; CLAUDE.md כבר מציין שאינו ברוסטר ושאין לו מחקר",
+   "research_in_repo": false
+  },
+  {
+   "feed_index": 618,
+   "title": "הגותו ופועלו של המלבי\"ם (תקציר)",
+   "published": "Thu, 25 Sep 2025 21:13:32 GMT",
+   "episode_url": "https://open.spotify.com/episode/7aXY5JGcGKI08IxMUeq3hl",
+   "episode_id": "7aXY5JGcGKI08IxMUeq3hl",
+   "sage_name_from_title": "המלבי\"ם (רבי מאיר ליבוש בן יחיאל מיכל ויסר)",
+   "note": "מגדולי פרשני המקרא במאה ה-19; אין לו צומת ברוסטר כלל",
+   "research_in_repo": false
+  },
+  {
+   "feed_index": 645,
+   "title": "רבי מנשה מאיליה - הוגה דעות ומבשר התחייה הלאומית",
+   "published": "Thu, 04 Sep 2025 22:43:40 GMT",
+   "episode_url": "https://open.spotify.com/episode/72ypszUflEbbUfkhdlRHTf",
+   "episode_id": "72ypszUflEbbUfkhdlRHTf",
+   "sage_name_from_title": "רבי מנשה מאיליה",
+   "note": "מתלמידי הגר\"א; ברוסטר יש מנשה בן ישראל (529) ומנחם מנשה (146), לא הוא",
+   "research_in_repo": false
+  },
+  {
+   "feed_index": 646,
+   "title": "הרב יעקב גורדין: מחשבת ישראל ופילוסופיה בעולם משתנה",
+   "published": "Wed, 03 Sep 2025 16:48:44 GMT",
+   "episode_url": "https://open.spotify.com/episode/4FxzfdvhDGSoEIJxvh2xwb",
+   "episode_id": "4FxzfdvhDGSoEIJxvh2xwb",
+   "sage_name_from_title": "הרב יעקב גורדין",
+   "note": "מאסכולת פריז למחשבה יהודית, רבו של מניטו (166); אין לו צומת ברוסטר",
+   "research_in_repo": false
+  }
+ ],
+ "sage_on_site_without_spotify_url": [
+  {
+   "feed_index": 1,
+   "title": "רב (אבא אריכא) - ממפקח השווקים למייסד ישיבת סורא",
+   "published": "Tue, 15 Dec 2026 19:13:21 GMT",
+   "episode_url": "https://open.spotify.com/episode/7yirRpxtV8pW2ZZ7Y8AZUe",
+   "episode_id": "7yirRpxtV8pW2ZZ7Y8AZUe",
+   "sage_id": "698",
+   "sage_label": "רב (אבא אריכא)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 4,
+   "title": "ברוריה - האישה שחכמי התלמוד קיבלו את הכרעותיה ושינתה את תפיסת התשובה",
+   "published": "Sun, 13 Dec 2026 18:29:15 GMT",
+   "episode_url": "https://open.spotify.com/episode/3fZeBv8crAMRW97kAmlt6k",
+   "episode_id": "3fZeBv8crAMRW97kAmlt6k",
+   "sage_id": "556",
+   "sage_label": "ברוריה",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 24,
+   "title": "רבי חיים בנבנשת - הפוסק שהכניס את עולם ההלכה ל\"כנסת הגדולה\" ונקלע לסערת משיח השקר",
+   "published": "Mon, 16 Nov 2026 21:42:43 GMT",
+   "episode_url": "https://open.spotify.com/episode/0kAaubmh6YSEQXDa91J4z7",
+   "episode_id": "0kAaubmh6YSEQXDa91J4z7",
+   "sage_id": "646",
+   "sage_label": "רבי חיים בנבנשתי (בעל כנסת הגדולה)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 50,
+   "title": "רבי אברהם בוקראט - החכם שגורש מספרד ויצא להגנתו של רש\"י",
+   "published": "Fri, 09 Oct 2026 09:17:35 GMT",
+   "episode_url": "https://open.spotify.com/episode/7fW2S1VJ1vA7F76rHg5Eq3",
+   "episode_id": "7fW2S1VJ1vA7F76rHg5Eq3",
+   "sage_id": "627",
+   "sage_label": "רבי אברהם בן שלמה הלוי בוקראט",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 52,
+   "title": "רבי אבהו - החכם מקיסריה שעמד בין בית המדרש לאימפריה",
+   "published": "Tue, 06 Oct 2026 17:15:47 GMT",
+   "episode_url": "https://open.spotify.com/episode/6WGa9Sz6lUYKWhTCxfAbR4",
+   "episode_id": "6WGa9Sz6lUYKWhTCxfAbR4",
+   "sage_id": "623",
+   "sage_label": "רבי אבהו",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 61,
+   "title": "רש\"י - חכם שפתח את התורה והתלמוד לכל יהודי",
+   "published": "Thu, 24 Sep 2026 16:39:30 GMT",
+   "episode_url": "https://open.spotify.com/episode/6v1BTcJ3ATMmHTBzU1yJ4Y",
+   "episode_id": "6v1BTcJ3ATMmHTBzU1yJ4Y",
+   "sage_id": "594",
+   "sage_label": "רש\"י (רבי שלמה יצחקי)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 100,
+   "title": "רבי פנחס אליהו הורביץ - כשהמדע נעשה שער לעבודת ה'",
+   "published": "Mon, 10 Aug 2026 17:49:00 GMT",
+   "episode_url": "https://open.spotify.com/episode/7wXt4TeX7NH84OQi3FtuHd",
+   "episode_id": "7wXt4TeX7NH84OQi3FtuHd",
+   "sage_id": "548",
+   "sage_label": "רבי פנחס אליהו הורביץ – בעל ספר הברית",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 104,
+   "title": "רבי יצחק למפרונטי - הרב, הרופא ומחבר \"פחד יצחק\"",
+   "published": "Tue, 04 Aug 2026 17:52:40 GMT",
+   "episode_url": "https://open.spotify.com/episode/7AaAvHK6I1c5sZj4vCcH9w",
+   "episode_id": "7AaAvHK6I1c5sZj4vCcH9w",
+   "sage_id": "545",
+   "sage_label": "רבי יצחק חזקיה למפרונטי",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 106,
+   "title": "יש\"ר מקנדיה - בין גלילאו לבית המדרש",
+   "published": "Mon, 03 Aug 2026 17:56:44 GMT",
+   "episode_url": "https://open.spotify.com/episode/2lm6saPwtEQcZ8XmgdEkfP",
+   "episode_id": "2lm6saPwtEQcZ8XmgdEkfP",
+   "sage_id": "544",
+   "sage_label": "רבי יוסף שלמה דלמדיגו – יש״ר מקנדיה",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 109,
+   "title": "הרב יהודה מרגוזה - הרב שהפך את יפו לשער ההתיישבות היהודית החדשה",
+   "published": "Wed, 29 Jul 2026 16:23:01 GMT",
+   "episode_url": "https://open.spotify.com/episode/2vnsQe29gJwAhGdJrpMnOx",
+   "episode_id": "2vnsQe29gJwAhGdJrpMnOx",
+   "sage_id": "531",
+   "sage_label": "הרב רפאל יהודה מנחם לוי – רבי יהודה מרגוזה",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 359,
+   "title": "הפרי חדש: דמותו, פסיקתו ומורשתו של רבי חזקיה די סילוה",
+   "published": "Sun, 01 Feb 2026 17:48:56 GMT",
+   "episode_url": "https://open.spotify.com/episode/1m5ZGLWcYTGDQow07aWY7I",
+   "episode_id": "1m5ZGLWcYTGDQow07aWY7I",
+   "sage_id": "601",
+   "sage_label": "רבנו חזקיה די סילוה (פרי חדש)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 371,
+   "title": "חייו ופועלו של רבי יוסף יצחק שניאורסון, האדמו\"ר השישי מליובאוויטש",
+   "published": "Tue, 27 Jan 2026 08:26:52 GMT",
+   "episode_url": "https://open.spotify.com/episode/3QkTdyejekA0sKfiRWF9aY",
+   "episode_id": "3QkTdyejekA0sKfiRWF9aY",
+   "sage_id": "563",
+   "sage_label": "הרב יוסף יצחק שניאורסון (הריי\"צ)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 374,
+   "title": "רבי אהרן קוטלר ומורשת עולם הישיבות באמריקה",
+   "published": "Sun, 25 Jan 2026 09:27:57 GMT",
+   "episode_url": "https://open.spotify.com/episode/1CTQVDse1sl99TfKNyAhFV",
+   "episode_id": "1CTQVDse1sl99TfKNyAhFV",
+   "sage_id": "562",
+   "sage_label": "הרב אהרן קוטלר",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 420,
+   "title": "המהרלב\"ח: מנהיגות, הלכה ופולמוס הסמיכה בירושלים",
+   "published": "Mon, 05 Jan 2026 05:23:33 GMT",
+   "episode_url": "https://open.spotify.com/episode/5JXygPpC0rsdI2xPepLeGF",
+   "episode_id": "5JXygPpC0rsdI2xPepLeGF",
+   "sage_id": "585",
+   "sage_label": "רבי לוי בן חביב (המהרלב\"ח)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 421,
+   "title": "רבי יעקב בירב - רב שכמעט החזיר לעם ישראל את סמכותו",
+   "published": "Sun, 04 Jan 2026 17:32:46 GMT",
+   "episode_url": "https://open.spotify.com/episode/31VEvXvFX5NByrqEJ2jYLJ",
+   "episode_id": "31VEvXvFX5NByrqEJ2jYLJ",
+   "sage_id": "573",
+   "sage_label": "מהר\"י בירב (רבי יעקב בירב)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 423,
+   "title": "השל\"ה הקדוש ואור החיים הקדוש - שני קולות, מהפכה אחת",
+   "published": "Sun, 04 Jan 2026 10:24:57 GMT",
+   "episode_url": "https://open.spotify.com/episode/10Qa3MdUjeFYKGrqVagXvn",
+   "episode_id": "10Qa3MdUjeFYKGrqVagXvn",
+   "sage_id": "599",
+   "sage_label": "רבי ישעיה הלוי הורוויץ (השל״ה הקדוש)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 424,
+   "title": "מהר\"ם אלשקר: ציוני דרך בהלכה, בהגות ובפולמוס הסמיכה",
+   "published": "Sun, 04 Jan 2026 06:23:16 GMT",
+   "episode_url": "https://open.spotify.com/episode/5ZGcNxiUNBmEftvUn6Ho5V",
+   "episode_id": "5ZGcNxiUNBmEftvUn6Ho5V",
+   "sage_id": "586",
+   "sage_label": "רבי משה אלשקר (מהר\"ם אלשקר)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 429,
+   "title": "מהר\"ם אלשקר: ציוני דרך בהלכה, בהגות ובפולמוס הסמיכה",
+   "published": "Thu, 01 Jan 2026 17:52:58 GMT",
+   "episode_url": "https://open.spotify.com/episode/3dHK0nvinmxkP60gS45PMg",
+   "episode_id": "3dHK0nvinmxkP60gS45PMg",
+   "sage_id": "586",
+   "sage_label": "רבי משה אלשקר (מהר\"ם אלשקר)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 431,
+   "title": "הרא\"ש: מנהיגות, הלכה ומורשת בין אשכנז לספרד",
+   "published": "Wed, 31 Dec 2025 17:35:58 GMT",
+   "episode_url": "https://open.spotify.com/episode/6BNtlabLdRhO0RemLT45oU",
+   "episode_id": "6BNtlabLdRhO0RemLT45oU",
+   "sage_id": "598",
+   "sage_label": "רבנו אשר בן יחיאל (הרא״ש)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 432,
+   "title": "מורשת הרי\"ף ושללת הפסיקה הספרדית",
+   "published": "Wed, 31 Dec 2025 16:59:10 GMT",
+   "episode_url": "https://open.spotify.com/episode/19X0QLiLhNmYw7fLmLkjsi",
+   "episode_id": "19X0QLiLhNmYw7fLmLkjsi",
+   "sage_id": "582",
+   "sage_label": "רבי יצחק אלפסי (הרי\"ף)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 433,
+   "title": "אור ברסלב: תורת רבי נחמן ומפעל רבי נתן",
+   "published": "Tue, 30 Dec 2025 08:56:27 GMT",
+   "episode_url": "https://open.spotify.com/episode/0EBG5lPyponPFy7vAgSaR4",
+   "episode_id": "0EBG5lPyponPFy7vAgSaR4",
+   "sage_id": "589",
+   "sage_label": "רבי נתן מברסלב (מנמירוב)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 436,
+   "title": "מורשת הרב זקס: שגריר התורה בעולם המודרני",
+   "published": "Mon, 29 Dec 2025 20:59:34 GMT",
+   "episode_url": "https://open.spotify.com/episode/5Nb4q8asPUOY9pKmsbsGe3",
+   "episode_id": "5Nb4q8asPUOY9pKmsbsGe3",
+   "sage_id": "564",
+   "sage_label": "הרב לורד יונתן זקס",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 439,
+   "title": "ר' אברהם בן הרמב\"ם - הבן שלא הסתפק בצל של אביו",
+   "published": "Mon, 29 Dec 2025 14:52:37 GMT",
+   "episode_url": "https://open.spotify.com/episode/7fi48FzfLZ1fjjSa9o0Z8w",
+   "episode_id": "7fi48FzfLZ1fjjSa9o0Z8w",
+   "sage_id": "600",
+   "sage_label": "רבי אברהם בן הרמב״ם",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 454,
+   "title": "רבי יחיאל מיכל הלוי אפשטיין ו\"ערוך השולחן\"",
+   "published": "Sun, 21 Dec 2025 22:20:55 GMT",
+   "episode_url": "https://open.spotify.com/episode/1reKfnLOTfoSzBHRhzGMbe",
+   "episode_id": "1reKfnLOTfoSzBHRhzGMbe",
+   "sage_id": "123",
+   "sage_label": "ערוך השולחן (הרב יחיאל מיכל אפשטיין)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 594,
+   "title": "יוסל מרוזהיים: סנגור היהודים באימפריה",
+   "published": "Thu, 09 Oct 2025 14:11:52 GMT",
+   "episode_url": "https://open.spotify.com/episode/7CQqiqIUABgFPBcrTXHbAk",
+   "episode_id": "7CQqiqIUABgFPBcrTXHbAk",
+   "sage_id": "569",
+   "sage_label": "יוסל מרוסהיים",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 640,
+   "title": "משה מנדלסון: אבי ההשכלה היהודית והנאורות",
+   "published": "Sun, 14 Sep 2025 04:41:33 GMT",
+   "episode_url": "https://open.spotify.com/episode/3fqImlQRUNZZRwEQZYA2xE",
+   "episode_id": "3fqImlQRUNZZRwEQZYA2xE",
+   "sage_id": "612",
+   "sage_label": "ר' משה מנדלסון (רמבמ\"ן)",
+   "sage_has_spotify_url": false,
+   "sage_spotify_url": null,
+   "research_in_repo": true
+  }
+ ],
+ "sage_on_site_other_episode_linked": [
+  {
+   "feed_index": 78,
+   "title": "הרב שאול ישראלי - האם מותר לנכרי לכהן בכנסת או במועצת עירייה?",
+   "published": "Thu, 03 Sep 2026 17:19:20 GMT",
+   "episode_url": "https://open.spotify.com/episode/78GCgJpsbF6oBnW4ctWsIs",
+   "episode_id": "78GCgJpsbF6oBnW4ctWsIs",
+   "sage_id": "155",
+   "sage_label": "הרב שאול ישראלי – הפוסק שבנה גשר בין בית המדרש למדינה",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/0l6TX6iKGkqyzbt4707yeN?si=_9QHZ6S9SEi2he0xCsln0Q&context=spotify%3Ashow%3A4nrvg1RLAoxg9C0vVYM8qv",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 85,
+   "title": "אנקונה לטבריה - דונה גרציה וחכמי דורה",
+   "published": "Thu, 27 Aug 2026 16:31:35 GMT",
+   "episode_url": "https://open.spotify.com/episode/6G7HdxFuIA1oMznIjRCTyy",
+   "episode_id": "6G7HdxFuIA1oMznIjRCTyy",
+   "sage_id": "524",
+   "sage_label": "דונה גרציה נשיא",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/4KEUbWUGB7p2s33IjcQe9H",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 155,
+   "title": "הרבי מלובביץ' - חזון השליחות ששינה את פני היהדות",
+   "published": "Wed, 17 Jun 2026 09:15:47 GMT",
+   "episode_url": "https://open.spotify.com/episode/7fQ0ISYl8xXKqbqQN9DLub",
+   "episode_id": "7fQ0ISYl8xXKqbqQN9DLub",
+   "sage_id": "335",
+   "sage_label": "הרבי מליובאוויטש",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/01M5utyXbX5Zwzf2skxRIE",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 191,
+   "title": "ירושלים נגד שפינוזה: הרב בן אמוזג והמחשבה שהחזירה את המוסר לעולם",
+   "published": "Fri, 15 May 2026 09:00:24 GMT",
+   "episode_url": "https://open.spotify.com/episode/0iPjEnPRaAPdDjyFsuiNuY",
+   "episode_id": "0iPjEnPRaAPdDjyFsuiNuY",
+   "sage_id": "118",
+   "sage_label": "אליהו בן אמוזג – ההוגה שדחו הדורות, אך רעיונו התגלה כגדול מדורותיו",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/66ocgEWzF0dAp3RmcvYSAn?si=kkTXOdjtTHi39U7Ohf1yTg&context=spotify%3Ashow%3A4nrvg1RLAoxg9C0vVYM8qv",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 223,
+   "title": "אנדרה נהר: אור היהדות הצרפתית ורנסנס המחשבה היהודית",
+   "published": "Fri, 24 Apr 2026 10:11:14 GMT",
+   "episode_url": "https://open.spotify.com/episode/4ggI5D6J1huglCMpTPzzv8",
+   "episode_id": "4ggI5D6J1huglCMpTPzzv8",
+   "sage_id": "161",
+   "sage_label": "אנדרה נהר",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/4zJ21QTx6e8QgoBRSCWqiG",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 254,
+   "title": "רבי משה מאיוורא - הרגע שבו הספר הפך לרב",
+   "published": "Tue, 31 Mar 2026 06:01:46 GMT",
+   "episode_url": "https://open.spotify.com/episode/1DsS6Dm3v0oiFGjxLRAb06",
+   "episode_id": "1DsS6Dm3v0oiFGjxLRAb06",
+   "sage_id": "312",
+   "sage_label": "רבי משה מאיוורא",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/09Ok3NEhEHqYG6U2fRRb2J",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 263,
+   "title": "רבי נתן בן מאיר מטרינקטיי - החכם שחיבר בין עולמות התורה",
+   "published": "Thu, 26 Mar 2026 06:00:00 GMT",
+   "episode_url": "https://open.spotify.com/episode/7ACSP0m0DZ6PtZJIPWd5SG",
+   "episode_id": "7ACSP0m0DZ6PtZJIPWd5SG",
+   "sage_id": "287",
+   "sage_label": "רבי נתן בן רבי מאיר מטרינקטיי",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/46wLVmOtDctapvhIXVcT8T?si=hAA8wRPjR4yQkWjgh8MbMw&context=spotify%3Ashow%3A4nrvg1RLAoxg9C0vVYM8qv",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 264,
+   "title": "הרמב\"ן - המנהיג שגלה מספרד כדי להחיות את ירושלים",
+   "published": "Wed, 25 Mar 2026 06:00:00 GMT",
+   "episode_url": "https://open.spotify.com/episode/7tV3u16Il2EgLXbVNFs42V",
+   "episode_id": "7tV3u16Il2EgLXbVNFs42V",
+   "sage_id": "44",
+   "sage_label": "הרמב\"ן (רבי משה בן נחמן)",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/3ZjAqfQEp21lw1GXKibFGq",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 324,
+   "title": "אליהו בן אמוזג - תיאולוגיה דוגמטית ואפולוגטיקה",
+   "published": "Thu, 19 Feb 2026 09:11:58 GMT",
+   "episode_url": "https://open.spotify.com/episode/06rVzHioqyl9TL6a9Czjlo",
+   "episode_id": "06rVzHioqyl9TL6a9Czjlo",
+   "sage_id": "118",
+   "sage_label": "אליהו בן אמוזג – ההוגה שדחו הדורות, אך רעיונו התגלה כגדול מדורותיו",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/66ocgEWzF0dAp3RmcvYSAn?si=kkTXOdjtTHi39U7Ohf1yTg&context=spotify%3Ashow%3A4nrvg1RLAoxg9C0vVYM8qv",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 325,
+   "title": "אליהו בן אמוזג - ישראל והאדם",
+   "published": "Thu, 19 Feb 2026 07:57:57 GMT",
+   "episode_url": "https://open.spotify.com/episode/0pQPieVqLpdhKIJOU36Fv8",
+   "episode_id": "0pQPieVqLpdhKIJOU36Fv8",
+   "sage_id": "118",
+   "sage_label": "אליהו בן אמוזג – ההוגה שדחו הדורות, אך רעיונו התגלה כגדול מדורותיו",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/66ocgEWzF0dAp3RmcvYSAn?si=kkTXOdjtTHi39U7Ohf1yTg&context=spotify%3Ashow%3A4nrvg1RLAoxg9C0vVYM8qv",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 399,
+   "title": "רבי אליעזר בן נתן - הראב\"ן: החכם שכתב את ספר ההלכה הראשון של אשכנז",
+   "published": "Tue, 13 Jan 2026 07:51:48 GMT",
+   "episode_url": "https://open.spotify.com/episode/1dveSTWbKLgYDNd0wOUQz1",
+   "episode_id": "1dveSTWbKLgYDNd0wOUQz1",
+   "sage_id": "273",
+   "sage_label": "הרב אליעזר בן נתן (ראב\"ן)",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/5QGbbhxhb2hremjTS5I9E8?si=wQyrfYb9SgeVnHb998KX6w&context=spotify%3Ashow%3A4nrvg1RLAoxg9C0vVYM8qv",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 402,
+   "title": "רב אליהו בן אמוזג - היסטוריה של האיסיים",
+   "published": "Mon, 12 Jan 2026 07:39:34 GMT",
+   "episode_url": "https://open.spotify.com/episode/6MvJdYCYizsDHGf9N92yrD",
+   "episode_id": "6MvJdYCYizsDHGf9N92yrD",
+   "sage_id": "118",
+   "sage_label": "אליהו בן אמוזג – ההוגה שדחו הדורות, אך רעיונו התגלה כגדול מדורותיו",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/66ocgEWzF0dAp3RmcvYSAn?si=kkTXOdjtTHi39U7Ohf1yTg&context=spotify%3Ashow%3A4nrvg1RLAoxg9C0vVYM8qv",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 437,
+   "title": "שושלת בריסק: הגות, הנהגה ושיטת הלימוד",
+   "published": "Mon, 29 Dec 2025 19:21:32 GMT",
+   "episode_url": "https://open.spotify.com/episode/6JW9WPRRHN1gKDRu5kpTek",
+   "episode_id": "6JW9WPRRHN1gKDRu5kpTek",
+   "sage_id": "182",
+   "sage_label": "שיטת בריסק (ר' חיים סולובייצ'יק) והלימוד האקדמי – האם לימוד חיצוני סותר קדושה?",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://spotifycreators-web.app.link/e/NH0Pkku4yQb",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 447,
+   "title": "שובו של \"השמש הגדול\" הבינה המלאכותית בראי משנת הרב יהודא ליאון אשכנזי (מניטו) וסוד הנחש",
+   "published": "Thu, 25 Dec 2025 08:28:10 GMT",
+   "episode_url": "https://open.spotify.com/episode/6kdbZYQKZcgk3L1ACrqjNb",
+   "episode_id": "6kdbZYQKZcgk3L1ACrqjNb",
+   "sage_id": "166",
+   "sage_label": "הרב יהודא ליאון אשכנזי (מניטו)",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/6vCbxdldNDpdncGxSjvAyD",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 488,
+   "title": "רבי גרשון מקיטוב: גשר הקבלה וחלוץ ההפצה",
+   "published": "Tue, 02 Dec 2025 20:16:02 GMT",
+   "episode_url": "https://open.spotify.com/episode/01xz5zTGvWoVr0m2bHTWV2",
+   "episode_id": "01xz5zTGvWoVr0m2bHTWV2",
+   "sage_id": "92",
+   "sage_label": "רבי אברהם גרשון מקיטוב (1701–1761) – גיס הבעל שם טוב: עלייה לארץ וחסידות מוקדמת",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://spotifycreators-web.app.link/e/HXK4lf94yQb",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 490,
+   "title": "\"שר התורה\": מורשתו האנציקלופדית של הרב קנייבסקי",
+   "published": "Tue, 02 Dec 2025 17:32:16 GMT",
+   "episode_url": "https://open.spotify.com/episode/0Gj9zpkEtz6deqYmEAEcbA",
+   "episode_id": "0Gj9zpkEtz6deqYmEAEcbA",
+   "sage_id": "170",
+   "sage_label": "הרב חיים קניבסקי (1928–2022) – 'שר התורה': פסיקה, שקידה והשפעה בציבור הליטאי",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://spotifycreators-web.app.link/e/y6u1ZKx4yQb",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 491,
+   "title": "רב חיים מבריסק: שיטה, היסטוריה, ברית",
+   "published": "Mon, 01 Dec 2025 22:01:03 GMT",
+   "episode_url": "https://open.spotify.com/episode/2KOs920m1VgodQCROsxEpF",
+   "episode_id": "2KOs920m1VgodQCROsxEpF",
+   "sage_id": "182",
+   "sage_label": "שיטת בריסק (ר' חיים סולובייצ'יק) והלימוד האקדמי – האם לימוד חיצוני סותר קדושה?",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://spotifycreators-web.app.link/e/NH0Pkku4yQb",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 493,
+   "title": "משנה למלך: מבשר הלמדנות המודרנית",
+   "published": "Mon, 01 Dec 2025 17:31:03 GMT",
+   "episode_url": "https://open.spotify.com/episode/7t6gGWYs89onoEkBkBmXhI",
+   "episode_id": "7t6gGWYs89onoEkBkBmXhI",
+   "sage_id": "85",
+   "sage_label": "רבי יהודה רוזאניס (1657–1727) – המשנה למלך: עיון תלמודי ופילוסופיית ההלכה",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://spotifycreators-web.app.link/e/1mcxPFf4yQb",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 499,
+   "title": "הרב חלפון: פוסק הלכה ומנהיג ציוני",
+   "published": "Sat, 29 Nov 2025 21:31:40 GMT",
+   "episode_url": "https://open.spotify.com/episode/2WY3JhyOz8yQg0Sjmv7CJV",
+   "episode_id": "2WY3JhyOz8yQg0Sjmv7CJV",
+   "sage_id": "136",
+   "sage_label": "הרב כלפון משה הכהן (1874–1950) – רב ג'רבא: הלכה, הנהגה וציונות דתית בצפון אפריקה",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://spotifycreators-web.app.link/e/JLk74X14yQb",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 571,
+   "title": "אליהו בן־אמוזג: פילוסופיה וקבלה, ישראל והאנושות",
+   "published": "Tue, 21 Oct 2025 17:58:08 GMT",
+   "episode_url": "https://open.spotify.com/episode/0bcJQ7JfQUQdCYOtuyqXE7",
+   "episode_id": "0bcJQ7JfQUQdCYOtuyqXE7",
+   "sage_id": "118",
+   "sage_label": "אליהו בן אמוזג – ההוגה שדחו הדורות, אך רעיונו התגלה כגדול מדורותיו",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/66ocgEWzF0dAp3RmcvYSAn?si=kkTXOdjtTHi39U7Ohf1yTg&context=spotify%3Ashow%3A4nrvg1RLAoxg9C0vVYM8qv",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 650,
+   "title": "הרשב\"ץ: חכם כולל, פוסק ואנציקלופדאי",
+   "published": "Sun, 31 Aug 2025 05:31:03 GMT",
+   "episode_url": "https://open.spotify.com/episode/28A1XMwikPsqI78hIio4of",
+   "episode_id": "28A1XMwikPsqI78hIio4of",
+   "sage_id": "434",
+   "sage_label": "הרשב״ץ (רבי שמעון בן צמח דוראן)",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/2H66qv8Pu1ovFslG0esMSO",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 695,
+   "title": "לוינס- עימות התרבות המערבית עם היהדות",
+   "published": "Sun, 08 Jun 2025 05:55:44 GMT",
+   "episode_url": "https://open.spotify.com/episode/5snNDWzTdaroR4g0S7gFV0",
+   "episode_id": "5snNDWzTdaroR4g0S7gFV0",
+   "sage_id": "151",
+   "sage_label": "עמנואל לוינס",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/3k9m3MfSjWyswqVmHrlM5S",
+   "research_in_repo": true
+  },
+  {
+   "feed_index": 696,
+   "title": "תורה ומודרניזם: מאמרו של לוינס",
+   "published": "Tue, 03 Jun 2025 16:06:14 GMT",
+   "episode_url": "https://open.spotify.com/episode/47wjAwRl7tljqqzzdcDWRJ",
+   "episode_id": "47wjAwRl7tljqqzzdcDWRJ",
+   "sage_id": "151",
+   "sage_label": "עמנואל לוינס",
+   "sage_has_spotify_url": true,
+   "sage_spotify_url": "https://open.spotify.com/episode/3k9m3MfSjWyswqVmHrlM5S",
+   "research_in_repo": true
+  }
+ ],
+ "not_sage_episodes": {
+  "_note": "ההבחנה שהבעלים ביקש, גלויה לבדיקה. audiobook = ספרי שמע שהבעלים הקריא; parasha = דברי פרשת שבוע ומועד; zini = שיעורים ומאמרים של הרב אליהו זיני (לא כולל הרב מאיר זייני, שהוא איש אחר וכן חכם ברוסטר); topic = פרקים נושאיים שאינם על דמות.",
+  "audiobook": [
+   {
+    "feed_index": 428,
+    "title": "הראי\"ה זצ\"ל מדבר שור כג: יוסף - למה כל ישראל נקראים על שמו ומה זה מגלה על הגאולה",
+    "published": "Thu, 01 Jan 2026 20:51:19 GMT",
+    "episode_url": "https://open.spotify.com/episode/6fZq0dPRdVBH0BDasK4LaB",
+    "episode_id": "6fZq0dPRdVBH0BDasK4LaB"
+   },
+   {
+    "feed_index": 448,
+    "title": "מלחמות היהודים ספר ו פרק ו",
+    "published": "Wed, 24 Dec 2025 20:23:19 GMT",
+    "episode_url": "https://open.spotify.com/episode/5CDH3x1hRZpiAPKNUr5XuX",
+    "episode_id": "5CDH3x1hRZpiAPKNUr5XuX"
+   },
+   {
+    "feed_index": 475,
+    "title": "מלחמות היהודים ספר ו פרק ה",
+    "published": "Tue, 09 Dec 2025 21:48:40 GMT",
+    "episode_url": "https://open.spotify.com/episode/2es8HQCdh3SyyDtSIx085i",
+    "episode_id": "2es8HQCdh3SyyDtSIx085i"
+   },
+   {
+    "feed_index": 496,
+    "title": "מלחמות היהודים ספר ו פרק ד",
+    "published": "Sun, 30 Nov 2025 20:14:29 GMT",
+    "episode_url": "https://open.spotify.com/episode/0fqYPvujyRCRA7MjPmC9Or",
+    "episode_id": "0fqYPvujyRCRA7MjPmC9Or"
+   },
+   {
+    "feed_index": 497,
+    "title": "מלחמות היהודים ספר ו פרק ג",
+    "published": "Sun, 30 Nov 2025 20:07:51 GMT",
+    "episode_url": "https://open.spotify.com/episode/3G5mSPlfLryfDogNTD5Mo3",
+    "episode_id": "3G5mSPlfLryfDogNTD5Mo3"
+   },
+   {
+    "feed_index": 507,
+    "title": "מלחמות היהודים ספר ו",
+    "published": "Mon, 24 Nov 2025 08:18:57 GMT",
+    "episode_url": "https://open.spotify.com/episode/06F15t41XIYgnEoDqHiHeO",
+    "episode_id": "06F15t41XIYgnEoDqHiHeO"
+   },
+   {
+    "feed_index": 637,
+    "title": "אגרת תימן: התמודדות עם שמד ומשיחי שקר",
+    "published": "Mon, 15 Sep 2025 17:09:49 GMT",
+    "episode_url": "https://open.spotify.com/episode/0459dUhBVaXZ6R6WpKCDec",
+    "episode_id": "0459dUhBVaXZ6R6WpKCDec"
+   },
+   {
+    "feed_index": 658,
+    "title": "אם הבנים שמחה: תורה וארץ ישראל - מורשה לדורות",
+    "published": "Sun, 24 Aug 2025 16:32:14 GMT",
+    "episode_url": "https://open.spotify.com/episode/1ZJD9fDN7QrxRKkhs7a2bD",
+    "episode_id": "1ZJD9fDN7QrxRKkhs7a2bD"
+   },
+   {
+    "feed_index": 660,
+    "title": "קול דודי דופק: הגאולה וקיבוץ גלויות",
+    "published": "Sun, 24 Aug 2025 05:48:59 GMT",
+    "episode_url": "https://open.spotify.com/episode/69qozs39gz1eL3XEDMnVYm",
+    "episode_id": "69qozs39gz1eL3XEDMnVYm"
+   },
+   {
+    "feed_index": 662,
+    "title": "אם הבנים שמחה: זכות ארץ ישראל והגאולה",
+    "published": "Sat, 23 Aug 2025 20:17:03 GMT",
+    "episode_url": "https://open.spotify.com/episode/7dOau974mVdhxmKhKA8TSf",
+    "episode_id": "7dOau974mVdhxmKhKA8TSf"
+   },
+   {
+    "feed_index": 663,
+    "title": "אם הבנים שמחה: קריאה לשיבת ציון",
+    "published": "Fri, 22 Aug 2025 08:48:05 GMT",
+    "episode_url": "https://open.spotify.com/episode/03wxyyJpaqki2o1ntNuKvI",
+    "episode_id": "03wxyyJpaqki2o1ntNuKvI"
+   },
+   {
+    "feed_index": 664,
+    "title": "ויכוח הרשב\"ץ: סתירת אמונת הנוצרים",
+    "published": "Wed, 20 Aug 2025 19:06:58 GMT",
+    "episode_url": "https://open.spotify.com/episode/350PBzj2kKD2hOCsESUkWq",
+    "episode_id": "350PBzj2kKD2hOCsESUkWq"
+   },
+   {
+    "feed_index": 665,
+    "title": "ביטול עיקרי דת הנוצרים: רבי חסדאי קרשקש וביקורת הנצרות",
+    "published": "Wed, 20 Aug 2025 16:36:04 GMT",
+    "episode_url": "https://open.spotify.com/episode/6jTYPhWenMqCgokuPv1dQ0",
+    "episode_id": "6jTYPhWenMqCgokuPv1dQ0"
+   },
+   {
+    "feed_index": 666,
+    "title": "ויכוח הרמב\"ן: משיח, תלמוד ואמת בברצלונה",
+    "published": "Wed, 20 Aug 2025 06:38:57 GMT",
+    "episode_url": "https://open.spotify.com/episode/0F7w1Tihz9Vjfu8qZXnPmR",
+    "episode_id": "0F7w1Tihz9Vjfu8qZXnPmR"
+   },
+   {
+    "feed_index": 673,
+    "title": "מלחמות היהודים ספר ה פרקים יב-יג",
+    "published": "Sun, 03 Aug 2025 10:57:43 GMT",
+    "episode_url": "https://open.spotify.com/episode/73qQf3RROVS8yduoNLhF3X",
+    "episode_id": "73qQf3RROVS8yduoNLhF3X"
+   },
+   {
+    "feed_index": 674,
+    "title": "מלחמות היהודים ספר ה פרקים י-יא",
+    "published": "Sun, 03 Aug 2025 08:11:14 GMT",
+    "episode_url": "https://open.spotify.com/episode/1JubeznTeH4pxqCq2In9Gv",
+    "episode_id": "1JubeznTeH4pxqCq2In9Gv"
+   },
+   {
+    "feed_index": 675,
+    "title": "מלחמות היהודים ספר ה פרקים ח-ט",
+    "published": "Wed, 30 Jul 2025 20:35:11 GMT",
+    "episode_url": "https://open.spotify.com/episode/7cJax6HzooFfaPr6Qmzn6m",
+    "episode_id": "7cJax6HzooFfaPr6Qmzn6m"
+   },
+   {
+    "feed_index": 676,
+    "title": "מלחמות היהודים ספר ה פרקים ו-ז",
+    "published": "Tue, 29 Jul 2025 20:14:22 GMT",
+    "episode_url": "https://open.spotify.com/episode/3pMDAlfe7Irq17GrJUdYGH",
+    "episode_id": "3pMDAlfe7Irq17GrJUdYGH"
+   },
+   {
+    "feed_index": 679,
+    "title": "מלחמות היהודים ספר ה פרקים ג-ה",
+    "published": "Tue, 22 Jul 2025 21:11:00 GMT",
+    "episode_url": "https://open.spotify.com/episode/3q1wHwmBi33gccOZZJEvKp",
+    "episode_id": "3q1wHwmBi33gccOZZJEvKp"
+   },
+   {
+    "feed_index": 682,
+    "title": "מלחמות היהודים ספר ה פרקים א-ב",
+    "published": "Sun, 20 Jul 2025 05:29:10 GMT",
+    "episode_url": "https://open.spotify.com/episode/4fOylQraCGIfhY6MTNaNcg",
+    "episode_id": "4fOylQraCGIfhY6MTNaNcg"
+   },
+   {
+    "feed_index": 699,
+    "title": "קול מבשר - רבי יהודה אלקלעי",
+    "published": "Fri, 04 Apr 2025 15:33:18 GMT",
+    "episode_url": "https://open.spotify.com/episode/5rUUx79ATkAjeNB6BrMIzH",
+    "episode_id": "5rUUx79ATkAjeNB6BrMIzH"
+   },
+   {
+    "feed_index": 700,
+    "title": "מאמרי הראיה - נר חנוכה",
+    "published": "Thu, 02 Jan 2025 06:58:53 GMT",
+    "episode_url": "https://open.spotify.com/episode/0Psgq0AkF7dQYzifG5Uh20",
+    "episode_id": "0Psgq0AkF7dQYzifG5Uh20"
+   },
+   {
+    "feed_index": 701,
+    "title": "איגרת תחיית המתים - הרמב\"ם",
+    "published": "Wed, 25 Dec 2024 17:28:17 GMT",
+    "episode_url": "https://open.spotify.com/episode/5gI4lSKbxa7BnQU81Wwq62",
+    "episode_id": "5gI4lSKbxa7BnQU81Wwq62"
+   },
+   {
+    "feed_index": 702,
+    "title": "איגרת הרמב\"ם לחכמי קהל עיר מרשילייא",
+    "published": "Wed, 18 Dec 2024 06:22:19 GMT",
+    "episode_url": "https://open.spotify.com/episode/4iUV1aphpeZ0WGaRY59xgP",
+    "episode_id": "4iUV1aphpeZ0WGaRY59xgP"
+   },
+   {
+    "feed_index": 703,
+    "title": "צבא המלחמה לאור ההלכה - הרב שלמה גורן זצ\"ל",
+    "published": "Wed, 04 Dec 2024 22:28:51 GMT",
+    "episode_url": "https://open.spotify.com/episode/33RWObuy5Y55ZpLoxWVOOF",
+    "episode_id": "33RWObuy5Y55ZpLoxWVOOF"
+   },
+   {
+    "feed_index": 704,
+    "title": "מלחמות היהודים ספר ב",
+    "published": "Thu, 22 Aug 2024 19:58:17 GMT",
+    "episode_url": "https://open.spotify.com/episode/3plgborYeuureXsbP6yBrw",
+    "episode_id": "3plgborYeuureXsbP6yBrw"
+   },
+   {
+    "feed_index": 705,
+    "title": "שערי אורה - השער השני",
+    "published": "Sun, 16 Jun 2024 21:00:00 GMT",
+    "episode_url": "https://open.spotify.com/episode/5Yp10g7mQVtqqV1ByscdNC",
+    "episode_id": "5Yp10g7mQVtqqV1ByscdNC"
+   },
+   {
+    "feed_index": 706,
+    "title": "שערי אורה - הקדמה והשער הראשון",
+    "published": "Mon, 13 May 2024 11:33:41 GMT",
+    "episode_url": "https://open.spotify.com/episode/7BvTqWm7U5UBzSDNerk9I5",
+    "episode_id": "7BvTqWm7U5UBzSDNerk9I5"
+   },
+   {
+    "feed_index": 707,
+    "title": "מדרש תנחומא - פרשת כי תשא (שמע עם התבוננות)",
+    "published": "Wed, 24 Apr 2024 21:00:00 GMT",
+    "episode_url": "https://open.spotify.com/episode/5DOnAGmnLsVIlgoJv1zXpK",
+    "episode_id": "5DOnAGmnLsVIlgoJv1zXpK"
+   },
+   {
+    "feed_index": 708,
+    "title": "מדרש תנחומא - פרשת תצוה (שמע עם התבוננות)",
+    "published": "Sun, 25 Feb 2024 06:21:35 GMT",
+    "episode_url": "https://open.spotify.com/episode/4kI81Ige9mrrQEwBJ8HlSE",
+    "episode_id": "4kI81Ige9mrrQEwBJ8HlSE"
+   },
+   {
+    "feed_index": 709,
+    "title": "מי מרום א' לשמונה פרקים להרמב\"ם - פרק שמיני",
+    "published": "Sun, 11 Feb 2024 10:43:02 GMT",
+    "episode_url": "https://open.spotify.com/episode/1EPz2XFwKTI0zgyLBXnXPF",
+    "episode_id": "1EPz2XFwKTI0zgyLBXnXPF"
+   },
+   {
+    "feed_index": 710,
+    "title": "מי מרום א' לשמונה פרקים להרמב\"ם - פרק שביעי",
+    "published": "Tue, 09 Jan 2024 17:09:10 GMT",
+    "episode_url": "https://open.spotify.com/episode/01K1mVZUrfpGkXuLvAKayX",
+    "episode_id": "01K1mVZUrfpGkXuLvAKayX"
+   },
+   {
+    "feed_index": 711,
+    "title": "מי מרום א' לשמונה פרקים להרמב\"ם - פרק שישי",
+    "published": "Tue, 09 Jan 2024 17:07:39 GMT",
+    "episode_url": "https://open.spotify.com/episode/1kdaCDV3vm56NmIx2YzAXl",
+    "episode_id": "1kdaCDV3vm56NmIx2YzAXl"
+   },
+   {
+    "feed_index": 712,
+    "title": "מי מרום א' לשמונה פרקים להרמב\"ם - פרק חמישי",
+    "published": "Tue, 09 Jan 2024 17:05:46 GMT",
+    "episode_url": "https://open.spotify.com/episode/2GgZUmsPgL9Souvc4vmpFD",
+    "episode_id": "2GgZUmsPgL9Souvc4vmpFD"
+   },
+   {
+    "feed_index": 713,
+    "title": "מי מרום א' לשמונה פרקים להרמב\"ם - פרק רביעי",
+    "published": "Tue, 09 Jan 2024 17:04:12 GMT",
+    "episode_url": "https://open.spotify.com/episode/2oWDz3eD2SaxIkJudUzgZJ",
+    "episode_id": "2oWDz3eD2SaxIkJudUzgZJ"
+   },
+   {
+    "feed_index": 714,
+    "title": "מי מרום א' לשמונה פרקים להרמב\"ם - פרק שלישי",
+    "published": "Tue, 09 Jan 2024 16:56:46 GMT",
+    "episode_url": "https://open.spotify.com/episode/6I8o1MTxUn1ewwjJz0lm4v",
+    "episode_id": "6I8o1MTxUn1ewwjJz0lm4v"
+   },
+   {
+    "feed_index": 715,
+    "title": "מי מרום א' לשמונה פרקים להרמב\"ם - פרק שני",
+    "published": "Tue, 09 Jan 2024 16:53:19 GMT",
+    "episode_url": "https://open.spotify.com/episode/6Xk9HY9jcjAoV30KklAQvr",
+    "episode_id": "6Xk9HY9jcjAoV30KklAQvr"
+   },
+   {
+    "feed_index": 716,
+    "title": "מי מרום א' לשמונה פרקים להרמב\"ם - הקדמה ופרק ראשון.",
+    "published": "Tue, 09 Jan 2024 16:49:32 GMT",
+    "episode_url": "https://open.spotify.com/episode/349Iewq7qaALZfGhotbtnO",
+    "episode_id": "349Iewq7qaALZfGhotbtnO"
+   },
+   {
+    "feed_index": 717,
+    "title": "מי מרום א' לשמונה פרקים להרמב\"ם - הקדמה ופתיחות א-ג",
+    "published": "Tue, 09 Jan 2024 16:46:48 GMT",
+    "episode_url": "https://open.spotify.com/episode/1mX0YCQi9dltY4h70jCzYV",
+    "episode_id": "1mX0YCQi9dltY4h70jCzYV"
+   },
+   {
+    "feed_index": 718,
+    "title": "מי מרום-לשמונה פרקים",
+    "published": "Tue, 07 Nov 2023 10:25:09 GMT",
+    "episode_url": "https://open.spotify.com/episode/56taKGZYQJYJ31cFc9O6ax",
+    "episode_id": "56taKGZYQJYJ31cFc9O6ax"
+   },
+   {
+    "feed_index": 719,
+    "title": "אגרת תימן - רמב\"ם",
+    "published": "Fri, 20 Oct 2023 11:13:00 GMT",
+    "episode_url": "https://open.spotify.com/episode/3irvIXbUTkrESKCLYdSgeK",
+    "episode_id": "3irvIXbUTkrESKCLYdSgeK"
+   },
+   {
+    "feed_index": 720,
+    "title": "דרך השם הרמח\"ל חלק רביעי (שמע)",
+    "published": "Sat, 23 Sep 2023 22:06:05 GMT",
+    "episode_url": "https://open.spotify.com/episode/5qcMW5jGCdi65tx0BYnKIl",
+    "episode_id": "5qcMW5jGCdi65tx0BYnKIl"
+   },
+   {
+    "feed_index": 721,
+    "title": "דרך השם הרמח\"ל חלק שלישי (שמע)",
+    "published": "Mon, 18 Sep 2023 21:05:35 GMT",
+    "episode_url": "https://open.spotify.com/episode/0zkOCRqFkMjU83BGhGXYal",
+    "episode_id": "0zkOCRqFkMjU83BGhGXYal"
+   },
+   {
+    "feed_index": 722,
+    "title": "תהילים פרק כז עם פירוש המלבי\"ם",
+    "published": "Mon, 11 Sep 2023 20:22:10 GMT",
+    "episode_url": "https://open.spotify.com/episode/0T31Qw4SGMHP4zV21t5UiW",
+    "episode_id": "0T31Qw4SGMHP4zV21t5UiW"
+   },
+   {
+    "feed_index": 723,
+    "title": "דרך השם הרמח\"ל חלק שני (שמע)",
+    "published": "Sun, 03 Sep 2023 20:45:21 GMT",
+    "episode_url": "https://open.spotify.com/episode/7qhQ5CfitmIaPRJfnfYPQ0",
+    "episode_id": "7qhQ5CfitmIaPRJfnfYPQ0"
+   },
+   {
+    "feed_index": 724,
+    "title": "דרך השם הרמח\"ל הקדמה וחלק ראשון (שמע)",
+    "published": "Tue, 29 Aug 2023 21:04:43 GMT",
+    "episode_url": "https://open.spotify.com/episode/6TBMORz0rTTXZXohGJWtTP",
+    "episode_id": "6TBMORz0rTTXZXohGJWtTP"
+   },
+   {
+    "feed_index": 725,
+    "title": "מאמר הדור",
+    "published": "Sat, 19 Aug 2023 22:03:06 GMT",
+    "episode_url": "https://open.spotify.com/episode/1JhJD2D38wbmDVQqbJI0fr",
+    "episode_id": "1JhJD2D38wbmDVQqbJI0fr"
+   },
+   {
+    "feed_index": 726,
+    "title": "מאמרי הראיה - לאחדותו של הרמבם",
+    "published": "Mon, 14 Aug 2023 19:46:18 GMT",
+    "episode_url": "https://open.spotify.com/episode/0ooIxZZyZjOmDlVtpeSADt",
+    "episode_id": "0ooIxZZyZjOmDlVtpeSADt"
+   },
+   {
+    "feed_index": 727,
+    "title": "מאמרי הראיה - מכתב לפועל המזרחי",
+    "published": "Sun, 13 Aug 2023 20:07:00 GMT",
+    "episode_url": "https://open.spotify.com/episode/2gzrAKy8MfVenWYyI18t6N",
+    "episode_id": "2gzrAKy8MfVenWYyI18t6N"
+   },
+   {
+    "feed_index": 728,
+    "title": "יסורים ממרקים",
+    "published": "Wed, 09 Aug 2023 18:58:02 GMT",
+    "episode_url": "https://open.spotify.com/episode/4BRnDBfz4wyoV9ReHRvj14",
+    "episode_id": "4BRnDBfz4wyoV9ReHRvj14"
+   },
+   {
+    "feed_index": 729,
+    "title": "למהלך האידיאות בישראל",
+    "published": "Tue, 27 Jun 2023 17:35:22 GMT",
+    "episode_url": "https://open.spotify.com/episode/45YklluxWEt0qyphvZRHAM",
+    "episode_id": "45YklluxWEt0qyphvZRHAM"
+   },
+   {
+    "feed_index": 730,
+    "title": "אם הבנים שמחה פרק - ד (כולל נספח מאמר שבת קודש)",
+    "published": "Wed, 14 Jun 2023 04:00:00 GMT",
+    "episode_url": "https://open.spotify.com/episode/63je0KpaX3TRmdgGUwGLr6",
+    "episode_id": "63je0KpaX3TRmdgGUwGLr6"
+   },
+   {
+    "feed_index": 731,
+    "title": "אם הבנים שמחה - פרק ג",
+    "published": "Thu, 01 Jun 2023 23:32:23 GMT",
+    "episode_url": "https://open.spotify.com/episode/2XH7EZw3ZqEctvGHOXQGKH",
+    "episode_id": "2XH7EZw3ZqEctvGHOXQGKH"
+   },
+   {
+    "feed_index": 732,
+    "title": "ספר \"הכוזרי\" מאמר חמישי-חיבורו של רבי יהודה הלוי (שמע)",
+    "published": "Thu, 20 Apr 2023 08:52:41 GMT",
+    "episode_url": "https://open.spotify.com/episode/7DTmtUKPi0ednOqjfOJMdM",
+    "episode_id": "7DTmtUKPi0ednOqjfOJMdM"
+   },
+   {
+    "feed_index": 733,
+    "title": "ספר \"הכוזרי\" מאמר רביעי-חיבורו של רבי יהודה הלוי (שמע)",
+    "published": "Thu, 20 Apr 2023 08:49:02 GMT",
+    "episode_url": "https://open.spotify.com/episode/60XJCfDFdTYDFtSxypIJWu",
+    "episode_id": "60XJCfDFdTYDFtSxypIJWu"
+   },
+   {
+    "feed_index": 734,
+    "title": "ספר \"הכוזרי\" מאמר שלישי-חיבורו של רבי יהודה הלוי (שמע)",
+    "published": "Thu, 20 Apr 2023 08:44:56 GMT",
+    "episode_url": "https://open.spotify.com/episode/0y3IXlg2te0Ws8KCdsvc1V",
+    "episode_id": "0y3IXlg2te0Ws8KCdsvc1V"
+   },
+   {
+    "feed_index": 735,
+    "title": "ספר \"הכוזרי\" מאמר שני-חיבורו של רבי יהודה הלוי (שמע)",
+    "published": "Thu, 20 Apr 2023 08:37:50 GMT",
+    "episode_url": "https://open.spotify.com/episode/2ALk6cJ0rCUxLwEUBmX9Vm",
+    "episode_id": "2ALk6cJ0rCUxLwEUBmX9Vm"
+   },
+   {
+    "feed_index": 736,
+    "title": "ביטול עיקרי דת הנוצרים - רבי חסדאי קרשקש",
+    "published": "Thu, 20 Apr 2023 07:52:36 GMT",
+    "episode_url": "https://open.spotify.com/episode/5zeKOgDrfes2xmrFx5dPCB",
+    "episode_id": "5zeKOgDrfes2xmrFx5dPCB"
+   },
+   {
+    "feed_index": 737,
+    "title": "מלחמות היהודים ספר ד",
+    "published": "Thu, 20 Apr 2023 07:23:18 GMT",
+    "episode_url": "https://open.spotify.com/episode/3qiWLVtx7Su8zA4iM3g8xz",
+    "episode_id": "3qiWLVtx7Su8zA4iM3g8xz"
+   },
+   {
+    "feed_index": 738,
+    "title": "מלחמות היהודים ספר ג",
+    "published": "Sun, 16 Apr 2023 15:35:08 GMT",
+    "episode_url": "https://open.spotify.com/episode/46aLnIU0Aa5dEg5ce9Gc9C",
+    "episode_id": "46aLnIU0Aa5dEg5ce9Gc9C"
+   },
+   {
+    "feed_index": 739,
+    "title": "אם הבנים שמחה - פרק ב",
+    "published": "Sun, 16 Apr 2023 14:06:04 GMT",
+    "episode_url": "https://open.spotify.com/episode/0ffnq2t3BTO2OAuyqKkbKR",
+    "episode_id": "0ffnq2t3BTO2OAuyqKkbKR"
+   },
+   {
+    "feed_index": 740,
+    "title": "מלחמות היהודים ספר א",
+    "published": "Sun, 16 Apr 2023 13:19:26 GMT",
+    "episode_url": "https://open.spotify.com/episode/35cQ3aSVhQKE4zCfkXYlkT",
+    "episode_id": "35cQ3aSVhQKE4zCfkXYlkT"
+   },
+   {
+    "feed_index": 741,
+    "title": "ויכוח רבי שמעון בר צמח דוראן- סתירת אמונת הנוצרים",
+    "published": "Sun, 16 Apr 2023 12:46:06 GMT",
+    "episode_url": "https://open.spotify.com/episode/5cVkwrq9UMCmx4YBWaUcn6",
+    "episode_id": "5cVkwrq9UMCmx4YBWaUcn6"
+   },
+   {
+    "feed_index": 742,
+    "title": "אם הבנים שמחה - פרק א",
+    "published": "Fri, 13 Jan 2023 12:00:49 GMT",
+    "episode_url": "https://open.spotify.com/episode/32bRFPX2oVxBFzxicKszln",
+    "episode_id": "32bRFPX2oVxBFzxicKszln"
+   },
+   {
+    "feed_index": 743,
+    "title": "אם הבנים שמחה - פתח דבר",
+    "published": "Fri, 13 Jan 2023 11:57:24 GMT",
+    "episode_url": "https://open.spotify.com/episode/7ege5HeqcZTUxSDUPuCfHG",
+    "episode_id": "7ege5HeqcZTUxSDUPuCfHG"
+   },
+   {
+    "feed_index": 744,
+    "title": "ספר \"הכוזרי\" מאמר ראשון-חיבורו של רבי יהודה הלוי (שמע)",
+    "published": "Fri, 13 Jan 2023 11:23:19 GMT",
+    "episode_url": "https://open.spotify.com/episode/4165722ajjmeEMEuy69PH8",
+    "episode_id": "4165722ajjmeEMEuy69PH8"
+   },
+   {
+    "feed_index": 745,
+    "title": "ויכוח הרמב\"ן - ויכוח ברצלונה",
+    "published": "Sun, 08 Jan 2023 18:33:42 GMT",
+    "episode_url": "https://open.spotify.com/episode/6SWemnTOh7sftQGLyBiaTp",
+    "episode_id": "6SWemnTOh7sftQGLyBiaTp"
+   },
+   {
+    "feed_index": 746,
+    "title": "ספר המקבים א (שמע) פרקים ח-טז (2/2)",
+    "published": "Sun, 08 Jan 2023 06:36:10 GMT",
+    "episode_url": "https://open.spotify.com/episode/2hY93gaCu2FO09B0GBk77Y",
+    "episode_id": "2hY93gaCu2FO09B0GBk77Y"
+   },
+   {
+    "feed_index": 747,
+    "title": "ספר המקבים א (שמע) פרקים א-ז ( 1/2)",
+    "published": "Fri, 06 Jan 2023 09:41:40 GMT",
+    "episode_url": "https://open.spotify.com/episode/4RMzezlxryrM2jJ33w4ftH",
+    "episode_id": "4RMzezlxryrM2jJ33w4ftH"
+   }
+  ],
+  "parasha": [
+   {
+    "feed_index": 55,
+    "title": "וזאת הברכה - מנהיגות של אחריות ותשובה: דרכו של יהודה",
+    "published": "Fri, 02 Oct 2026 11:38:49 GMT",
+    "episode_url": "https://open.spotify.com/episode/1szi2shmXVGFjRkCgGjiKa",
+    "episode_id": "1szi2shmXVGFjRkCgGjiKa"
+   },
+   {
+    "feed_index": 65,
+    "title": "יום הכיפורים - מהמפגש הנשגב בקודש אל הקדושה שבחיי היומיום",
+    "published": "Sun, 20 Sep 2026 13:02:27 GMT",
+    "episode_url": "https://open.spotify.com/episode/6Ykhid2SBp7GGwJkX7pSSX",
+    "episode_id": "6Ykhid2SBp7GGwJkX7pSSX"
+   },
+   {
+    "feed_index": 67,
+    "title": "סוד התיקון והגאולה הנצחית בשירת האזינו",
+    "published": "Fri, 18 Sep 2026 08:48:40 GMT",
+    "episode_url": "https://open.spotify.com/episode/1kaIZhha48DmtkD6S6ZpUO",
+    "episode_id": "1kaIZhha48DmtkD6S6ZpUO"
+   },
+   {
+    "feed_index": 77,
+    "title": "ניצבים־וילך - עם הנצח, הברית שמעל להיסטוריה וסוד הבחירה החופשית",
+    "published": "Fri, 04 Sep 2026 11:40:21 GMT",
+    "episode_url": "https://open.spotify.com/episode/5Ea8OMYKd8EUJpoNlk40Eh",
+    "episode_id": "5Ea8OMYKd8EUJpoNlk40Eh"
+   },
+   {
+    "feed_index": 84,
+    "title": "פרשת כי תבוא - מה שווה ירושה מפוארת אם איננו עושים איתה דבר?",
+    "published": "Fri, 28 Aug 2026 08:31:48 GMT",
+    "episode_url": "https://open.spotify.com/episode/3d2BjnNKVxx8g2RwcJ7XuR",
+    "episode_id": "3d2BjnNKVxx8g2RwcJ7XuR"
+   },
+   {
+    "feed_index": 91,
+    "title": "פרשת כי תצא - הניצחון שמתחיל דווקא בתוך האדם",
+    "published": "Fri, 21 Aug 2026 11:49:52 GMT",
+    "episode_url": "https://open.spotify.com/episode/5ruNbTMc43YFyQHRZ3Lo4V",
+    "episode_id": "5ruNbTMc43YFyQHRZ3Lo4V"
+   },
+   {
+    "feed_index": 97,
+    "title": "פרשת שופטים - אנטומיה של חברה בריאה: סדר כוחות הממשל הלאומי",
+    "published": "Fri, 14 Aug 2026 10:24:16 GMT",
+    "episode_url": "https://open.spotify.com/episode/3cg1r9QBenqHYtJyVX0pyv",
+    "episode_id": "3cg1r9QBenqHYtJyVX0pyv"
+   },
+   {
+    "feed_index": 102,
+    "title": "בין ראייה לשמיעה: מהות הבחירה והקדושה בפרשת ראה",
+    "published": "Fri, 07 Aug 2026 10:21:11 GMT",
+    "episode_url": "https://open.spotify.com/episode/5eQhderxW530CHxmRjbTB6",
+    "episode_id": "5eQhderxW530CHxmRjbTB6"
+   },
+   {
+    "feed_index": 108,
+    "title": "דרך ארץ, סגולה וירושת הארץ בפרשת עקב",
+    "published": "Fri, 31 Jul 2026 09:22:45 GMT",
+    "episode_url": "https://open.spotify.com/episode/4j7NiArCtmRzDozhMsDSfm",
+    "episode_id": "4j7NiArCtmRzDozhMsDSfm"
+   },
+   {
+    "feed_index": 113,
+    "title": "ואתחנן: מסע הנשמה מכור הברזל אל אחדות ה'",
+    "published": "Fri, 24 Jul 2026 09:23:54 GMT",
+    "episode_url": "https://open.spotify.com/episode/0YGkgWxy5yB7KUM8KDJtZZ",
+    "episode_id": "0YGkgWxy5yB7KUM8KDJtZZ"
+   },
+   {
+    "feed_index": 119,
+    "title": "מסיני למעשה: חזון התורה והמנהיגות בפרשת דברים",
+    "published": "Fri, 17 Jul 2026 08:22:00 GMT",
+    "episode_url": "https://open.spotify.com/episode/75dmzpJIqtK18U0q7eEJvy",
+    "episode_id": "75dmzpJIqtK18U0q7eEJvy"
+   },
+   {
+    "feed_index": 127,
+    "title": "ממטות ומסעי אל שיבת ציון: מסע של התבגרות רוחנית",
+    "published": "Fri, 10 Jul 2026 09:54:54 GMT",
+    "episode_url": "https://open.spotify.com/episode/1XQhVZIj8WJCSYaZHqEfNP",
+    "episode_id": "1XQhVZIj8WJCSYaZHqEfNP"
+   },
+   {
+    "feed_index": 134,
+    "title": "פנחס: קנאות הלב ורוח התורה בשיבת ציון",
+    "published": "Fri, 03 Jul 2026 07:46:57 GMT",
+    "episode_url": "https://open.spotify.com/episode/0IFjMeB17uawy1UyXTZmBl",
+    "episode_id": "0IFjMeB17uawy1UyXTZmBl"
+   },
+   {
+    "feed_index": 144,
+    "title": "פרשת בלק: חזון התחייה הלאומית ושליחות ישראל בעמים",
+    "published": "Thu, 25 Jun 2026 16:22:32 GMT",
+    "episode_url": "https://open.spotify.com/episode/6bTwnQsuNbXwJuY31VeC7n",
+    "episode_id": "6bTwnQsuNbXwJuY31VeC7n"
+   },
+   {
+    "feed_index": 152,
+    "title": "פרשת חוקת: מפת דרכים מחוקה לגאולה לאומית",
+    "published": "Fri, 19 Jun 2026 08:32:01 GMT",
+    "episode_url": "https://open.spotify.com/episode/0t1d2T6BMLrIah0iqhj0Pt",
+    "episode_id": "0t1d2T6BMLrIah0iqhj0Pt"
+   },
+   {
+    "feed_index": 159,
+    "title": "אשליית השוויון והיררכיית הקודש: בין קורח לג'ון לנון",
+    "published": "Fri, 12 Jun 2026 07:02:02 GMT",
+    "episode_url": "https://open.spotify.com/episode/1VKfP67ZbsRRimFRWicmj8",
+    "episode_id": "1VKfP67ZbsRRimFRWicmj8"
+   },
+   {
+    "feed_index": 165,
+    "title": "ישראל: מסע הגיבור שלא נגמר",
+    "published": "Fri, 05 Jun 2026 13:27:41 GMT",
+    "episode_url": "https://open.spotify.com/episode/0nuIJf5HqTOAYgUDDpLGQo",
+    "episode_id": "0nuIJf5HqTOAYgUDDpLGQo"
+   },
+   {
+    "feed_index": 172,
+    "title": "המנורה הטהורה - כשהחכמה הופכת לאור חיים",
+    "published": "Fri, 29 May 2026 11:31:56 GMT",
+    "episode_url": "https://open.spotify.com/episode/3f5k2pKS2L0Rtys0Icz9aq",
+    "episode_id": "3f5k2pKS2L0Rtys0Icz9aq"
+   },
+   {
+    "feed_index": 182,
+    "title": "פרשת נשא - כשהשבר הופך לשליחות",
+    "published": "Thu, 21 May 2026 13:49:57 GMT",
+    "episode_url": "https://open.spotify.com/episode/5b5fqaC2C7iAs5YvLAquN2",
+    "episode_id": "5b5fqaC2C7iAs5YvLAquN2"
+   },
+   {
+    "feed_index": 192,
+    "title": "סוד המדבר: סדר, אחריות ואהבה בארץ לא זרועה",
+    "published": "Fri, 15 May 2026 07:15:32 GMT",
+    "episode_url": "https://open.spotify.com/episode/4wJltt3WzbX9W1mJQdjorf",
+    "episode_id": "4wJltt3WzbX9W1mJQdjorf"
+   },
+   {
+    "feed_index": 202,
+    "title": "אהבה מעבר לדין: סוד הברית הנצחית בפרשת בחוקותי",
+    "published": "Fri, 08 May 2026 08:09:03 GMT",
+    "episode_url": "https://open.spotify.com/episode/2WBJG0MnRHzVN7dWvgCKag",
+    "episode_id": "2WBJG0MnRHzVN7dWvgCKag"
+   },
+   {
+    "feed_index": 213,
+    "title": "פרשת אמור: קדושת החיים מול מגפת הציניות",
+    "published": "Fri, 01 May 2026 07:16:25 GMT",
+    "episode_url": "https://open.spotify.com/episode/7CB5jZg4XRB3AFf4TBhta3",
+    "episode_id": "7CB5jZg4XRB3AFf4TBhta3"
+   },
+   {
+    "feed_index": 224,
+    "title": "אחרי מות - קדושים: בין יראה לאהבה: הקדושה שבפסגת ההר ובשגרת היום-יום",
+    "published": "Fri, 24 Apr 2026 09:00:58 GMT",
+    "episode_url": "https://open.spotify.com/episode/3izVu3SLfyYErOWWqpLoBn",
+    "episode_id": "3izVu3SLfyYErOWWqpLoBn"
+   },
+   {
+    "feed_index": 233,
+    "title": "סוד המשבר והקפיצה אל המדרגה השמינית",
+    "published": "Fri, 17 Apr 2026 08:56:27 GMT",
+    "episode_url": "https://open.spotify.com/episode/3v2aneKwLTFHTuGNUYa252",
+    "episode_id": "3v2aneKwLTFHTuGNUYa252"
+   },
+   {
+    "feed_index": 243,
+    "title": "סוד ההבחנה: קדושת הגבולות בתוך עולם השפע",
+    "published": "Fri, 10 Apr 2026 09:06:21 GMT",
+    "episode_url": "https://open.spotify.com/episode/0awQcM9TEru828YtUwXxe5",
+    "episode_id": "0awQcM9TEru828YtUwXxe5"
+   },
+   {
+    "feed_index": 259,
+    "title": "שולחן המשפחה - המרד האולטימטיבי נגד אימפריות של חושך",
+    "published": "Sat, 28 Mar 2026 18:59:15 GMT",
+    "episode_url": "https://open.spotify.com/episode/5Q219Xm3CZPGUqpFOm4Ioe",
+    "episode_id": "5Q219Xm3CZPGUqpFOm4Ioe"
+   },
+   {
+    "feed_index": 261,
+    "title": "בין בחירה לקרבה: סוד עבודת הכהונה והדעה בפרשת צו",
+    "published": "Thu, 26 Mar 2026 23:10:41 GMT",
+    "episode_url": "https://open.spotify.com/episode/2QRYaGdtoQ7nx2D3Efuc0n",
+    "episode_id": "2QRYaGdtoQ7nx2D3Efuc0n"
+   },
+   {
+    "feed_index": 274,
+    "title": "קריאת האינסוף: סוד הקורבנות והמוסר האלוקי בפרשת ויקרא",
+    "published": "Fri, 20 Mar 2026 00:12:49 GMT",
+    "episode_url": "https://open.spotify.com/episode/3t7WkjxfrUoIF1tXNhZoI9",
+    "episode_id": "3t7WkjxfrUoIF1tXNhZoI9"
+   },
+   {
+    "feed_index": 288,
+    "title": "סוד הבניין הלאומי: איסוף השברים והקמת הבלתי אפשרי",
+    "published": "Thu, 12 Mar 2026 16:23:53 GMT",
+    "episode_url": "https://open.spotify.com/episode/0HZFOIGFm29MW6asQz6B4I",
+    "episode_id": "0HZFOIGFm29MW6asQz6B4I"
+   },
+   {
+    "feed_index": 298,
+    "title": "אשליית העגל וסוד מחצית השקל: מבט פילוסופי על תיקון לאומי",
+    "published": "Fri, 06 Mar 2026 11:00:00 GMT",
+    "episode_url": "https://open.spotify.com/episode/5E0dCT55cuvl3s6pqVjOl7",
+    "episode_id": "5E0dCT55cuvl3s6pqVjOl7"
+   },
+   {
+    "feed_index": 319,
+    "title": "תצוה - הקדושה שבתוך הסדר והלבוש המקודש",
+    "published": "Sat, 21 Feb 2026 21:50:42 GMT",
+    "episode_url": "https://open.spotify.com/episode/2gQBuk7ruyP53xcD3yl79h",
+    "episode_id": "2gQBuk7ruyP53xcD3yl79h"
+   },
+   {
+    "feed_index": 335,
+    "title": "ארזים ברוח: עצי השיטים כתוכנית אב למשכן",
+    "published": "Sat, 14 Feb 2026 18:56:47 GMT",
+    "episode_url": "https://open.spotify.com/episode/6Yd3jxmwkTj90nDEfexPVW",
+    "episode_id": "6Yd3jxmwkTj90nDEfexPVW"
+   },
+   {
+    "feed_index": 344,
+    "title": "עין תחת עין: בין משפט צדק לתיקון רוחני",
+    "published": "Mon, 09 Feb 2026 06:28:14 GMT",
+    "episode_url": "https://open.spotify.com/episode/14l5W849kLOFHPGNorT5YF",
+    "episode_id": "14l5W849kLOFHPGNorT5YF"
+   },
+   {
+    "feed_index": 361,
+    "title": "דרך ארץ ומוסר כיסוד למעמד הר סיני",
+    "published": "Sat, 31 Jan 2026 20:22:55 GMT",
+    "episode_url": "https://open.spotify.com/episode/0Y0JmZ3BMHujApE5N9iBSW",
+    "episode_id": "0Y0JmZ3BMHujApE5N9iBSW"
+   },
+   {
+    "feed_index": 375,
+    "title": "הדרגתיות בעיצוב הזהות: מסע המדבר כמודל חינוכי לאומי",
+    "published": "Sat, 24 Jan 2026 22:27:28 GMT",
+    "episode_url": "https://open.spotify.com/episode/2hQepGA6X3kJU5bvLvQusD",
+    "episode_id": "2hQepGA6X3kJU5bvLvQusD"
+   },
+   {
+    "feed_index": 390,
+    "title": "נתיבי חירות: התעוררות לאומית ורוחנית בפרשת בא",
+    "published": "Sat, 17 Jan 2026 21:50:45 GMT",
+    "episode_url": "https://open.spotify.com/episode/7e2W76uu3wXX9nFpmI3SiH",
+    "episode_id": "7e2W76uu3wXX9nFpmI3SiH"
+   },
+   {
+    "feed_index": 407,
+    "title": "המטה והנחש: אחדות הבריאה האלוהית בתורה",
+    "published": "Sat, 10 Jan 2026 20:18:03 GMT",
+    "episode_url": "https://open.spotify.com/episode/1AEYrvcVT20MwDn7AaIMsU",
+    "episode_id": "1AEYrvcVT20MwDn7AaIMsU"
+   },
+   {
+    "feed_index": 425,
+    "title": "התהוות האומה וצמיחת מנהיגות משה בפרשת שמות",
+    "published": "Sat, 03 Jan 2026 21:14:18 GMT",
+    "episode_url": "https://open.spotify.com/episode/6RmWaLMFSQa0ZMXaRAFuun",
+    "episode_id": "6RmWaLMFSQa0ZMXaRAFuun"
+   },
+   {
+    "feed_index": 427,
+    "title": "שיבת הבכור: למה המערב כועס - ולמה הוא צריך את ישראל",
+    "published": "Fri, 02 Jan 2026 13:00:05 GMT",
+    "episode_url": "https://open.spotify.com/episode/7E1hWl1vQMGXrOHf6LjpVm",
+    "episode_id": "7E1hWl1vQMGXrOHf6LjpVm"
+   },
+   {
+    "feed_index": 444,
+    "title": "ויחי: הזהות היהודית בין גלות לגאולה",
+    "published": "Sat, 27 Dec 2025 18:42:36 GMT",
+    "episode_url": "https://open.spotify.com/episode/15SWGcNWk1G4U9ZMGldrM1",
+    "episode_id": "15SWGcNWk1G4U9ZMGldrM1"
+   },
+   {
+    "feed_index": 445,
+    "title": "הדרישה לגדלות: שורשי המחלוקת והאחדות בישראל",
+    "published": "Fri, 26 Dec 2025 10:49:03 GMT",
+    "episode_url": "https://open.spotify.com/episode/53zcIklFT0hL2DkYIKPncg",
+    "episode_id": "53zcIklFT0hL2DkYIKPncg"
+   },
+   {
+    "feed_index": 456,
+    "title": "יהודה ויוסף: בין חזון למעשה בהנהגת האומה",
+    "published": "Sat, 20 Dec 2025 21:11:51 GMT",
+    "episode_url": "https://open.spotify.com/episode/2lRMZ6mLl3qSzFCOjdF8jt",
+    "episode_id": "2lRMZ6mLl3qSzFCOjdF8jt"
+   },
+   {
+    "feed_index": 470,
+    "title": "יוסף, התורה ותיקון העולם - פרשת מקץ",
+    "published": "Sat, 13 Dec 2025 16:59:52 GMT",
+    "episode_url": "https://open.spotify.com/episode/7lio7OWWW5V4LCJwIDko63",
+    "episode_id": "7lio7OWWW5V4LCJwIDko63"
+   },
+   {
+    "feed_index": 480,
+    "title": "הניצוץ המקודש מול עוצמת החומר: וישב וחנוכה",
+    "published": "Sat, 06 Dec 2025 20:46:06 GMT",
+    "episode_url": "https://open.spotify.com/episode/00V5uqs68EWeTMJNaWS441",
+    "episode_id": "00V5uqs68EWeTMJNaWS441"
+   },
+   {
+    "feed_index": 500,
+    "title": "מעשה אבות: השלמת נדר יעקב וקדושת המקום",
+    "published": "Sat, 29 Nov 2025 21:12:56 GMT",
+    "episode_url": "https://open.spotify.com/episode/4hKv4iVQBSsczkSTl4rZaF",
+    "episode_id": "4hKv4iVQBSsczkSTl4rZaF"
+   },
+   {
+    "feed_index": 510,
+    "title": "מסע יעקב: מן המפגש המקומי אל הייעוד האוניברסלי",
+    "published": "Sat, 22 Nov 2025 22:11:59 GMT",
+    "episode_url": "https://open.spotify.com/episode/5hAb3khmNwINgWKjIoZztH",
+    "episode_id": "5hAb3khmNwINgWKjIoZztH"
+   },
+   {
+    "feed_index": 526,
+    "title": "אברהם ויצחק: גישות האמונה בפרשת תולדות",
+    "published": "Sat, 15 Nov 2025 18:47:33 GMT",
+    "episode_url": "https://open.spotify.com/episode/17ENQTm8T8lwsk85bdRV8r",
+    "episode_id": "17ENQTm8T8lwsk85bdRV8r"
+   },
+   {
+    "feed_index": 539,
+    "title": "הכוח הנצחי של שרה במורשת ישראל",
+    "published": "Sat, 08 Nov 2025 20:14:00 GMT",
+    "episode_url": "https://open.spotify.com/episode/4IyNPzXgn0N7Z5GvAphQp0",
+    "episode_id": "4IyNPzXgn0N7Z5GvAphQp0"
+   },
+   {
+    "feed_index": 543,
+    "title": "קריסת הדמוגרפיה העולמית לאור פרשת וירא והמאבק על משמעותה המוסרית",
+    "published": "Fri, 07 Nov 2025 06:45:10 GMT",
+    "episode_url": "https://open.spotify.com/episode/6r5VeeetrOLGVMsxqCuMAT",
+    "episode_id": "6r5VeeetrOLGVMsxqCuMAT"
+   },
+   {
+    "feed_index": 554,
+    "title": "וירא: חסד, אמונה וברכה אלוקית",
+    "published": "Sat, 01 Nov 2025 20:00:54 GMT",
+    "episode_url": "https://open.spotify.com/episode/5Zo9nKdnRjfNrxN4MppG7Y",
+    "episode_id": "5Zo9nKdnRjfNrxN4MppG7Y"
+   },
+   {
+    "feed_index": 566,
+    "title": "לך לך: תיקון אישי ועולמי",
+    "published": "Sat, 25 Oct 2025 21:16:39 GMT",
+    "episode_url": "https://open.spotify.com/episode/0YAv73PjRy474XwAz5mQ88",
+    "episode_id": "0YAv73PjRy474XwAz5mQ88"
+   },
+   {
+    "feed_index": 574,
+    "title": "נח, תיקון ויסוד שליחות אברהם",
+    "published": "Sun, 19 Oct 2025 20:50:55 GMT",
+    "episode_url": "https://open.spotify.com/episode/5qZSbf7psvWIrlbsabOCs4",
+    "episode_id": "5qZSbf7psvWIrlbsabOCs4"
+   },
+   {
+    "feed_index": 582,
+    "title": "בראשית: עץ הדעת, חיים ותיקון",
+    "published": "Thu, 16 Oct 2025 05:10:34 GMT",
+    "episode_url": "https://open.spotify.com/episode/5YmhsWACzxqdF0oNkkUybu",
+    "episode_id": "5YmhsWACzxqdF0oNkkUybu"
+   },
+   {
+    "feed_index": 600,
+    "title": "יהודה: מנהיגות, תיקון ואחריות ב\"זאת הברכה\"",
+    "published": "Sun, 05 Oct 2025 05:13:10 GMT",
+    "episode_url": "https://open.spotify.com/episode/4GyRaPGnbFA4batd3iz1Pe",
+    "episode_id": "4GyRaPGnbFA4batd3iz1Pe"
+   },
+   {
+    "feed_index": 612,
+    "title": "אברהם גולדשטיין- יום הכיפורים: בין יראה לאהבה ושעיר לעזאזל",
+    "published": "Sat, 27 Sep 2025 19:46:39 GMT",
+    "episode_url": "https://open.spotify.com/episode/1n8kkccPh2wgvYZdSRaugb",
+    "episode_id": "1n8kkccPh2wgvYZdSRaugb"
+   },
+   {
+    "feed_index": 644,
+    "title": "אברהם גולדשטיין- ביכורים: שער אל הנצח",
+    "published": "Sun, 07 Sep 2025 08:48:04 GMT",
+    "episode_url": "https://open.spotify.com/episode/1dMRTuYNdyUBERY6TTrULs",
+    "episode_id": "1dMRTuYNdyUBERY6TTrULs"
+   },
+   {
+    "feed_index": 647,
+    "title": "Ки Теце: целостный взгляд на святую жизнь",
+    "published": "Mon, 01 Sep 2025 20:48:50 GMT",
+    "episode_url": "https://open.spotify.com/episode/11DoT3axEazSiKTul6woDK",
+    "episode_id": "11DoT3axEazSiKTul6woDK"
+   },
+   {
+    "feed_index": 648,
+    "title": "Ki Tetse: A Holistic View of Sacred Life",
+    "published": "Mon, 01 Sep 2025 20:42:53 GMT",
+    "episode_url": "https://open.spotify.com/episode/3IJrSAZKgCWccJc3cXMlwi",
+    "episode_id": "3IJrSAZKgCWccJc3cXMlwi"
+   },
+   {
+    "feed_index": 651,
+    "title": "אברהם גולדשטיין- כי תצא: מבט הוליסטי על חיי קדושה",
+    "published": "Sat, 30 Aug 2025 19:17:17 GMT",
+    "episode_url": "https://open.spotify.com/episode/6HrpFaFgdBp8gBcCXj9St9",
+    "episode_id": "6HrpFaFgdBp8gBcCXj9St9"
+   },
+   {
+    "feed_index": 657,
+    "title": "פרשת משפטים: תורה שבעל פה וחידוש הדורות",
+    "published": "Sun, 24 Aug 2025 16:39:50 GMT",
+    "episode_url": "https://open.spotify.com/episode/3YaOwUjsEA7qADzwX4Fjnj",
+    "episode_id": "3YaOwUjsEA7qADzwX4Fjnj"
+   },
+   {
+    "feed_index": 668,
+    "title": "אברהם גולדשטיין- ראה ושמע: בחירה, קדושה ונאמנות בארץ ישראל",
+    "published": "Sun, 17 Aug 2025 15:06:09 GMT",
+    "episode_url": "https://open.spotify.com/episode/4BSUuISHrGDQv6MXDRPYCK",
+    "episode_id": "4BSUuISHrGDQv6MXDRPYCK"
+   },
+   {
+    "feed_index": 669,
+    "title": "אברהם גולדשטיין- עקב תשמעון: הקשבה לסימפוניה של העולם",
+    "published": "Mon, 11 Aug 2025 19:25:22 GMT",
+    "episode_url": "https://open.spotify.com/episode/2nbgG2pAfdosAEjwhjPKZQ",
+    "episode_id": "2nbgG2pAfdosAEjwhjPKZQ"
+   },
+   {
+    "feed_index": 672,
+    "title": "אברהם גולדשטיין- השמירה שבלב: בין אהבה ליראה",
+    "published": "Mon, 04 Aug 2025 19:03:43 GMT",
+    "episode_url": "https://open.spotify.com/episode/0OkyLiQ883RucirKx4XJo6",
+    "episode_id": "0OkyLiQ883RucirKx4XJo6"
+   },
+   {
+    "feed_index": 677,
+    "title": "אברהם גולדשטיין- דברים: תורת אמת, חיי עולם ואחריות מוסרית",
+    "published": "Tue, 29 Jul 2025 16:54:51 GMT",
+    "episode_url": "https://open.spotify.com/episode/2znUwh0vuINCi8EoWYUDiO",
+    "episode_id": "2znUwh0vuINCi8EoWYUDiO"
+   },
+   {
+    "feed_index": 680,
+    "title": "אברהם גולדשטיין-מתלות לאחריות: בניית אומה בת קיימא",
+    "published": "Tue, 22 Jul 2025 16:47:07 GMT",
+    "episode_url": "https://open.spotify.com/episode/66OhmyEAHbXGxdQPgmTa43",
+    "episode_id": "66OhmyEAHbXGxdQPgmTa43"
+   },
+   {
+    "feed_index": 684,
+    "title": "אברהם גולדשטיין- פרשת פנחס: מנהיגות לאומית עם ערכי קודש",
+    "published": "Tue, 15 Jul 2025 16:32:33 GMT",
+    "episode_url": "https://open.spotify.com/episode/5LK6MUQJPc9yOoY3ut8Eu2",
+    "episode_id": "5LK6MUQJPc9yOoY3ut8Eu2"
+   },
+   {
+    "feed_index": 686,
+    "title": "אברהם גולדשטיין- פרשת בלק: לראות את העתיד, להאמין באמת",
+    "published": "Fri, 11 Jul 2025 12:24:07 GMT",
+    "episode_url": "https://open.spotify.com/episode/547F83hdMyDhznsvGfNxrc",
+    "episode_id": "547F83hdMyDhznsvGfNxrc"
+   }
+  ],
+  "zini": [
+   {
+    "feed_index": 110,
+    "title": "רב אליהו זייני - משבר מנהיגות, גיוס חרדים וגורל האומה",
+    "published": "Tue, 28 Jul 2026 16:29:13 GMT",
+    "episode_url": "https://open.spotify.com/episode/0FOZKHGELfmB8WlMLUwRX3",
+    "episode_id": "0FOZKHGELfmB8WlMLUwRX3"
+   },
+   {
+    "feed_index": 120,
+    "title": "רב אליהו זיני - דברים וחורבן: משנאת חינם לאחדות בישראל",
+    "published": "Thu, 16 Jul 2026 17:35:08 GMT",
+    "episode_url": "https://open.spotify.com/episode/2rt47ypU2ycWkTHdidPUVh",
+    "episode_id": "2rt47ypU2ycWkTHdidPUVh"
+   },
+   {
+    "feed_index": 130,
+    "title": "הרב אליהו זיני - מעבר מיהדות פרטנית ליהדות לאומית בפרשות מטות-מסעי",
+    "published": "Tue, 07 Jul 2026 19:18:04 GMT",
+    "episode_url": "https://open.spotify.com/episode/1e8wzqViay4sP2Y3P6qSeM",
+    "episode_id": "1e8wzqViay4sP2Y3P6qSeM"
+   },
+   {
+    "feed_index": 137,
+    "title": "הרב אליהו זיני - בין טומאה לחיים: סוד פרה אדומה ומשמעותה",
+    "published": "Wed, 01 Jul 2026 05:13:45 GMT",
+    "episode_url": "https://open.spotify.com/episode/5SYJV7jumkEFCjkkl1UpQR",
+    "episode_id": "5SYJV7jumkEFCjkkl1UpQR"
+   },
+   {
+    "feed_index": 146,
+    "title": "הרב אליהו זיני - בלעם, האנטישמיות המודרנית וסגולת ישראל",
+    "published": "Thu, 25 Jun 2026 06:31:14 GMT",
+    "episode_url": "https://open.spotify.com/episode/7dJzNzdqvEBst3vNvUGDJc",
+    "episode_id": "7dJzNzdqvEBst3vNvUGDJc"
+   },
+   {
+    "feed_index": 153,
+    "title": "הרב אליהו זיני - שלמות היהדות: בין גלות לארץ ישראל",
+    "published": "Thu, 18 Jun 2026 18:54:55 GMT",
+    "episode_url": "https://open.spotify.com/episode/23rxtUsw8ztXrrLHcK9jGw",
+    "episode_id": "23rxtUsw8ztXrrLHcK9jGw"
+   },
+   {
+    "feed_index": 160,
+    "title": "הרב אליהו זיני - סכנת השוויון: קורח כשורש הפוסט-מודרניזם והנצרות",
+    "published": "Thu, 11 Jun 2026 07:29:15 GMT",
+    "episode_url": "https://open.spotify.com/episode/3Nh2x2hX8xgeMV3pT3nba5",
+    "episode_id": "3Nh2x2hX8xgeMV3pT3nba5"
+   },
+   {
+    "feed_index": 166,
+    "title": "הרב אליהו זיני - בין קודש לחול: מסע העם אחר משמעות והתעלות",
+    "published": "Thu, 04 Jun 2026 19:13:30 GMT",
+    "episode_url": "https://open.spotify.com/episode/0JjhyyL1GDoDj9WVUNOYFn",
+    "episode_id": "0JjhyyL1GDoDj9WVUNOYFn"
+   },
+   {
+    "feed_index": 176,
+    "title": "הרב אליהו זיני - קמצא ובר קמצא: מבט מחודש על שנאת חינם וחורבן האידיאולוגיה",
+    "published": "Tue, 26 May 2026 20:56:08 GMT",
+    "episode_url": "https://open.spotify.com/episode/0JLyw7NHpRBHq4hzxJgC3B",
+    "episode_id": "0JLyw7NHpRBHq4hzxJgC3B"
+   },
+   {
+    "feed_index": 184,
+    "title": "עוצמה יהודית וריבונות: חזון ההנהגה של הרב זיני",
+    "published": "Thu, 21 May 2026 06:35:34 GMT",
+    "episode_url": "https://open.spotify.com/episode/6pjI0uQ3NIxkGFR0nvQFmF",
+    "episode_id": "6pjI0uQ3NIxkGFR0nvQFmF"
+   },
+   {
+    "feed_index": 199,
+    "title": "הרב אליהו זיני - שני המחנות: המאבק על זהותה של מדינת ישראל",
+    "published": "Sun, 10 May 2026 18:54:54 GMT",
+    "episode_url": "https://open.spotify.com/episode/1cq2BNHWtjdkF98yHfmxO8",
+    "episode_id": "1cq2BNHWtjdkF98yHfmxO8"
+   },
+   {
+    "feed_index": 216,
+    "title": "הרב אליהו זיני - ירושלים: לב הנשמה היהודית וההתגלות שבתוך ההיסטוריה",
+    "published": "Thu, 30 Apr 2026 21:36:11 GMT",
+    "episode_url": "https://open.spotify.com/episode/7My9pM8bYOKczXUjhTOJfZ",
+    "episode_id": "7My9pM8bYOKczXUjhTOJfZ"
+   },
+   {
+    "feed_index": 234,
+    "title": "הרב אליהו זיני: גבורה יהודית בין מרד בר כוכבא לשואה",
+    "published": "Thu, 16 Apr 2026 17:28:52 GMT",
+    "episode_url": "https://open.spotify.com/episode/5NWzOTf8ZG5mHgcnjRk2oG",
+    "episode_id": "5NWzOTf8ZG5mHgcnjRk2oG"
+   },
+   {
+    "feed_index": 240,
+    "title": "אתגר הזהות והקהילה: בין צרפת לישראל בראי הרב אליהו זיני",
+    "published": "Sun, 12 Apr 2026 20:49:52 GMT",
+    "episode_url": "https://open.spotify.com/episode/392a7jZV1EplrP11u3z5B7",
+    "episode_id": "392a7jZV1EplrP11u3z5B7"
+   },
+   {
+    "feed_index": 244,
+    "title": "הרב אליהו זיני - זהות וייעוד: פילוסופיה יהודית מבית מדרשו של לוינס",
+    "published": "Thu, 09 Apr 2026 23:32:22 GMT",
+    "episode_url": "https://open.spotify.com/episode/1O0lRbU8T3z8e9ms19u048",
+    "episode_id": "1O0lRbU8T3z8e9ms19u048"
+   },
+   {
+    "feed_index": 252,
+    "title": "הרב אליהו זיני- זהות ואחריות: לוינס והתודעה היהודית בדורנו",
+    "published": "Wed, 01 Apr 2026 08:15:48 GMT",
+    "episode_url": "https://open.spotify.com/episode/3KPXRI5N9fvpKvHagZhYON",
+    "episode_id": "3KPXRI5N9fvpKvHagZhYON"
+   },
+   {
+    "feed_index": 267,
+    "title": "רב אליהו זיני- הרמח\"ל: תכלית הבריאה והבחירה החופשית (חלק שני)",
+    "published": "Mon, 23 Mar 2026 21:57:46 GMT",
+    "episode_url": "https://open.spotify.com/episode/3lQmeRBL6xasQ1bBuvaRNZ",
+    "episode_id": "3lQmeRBL6xasQ1bBuvaRNZ"
+   },
+   {
+    "feed_index": 279,
+    "title": "הרב אליהו זיני: חג הפסח - יסוד אמונת ישראל",
+    "published": "Tue, 17 Mar 2026 08:44:28 GMT",
+    "episode_url": "https://open.spotify.com/episode/2DFLv4UhGlGj5ry0HX8OkF",
+    "episode_id": "2DFLv4UhGlGj5ry0HX8OkF"
+   },
+   {
+    "feed_index": 289,
+    "title": "רב אליהו זיני: פרשת ויקהל פקודי",
+    "published": "Thu, 12 Mar 2026 16:06:25 GMT",
+    "episode_url": "https://open.spotify.com/episode/3Lr5JdQo0xU7LyCxaRqTRT",
+    "episode_id": "3Lr5JdQo0xU7LyCxaRqTRT"
+   },
+   {
+    "feed_index": 292,
+    "title": "רב אליהו זיני: תקופת העומר ותלמידי רבי עקיבא - מה באמת קרה שם?",
+    "published": "Mon, 09 Mar 2026 20:41:26 GMT",
+    "episode_url": "https://open.spotify.com/episode/7dIcxRgp1KN1DwOPF4PB0g",
+    "episode_id": "7dIcxRgp1KN1DwOPF4PB0g"
+   },
+   {
+    "feed_index": 307,
+    "title": "הרב ד\"ר אליהו רחמים זייני שליט\"א - בין קוד אתי יהודי לקוד האתי של צה\"ל",
+    "published": "Sat, 28 Feb 2026 22:00:33 GMT",
+    "episode_url": "https://open.spotify.com/episode/4l72IuyClZXUXVa5TSOqkf",
+    "episode_id": "4l72IuyClZXUXVa5TSOqkf"
+   },
+   {
+    "feed_index": 315,
+    "title": "הרב אליהו זיני - פורים: למה אין הלל, ומהי באמת מצוות \"זכור\"?",
+    "published": "Mon, 23 Feb 2026 22:21:58 GMT",
+    "episode_url": "https://open.spotify.com/episode/7bMmjEBRlYmqBhLUYkEQzz",
+    "episode_id": "7bMmjEBRlYmqBhLUYkEQzz"
+   },
+   {
+    "feed_index": 328,
+    "title": "הרב אליהו זיני: מהי נשמה - והאם בכלל מותר עדיין לדבר עליה בעולם מודרני?",
+    "published": "Tue, 17 Feb 2026 13:17:28 GMT",
+    "episode_url": "https://open.spotify.com/episode/72qrTcA6lYxzpwctHCrbf3",
+    "episode_id": "72qrTcA6lYxzpwctHCrbf3"
+   },
+   {
+    "feed_index": 345,
+    "title": "אביה יקותיאל- תפיסת ההלכה של הרב אליהו רחמים זייני",
+    "published": "Sun, 08 Feb 2026 20:42:59 GMT",
+    "episode_url": "https://open.spotify.com/episode/4B6eKZPHyxvgtIiwUiV44B",
+    "episode_id": "4B6eKZPHyxvgtIiwUiV44B"
+   },
+   {
+    "feed_index": 346,
+    "title": "הרב אליהו זיני: זהות יהודית והאתיקה של הבינה המלאכותית - מי באמת חושב כאן?",
+    "published": "Sun, 08 Feb 2026 19:44:04 GMT",
+    "episode_url": "https://open.spotify.com/episode/1FWsWvGaFgeFVEy2rg7Vby",
+    "episode_id": "1FWsWvGaFgeFVEy2rg7Vby"
+   },
+   {
+    "feed_index": 362,
+    "title": "הרב אליהו זיני: על המוסר בשעת מלחמה",
+    "published": "Sat, 31 Jan 2026 19:36:04 GMT",
+    "episode_url": "https://open.spotify.com/episode/7l8KDCR23xh6DbabEDEbTN",
+    "episode_id": "7l8KDCR23xh6DbabEDEbTN"
+   },
+   {
+    "feed_index": 376,
+    "title": "הרב אליהו זיני - הלכה, לחיצת יד והמחלוקת על זהות יהודית",
+    "published": "Sat, 24 Jan 2026 22:18:51 GMT",
+    "episode_url": "https://open.spotify.com/episode/5X1vZBC48wxSVnHrcGXt1y",
+    "episode_id": "5X1vZBC48wxSVnHrcGXt1y"
+   },
+   {
+    "feed_index": 391,
+    "title": "הרב אליהו זיני - בינה מלאכותית מול הערכים",
+    "published": "Sat, 17 Jan 2026 21:25:19 GMT",
+    "episode_url": "https://open.spotify.com/episode/3kc5cl0CV549afCdypvIvX",
+    "episode_id": "3kc5cl0CV549afCdypvIvX"
+   },
+   {
+    "feed_index": 408,
+    "title": "רב אליהו זיני: הרמב\"ם והחינוך לקדושה - מסע שלא נגמר אל פסגת האדם",
+    "published": "Sat, 10 Jan 2026 19:50:23 GMT",
+    "episode_url": "https://open.spotify.com/episode/6LQU4ydhyZ22LpEb9DIBSj",
+    "episode_id": "6LQU4ydhyZ22LpEb9DIBSj"
+   },
+   {
+    "feed_index": 426,
+    "title": "הרב אליהו זיני - \"עם ישראל והתורה: היסוד של הזהות היהודית\" חלק 2 מתוך 2",
+    "published": "Sat, 03 Jan 2026 20:23:38 GMT",
+    "episode_url": "https://open.spotify.com/episode/0mgR5O3av6zHmWrHyemX4Q",
+    "episode_id": "0mgR5O3av6zHmWrHyemX4Q"
+   },
+   {
+    "feed_index": 435,
+    "title": "הרב אליהו זיני: השואה - לא גזֵרה עיוורת, אלא קריאה שלא נענתה",
+    "published": "Mon, 29 Dec 2025 21:47:22 GMT",
+    "episode_url": "https://open.spotify.com/episode/5rcLp2Sed6j7zRfpW0ynoo",
+    "episode_id": "5rcLp2Sed6j7zRfpW0ynoo"
+   },
+   {
+    "feed_index": 442,
+    "title": "פולמוס הגיוס: הרב זיני נגד הצהרת הרב יוסף",
+    "published": "Sun, 28 Dec 2025 10:59:38 GMT",
+    "episode_url": "https://open.spotify.com/episode/0d5ICZTKjGL9qm5PyjE8Ys",
+    "episode_id": "0d5ICZTKjGL9qm5PyjE8Ys"
+   },
+   {
+    "feed_index": 443,
+    "title": "הרב אליהו זיני - \"עם ישראל והתורה: היסוד של הזהות היהודית\" חלק 1 מתוך 2",
+    "published": "Sat, 27 Dec 2025 20:25:26 GMT",
+    "episode_url": "https://open.spotify.com/episode/5REpOauLBeiznm8ABhxIKk",
+    "episode_id": "5REpOauLBeiznm8ABhxIKk"
+   },
+   {
+    "feed_index": 449,
+    "title": "הרב אליהו זיני - אחדות הזמנים: הטענה ששיטת רבנו תם זהה לשיטת הגאונים בזמן צאת השבת",
+    "published": "Wed, 24 Dec 2025 17:28:22 GMT",
+    "episode_url": "https://open.spotify.com/episode/6qBGcNAEF0mzYwC8IMiprc",
+    "episode_id": "6qBGcNAEF0mzYwC8IMiprc"
+   },
+   {
+    "feed_index": 455,
+    "title": "הרב אליהו זיני - אור המכבים: המאבק הרוחני שמאחורי פך השמן",
+    "published": "Sun, 21 Dec 2025 21:24:22 GMT",
+    "episode_url": "https://open.spotify.com/episode/0tipBm1rJ0yc2VwvkXNbRW",
+    "episode_id": "0tipBm1rJ0yc2VwvkXNbRW"
+   },
+   {
+    "feed_index": 460,
+    "title": "ד\"ר אליהו זיני והמהפכה השקטה באנליזה הלא־ליניארית",
+    "published": "Thu, 18 Dec 2025 21:13:13 GMT",
+    "episode_url": "https://open.spotify.com/episode/1OMV9A00QmN75MDXPkfEg5",
+    "episode_id": "1OMV9A00QmN75MDXPkfEg5"
+   },
+   {
+    "feed_index": 479,
+    "title": "הרב זיני- יום העצמאות: העידן המשיחי והשיבה לציון",
+    "published": "Sat, 06 Dec 2025 21:15:58 GMT",
+    "episode_url": "https://open.spotify.com/episode/1lg3riOueJ16icDYUG4ZAO",
+    "episode_id": "1lg3riOueJ16icDYUG4ZAO"
+   },
+   {
+    "feed_index": 495,
+    "title": "לשוב אל גאון עוזנו: קריאה אוניברסלית מתוך דבריו של הרב אליהו זיני",
+    "published": "Sun, 30 Nov 2025 21:08:10 GMT",
+    "episode_url": "https://open.spotify.com/episode/4iSeQYkD1hJZyjHxJHWN9f",
+    "episode_id": "4iSeQYkD1hJZyjHxJHWN9f"
+   },
+   {
+    "feed_index": 511,
+    "title": "רב אליהו זיני- צניעות, קדושה וזהות",
+    "published": "Sat, 22 Nov 2025 21:18:11 GMT",
+    "episode_url": "https://open.spotify.com/episode/36GuH0C0B8MYMHA6ambVkX",
+    "episode_id": "36GuH0C0B8MYMHA6ambVkX"
+   },
+   {
+    "feed_index": 518,
+    "title": "הרב אליהו זיני: האורתודוקסיה והצבא - אתגר הגלות בישראל",
+    "published": "Wed, 19 Nov 2025 06:39:53 GMT",
+    "episode_url": "https://open.spotify.com/episode/4QyPGrQZj3NMZsliA2UPVz",
+    "episode_id": "4QyPGrQZj3NMZsliA2UPVz"
+   },
+   {
+    "feed_index": 533,
+    "title": "הרב אליהו זיני - חנוכה: המאבק על הזהות, לא רק על האור",
+    "published": "Tue, 11 Nov 2025 19:39:49 GMT",
+    "episode_url": "https://open.spotify.com/episode/71u859h3tEDLXfxCVf0eAC",
+    "episode_id": "71u859h3tEDLXfxCVf0eAC"
+   },
+   {
+    "feed_index": 547,
+    "title": "רב אליהו זיני - יהודה ויוסף: סימביוזת הרוח והמעשה",
+    "published": "Tue, 04 Nov 2025 20:27:52 GMT",
+    "episode_url": "https://open.spotify.com/episode/1zz8wjhPv0DKGPSJIQF1wG",
+    "episode_id": "1zz8wjhPv0DKGPSJIQF1wG"
+   },
+   {
+    "feed_index": 573,
+    "title": "הרב זיני: זהות, מנהיגות ומינוי דוד זיני לראש השב\"כ",
+    "published": "Mon, 20 Oct 2025 21:02:19 GMT",
+    "episode_url": "https://open.spotify.com/episode/0va1hoGgdX8B1eytK3Q4X5",
+    "episode_id": "0va1hoGgdX8B1eytK3Q4X5"
+   },
+   {
+    "feed_index": 603,
+    "title": "רב אליהו זיני - פסח: חירות ואתגר תרבותי",
+    "published": "Thu, 02 Oct 2025 19:23:43 GMT",
+    "episode_url": "https://open.spotify.com/episode/6EFk3WZQnCiVxLkpSH2mMx",
+    "episode_id": "6EFk3WZQnCiVxLkpSH2mMx"
+   },
+   {
+    "feed_index": 604,
+    "title": "רב אליהו זיני - אהבה אמונה ומשפחה",
+    "published": "Thu, 02 Oct 2025 19:20:44 GMT",
+    "episode_url": "https://open.spotify.com/episode/5AuFhpDoQ8fUgUJlxSKW98",
+    "episode_id": "5AuFhpDoQ8fUgUJlxSKW98"
+   },
+   {
+    "feed_index": 605,
+    "title": "רב אליהו זיני - הרמחל: תכלית הבריאה והבחירה החופשית",
+    "published": "Thu, 02 Oct 2025 19:14:22 GMT",
+    "episode_url": "https://open.spotify.com/episode/7dRXHrxUiOq5HuK2qBK0IR",
+    "episode_id": "7dRXHrxUiOq5HuK2qBK0IR"
+   },
+   {
+    "feed_index": 606,
+    "title": "רב אליהו זיני - זהות עברית מול גלות ונורמליות",
+    "published": "Thu, 02 Oct 2025 19:12:01 GMT",
+    "episode_url": "https://open.spotify.com/episode/1oInDnNe5gpsFGCBKe8AxD",
+    "episode_id": "1oInDnNe5gpsFGCBKe8AxD"
+   },
+   {
+    "feed_index": 607,
+    "title": "רב אליהו זיני - משיח בן יוסף ומשיח בן דוד",
+    "published": "Thu, 02 Oct 2025 19:07:13 GMT",
+    "episode_url": "https://open.spotify.com/episode/4dzo1owZdWxv3bMyhOOlB9",
+    "episode_id": "4dzo1owZdWxv3bMyhOOlB9"
+   },
+   {
+    "feed_index": 615,
+    "title": "ישראל והאוניברסליות: הרב זיני ומישל אונפריי (חלק 2)",
+    "published": "Fri, 26 Sep 2025 07:19:15 GMT",
+    "episode_url": "https://open.spotify.com/episode/3NAcX9ZWyd64RSEpZ0RHPh",
+    "episode_id": "3NAcX9ZWyd64RSEpZ0RHPh"
+   },
+   {
+    "feed_index": 616,
+    "title": "ישראל והאוניברסליות: הרב זיני ומישל אונפריי (חלק 1)",
+    "published": "Fri, 26 Sep 2025 07:17:07 GMT",
+    "episode_url": "https://open.spotify.com/episode/63VIPfyvnMrz62dC7FD0C5",
+    "episode_id": "63VIPfyvnMrz62dC7FD0C5"
+   },
+   {
+    "feed_index": 617,
+    "title": "רב אליהו זיני- אברהם ומלכי-צדק מול תפיסת הנצרות",
+    "published": "Thu, 25 Sep 2025 21:13:43 GMT",
+    "episode_url": "https://open.spotify.com/episode/2kR2JRSG1YyERCk4hnaN2Y",
+    "episode_id": "2kR2JRSG1YyERCk4hnaN2Y"
+   },
+   {
+    "feed_index": 619,
+    "title": "רב אליהו זיני- יהודה מול יוסף: המאבק הדתי והמערב הנשבר",
+    "published": "Thu, 25 Sep 2025 21:11:23 GMT",
+    "episode_url": "https://open.spotify.com/episode/3qGfYczqnbuWFFNmk6pNth",
+    "episode_id": "3qGfYczqnbuWFFNmk6pNth"
+   },
+   {
+    "feed_index": 620,
+    "title": "רב אליהו זיני- אתגרי היהדות והציונות המודרנית",
+    "published": "Thu, 25 Sep 2025 21:09:10 GMT",
+    "episode_url": "https://open.spotify.com/episode/6GUR6aXmoWLcV2PS1yOG9e",
+    "episode_id": "6GUR6aXmoWLcV2PS1yOG9e"
+   },
+   {
+    "feed_index": 622,
+    "title": "רב אליהו זיני- זהות יהודית ומשמעות החיים בארץ",
+    "published": "Thu, 25 Sep 2025 15:35:51 GMT",
+    "episode_url": "https://open.spotify.com/episode/7IFn507hG7BTLRrrmGkN08",
+    "episode_id": "7IFn507hG7BTLRrrmGkN08"
+   },
+   {
+    "feed_index": 623,
+    "title": "רב אליהו זיני- פורים, גלות וגאולה: הלל על נס",
+    "published": "Thu, 25 Sep 2025 15:29:10 GMT",
+    "episode_url": "https://open.spotify.com/episode/1Q67Yu8Q6lBBeYcGwwXyX0",
+    "episode_id": "1Q67Yu8Q6lBBeYcGwwXyX0"
+   },
+   {
+    "feed_index": 625,
+    "title": "רב אליהו זיני- מעמד האישה ביהדות, המשפחה והשירות הצבאי",
+    "published": "Mon, 22 Sep 2025 07:56:50 GMT",
+    "episode_url": "https://open.spotify.com/episode/0RrhYU8XZGyEHFX74PjmwP",
+    "episode_id": "0RrhYU8XZGyEHFX74PjmwP"
+   },
+   {
+    "feed_index": 626,
+    "title": "רב אליהו זיני- מחשבות והנחיות לפסח בעת מגפה",
+    "published": "Sun, 21 Sep 2025 21:34:08 GMT",
+    "episode_url": "https://open.spotify.com/episode/7ok36TU3ByE9jnxTpXO7zI",
+    "episode_id": "7ok36TU3ByE9jnxTpXO7zI"
+   },
+   {
+    "feed_index": 627,
+    "title": "רב אליהו זיני- העם היהודי: בחירה, ייעוד וזהות",
+    "published": "Sun, 21 Sep 2025 21:30:51 GMT",
+    "episode_url": "https://open.spotify.com/episode/1M1djFxLKIRmEWDEUPuhtr",
+    "episode_id": "1M1djFxLKIRmEWDEUPuhtr"
+   },
+   {
+    "feed_index": 628,
+    "title": "רב אליהו זיני- מחלוקת ההלל ביום העצמאות: יחס התורה למחלוקות",
+    "published": "Sun, 21 Sep 2025 21:27:19 GMT",
+    "episode_url": "https://open.spotify.com/episode/5hnQmjfYzSXht8WHNEipSy",
+    "episode_id": "5hnQmjfYzSXht8WHNEipSy"
+   },
+   {
+    "feed_index": 629,
+    "title": "רב אליהו זיני- אוקטובר 7: צומת הזהות היהודית",
+    "published": "Sun, 21 Sep 2025 21:25:18 GMT",
+    "episode_url": "https://open.spotify.com/episode/1QeMpQTNPGfrB6PKE1ABLz",
+    "episode_id": "1QeMpQTNPGfrB6PKE1ABLz"
+   },
+   {
+    "feed_index": 630,
+    "title": "רב אליהו זיני- תורה ומודרניות: מאבק יעקב ועשיו",
+    "published": "Sun, 21 Sep 2025 05:24:30 GMT",
+    "episode_url": "https://open.spotify.com/episode/29jlLWhzaAtZdGBmKtR4jb",
+    "episode_id": "29jlLWhzaAtZdGBmKtR4jb"
+   },
+   {
+    "feed_index": 631,
+    "title": "רב אליהו זיני- תורה ומודרנה: עימות עם מלאך התבונה",
+    "published": "Sun, 21 Sep 2025 04:26:08 GMT",
+    "episode_url": "https://open.spotify.com/episode/333dGNxtXgbq5ranWS8tZr",
+    "episode_id": "333dGNxtXgbq5ranWS8tZr"
+   },
+   {
+    "feed_index": 638,
+    "title": "הרב אליהו זיני - עם שנולד ממשפחה",
+    "published": "Mon, 15 Sep 2025 05:17:59 GMT",
+    "episode_url": "https://open.spotify.com/episode/0Xz2G7kqa7EptzE0WLIBFu",
+    "episode_id": "0Xz2G7kqa7EptzE0WLIBFu"
+   },
+   {
+    "feed_index": 641,
+    "title": "הרב אליהו זיני-חסד: יותר מסתם נדיבות",
+    "published": "Thu, 11 Sep 2025 14:01:04 GMT",
+    "episode_url": "https://open.spotify.com/episode/5YLqfaZEgxuHZwYZOxCJjH",
+    "episode_id": "5YLqfaZEgxuHZwYZOxCJjH"
+   },
+   {
+    "feed_index": 643,
+    "title": "רב אליהו זיני- הציונות כחלק מהיהדות והגאולה",
+    "published": "Mon, 08 Sep 2025 17:01:41 GMT",
+    "episode_url": "https://open.spotify.com/episode/5ZWA0g5KWAzwZPbXsD7QJB",
+    "episode_id": "5ZWA0g5KWAzwZPbXsD7QJB"
+   },
+   {
+    "feed_index": 667,
+    "title": "הרב אליהו זיני- אהבה, יראה וזהות יהודית",
+    "published": "Tue, 19 Aug 2025 04:56:14 GMT",
+    "episode_url": "https://open.spotify.com/episode/6i7Eb3pYLX0EfPRYEBnQM8",
+    "episode_id": "6i7Eb3pYLX0EfPRYEBnQM8"
+   },
+   {
+    "feed_index": 670,
+    "title": "רב אליהו זיני - תקומת ישראל: זהות, אמונה וגבורה",
+    "published": "Mon, 11 Aug 2025 16:21:03 GMT",
+    "episode_url": "https://open.spotify.com/episode/3xOHgbMTjopCHqJzlb48n2",
+    "episode_id": "3xOHgbMTjopCHqJzlb48n2"
+   },
+   {
+    "feed_index": 671,
+    "title": "הרב אליהו זיני - יהדות והייטק: הגשר אל העתיד הישראלי",
+    "published": "Tue, 05 Aug 2025 16:41:35 GMT",
+    "episode_url": "https://open.spotify.com/episode/6sBtIoPs2T1Bs2MBA4r0Mv",
+    "episode_id": "6sBtIoPs2T1Bs2MBA4r0Mv"
+   },
+   {
+    "feed_index": 678,
+    "title": "הרב אליהו זיני- הגנת ישראל היא תורה",
+    "published": "Sun, 27 Jul 2025 05:30:21 GMT",
+    "episode_url": "https://open.spotify.com/episode/1pEKk8RLwJsPRqG9tnY0RP",
+    "episode_id": "1pEKk8RLwJsPRqG9tnY0RP"
+   },
+   {
+    "feed_index": 681,
+    "title": "הרב אליהו זייני- אהבה: מהות הקיום היהודי והאנושי",
+    "published": "Tue, 22 Jul 2025 06:44:44 GMT",
+    "episode_url": "https://open.spotify.com/episode/5pMekiTX161hZWD0uK51og",
+    "episode_id": "5pMekiTX161hZWD0uK51og"
+   },
+   {
+    "feed_index": 683,
+    "title": "רב אליהו זיני - מטות -מסעי: לקראת חיים לאומיים",
+    "published": "Sat, 19 Jul 2025 19:11:58 GMT",
+    "episode_url": "https://open.spotify.com/episode/4XlxP9oAWaI5QtNF7DaMNZ",
+    "episode_id": "4XlxP9oAWaI5QtNF7DaMNZ"
+   },
+   {
+    "feed_index": 685,
+    "title": "שאלות ותשובות עם הרב אליהו זיני: חינוך וזהות יהודית",
+    "published": "Mon, 14 Jul 2025 05:42:29 GMT",
+    "episode_url": "https://open.spotify.com/episode/1EXRdvxQCSdxRLy72w2sz7",
+    "episode_id": "1EXRdvxQCSdxRLy72w2sz7"
+   },
+   {
+    "feed_index": 687,
+    "title": "הרב אליהו זיני -זהות יהודית - יציאה מהגלות",
+    "published": "Wed, 09 Jul 2025 05:15:41 GMT",
+    "episode_url": "https://open.spotify.com/episode/3rh75UOuthW7IckOZqx6ql",
+    "episode_id": "3rh75UOuthW7IckOZqx6ql"
+   },
+   {
+    "feed_index": 688,
+    "title": "הרב אליהו זיני- בלעם, ישראל והמאבק התרבותי",
+    "published": "Sat, 05 Jul 2025 20:26:25 GMT",
+    "episode_url": "https://open.spotify.com/episode/58yERLqtLIP50Inz7bXfas",
+    "episode_id": "58yERLqtLIP50Inz7bXfas"
+   },
+   {
+    "feed_index": 689,
+    "title": "הרב זיני - מאמרו של לוינס \"סימון וייל ביקורת התנ\"ך\" היהדות מול הנצרות",
+    "published": "Tue, 01 Jul 2025 16:16:17 GMT",
+    "episode_url": "https://open.spotify.com/episode/5bVRKORcLIHWPyALRRCTsK",
+    "episode_id": "5bVRKORcLIHWPyALRRCTsK"
+   },
+   {
+    "feed_index": 690,
+    "title": "הרב אליהו זיני - חוקת: טומאת המוות וטיהור הנפש",
+    "published": "Sun, 29 Jun 2025 16:38:46 GMT",
+    "episode_url": "https://open.spotify.com/episode/64tr07TNDwPTvmTpnWppFV",
+    "episode_id": "64tr07TNDwPTvmTpnWppFV"
+   },
+   {
+    "feed_index": 691,
+    "title": "הרב אליהו זיני - פרשת קורח: שורשי הקומוניזם והפוסט-מודרניזם",
+    "published": "Fri, 27 Jun 2025 14:58:32 GMT",
+    "episode_url": "https://open.spotify.com/episode/6ynPjEmLqiJ7myEBaZ2NF7",
+    "episode_id": "6ynPjEmLqiJ7myEBaZ2NF7"
+   },
+   {
+    "feed_index": 692,
+    "title": "הרב ד\"ר אליהו זיני - חטא המרגלים: משמעותו והשלכותיו לדור הגאולה",
+    "published": "Tue, 24 Jun 2025 03:53:43 GMT",
+    "episode_url": "https://open.spotify.com/episode/3TT3iM6Sd2YUDZ7UzJbt8e",
+    "episode_id": "3TT3iM6Sd2YUDZ7UzJbt8e"
+   },
+   {
+    "feed_index": 693,
+    "title": "הרב אליהו זייני - האם הציונות באמת חלק מהיהדות",
+    "published": "Tue, 17 Jun 2025 17:28:36 GMT",
+    "episode_url": "https://open.spotify.com/episode/0vFd0AJ4Y04Gu4w4OUOTOv",
+    "episode_id": "0vFd0AJ4Y04Gu4w4OUOTOv"
+   },
+   {
+    "feed_index": 694,
+    "title": "הרב זיני - הרצל - חזון תורה ותחייה",
+    "published": "Mon, 09 Jun 2025 17:58:58 GMT",
+    "episode_url": "https://open.spotify.com/episode/1cQt8sOSee4Yrn4L0Ehia9",
+    "episode_id": "1cQt8sOSee4Yrn4L0Ehia9"
+   },
+   {
+    "feed_index": 697,
+    "title": "הרב זיני - יום העצמאות - שעת רצון לגילוי שכינה ושיבת ציון תשפ\"ה",
+    "published": "Mon, 12 May 2025 06:59:33 GMT",
+    "episode_url": "https://open.spotify.com/episode/5oq5egluf1pMEFv4GMUPqU",
+    "episode_id": "5oq5egluf1pMEFv4GMUPqU"
+   },
+   {
+    "feed_index": 698,
+    "title": "הרב זיני - עם ישראל: בחירה או ייעוד",
+    "published": "Mon, 12 May 2025 06:34:35 GMT",
+    "episode_url": "https://open.spotify.com/episode/3MHmgTOhct3slmXRMlcn8g",
+    "episode_id": "3MHmgTOhct3slmXRMlcn8g"
+   }
+  ],
+  "topic": [
+   {
+    "feed_index": 53,
+    "title": "פרק 4 - בין חכמת המזרח לברית ישראל - האם גם בדתות העולם מסתתר זיכרון של האחד?",
+    "published": "Mon, 05 Oct 2026 16:15:27 GMT",
+    "episode_url": "https://open.spotify.com/episode/1i9gppo1xwJcLCbaG60PL8",
+    "episode_id": "1i9gppo1xwJcLCbaG60PL8",
+    "why_not_a_sage_episode": "סדרת \"ישראל והאנושות\" - פרק 4"
+   },
+   {
+    "feed_index": 57,
+    "title": "פרק 3 - המראה האיראנית: אתגר הקודש ללא נשמה והתיקון הישראלי",
+    "published": "Wed, 30 Sep 2026 07:59:26 GMT",
+    "episode_url": "https://open.spotify.com/episode/2TJCV86IgnlGlJxK039w1T",
+    "episode_id": "2TJCV86IgnlGlJxK039w1T",
+    "why_not_a_sage_episode": "סדרת \"ישראל והאנושות\" - פרק 3"
+   },
+   {
+    "feed_index": 59,
+    "title": "פרק 2 - לשקם את חוש הקודש: בין סוד הצמצום למשבר המודרנה",
+    "published": "Mon, 28 Sep 2026 06:43:16 GMT",
+    "episode_url": "https://open.spotify.com/episode/0Ko8GM1drmHiJeEzPHlAqi",
+    "episode_id": "0Ko8GM1drmHiJeEzPHlAqi",
+    "why_not_a_sage_episode": "סדרת \"ישראל והאנושות\" - פרק 2"
+   },
+   {
+    "feed_index": 62,
+    "title": "פרק 1 - ישראל והאנושות: בירור רוחני בין ייחוד לאוניברסליות",
+    "published": "Thu, 24 Sep 2026 06:45:21 GMT",
+    "episode_url": "https://open.spotify.com/episode/27sJTtC5zg6wDVyLzBhx5G",
+    "episode_id": "27sJTtC5zg6wDVyLzBhx5G",
+    "why_not_a_sage_episode": "סדרת \"ישראל והאנושות\" - פרק 1"
+   },
+   {
+    "feed_index": 251,
+    "title": "ישראל והאומות: חלוקת התפקידים שנשכחה",
+    "published": "Fri, 03 Apr 2026 15:29:19 GMT",
+    "episode_url": "https://open.spotify.com/episode/008Ek5on20ve6S394WME4I",
+    "episode_id": "008Ek5on20ve6S394WME4I",
+    "why_not_a_sage_episode": "מאמר נושאי"
+   },
+   {
+    "feed_index": 273,
+    "title": "מפריצת חומות הד' אמות אל ממלכת הכהנים הריבונית: הפילוסופיה הפוליטית היהודית מתוך הקודש השלם",
+    "published": "Fri, 20 Mar 2026 00:14:58 GMT",
+    "episode_url": "https://open.spotify.com/episode/5A2bbuhoKlLLyf9t4raqnn",
+    "episode_id": "5A2bbuhoKlLLyf9t4raqnn",
+    "why_not_a_sage_episode": "מאמר נושאי - פילוסופיה פוליטית"
+   },
+   {
+    "feed_index": 313,
+    "title": "מנוע הקודש: חינוך, דתל\"שיות והאתגר הדתי-לאומי",
+    "published": "Tue, 24 Feb 2026 19:47:35 GMT",
+    "episode_url": "https://open.spotify.com/episode/5kginn068gsNuXC6QrktRQ",
+    "episode_id": "5kginn068gsNuXC6QrktRQ",
+    "why_not_a_sage_episode": "מאמר נושאי - חינוך"
+   },
+   {
+    "feed_index": 363,
+    "title": "בין קודש לחול: גישות ללימודי חכמות חיצוניות במסורת ישראל",
+    "published": "Fri, 30 Jan 2026 09:58:47 GMT",
+    "episode_url": "https://open.spotify.com/episode/7BaYytGbK47ef90zj7Lp80",
+    "episode_id": "7BaYytGbK47ef90zj7Lp80",
+    "why_not_a_sage_episode": "מאמר נושאי - תורה וחכמות חיצוניות"
+   },
+   {
+    "feed_index": 396,
+    "title": "משבר הגיוס החרדי: כשהסיסמה מחליפה מציאות - והמחיר הופך לדם",
+    "published": "Wed, 14 Jan 2026 10:40:42 GMT",
+    "episode_url": "https://open.spotify.com/episode/67zvSsdP82EAe5oNNiAiNZ",
+    "episode_id": "67zvSsdP82EAe5oNNiAiNZ",
+    "why_not_a_sage_episode": "מאמר נושאי - משבר הגיוס"
+   },
+   {
+    "feed_index": 541,
+    "title": "מהפכת הבינה המלאכותית במחשבה הפוליטית",
+    "published": "Fri, 07 Nov 2025 12:37:48 GMT",
+    "episode_url": "https://open.spotify.com/episode/7dZHQelCI2meFaiVYrW4sK",
+    "episode_id": "7dZHQelCI2meFaiVYrW4sK",
+    "why_not_a_sage_episode": "מאמר נושאי - בינה מלאכותית"
+   },
+   {
+    "feed_index": 565,
+    "title": "יסודות הזהות היהודית לאור יציאת מצרים",
+    "published": "Sun, 26 Oct 2025 08:37:54 GMT",
+    "episode_url": "https://open.spotify.com/episode/3IQjB7dyfd9hvWdS126wgM",
+    "episode_id": "3IQjB7dyfd9hvWdS126wgM",
+    "why_not_a_sage_episode": "מאמר נושאי - זהות יהודית"
+   },
+   {
+    "feed_index": 570,
+    "title": "אונטולוגיה, אתיקה, ושקיעת האידיאלים הליברליים",
+    "published": "Wed, 22 Oct 2025 13:24:40 GMT",
+    "episode_url": "https://open.spotify.com/episode/73PhbCOqBKaY6LXWechXJm",
+    "episode_id": "73PhbCOqBKaY6LXWechXJm",
+    "why_not_a_sage_episode": "מאמר נושאי - פילוסופיה"
+   },
+   {
+    "feed_index": 593,
+    "title": "ערב ישיבת אור וישועה, חיפה - כסלו תשפ\"א",
+    "published": "Thu, 09 Oct 2025 16:35:07 GMT",
+    "episode_url": "https://open.spotify.com/episode/7JfDrxRyQBpfvwXuucEObC",
+    "episode_id": "7JfDrxRyQBpfvwXuucEObC",
+    "why_not_a_sage_episode": "הקלטת ערב בישיבת אור וישועה, חיפה"
+   },
+   {
+    "feed_index": 596,
+    "title": "פולמוס רייכלין: המאבק הנצחי בין האור לחושך על גורל ספרי היהדות והרלוונטיות שלו לעוצמת עם ישראל",
+    "published": "Wed, 08 Oct 2025 13:57:10 GMT",
+    "episode_url": "https://open.spotify.com/episode/0DkshvqWPBq0ZgksWIzsT5",
+    "episode_id": "0DkshvqWPBq0ZgksWIzsT5",
+    "why_not_a_sage_episode": "מאמר נושאי - פולמוס רייכלין"
+   },
+   {
+    "feed_index": 621,
+    "title": "מדינת התורה הדמוקרטית",
+    "published": "Thu, 25 Sep 2025 20:53:21 GMT",
+    "episode_url": "https://open.spotify.com/episode/3c50RnAnrAtoqaHNsHytPd",
+    "episode_id": "3c50RnAnrAtoqaHNsHytPd",
+    "why_not_a_sage_episode": "מאמר נושאי - מדינת התורה"
+   },
+   {
+    "feed_index": 624,
+    "title": "תכנית יציאת מצרים: הגאולה ומהותה",
+    "published": "Wed, 24 Sep 2025 21:24:53 GMT",
+    "episode_url": "https://open.spotify.com/episode/27pf92YOr8dkuejXO8fWDv",
+    "episode_id": "27pf92YOr8dkuejXO8fWDv",
+    "why_not_a_sage_episode": "מאמר נושאי - יציאת מצרים"
+   },
+   {
+    "feed_index": 632,
+    "title": "אברהם גולדשטיין- ההיסטוריה היהודית כשירה: קריאה לאומץ וחידוש בפתח השנה החדשה",
+    "published": "Sat, 20 Sep 2025 19:42:20 GMT",
+    "episode_url": "https://open.spotify.com/episode/1seYVWolw5ensNmhrDWV3Q",
+    "episode_id": "1seYVWolw5ensNmhrDWV3Q",
+    "why_not_a_sage_episode": "דברי הבעלים לראש השנה"
+   },
+   {
+    "feed_index": 634,
+    "title": "כללי ההלכה במחלוקת האמוראים: רב, שמואל ואחרים",
+    "published": "Thu, 18 Sep 2025 15:55:45 GMT",
+    "episode_url": "https://open.spotify.com/episode/7MYPutpsicxhbZRmqSk4E0",
+    "episode_id": "7MYPutpsicxhbZRmqSk4E0",
+    "why_not_a_sage_episode": "מאמר נושאי - כללי פסיקה במחלוקות האמוראים"
+   },
+   {
+    "feed_index": 639,
+    "title": "מטא-היסטוריה, ברית וגאולה",
+    "published": "Sun, 14 Sep 2025 04:51:40 GMT",
+    "episode_url": "https://open.spotify.com/episode/4lTEH702CH7zeIeXASCLIf",
+    "episode_id": "4lTEH702CH7zeIeXASCLIf",
+    "why_not_a_sage_episode": "מאמר נושאי - מטא־היסטוריה"
+   },
+   {
+    "feed_index": 642,
+    "title": "בין שתי קצוות: ציונות ותורה",
+    "published": "Wed, 10 Sep 2025 19:37:55 GMT",
+    "episode_url": "https://open.spotify.com/episode/2VEl01GlMVUAoI77XXDtvR",
+    "episode_id": "2VEl01GlMVUAoI77XXDtvR",
+    "why_not_a_sage_episode": "מאמר נושאי - ציונות ותורה"
+   },
+   {
+    "feed_index": 649,
+    "title": "\"מקומה של האישה בחברה המודרנית על פי היהדות",
+    "published": "Mon, 01 Sep 2025 19:42:16 GMT",
+    "episode_url": "https://open.spotify.com/episode/7FmyFcqj8eHwQOYmIF7ld0",
+    "episode_id": "7FmyFcqj8eHwQOYmIF7ld0",
+    "why_not_a_sage_episode": "מאמר נושאי - מעמד האישה"
+   },
+   {
+    "feed_index": 652,
+    "title": "משבר גיוס החרדים: שורשים, השלכות ופתרונות - כל הטיעונים במקום אחד",
+    "published": "Thu, 28 Aug 2025 18:54:34 GMT",
+    "episode_url": "https://open.spotify.com/episode/3ROD73KZghhJKXJ0hhJw6t",
+    "episode_id": "3ROD73KZghhJKXJ0hhJw6t",
+    "why_not_a_sage_episode": "מאמר נושאי - גיוס החרדים"
+   },
+   {
+    "feed_index": 653,
+    "title": "הרבנות הראשית: שליחות, אחדות, וגאולה",
+    "published": "Tue, 26 Aug 2025 13:12:07 GMT",
+    "episode_url": "https://open.spotify.com/episode/3SbUCHcrUg5Xzke06p2xTB",
+    "episode_id": "3SbUCHcrUg5Xzke06p2xTB",
+    "why_not_a_sage_episode": "מאמר נושאי - הרבנות הראשית"
+   },
+   {
+    "feed_index": 654,
+    "title": "חידוש הרמב\"ם ורב קוק: בשר בחלב ועבודת אלילים",
+    "published": "Mon, 25 Aug 2025 19:06:24 GMT",
+    "episode_url": "https://open.spotify.com/episode/7miPIy24zwxC7Uj0yY2OzM",
+    "episode_id": "7miPIy24zwxC7Uj0yY2OzM",
+    "why_not_a_sage_episode": "מאמר נושאי - הלכה (בשר בחלב)"
+   },
+   {
+    "feed_index": 655,
+    "title": "יישוב ארץ ישראל: יסוד הגאולה והתשובה",
+    "published": "Sun, 24 Aug 2025 18:43:59 GMT",
+    "episode_url": "https://open.spotify.com/episode/3B1n1Ngke6WOKTHj10uSG4",
+    "episode_id": "3B1n1Ngke6WOKTHj10uSG4",
+    "why_not_a_sage_episode": "מאמר נושאי - יישוב ארץ ישראל"
+   },
+   {
+    "feed_index": 656,
+    "title": "אחדות ישראל בבניין ושלום",
+    "published": "Sun, 24 Aug 2025 16:52:47 GMT",
+    "episode_url": "https://open.spotify.com/episode/1UTdEF8bzq43LQVFiRl9qV",
+    "episode_id": "1UTdEF8bzq43LQVFiRl9qV",
+    "why_not_a_sage_episode": "מאמר נושאי - אחדות ישראל"
+   },
+   {
+    "feed_index": 659,
+    "title": "על אודות הגאולה: קיבוץ, פעולה ותשובה",
+    "published": "Sun, 24 Aug 2025 05:58:47 GMT",
+    "episode_url": "https://open.spotify.com/episode/08h3cFCBOZVRQodoFwYU8o",
+    "episode_id": "08h3cFCBOZVRQodoFwYU8o",
+    "why_not_a_sage_episode": "מאמר נושאי - גאולה"
+   },
+   {
+    "feed_index": 661,
+    "title": "סדר הכוחות להבראת החברה",
+    "published": "Sat, 23 Aug 2025 20:25:09 GMT",
+    "episode_url": "https://open.spotify.com/episode/5yqC1vRZXJqL4Q9IZWCGhz",
+    "episode_id": "5yqC1vRZXJqL4Q9IZWCGhz",
+    "why_not_a_sage_episode": "מאמר נושאי - חברה"
+   }
+  ]
+ },
+ "observations": [
+  "רבי נחמן מברסלב אינו ברוסטר: רק רבי נתן מברסלב (589). הפרק היחיד שעוסק בו הוא \"אור ברסלב\" (feed 433), שהוא פרק משותף לשניהם.",
+  "שני פרקים זהים בכותרתם על מהר\"ם אלשקר (feed 424 ו-429, 4 ו-1 בינואר 2026) - שני פרקים נפרדים בספוטיפיי לאותו תוכן.",
+  "שישה חכמים ברוסטר נושאים קישור spotifycreators-web.app.link שלא ניתן לפתור (85, 92, 136, 170, 182, 183) - הם אינם חלק מההצלבה הזאת."
+ ]
+}

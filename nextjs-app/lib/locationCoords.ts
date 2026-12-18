@@ -181,6 +181,13 @@ export const LOCATION_COORDS: Record<string, { lat: number; lng: number }> = {
   'ניקלשבורג':  { lat: 48.806,  lng: 16.638  },
   'סלמנקה':     { lat: 40.965,  lng: -5.664  },
 
+  // Added with the podcast episodes of December 2026 (ids 705-715, data/podcast-additions-2026-12.json;
+  // coordinates from Wikipedia's API). Emmaus (705), Narash (710) and Volhynia (712) get no point: their
+  // Hebrew articles carry no coordinates, so their markers fall back to ארץ ישראל, to פומבדיתא and to Bucharest.
+  'איזביצה':    { lat: 50.883,  lng: 23.167  },
+  'איליה':      { lat: 54.418,  lng: 27.293  },
+  'בוקרשט':     { lat: 44.432,  lng: 26.017  },
+
   // ── רוסיה / אוקראינה ───────────────────────────────────────────────────
   'רוסיה':       { lat: 55.751,  lng: 37.617  },
   'Russia':      { lat: 55.751,  lng: 37.617  },
