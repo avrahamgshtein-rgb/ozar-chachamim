@@ -2,9 +2,18 @@
  * Single source of truth for the site's canonical origin.
  *
  * Override with NEXT_PUBLIC_SITE_URL when deploying elsewhere. The default is
- * the owner's own domain (bought through Vercel on 2026-10-27, apex as the
- * primary; www redirects to it in the Vercel dashboard), attached to the
+ * the owner's own domain (bought through Vercel on 2026-10-27), attached to the
  * project this repo's GitHub Action deploys.
+ *
+ * It is the `www` host, because that is the host Vercel actually serves: the
+ * apex answers every request with a 308 to `www` (path and query string kept,
+ * so a pasted `?utm_source=...` link still arrives), which is what Vercel's own
+ * docs recommend ("use the `www` subdomain as your primary domain, with a
+ * redirect from the non-`www` domain to it"). Until 2026-12-19 this constant was
+ * the apex, so the canonical, hreflang and sitemap all named a host that
+ * redirects, and every address was reached in two hops. The apex is deliberately
+ * NOT in LEGACY_HOSTS below: Vercel redirects it before the app is reached, so a
+ * rule here would never run.
  *
  * Note: https://ozar-chachamim.vercel.app is a SEPARATE Vercel project serving a
  * different dataset. It is deliberately not referenced here and is not
@@ -12,7 +21,7 @@
  * project's own Domains settings).
  */
 
-const DEFAULT_SITE_URL = 'https://ozarchachamim.org'
+const DEFAULT_SITE_URL = 'https://www.ozarchachamim.org'
 
 /**
  * The address(es) this project was published under before the domain: every link, video and podcast

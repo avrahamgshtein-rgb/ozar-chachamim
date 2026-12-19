@@ -29,7 +29,7 @@ function test(name: string, fn: () => void | Promise<void>) {
 
 const app = path.join(__dirname, '..')
 const OLD = 'ozar-chachamim-app.vercel.app'
-const NEW = 'https://ozarchachamim.org'
+const NEW = 'https://www.ozarchachamim.org'
 
 /** A script run in a fresh process whose environment is `env` (SITE_URL reads the environment when its module loads). */
 function inFreshProcess(env: Record<string, string>, code: string): string {
@@ -51,7 +51,7 @@ test('the old production host of this project is the one legacy host, and it is 
   assert.notEqual(new URL(NEW).host, OLD)
 })
 
-test('the default address of the site is ozarchachamim.org (with nothing in the environment)', () => {
+test('the default address of the site is www.ozarchachamim.org (with nothing in the environment)', () => {
   const o = JSON.parse(inFreshProcess({}, RULES))
   assert.equal(o.site, NEW)
 })
@@ -82,7 +82,7 @@ test('only the exact host: the dots are not wildcards, and the deployment and pr
     'ozar-chachamim-appXvercelYapp',                      // the dots are literal
     'x.ozar-chachamim-app.vercel.app',
     'ozar-chachamim-app.vercel.app.evil.test',
-    'ozarchachamim.org', 'localhost:3130', 'localhost',
+    'ozarchachamim.org', 'www.ozarchachamim.org', 'localhost:3130', 'localhost',
   ]) assert.ok(!hostMatches(v, other), other)
 })
 
