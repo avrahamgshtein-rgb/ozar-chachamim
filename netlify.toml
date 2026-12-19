@@ -1,3 +1,30 @@
+# This repository is not deployed to Netlify.
+#
+# The live site is built from `nextjs-app/` and deployed to Vercel by
+# `.github/workflows/deploy.yml` on every push to `main`. Everything outside
+# `nextjs-app/` is the legacy vanilla-JS/Supabase prototype, kept as historical
+# reference only and not deployed anywhere (see CLAUDE.md, "Repository layout").
+#
+# A Netlify site is nevertheless still linked to this repository, and until
+# 2026-12-19 this file pointed it at that legacy prototype's own build:
+# `npm run build` in the root, which is `node build.js`. That script exits 1
+# without VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, which the Netlify build
+# does not have, so the deploy preview failed on EVERY pull request -- four red
+# checks each time (the deploy preview itself plus its "Header rules",
+# "Redirect rules" and "Pages changed" sub-checks), on #66, #67, #69, #71 and
+# every pull request before them. Four permanently red lights are how a real
+# failure goes unnoticed; that is exactly what the `&&` chain in the test runner
+# did to a dozen test suites for weeks (CLAUDE.md, "Commands").
+#
+# So Netlify now builds nothing and publishes one page that says so. `ignore`
+# would skip the build altogether, but Netlify's documentation does not say
+# what commit status a skipped build reports to GitHub, and a build that
+# succeeds is the one thing that reliably turns the checks green.
+#
+# To remove the checks entirely rather than make them pass, stop the builds or
+# unlink the repository in the Netlify dashboard (Project configuration >
+# Developer settings > Continuous deployment > Build settings > Build status).
+# That is a dashboard action: no change in this repository can do it.
 [build]
-  command = "npm run build"
-  publish = "public"
+  command = "echo 'Netlify builds nothing in this repository: the live site is deployed to Vercel from nextjs-app/. See netlify.toml.'"
+  publish = "netlify-placeholder"
