@@ -5,6 +5,7 @@
 // value). Hebrew goes through lib/ogCard's OgLine / lib/ogText, since Satori has no right-to-left layout.
 import { OG } from './ogCard'
 import { clipWords, rtlWords, isRtlText } from './ogText'
+import { stripIsolates } from './utils'
 import { FLIGHT_COLOR } from './connectFlight'
 import { titleOf } from './pathShare'
 import type { Locale } from './types'
@@ -105,6 +106,7 @@ export function PathLine({ len, thickness, dotted, toward }: { len: number; thic
  * are drawn one box each, in visual order, in a row-reverse row: the same way as OgLine.
  */
 export function TitleLine({ text, size, font, color }: { text: string; size: number; font: string; color: string }) {
+  text = stripIsolates(text)
   const rtl = isRtlText(text)
   const words = text.split(/\s+/).filter(Boolean)
   const visual = rtl ? rtlWords(text) : words

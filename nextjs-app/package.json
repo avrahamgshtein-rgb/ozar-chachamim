@@ -23,6 +23,7 @@
     "test:quiz": "tsx tests/quiz.test.ts",
     "test:kids": "tsx tests/kids.test.ts",
     "test:share": "tsx tests/share.test.ts",
+    "test:yearsbidi": "tsx tests/yearsBidi.test.ts",
     "test:listen": "tsx tests/listen.test.ts",
     "test:today": "tsx tests/today.test.ts",
     "test:riddle": "tsx tests/riddle.test.ts",
