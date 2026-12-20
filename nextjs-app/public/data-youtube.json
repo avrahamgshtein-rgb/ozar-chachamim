@@ -5248,6 +5248,30 @@
     }
    ]
   },
+  "556": {
+   "label": "ברוריה",
+   "he": [
+    {
+     "id": "nkPTeAcegi4",
+     "title": "ברוריה - האישה שחכמי התלמוד קיבלו את הכרעותיה ושינתה את תפיסת התשובה",
+     "seconds": 1133
+    }
+   ],
+   "en": [
+    {
+     "id": "MnOOul4WRZ4",
+     "title": "Bruriah - The Woman Whose Rulings the Sages Accepted and Who Transformed Repentance",
+     "seconds": 556
+    }
+   ],
+   "ru": [
+    {
+     "id": "f2UYhat2zUE",
+     "title": "Брурия - женщина, чьи решения приняли мудрецы Талмуда и которая изменила понимание раскаяния",
+     "seconds": 494
+    }
+   ]
+  },
   "558": {
    "label": "הבעל שם טוב (רבי ישראל בעש\"ט)",
    "en": [
@@ -6602,6 +6626,30 @@
     }
    ]
   },
+  "698": {
+   "label": "רב (אבא אריכא)",
+   "he": [
+    {
+     "id": "6GWx3Dzk8s0",
+     "title": "רב (אבא אריכא) - ממפקח השווקים למייסד ישיבת סורא",
+     "seconds": 1191
+    }
+   ],
+   "en": [
+    {
+     "id": "2NIaI25skVU",
+     "title": "Rav (Abba Arikha) - From Market Inspector to Founder of the Sura Yeshiva",
+     "seconds": 415
+    }
+   ],
+   "ru": [
+    {
+     "id": "ZvlC_CaxuKs",
+     "title": "Рав (Абба Ариха) - от надзирателя за рынками до основателя ешивы в Суре",
+     "seconds": 560
+    }
+   ]
+  },
   "699": {
    "label": "רבא",
    "he": [
@@ -6736,6 +6784,108 @@
      "id": "f8DhkIJru3w",
      "title": "Рав Аши - мудрец, посвятивший шестьдесят лет редактированию Вавилонского Талмуда",
      "seconds": 412
+    }
+   ]
+  },
+  "705": {
+   "label": "רבי נחוניא בן הקנה",
+   "he": [
+    {
+     "id": "EkJvjlrw5yA",
+     "title": "רבי נחוניא בן הקנה - סודות המרכבה וכוחה של מידת הוויתור",
+     "seconds": 954
+    }
+   ],
+   "en": [
+    {
+     "id": "jJdLt07FDlc",
+     "title": "Rabbi Nechunya ben HaKanah - The Secrets of the Divine Chariot and the Power of Forbearance",
+     "seconds": 326
+    }
+   ],
+   "ru": [
+    {
+     "id": "0VfgEgpXTPc",
+     "title": "Рабби Нехунья бен ха-Кана - тайны Божественной Колесницы и сила уступчивости",
+     "seconds": 486
+    }
+   ]
+  },
+  "706": {
+   "label": "שמעון בן עזאי",
+   "he": [
+    {
+     "id": "D4tCEfowkFg",
+     "title": "שמעון בן עזאי - החכם שנפשו חשקה בתורה וגילה את סוד כבוד האדם",
+     "seconds": 1028
+    }
+   ],
+   "en": [
+    {
+     "id": "zqPW2vCw514",
+     "title": "Shimon Ben Azzai - The Sage Whose Soul Yearned for Torah and the Secret of Human Dignity",
+     "seconds": 289
+    }
+   ],
+   "ru": [
+    {
+     "id": "TVHDVC8xUN4",
+     "title": "Шимон бен Азай - мудрец, чья душа жаждала Торы и раскрывший тайну человеческого достоинства",
+     "seconds": 471
+    }
+   ]
+  },
+  "707": {
+   "label": "שמעון בן זומא",
+   "he": [
+    {
+     "id": "YfO36mOTYlA",
+     "title": "שמעון בן זומא - החכם שלימד אותנו את סוד הגבורה, העושר האמיתי והכרת הטוב",
+     "seconds": 1391
+    }
+   ],
+   "en": [
+    {
+     "id": "cdKM0t6VUgM",
+     "title": "Shimon Ben Zoma - The Sage Who Taught Us the Secret of Courage, True Wealth and Gratitude",
+     "seconds": 628
+    }
+   ],
+   "ru": [
+    {
+     "id": "6bCE1kaorCY",
+     "title": "Шимон бен Зома - мудрец, научивший нас секрету мужества, истинного богатства и благодарности",
+     "seconds": 414
+    }
+   ]
+  },
+  "708": {
+   "label": "רבה בר נחמני",
+   "he": [
+    {
+     "id": "roDyCkGxiBE",
+     "title": "רבה בר נחמני - האמורא שעקר הרים בתורה ונקרא להכריע במחלוקת בשמים",
+     "seconds": 1237
+    }
+   ]
+  },
+  "709": {
+   "label": "רבינא",
+   "he": [
+    {
+     "id": "Fne3xKzlFDM",
+     "title": "רבינא - שני חכמים, שם אחד ומפעל חתימת התלמוד הבבלי",
+     "seconds": 1210
+    }
+   ]
+  },
+  "710": {
+   "label": "רב פפא",
+   "en": [
+    {
+     "id": "6qiBGiSast0",
+     "title": "Rav Pappa - The Wealthy Amora Who Turned Disagreement into Unity and Wealth into Torah",
+     "seconds": 377
     }
    ]
   }
