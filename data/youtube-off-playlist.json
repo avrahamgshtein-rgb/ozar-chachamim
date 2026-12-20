@@ -10,6 +10,18 @@
      "lang": "he",
      "seconds": 1133,
      "title": "ברוריה - האישה שחכמי התלמוד קיבלו את הכרעותיה ושינתה את תפיסת התשובה"
+    },
+    {
+     "id": "f2UYhat2zUE",
+     "lang": "ru",
+     "seconds": 494,
+     "title": "Брурия - женщина, чьи решения приняли мудрецы Талмуда и которая изменила понимание раскаяния"
+    },
+    {
+     "id": "MnOOul4WRZ4",
+     "lang": "en",
+     "seconds": 556,
+     "title": "Bruriah - The Woman Whose Rulings the Sages Accepted and Who Transformed Repentance"
     }
    ]
   },
@@ -55,6 +67,18 @@
      "lang": "he",
      "seconds": 1191,
      "title": "רב (אבא אריכא) - ממפקח השווקים למייסד ישיבת סורא"
+    },
+    {
+     "id": "2NIaI25skVU",
+     "lang": "en",
+     "seconds": 415,
+     "title": "Rav (Abba Arikha) - From Market Inspector to Founder of the Sura Yeshiva"
+    },
+    {
+     "id": "ZvlC_CaxuKs",
+     "lang": "ru",
+     "seconds": 560,
+     "title": "Рав (Абба Ариха) - от надзирателя за рынками до основателя ешивы в Суре"
     }
    ]
   },
@@ -138,6 +162,29 @@
     }
    ]
   },
+  "705": {
+   "label": "רבי נחוניא בן הקנה",
+   "videos": [
+    {
+     "id": "jJdLt07FDlc",
+     "lang": "en",
+     "seconds": 326,
+     "title": "Rabbi Nechunya ben HaKanah - The Secrets of the Divine Chariot and the Power of Forbearance"
+    },
+    {
+     "id": "0VfgEgpXTPc",
+     "lang": "ru",
+     "seconds": 486,
+     "title": "Рабби Нехунья бен ха-Кана - тайны Божественной Колесницы и сила уступчивости"
+    },
+    {
+     "id": "EkJvjlrw5yA",
+     "lang": "he",
+     "seconds": 954,
+     "title": "רבי נחוניא בן הקנה - סודות המרכבה וכוחה של מידת הוויתור"
+    }
+   ]
+  },
   "706": {
    "label": "שמעון בן עזאי",
    "videos": [
@@ -146,6 +193,18 @@
      "lang": "he",
      "seconds": 1028,
      "title": "שמעון בן עזאי - החכם שנפשו חשקה בתורה וגילה את סוד כבוד האדם"
+    },
+    {
+     "id": "TVHDVC8xUN4",
+     "lang": "ru",
+     "seconds": 471,
+     "title": "Шимон бен Азай - мудрец, чья душа жаждала Торы и раскрывший тайну человеческого достоинства"
+    },
+    {
+     "id": "zqPW2vCw514",
+     "lang": "en",
+     "seconds": 289,
+     "title": "Shimon Ben Azzai - The Sage Whose Soul Yearned for Torah and the Secret of Human Dignity"
     }
    ]
   },
@@ -157,6 +216,18 @@
      "lang": "he",
      "seconds": 1391,
      "title": "שמעון בן זומא - החכם שלימד אותנו את סוד הגבורה, העושר האמיתי והכרת הטוב"
+    },
+    {
+     "id": "6bCE1kaorCY",
+     "lang": "ru",
+     "seconds": 414,
+     "title": "Шимон бен Зома - мудрец, научивший нас секрету мужества, истинного богатства и благодарности"
+    },
+    {
+     "id": "cdKM0t6VUgM",
+     "lang": "en",
+     "seconds": 628,
+     "title": "Shimon Ben Zoma - The Sage Who Taught Us the Secret of Courage, True Wealth and Gratitude"
     }
    ]
   },
@@ -168,6 +239,28 @@
      "lang": "he",
      "seconds": 1237,
      "title": "רבה בר נחמני - האמורא שעקר הרים בתורה ונקרא להכריע במחלוקת בשמים"
+    }
+   ]
+  },
+  "709": {
+   "label": "רבינא",
+   "videos": [
+    {
+     "id": "Fne3xKzlFDM",
+     "lang": "he",
+     "seconds": 1210,
+     "title": "רבינא - שני חכמים, שם אחד ומפעל חתימת התלמוד הבבלי"
+    }
+   ]
+  },
+  "710": {
+   "label": "רב פפא",
+   "videos": [
+    {
+     "id": "6qiBGiSast0",
+     "lang": "en",
+     "seconds": 377,
+     "title": "Rav Pappa - The Wealthy Amora Who Turned Disagreement into Unity and Wealth into Torah"
     }
    ]
   }
