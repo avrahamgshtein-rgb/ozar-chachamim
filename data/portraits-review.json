@@ -6,6 +6,7 @@
   "116",
   "117",
   "120",
+  "123",
   "127",
   "128",
   "129",
@@ -2842,6 +2843,19 @@
    ],
    "note": "AI illustration"
   },
+  "573": {
+   "label": "מהר\"י בירב (רבי יעקב בירב)",
+   "episode": "31VEvXvFX5NByrqEJ2jYLJ",
+   "title": "רבי יעקב בירב – רב שכמעט החזיר לעם ישראל את סמכותו",
+   "image": "11b4e88c0adcdbe18ba0ca88",
+   "kind": "illustration",
+   "crop": [
+    100,
+    155,
+    225
+   ],
+   "note": "seated at his desk; the crop keeps the framed picture on the wall above out"
+  },
   "575": {
    "label": "עזרא הסופר",
    "episode": "0DqVCI0YepU9u1k1v1IwZV",
@@ -2880,6 +2894,32 @@
     300
    ],
    "note": "AI illustration"
+  },
+  "585": {
+   "label": "רבי לוי בן חביב (המהרלב\"ח)",
+   "episode": "5JXygPpC0rsdI2xPepLeGF",
+   "title": "המהרלב\"ח: מנהיגות, הלכה ופולמוס הסמיכה בירושלים",
+   "image": "32860a503c9d16e48167a283",
+   "kind": "illustration",
+   "crop": [
+    315,
+    45,
+    205
+   ],
+   "note": "the boy standing behind him at the right edge of the cover (x 530 and on) is outside the crop"
+  },
+  "586": {
+   "label": "רבי משה אלשקר (מהר\"ם אלשקר)",
+   "episode": "5ZGcNxiUNBmEftvUn6Ho5V",
+   "title": "מהר\"ם אלשקר: ציוני דרך בהלכה, בהגות ובפולמוס הסמיכה",
+   "image": "d6a86bec49bf423fb5103e19",
+   "kind": "illustration",
+   "crop": [
+    120,
+    0,
+    290
+   ],
+   "note": "the painted portrait fills the left half; the harbour behind him is background only"
   },
   "588": {
    "label": "רבי משה מקוצי (הסמ\"ג)",
@@ -2932,6 +2972,32 @@
     440
    ],
    "note": "painting-style AI portrait; the sword is outside the box"
+  },
+  "598": {
+   "label": "רבנו אשר בן יחיאל (הרא״ש)",
+   "episode": "6BNtlabLdRhO0RemLT45oU",
+   "title": "הרא\"ש: מנהיגות, הלכה ומורשת בין אשכנז לספרד",
+   "image": "d1e293d521a72ecb301d26f3",
+   "kind": "illustration",
+   "crop": [
+    240,
+    85,
+    160
+   ],
+   "note": "he stands small in a wide scene; the smallest crop that holds his head and shoulders. A faint line drawing of a town facade touches the right edge"
+  },
+  "601": {
+   "label": "רבנו חזקיה די סילוה (פרי חדש)",
+   "episode": "1m5ZGLWcYTGDQow07aWY7I",
+   "title": "הפרי חדש: דמותו, פסיקתו ומורשתו של רבי חזקיה די סילוה",
+   "image": "dfdfacf814b3f72fed02b01d",
+   "kind": "illustration",
+   "crop": [
+    180,
+    0,
+    440
+   ],
+   "note": "a clean head-and-shoulders portrait, nothing else on the cover"
   },
   "603": {
    "label": "רבי יעקב אבן חביב (עין יעקב)",
@@ -3114,6 +3180,19 @@
     370
    ],
    "note": "AI illustration"
+  },
+  "623": {
+   "label": "רבי אבהו",
+   "episode": "6WGa9Sz6lUYKWhTCxfAbR4",
+   "title": "רבי אבהו - החכם מקיסריה שעמד בין בית המדרש לאימפריה",
+   "image": "fece41e7b1da7c1a8d6a657a",
+   "kind": "illustration",
+   "crop": [
+    265,
+    110,
+    190
+   ],
+   "note": "seated among listeners; the nearest of them (x under 130 and over 580) stay outside the crop"
   },
   "624": {
    "label": "אימא שלום",
@@ -3453,6 +3532,19 @@
    ],
    "note": "AI painting; the sage in a black cap at his desk with an astrolabe and the Almanach Perpetuum; the star chart with Hebrew letters at the top right starts at x=517, outside the box; the book titles below are outside the box"
   },
+  "698": {
+   "label": "רב (אבא אריכא)",
+   "episode": "7yirRpxtV8pW2ZZ7Y8AZUe",
+   "title": "רב (אבא אריכא) - ממפקח השווקים למייסד ישיבת סורא",
+   "image": "2ac10758f3782b3a98b5e234",
+   "kind": "illustration",
+   "crop": [
+    120,
+    0,
+    230
+   ],
+   "note": "he sits at the left of the cover, his head near the top edge; the pupils behind him (x over 410) are outside the crop"
+  },
   "703": {
    "label": "אביי",
    "episode": "3gANFGxzYFgI93pPK07cgy",
@@ -3728,9 +3820,15 @@
   },
   "123": {
    "label": "ערוך השולחן (הרב יחיאל מיכל אפשטיין)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "1reKfnLOTfoSzBHRhzGMbe",
+   "reason": "photo",
+   "note": "colourised photograph, head and shoulders already filling the cover; no text and no watermark in the crop",
+   "crop": [
+    20,
+    0,
+    600
+   ],
+   "image": "18c98f883f3cd4315aa1b252"
   },
   "127": {
    "label": "החפץ חיים (רבי ישראל מאיר הכהן)",
@@ -5072,9 +5170,9 @@
   },
   "548": {
    "label": "רבי פנחס אליהו הורביץ – בעל ספר הברית",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "7wXt4TeX7NH84OQi3FtuHd",
+   "reason": "text",
+   "note": "no figure: the cover is the title page of ספר הברית (Warsaw), Hebrew print over the whole square"
   },
   "549": {
    "label": "רבי שמשון רפאל הירש",
@@ -5102,9 +5200,9 @@
   },
   "556": {
    "label": "ברוריה",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "3fZeBv8crAMRW97kAmlt6k",
+   "reason": "quality",
+   "note": "she is seen from behind in profile, her head bent over the scroll and covered by the veil; no head-and-shoulders crop shows her face"
   },
   "557": {
    "label": "דוד המלך",
@@ -5202,12 +5300,6 @@
    "reason": "no-episode",
    "note": "no spotify_url"
   },
-  "573": {
-   "label": "מהר\"י בירב (רבי יעקב בירב)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
   "574": {
    "label": "משה רבנו",
    "episode": "",
@@ -5246,27 +5338,15 @@
   },
   "582": {
    "label": "רבי יצחק אלפסי (הרי\"ף)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "19X0QLiLhNmYw7fLmLkjsi",
+   "reason": "other-person",
+   "note": "a group: the Rif seated among his pupils; the nearest heads sit at x 150-180 and x 287-350, so no square of 160 px or more holds his head alone"
   },
   "584": {
    "label": "רבי ישמעאל (בן אלישע)",
    "episode": "622xaiNWEVGU6fGWawkgDI",
    "reason": "quality",
    "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
-  },
-  "585": {
-   "label": "רבי לוי בן חביב (המהרלב\"ח)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
-  "586": {
-   "label": "רבי משה אלשקר (מהר\"ם אלשקר)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
   },
   "587": {
    "label": "רבי משה חיים אפרים מסדילקוב",
@@ -5316,12 +5396,6 @@
    "reason": "no-episode",
    "note": "no spotify_url"
   },
-  "598": {
-   "label": "רבנו אשר בן יחיאל (הרא״ש)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
   "599": {
    "label": "רבי ישעיה הלוי הורוויץ (השל״ה הקדוש)",
    "episode": "",
@@ -5330,12 +5404,6 @@
   },
   "600": {
    "label": "רבי אברהם בן הרמב״ם",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
-  "601": {
-   "label": "רבנו חזקיה די סילוה (פרי חדש)",
    "episode": "",
    "reason": "no-episode",
    "note": "no spotify_url"
@@ -5399,12 +5467,6 @@
     490
    ],
    "image": "2108ebd5a9a70717a8526ef4"
-  },
-  "623": {
-   "label": "רבי אבהו",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
   },
   "627": {
    "label": "רבי אברהם בן שלמה הלוי בוקראט",
@@ -5699,12 +5761,6 @@
   },
   "697": {
    "label": "רבי אהרן ברכיה ממודינה (בעל מעבר יבוק)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
-  "698": {
-   "label": "רב (אבא אריכא)",
    "episode": "",
    "reason": "no-episode",
    "note": "no spotify_url"

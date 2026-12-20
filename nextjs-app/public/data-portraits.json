@@ -485,6 +485,12 @@
   "w": 384,
   "kind": "photo"
  },
+ "123": {
+  "label": "ערוך השולחן (הרב יחיאל מיכל אפשטיין)",
+  "episode": "1reKfnLOTfoSzBHRhzGMbe",
+  "w": 384,
+  "kind": "photo"
+ },
  "126": {
   "label": "הבן איש חי (רבי יוסף חיים מבגדד)",
   "episode": "5mA6IjVV5SbxfT0OfQ22Ad",
@@ -1787,6 +1793,12 @@
   "w": 384,
   "kind": "photo"
  },
+ "573": {
+  "label": "מהר\"י בירב (רבי יעקב בירב)",
+  "episode": "31VEvXvFX5NByrqEJ2jYLJ",
+  "w": 384,
+  "kind": "illustration"
+ },
  "575": {
   "label": "עזרא הסופר",
   "episode": "0DqVCI0YepU9u1k1v1IwZV",
@@ -1802,6 +1814,18 @@
  "583": {
   "label": "רבי יצחק הלוי (סגן לויה)",
   "episode": "4mph8tbv9qfvaXuaEBr9Ci",
+  "w": 384,
+  "kind": "illustration"
+ },
+ "585": {
+  "label": "רבי לוי בן חביב (המהרלב\"ח)",
+  "episode": "5JXygPpC0rsdI2xPepLeGF",
+  "w": 384,
+  "kind": "illustration"
+ },
+ "586": {
+  "label": "רבי משה אלשקר (מהר\"ם אלשקר)",
+  "episode": "5ZGcNxiUNBmEftvUn6Ho5V",
   "w": 384,
   "kind": "illustration"
  },
@@ -1832,6 +1856,18 @@
  "597": {
   "label": "שמואל הנגיד",
   "episode": "3YUANz5PhKviQJ1xCDKbVQ",
+  "w": 384,
+  "kind": "illustration"
+ },
+ "598": {
+  "label": "רבנו אשר בן יחיאל (הרא״ש)",
+  "episode": "6BNtlabLdRhO0RemLT45oU",
+  "w": 384,
+  "kind": "illustration"
+ },
+ "601": {
+  "label": "רבנו חזקיה די סילוה (פרי חדש)",
+  "episode": "1m5ZGLWcYTGDQow07aWY7I",
   "w": 384,
   "kind": "illustration"
  },
@@ -1936,6 +1972,12 @@
   "episode": "56ZfHwIuCVuWheqmgyawIj",
   "w": 384,
   "kind": "photo"
+ },
+ "623": {
+  "label": "רבי אבהו",
+  "episode": "6WGa9Sz6lUYKWhTCxfAbR4",
+  "w": 384,
+  "kind": "illustration"
  },
  "624": {
   "label": "אימא שלום",
@@ -2090,6 +2132,12 @@
  "696": {
   "label": "רבי אברהם זכות",
   "episode": "0ESvrI7UNJYYdZRfKVMGrJ",
+  "w": 384,
+  "kind": "illustration"
+ },
+ "698": {
+  "label": "רב (אבא אריכא)",
+  "episode": "7yirRpxtV8pW2ZZ7Y8AZUe",
   "w": 384,
   "kind": "illustration"
  },

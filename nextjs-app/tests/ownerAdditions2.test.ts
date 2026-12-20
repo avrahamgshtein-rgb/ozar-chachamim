@@ -53,6 +53,8 @@ const PHASE3_EPISODES: Record<string, string> = {
   '690': 'https://open.spotify.com/episode/2pVSl1Uav91WIFONmFBqvd',
   '692': 'https://open.spotify.com/episode/4GpbesLad7Apg7Fq8xQovD',
   '693': 'https://open.spotify.com/episode/03kxCoiasKr80gOMotIbsX',
+  // 2026-12-20: the owner's episode for Rav (Abba Arikha), published 2026-11-17, was attached to his card
+  '698': 'https://open.spotify.com/episode/7yirRpxtV8pW2ZZ7Y8AZUe',
 }
 let passed = 0
 let failed = 0
