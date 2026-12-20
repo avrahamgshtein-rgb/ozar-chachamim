@@ -14807,6 +14807,20 @@
    "line": "📜 הרב שמואל מוהליבר באוצר חכמים — המחקר המלא: https://www.ozarchachamim.org/he/sage/120?utm_source=spotify&utm_medium=podcast"
   },
   {
+   "sage": "123",
+   "label": "ערוך השולחן (הרב יחיאל מיכל אפשטיין)",
+   "name": "ערוך השולחן (הרב יחיאל מיכל אפשטיין)",
+   "episode": "https://open.spotify.com/episode/1reKfnLOTfoSzBHRhzGMbe",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 ערוך השולחן (הרב יחיאל מיכל אפשטיין) באוצר חכמים — המחקר המלא: https://www.ozarchachamim.org/he/sage/123?utm_source=spotify&utm_medium=podcast"
+  },
+  {
    "sage": "126",
    "label": "הבן איש חי (רבי יוסף חיים מבגדד)",
    "name": "הבן איש חי (רבי יוסף חיים מבגדד)",
@@ -18573,6 +18587,20 @@
    "line": "📜 רבי מאיר הגדול מפרמישלאן באוצר חכמים — המחקר המלא ורבותיו: https://www.ozarchachamim.org/he/sage/547?utm_source=spotify&utm_medium=podcast"
   },
   {
+   "sage": "548",
+   "label": "רבי פנחס אליהו הורביץ – בעל ספר הברית",
+   "name": "רבי פנחס אליהו הורביץ",
+   "episode": "https://open.spotify.com/episode/7wXt4TeX7NH84OQi3FtuHd",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": true,
+    "students": false
+   },
+   "line": "📜 רבי פנחס אליהו הורביץ באוצר חכמים — המחקר המלא ורבותיו: https://www.ozarchachamim.org/he/sage/548?utm_source=spotify&utm_medium=podcast"
+  },
+  {
    "sage": "549",
    "label": "רבי שמשון רפאל הירש",
    "name": "רבי שמשון רפאל הירש",
@@ -18643,6 +18671,20 @@
    "line": "📜 שרח בת אשר באוצר חכמים — המחקר המלא: https://www.ozarchachamim.org/he/sage/553?utm_source=spotify&utm_medium=podcast"
   },
   {
+   "sage": "556",
+   "label": "ברוריה",
+   "name": "ברוריה",
+   "episode": "https://open.spotify.com/episode/3fZeBv8crAMRW97kAmlt6k",
+   "claims": {
+    "kind": "f",
+    "research": true,
+    "quiz": true,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 ברוריה באוצר חכמים — המחקר המלא וחידון: https://www.ozarchachamim.org/he/sage/556?utm_source=spotify&utm_medium=podcast"
+  },
+  {
    "sage": "558",
    "label": "הבעל שם טוב (רבי ישראל בעש\"ט)",
    "name": "הבעל שם טוב (רבי ישראל בעש״ט)",
@@ -18697,6 +18739,20 @@
     "students": false
    },
    "line": "📜 הרב שלמה קרליבך באוצר חכמים — המחקר המלא ורבותיו: https://www.ozarchachamim.org/he/sage/567?utm_source=spotify&utm_medium=podcast"
+  },
+  {
+   "sage": "573",
+   "label": "מהר\"י בירב (רבי יעקב בירב)",
+   "name": "מהר״י בירב (רבי יעקב בירב)",
+   "episode": "https://open.spotify.com/episode/31VEvXvFX5NByrqEJ2jYLJ",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": true,
+    "teachers": false,
+    "students": true
+   },
+   "line": "📜 מהר״י בירב (רבי יעקב בירב) באוצר חכמים — המחקר המלא, חידון ותלמידיו: https://www.ozarchachamim.org/he/sage/573?utm_source=spotify&utm_medium=podcast"
   },
   {
    "sage": "575",
@@ -18755,6 +18811,20 @@
    "line": "📜 רבי יהודה הנשיא באוצר חכמים — המחקר המלא ורבותיו ותלמידיו: https://www.ozarchachamim.org/he/sage/580?utm_source=spotify&utm_medium=podcast"
   },
   {
+   "sage": "582",
+   "label": "רבי יצחק אלפסי (הרי\"ף)",
+   "name": "רבי יצחק אלפסי (הרי״ף)",
+   "episode": "https://open.spotify.com/episode/19X0QLiLhNmYw7fLmLkjsi",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": true,
+    "students": true
+   },
+   "line": "📜 רבי יצחק אלפסי (הרי״ף) באוצר חכמים — המחקר המלא ורבותיו ותלמידיו: https://www.ozarchachamim.org/he/sage/582?utm_source=spotify&utm_medium=podcast"
+  },
+  {
    "sage": "583",
    "label": "רבי יצחק הלוי (סגן לויה)",
    "name": "רבי יצחק הלוי (סגן לויה)",
@@ -18781,6 +18851,34 @@
     "students": true
    },
    "line": "📜 רבי ישמעאל (בן אלישע) באוצר חכמים — המחקר המלא ורבותיו ותלמידיו: https://www.ozarchachamim.org/he/sage/584?utm_source=spotify&utm_medium=podcast"
+  },
+  {
+   "sage": "585",
+   "label": "רבי לוי בן חביב (המהרלב\"ח)",
+   "name": "רבי לוי בן חביב (המהרלב״ח)",
+   "episode": "https://open.spotify.com/episode/5JXygPpC0rsdI2xPepLeGF",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": true,
+    "teachers": false,
+    "students": true
+   },
+   "line": "📜 רבי לוי בן חביב (המהרלב״ח) באוצר חכמים — המחקר המלא, חידון ותלמידיו: https://www.ozarchachamim.org/he/sage/585?utm_source=spotify&utm_medium=podcast"
+  },
+  {
+   "sage": "586",
+   "label": "רבי משה אלשקר (מהר\"ם אלשקר)",
+   "name": "רבי משה אלשקר (מהר״ם אלשקר)",
+   "episode": "https://open.spotify.com/episode/5ZGcNxiUNBmEftvUn6Ho5V",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 רבי משה אלשקר (מהר״ם אלשקר) באוצר חכמים — המחקר המלא: https://www.ozarchachamim.org/he/sage/586?utm_source=spotify&utm_medium=podcast"
   },
   {
    "sage": "587",
@@ -18879,6 +18977,34 @@
     "students": false
    },
    "line": "📜 שמואל הנגיד באוצר חכמים — המחקר המלא ורבותיו: https://www.ozarchachamim.org/he/sage/597?utm_source=spotify&utm_medium=podcast"
+  },
+  {
+   "sage": "598",
+   "label": "רבנו אשר בן יחיאל (הרא״ש)",
+   "name": "רבנו אשר בן יחיאל (הרא״ש)",
+   "episode": "https://open.spotify.com/episode/6BNtlabLdRhO0RemLT45oU",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": true,
+    "students": true
+   },
+   "line": "📜 רבנו אשר בן יחיאל (הרא״ש) באוצר חכמים — המחקר המלא ורבותיו ותלמידיו: https://www.ozarchachamim.org/he/sage/598?utm_source=spotify&utm_medium=podcast"
+  },
+  {
+   "sage": "601",
+   "label": "רבנו חזקיה די סילוה (פרי חדש)",
+   "name": "רבנו חזקיה די סילוה (פרי חדש)",
+   "episode": "https://open.spotify.com/episode/1m5ZGLWcYTGDQow07aWY7I",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": true,
+    "students": false
+   },
+   "line": "📜 רבנו חזקיה די סילוה (פרי חדש) באוצר חכמים — המחקר המלא ורבותיו: https://www.ozarchachamim.org/he/sage/601?utm_source=spotify&utm_medium=podcast"
   },
   {
    "sage": "603",
@@ -19131,6 +19257,20 @@
     "students": false
    },
    "line": "📜 הרב יהודה לייב הלוי אשלג (בעל הסולם) באוצר חכמים — המחקר המלא: https://www.ozarchachamim.org/he/sage/622?utm_source=spotify&utm_medium=podcast"
+  },
+  {
+   "sage": "623",
+   "label": "רבי אבהו",
+   "name": "רבי אבהו",
+   "episode": "https://open.spotify.com/episode/6WGa9Sz6lUYKWhTCxfAbR4",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 רבי אבהו באוצר חכמים — המחקר המלא: https://www.ozarchachamim.org/he/sage/623?utm_source=spotify&utm_medium=podcast"
   },
   {
    "sage": "624",
@@ -19565,6 +19705,20 @@
     "students": false
    },
    "line": "📜 רבי אברהם זכות באוצר חכמים — המחקר המלא: https://www.ozarchachamim.org/he/sage/696?utm_source=spotify&utm_medium=podcast"
+  },
+  {
+   "sage": "698",
+   "label": "רב (אבא אריכא)",
+   "name": "רב (אבא אריכא)",
+   "episode": "https://open.spotify.com/episode/7yirRpxtV8pW2ZZ7Y8AZUe",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": true,
+    "students": true
+   },
+   "line": "📜 רב (אבא אריכא) באוצר חכמים — המחקר המלא ורבותיו ותלמידיו: https://www.ozarchachamim.org/he/sage/698?utm_source=spotify&utm_medium=podcast"
   },
   {
    "sage": "699",
