@@ -8,7 +8,7 @@ import type { Locale, Period, Region, Sage } from '@/lib/types'
 import { resolveSchools } from '@/lib/schools'
 import type { L10n, ResolvedSchool, SchoolRelation } from '@/lib/schools'
 import { displayName } from '@/lib/displayName'
-import { cn, formatYear, formatYearRangeFor } from '@/lib/utils'
+import { cn, formatYear, formatYearRangeFor, isolateYears } from '@/lib/utils'
 import { tr } from '@/lib/i18n'
 
 /**
@@ -167,10 +167,14 @@ function groupNotice(locale: Locale, name: string): string {
 }
 
 function spanText(locale: Locale, [a, b]: [number, number | null]): string {
+  // With a second year the dash sits between two numbers, which a right-to-left line would flip
+  // (see "Years in Hebrew" in CLAUDE.md), so the pair is isolated and "כ־" stays outside it. An
+  // open span ends in a word ("היום") and has no pair to flip.
   const end = b == null
     ? t(locale, S.present)
     : formatYear(b, locale) + (a < 0 && b > 0 ? t(locale, S.ce) : '')
-  return `${t(locale, S.approx)}${formatYear(a, locale)}–${end}`
+  const range = `${formatYear(a, locale)}–${end}`
+  return `${t(locale, S.approx)}${b == null ? range : isolateYears(range, locale)}`
 }
 
 function prefersReducedMotion(): boolean {

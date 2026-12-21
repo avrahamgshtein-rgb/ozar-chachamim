@@ -7,7 +7,7 @@ import { Delaunay, scaleLinear, zoomIdentity } from 'd3'
 import { ALL_PERIODS, ERA_COLORS, ERA_LABELS } from '@/lib/types'
 import type { Locale, Period, Sage } from '@/lib/types'
 import { useAppStore } from '@/store/useAppStore'
-import { cn, formatYear, formatYearRangeFor } from '@/lib/utils'
+import { cn, formatYear, formatYearRangeFor, isolateYears, stripIsolates } from '@/lib/utils'
 import { displayName } from '@/lib/displayName'
 import { tr } from '@/lib/i18n'
 // Historical milestones — shared module (lib/milestones.ts), Masterplan §8
@@ -152,7 +152,7 @@ function textWidth(text: string, font: string): number {
   const hit = widthCache.get(key)
   if (hit != null) return hit
   if (!measureCtx && typeof document !== 'undefined') measureCtx = document.createElement('canvas').getContext('2d')
-  let w = text.length * 6
+  let w = stripIsolates(text).length * 6 // bidi isolates take no width; don't let them pad the fallback
   if (measureCtx) { measureCtx.font = font; w = measureCtx.measureText(text).width }
   widthCache.set(key, w)
   return w
@@ -459,8 +459,11 @@ function buildTicks(model: Model, xOf: (y: number) => number, k: number, locale:
 interface MsOut { ms: Milestone; x: number; x2: number; row: number | null; text: string; w: number }
 
 function milestoneYears(ms: Milestone, locale: Locale): string {
+  // A dash between two numbers flips in a right-to-left line, so the pair is isolated (see "Years
+  // in Hebrew" in CLAUDE.md); the label is drawn as SVG text, which a browser lays out. A single
+  // year has no pair and needs none.
   const a = `${ms.circa ? '~' : ''}${formatYear(ms.year, locale)}`
-  return ms.endYear != null ? `${a}–${formatYear(ms.endYear, locale)}` : a
+  return ms.endYear != null ? isolateYears(`${a}–${formatYear(ms.endYear, locale)}`, locale) : a
 }
 
 function placeMilestones(xOf: (y: number) => number, canvasW: number, rows: number, locale: Locale, font: string): MsOut[] {

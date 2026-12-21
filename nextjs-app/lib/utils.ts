@@ -24,6 +24,17 @@ export function stripIsolates(text: string): string {
 }
 
 /**
+ * The same isolate for a year range a component builds itself, rather than through
+ * `formatYearRange` (the Traditions axis and the Timeline milestones each join two years with a
+ * dash of their own). Hebrew only: in a left-to-right line there is nothing to flip. Pass only the
+ * two numbers and the dash — a Hebrew word that belongs to the whole span stays outside, as
+ * `formatYearRange` keeps "לפנה״ס" outside.
+ */
+export function isolateYears(range: string, locale: Locale = 'he'): string {
+  return locale === 'he' ? `${LRI}${range}${PDI}` : range
+}
+
+/**
  * Hebrew life-span label.
  *
  * `precision: 'century'` means the year pair is a 100-year window rather than
