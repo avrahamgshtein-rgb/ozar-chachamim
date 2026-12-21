@@ -57,6 +57,7 @@
     "test:numbers": "node --import tsx --test tests/numberGate.test.ts",
     "test:places": "tsx tests/placeRefinements.test.ts",
     "test:podcast": "tsx tests/podcastAdditions.test.ts",
+    "test:episodelinks": "tsx tests/episodeLinks.test.ts",
     "test:descriptionlinks": "tsx tests/descriptionLinks.test.ts",
     "test:seo": "tsx tests/seo.test.ts",
     "test:locale": "tsx tests/localeDetect.test.ts",
