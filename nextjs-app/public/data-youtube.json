@@ -6888,6 +6888,30 @@
      "seconds": 377
     }
    ]
+  },
+  "716": {
+   "label": "רבי יוחנן בר נפחא",
+   "he": [
+    {
+     "id": "no-ppe8WhJo",
+     "title": "רבי יוחנן בר נפחא - גדול אמוראי ארץ ישראל שלימד אותנו לבקש את האמת בענווה",
+     "seconds": 797
+    }
+   ],
+   "en": [
+    {
+     "id": "7-aQ6IQ1qN8",
+     "title": "Rabbi Yohanan bar Nappaha - The Sage of Tiberias Who Taught Us to Seek Truth with Humility",
+     "seconds": 365
+    }
+   ],
+   "ru": [
+    {
+     "id": "M-Lpw-T5QOg",
+     "title": "Рабби Йоханан бар Напаха - величайший амора Земли Израиля, учивший искать истину со смирением",
+     "seconds": 389
+    }
+   ]
   }
  }
 }

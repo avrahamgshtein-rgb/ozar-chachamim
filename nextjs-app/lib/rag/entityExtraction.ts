@@ -151,14 +151,22 @@ export function extractMentionedSages(
   // A rare token decides that a sage is meant; how many of his tokens the question holds, common
   // ones too, decides the order: "о Рабби Шимоне бар Йохае" is about Shimon bar Yochai (two of his
   // words) before Yalkut Shimoni (one word that declines alike)
-  const fallback: Array<EntityMatch & { score: number }> = []
+  // Equal scores: the sage whose title the question also uses comes first. "מי היה רבי יוחנן?" is
+  // about Rabbi Yochanan bar Nappacha (רבי), not Rabban Yochanan ben Zakkai (רבן), though both labels
+  // hold the one word "יוחנן"; likewise "Rabbi Yochanan" and "Rabban Yochanan".
+  const titlesShared = (sage: Sage) => {
+    const local = localNames?.get(sage.id)
+    const labelWords = [sage.label, ...(local ? [local] : [])].flatMap(l => normalizeHe(l).split(' ').map(stripPunct))
+    return new Set(labelWords.filter(w => STOPWORDS.has(w) && qWords.has(w))).size
+  }
+  const fallback: Array<EntityMatch & { score: number; titles: number }> = []
   for (const sage of allSages) {
     if (matchedIds.has(sage.id)) continue
     const tokens = tokensBySageId.get(sage.id) ?? []
     const hit = tokens.find(t => inQuestion(t) && (tokenSageCount.get(t) ?? 0) <= MAX_TOKEN_SAGE_COUNT)
-    if (hit) fallback.push({ sage, matchedAlias: hit, score: tokens.filter(inQuestion).length })
+    if (hit) fallback.push({ sage, matchedAlias: hit, score: tokens.filter(inQuestion).length, titles: titlesShared(sage) })
   }
-  fallback.sort((a, b) => b.score - a.score)
+  fallback.sort((a, b) => b.score - a.score || b.titles - a.titles)
   for (const { sage, matchedAlias } of fallback) {
     matches.push({ sage, matchedAlias })
     matchedIds.add(sage.id)
