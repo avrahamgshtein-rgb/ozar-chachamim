@@ -133,7 +133,7 @@ test('the chevron is gold with a dark outline, and it is not a cross whichever w
 test('the drawing is told where the chevron goes and when it is gone', () => {
   const src = read('WorldCanvas.tsx')
   ok(src.includes('chevronPlace(map.poi.guide'), 'the chevron is over the host')
-  ok(/if \(targetRef\.current && !talking\)/.test(src), 'only while there is a target, and not over the key prompt')
+  ok(/if \(targetRef\.current && !talking && !awayRef\.current\)/.test(src), 'only while there is a target, and not over the key prompt')
   const quest = read('TimeQuest.tsx')
   // Gone once the question is answered (solved), and under the opening.
   ok(/target=\{ready && !solved && opening === null\}/.test(quest))

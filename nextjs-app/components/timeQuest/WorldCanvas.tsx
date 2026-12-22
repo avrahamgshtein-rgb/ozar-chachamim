@@ -13,7 +13,8 @@ import { PROP_H, PROP_W, placeProps, propSprite, type PlacedProp } from './props
 import { makeCrowd, stepCrowd, type Walker } from './crowd'
 import { hostStyle, keepClearOf, placeLocals, type Standing } from './locals'
 import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
-import { SPARKLE_MS, chevronBob, chevronPlace, chevronRects, sparkleRects } from './format'
+import { type ChevronDir, SPARKLE_MS, chevronBob, chevronPlace, chevronRects, sparkleRects } from './format'
+import { type Box, clearOfHud, guestEdgeRects, guestEdgeSpot, guestPlateHalf, starArm, starRects } from './daily'
 import {
   TILE_W, WORLD_H, WORLD_W, camera, cellOf, clearLine, directionFor, distance, facingOf, findPath,
   worldH, worldW,
@@ -30,6 +31,8 @@ export type WorldHandle = {
   /** The dashboard's d-pad (round 28): hold a direction, and let it go. */
   press: (key: string) => void
   release: (key: string) => void
+  /** Which way the guest of the day stands from the traveller, in this station; null when he is not here or is beside him. */
+  guestWay: () => ChevronDir | null
 }
 
 type Props = {
@@ -56,6 +59,10 @@ type Props = {
   away?: boolean
   /** Show the gold chevron over the host: the person this station asks you to meet. */
   target: boolean
+  /** The guest of the day stands here (round 29): the host, or the n-th street sage. A gold star over the head. */
+  guest?: 'host' | number | null
+  /** Point the way to the guest from the window's edge when he is off screen (the chip's guide, and the first seconds at his station). */
+  guestGuide?: boolean
   onCollect: (id: string) => void
   /** The player reached something worth opening: 'guide', or a marker's id. */
   onInteract: (id: string) => void
@@ -138,7 +145,7 @@ function artwork(name: string) {
 
 type Mote = { x: number; y: number; vx: number; vy: number; life: number; max: number }
 
-export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, guideFeminine, hero, mate, markers, locals, met, frozen, target, away, onCollect, onInteract, onNearChange, onStatus }: Props) {
+export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, guideFeminine, hero, mate, markers, locals, met, frozen, target, away, guest = null, guestGuide = false, onCollect, onInteract, onNearChange, onStatus }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const shellRef = useRef<HTMLDivElement>(null)
   /** Where the camera stood for the frame now on the canvas; see questView. */
@@ -205,6 +212,17 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
   markerRef.current = markers
   frozenRef.current = frozen
   calmRef.current = calm
+  const guestDrawn = useRef<{ x: number; y: number } | null>(null)
+  const guestRef = useRef(guest)
+  guestRef.current = guest
+  const guestGuideRef = useRef(guestGuide)
+  guestGuideRef.current = guestGuide
+  /** The edge marker as drawn in the last frame, and the head star's arm (dev hooks). */
+  const guestEdgeDrawn = useRef<{ x: number; y: number; dir: string; half: number } | null>(null)
+  /** CSS px a world pixel takes on screen, and the top chips' boxes in world px (read twice a second). */
+  const cssPer = useRef(0)
+  const hudBoxes = useRef<Box[]>([])
+  const hudRead = useRef(0)
   const targetRef = useRef(target)
   targetRef.current = target
   const awayRef = useRef(away)
@@ -346,6 +364,12 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
           chevron: chevronDrawn.current,
           sparkles: sparkles.current.map(sp => ({ x: Math.round(sp.x - cam.current.x), y: Math.round(sp.y - cam.current.y) })),
           guide: { x: map.poi.guide.x, y: map.poi.guide.y },
+          guest: guestRef.current ?? null,
+          guestDrawn: guestDrawn.current,
+          guestEdge: guestEdgeDrawn.current,
+          guestArm: starArm(cssPer.current),
+          cssPerWorld: cssPer.current,
+          hud: hudBoxes.current,
         })
         host.questWalkTo = devWalk
         // Dev only: the traveller as he is drawn, beside the same frame with no
@@ -427,6 +451,14 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     stop: () => { route.current = []; arrive.current = null },
     focus: () => canvasRef.current?.focus(),
     position: () => pos.current,
+    guestWay: () => {
+      const g = guestRef.current
+      const at = g === 'host' ? map.poi.guide : typeof g === 'number' ? standing.current.find(sage => sage.index === g)?.pos : undefined
+      if (!at) return null
+      const dx = at.x - pos.current.x, dy = at.y - pos.current.y
+      if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return null
+      return Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up')
+    },
     press: (key: string) => {
       if (frozenRef.current) return
       held.current.add(key); route.current = []
@@ -910,11 +942,58 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // Where to go, without reading: the gold chevron over the person this
     // station asks you to meet, or at the edge of the window pointing the way.
     // Not while he is within reach: the key prompt stands there then.
+    // The guest of the day: an eight-point star over the head, drawn with the
+    // chevron so the light never dims it. Above the sign of a street sage.
+    // How big a world pixel is on screen, and where the top chips stand, read
+    // twice a second: the star over a head is sized and kept clear by them.
+    if (time - hudRead.current > .5 || hudRead.current === 0) {
+      hudRead.current = time
+      const shell = shellRef.current
+      const box = shell?.getBoundingClientRect()
+      if (box && box.width > 0) {
+        const per = box.width / w
+        cssPer.current = per
+        // The top row: the chips of the station, the goal and the guest's chip.
+        const items = shell?.parentElement?.querySelectorAll('[data-quest-hud] > *, [data-quest-hud-item]')
+        hudBoxes.current = items
+          ? [...items].map(c => c.getBoundingClientRect()).filter(r => r.width > 0).map(r => ({
+              x0: Math.floor((r.left - box.left) / per), y0: Math.floor((r.top - box.top) / per),
+              x1: Math.ceil((r.right - box.left) / per), y1: Math.ceil((r.bottom - box.top) / per),
+            }))
+          : []
+      }
+    }
+    const g = guestRef.current
+    const guestAt = g === 'host' ? map.poi.guide : typeof g === 'number' ? standing.current.find(sage => sage.index === g)?.pos : undefined
+    const arm = starArm(cssPer.current)
+    guestDrawn.current = null
+    if (guestAt) {
+      // At least STAR_MIN_CSS on screen (its arm grows by whole world pixels),
+      // its lowest point just over the head, or over the sign of a street sage.
+      const half = arm + 1
+      const lift = calmRef.current ? 0 : Math.round(Math.sin(time * 2) * 1.5)
+      const head = sy(guestAt.y) - SHEET_H
+      const x = sx(guestAt.x)
+      const y = clearOfHud(x, head - half - (g === 'host' ? 2 : 4) + lift, half, hudBoxes.current)
+      guestDrawn.current = { x, y: head }
+      flat(starRects(x, y, time, calmRef.current, arm))
+    }
     chevronDrawn.current = null
-    if (targetRef.current && !talking) {
+    // Not while the traveller is in the gate's passage (round 29): it draws him.
+    if (targetRef.current && !talking && !awayRef.current) {
       const place = chevronPlace(map.poi.guide, { x: cx, y: cy }, { w, h })
       flat(chevronRects(place, chevronBob(time, calmRef.current)))
       chevronDrawn.current = place
+    }
+    // The guest off screen: his star on a dark plate at the edge, the way the
+    // chevron points to the host, set along the edge clear of the chevron's plate.
+    guestEdgeDrawn.current = null
+    if (guestAt && guestGuideRef.current && !awayRef.current && !frozenRef.current) {
+      const spot = guestEdgeSpot(chevronPlace(guestAt, { x: cx, y: cy }, { w, h }), chevronDrawn.current, { w, h }, arm, hudBoxes.current)
+      if (spot) {
+        flat(guestEdgeRects(spot.x, spot.y, arm, time, calmRef.current))
+        guestEdgeDrawn.current = { ...spot, half: guestPlateHalf(arm) }
+      }
     }
 
     // The whole station in the corner: where you are, where the camera looks and

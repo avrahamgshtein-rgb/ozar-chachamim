@@ -25,7 +25,16 @@ import { challengeFor, gateKindFor } from './puzzles'
 import { track } from '@/lib/analytics'
 import { cardKey, questSpeech, type SpeechCard } from './readAloud'
 import { speakLines, stopSpeaking, useHebrewVoice } from './voice'
-import { Encounter, FindCard, Gate, HallSheet, Journal, LocalCard, Sheet as PanelSheet } from './Panels'
+import { Encounter, FindCard, Gate, HallSheet, LocalCard, Sheet as PanelSheet } from './Panels'
+import { AlbumSheet } from './AlbumSheet'
+import { deriveAlbum, earnedKeys, type Sticker } from './album'
+import {
+  currentDailyStreak, dailyGuest, earnDay, earnedToday, guestPool, loadDaily, saveDaily, streakBucket,
+  type DailyState, type Guest,
+  DIR_WORD, GUEST_GUIDE_MS, guestChipAction,
+} from './daily'
+import { dayNumber } from '@/lib/today'
+import { localStyle } from './locals'
 import { deriveHall, hallWorld } from './beitMidrash'
 import { GatePassage } from './GatePassage'
 import { playCue, stopCue } from './sfx'
@@ -38,7 +47,9 @@ import {
 
 const FILE = mapFile as unknown as MapFile
 type Sheet = null | { kind: 'encounter' } | { kind: 'gate' } | { kind: 'find'; find: FindKind }
-  | { kind: 'journal' } | { kind: 'local'; index: number } | { kind: 'hall' } | { kind: 'more' }
+  | { kind: 'journal' } | { kind: 'local'; index: number } | { kind: 'hall' } | { kind: 'more' } | { kind: 'guest' }
+  // A sticker pressed in the album: that person's own card, of any station reached (round 29).
+  | { kind: 'sticker'; station: number; local: number | 'host' } | { kind: 'albumFind'; station: number; find: FindKind }
 
 /**
  * The window's size, read after mount and on every resize: the frame of the
@@ -86,7 +97,17 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   // The passage through the gate of time, while it runs (round 27).
   const [passage, setPassage] = useState<null | { from: number; to: number; calm: boolean }>(null)
   // The name of a find picked up, large on the screen for a moment (round 28).
-  const [burst, setBurst] = useState<{ name: string; n: number } | null>(null)
+  const [burst, setBurst] = useState<{ name: string; n: number; daily?: boolean } | null>(null)
+  // The guest of the day (round 29): the day is read on the client, once, at
+  // mount; the guest is fixed for the page view from the reach the save had then.
+  const [day, setDay] = useState<number | null>(null)
+  const [daily, setDaily] = useState<DailyState | null>(null)
+  const [guest, setGuest] = useState<Guest | null>(null)
+  const [toast, setToast] = useState(false)
+  // The album's page, and what was earned before this visit (nothing of it is stored).
+  const [albumPage, setAlbumPage] = useState(0)
+  const baseline = useRef<Set<string> | null>(null)
+  const [seen, setSeen] = useState<Set<string>>(() => new Set())
   const layout = useFrameLayout()
   const hasVoice = useHebrewVoice()
   const world = useRef<WorldHandle>(null)
@@ -108,6 +129,11 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   // two pairs stands in: the world always has a traveller and a companion in it.
   const hero = HEROES[heroKey ?? 'saltiel']
   const tie = stop.book[hero.route]
+  // The guest's own street figure: the same functions dress him there and here.
+  const guestStyle = (g: Guest) => {
+    const at = stops[g.station]
+    return g.kind === 'host' ? hostStyle(at.period, at.feminine) : localStyle(at.period, g.local ?? 0, at.locals[g.local ?? 0]?.feminine)
+  }
   const map: StationMap = useMemo(() => decodeMap(stop.period, FILE.maps[stop.period]), [stop.period])
   useEffect(() => { setQuiet(loadCalm()); setHeroKey(loadHero()); setVoiceOn(loadVoice()) }, [])
   useEffect(() => () => stopSpeaking(), [])
@@ -182,11 +208,59 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
 
   useEffect(() => { setSolved(index < progress.done); setSheet(null); setNear(null); stopSpeaking() }, [index, progress.done])
 
+  // The album, derived like the house: the save is the only record.
+  const album = useMemo(() => deriveAlbum(stops, progress, markerLabel), [stops, progress])
+  const allEarned = useMemo(() => earnedKeys(album), [album])
+  useEffect(() => { if (ready && baseline.current === null) baseline.current = new Set(allEarned) }, [ready, allEarned])
+  const fresh = useMemo(() => new Set(allEarned.filter(k => baseline.current !== null && !baseline.current.has(k) && !seen.has(k))), [allEarned, seen])
+  const markSeen = useCallback((keys: string[]) => setSeen(prev => {
+    if (keys.every(k => prev.has(k))) return prev
+    const next = new Set(prev); for (const k of keys) next.add(k); return next
+  }), [])
+
+  // The day and the guest, once the save has been read.
+  useEffect(() => {
+    if (!ready || day !== null) return
+    const today = dayNumber(new Date())
+    const stored = loadDaily(today)
+    setDay(today); setDaily(stored)
+    const g = dailyGuest(today, guestPool(stops, progressRef.current.done))
+    setGuest(g)
+    if (g && !earnedToday(stored, today)) setToast(true)
+  }, [ready, day, stops])
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const openingUp = openingShown(ready, heroKey) || picking
+  useEffect(() => {
+    if (!toast || openingUp) return
+    toastTimer.current = setTimeout(() => setToast(false), 4000)
+    return () => { if (toastTimer.current) clearTimeout(toastTimer.current) }
+  }, [toast, openingUp])
+  const guestEarned = daily !== null && day !== null && earnedToday(daily, day)
+  const streak = daily !== null && day !== null ? currentDailyStreak(daily, day) : 0
+  const guestSticker = guest && guestEarned
+    ? `${stops[guest.station].id}:${guest.kind === 'host' ? 'host' : `local:${guest.id}`}` : null
+  const guestHere = guest && guest.station === index && !guestEarned ? (guest.kind === 'host' ? 'host' as const : guest.local ?? null) : null
+  // The way to the guest from the window's edge (review of round 29): for a
+  // while on arriving at his station, and when his chip is pressed here.
+  const [guestGuide, setGuestGuide] = useState(false)
+  const guideTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const guideToGuest = useCallback(() => {
+    setGuestGuide(true)
+    if (guideTimer.current) clearTimeout(guideTimer.current)
+    guideTimer.current = setTimeout(() => setGuestGuide(false), GUEST_GUIDE_MS)
+  }, [])
+  useEffect(() => () => { if (guideTimer.current) clearTimeout(guideTimer.current) }, [])
+  const guestHereNow = guestHere !== null
+  useEffect(() => {
+    if (guestHereNow) guideToGuest()
+    else setGuestGuide(false)
+  }, [guestHereNow, index, guideToGuest])
+
   const record = useCallback((next: Progress) => { setProgress(next); save(next) }, [])
 
   const burstTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const announce = useCallback((name: string) => {
-    setBurst(b => ({ name, n: (b?.n ?? 0) + 1 }))
+  const announce = useCallback((name: string, daily = false) => {
+    setBurst(b => ({ name, n: (b?.n ?? 0) + 1, daily }))
     if (burstTimer.current) clearTimeout(burstTimer.current)
     burstTimer.current = setTimeout(() => setBurst(null), FIND_NAME_MS)
   }, [])
@@ -213,8 +287,30 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
     if (voiceRef.current) speakLines(cardKey(card), questSpeech(card))
   }, [])
 
+  // Talking to the day's guest earns the day: once, read fresh from storage so a
+  // reload or a second tab never earns it twice.
+  const earnGuest = useCallback(() => {
+    const today = day
+    if (today === null) return
+    const current = loadDaily(today)
+    if (earnedToday(current, today)) return
+    const next = earnDay(current, today)
+    saveDaily(next); setDaily(next); setToast(false)
+    track('quest_daily', { streak: streakBucket(next.streak) })
+    playCue('find')
+    setTimeout(() => playCue('right'), 260)
+    announce('⭐ אורח היום!', true)
+    setStatus('פגשתם את אורח היום')
+  }, [day, announce])
+  const isGuest = useCallback((station: number, who: 'host' | number) =>
+    guest !== null && guest.station === station && (who === 'host' ? guest.kind === 'host' : guest.kind === 'local' && guest.local === who), [guest])
+
   const interact = useCallback((id: string) => {
-    if (id === 'guide') { setSheet({ kind: 'encounter' }); readCard({ kind: 'encounter', stop }); return }
+    if (id === 'guide') {
+      setSheet({ kind: 'encounter' }); readCard({ kind: 'encounter', stop })
+      if (isGuest(index, 'host')) earnGuest()
+      return
+    }
     if (id.startsWith('local:')) {
       const at = Number(id.slice(6))
       setSheet({ kind: 'local', index: at })
@@ -222,6 +318,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
       // where the catalogue's own sentence about the person is read.
       const local = stop.locals[at]
       if (local) readCard({ kind: 'local', local })
+      if (local && isGuest(index, at)) earnGuest()
       // The first meeting only: the same moment the progress records it.
       if (local && !hasMet(progressRef.current, stop.id, local.id)) {
         once(`meet:${stop.id}:${local.id}`, () => track('quest_meet', { period: stop.period }))
@@ -241,7 +338,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
       setSheet({ kind: 'find', find: kind })
       readCard({ kind: 'find', stop, find: kind })
     }
-  }, [stop, readCard, once, announce])
+  }, [stop, readCard, once, announce, index, isGuest, earnGuest])
 
   const markers: Marker[] = useMemo(() => ([
     { id: 'clue', kind: 'clue' as const, at: map.poi.clue, label: markerLabel(stop.period, 'clue') },
@@ -360,6 +457,10 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
     ['--era-shade' as string]: scene.guide.shade,
   }
   const blocked = sheet !== null || passage !== null || opening !== null
+  const chipAction = guestChipAction({
+    ready, guestStation: guest ? guest.station : null, earned: guestEarned, index,
+    sheetOpen: sheet !== null, passage: passage !== null, opening: opening !== null,
+  })
 
   return <div className={styles.quest} dir="rtl" lang="he" data-calm={quiet === true || undefined} data-quest-play="">
     <div className={styles.frame} data-mode={layout.mode} style={frameVars}>
@@ -379,6 +480,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
             frozen={blocked}
             away={passage !== null}
             target={ready && !solved && opening === null}
+            guest={guestHere}
+            guestGuide={guestGuide}
             onCollect={collect}
             locals={stop.locals}
             onInteract={interact}
@@ -387,7 +490,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
             onNearChange={setNear}
             onStatus={setStatus}
           />
-          <div className={styles.hudTop}>
+          <div className={styles.hudTop} hidden={passage !== null} data-quest-hud="">
             <span className={styles.chip}><b dir="ltr">{String(index + 1).padStart(2, '0')}</b> {stop.scene}</span>
             <span className={styles.chipSoft}>{stop.era}</span>
           </div>
@@ -395,14 +498,35 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
               chevron and the name. The sentence stays for a screen reader and
               as the title; pressing it walks there. */}
           <p className={styles.srOnly}>{objective}</p>
-          {ready && !solved && opening === null && <button type="button" className={styles.goal} title={objective} aria-label={objective}
+          {ready && !solved && opening === null && passage === null && <button type="button" className={styles.goal} data-quest-hud-item="" title={objective} aria-label={objective}
             onClick={() => world.current?.walkTo(map.poi.guide, () => interact('guide'))}>
             <SpriteArt style={hostStyle(stop.period, stop.feminine)} scale={2} className={styles.goalFace} />
             <span className={styles.goalMark} aria-hidden />
             <span className={styles.goalName} aria-hidden>{stop.name}</span>
           </button>}
+          {/* The guest of the day, until he is met: in another station a tap
+              offers the journey there; in this one it points the way to him
+              from the window's edge. No name: the figure says who. */}
+          {chipAction !== null && guest &&
+            <button type="button" className={styles.guestChip} data-quest-hud-item="" data-action={chipAction} disabled={blocked}
+              onClick={() => {
+                if (chipAction === 'travel') { setSheet({ kind: 'guest' }); return }
+                guideToGuest()
+                const way = world.current?.guestWay() ?? null
+                setStatus(way ? `אורח היום ${DIR_WORD[way]}` : 'אורח היום מחכה לך')
+              }}
+              aria-label={chipAction === 'travel' ? `אורח היום מחכה בתחנה ${guest.station + 1}` : 'אורח היום מחכה לך'}
+              aria-haspopup={chipAction === 'travel' ? 'dialog' : undefined}>
+              <span aria-hidden className={styles.guestStar}>⭐</span>
+              <SpriteArt style={guestStyle(guest)} scale={2} className={styles.goalFace} />
+              <span aria-hidden className={styles.guestWord}>אורח היום</span>
+            </button>}
+          {toast && guest && !guestEarned && opening === null && <p className={styles.guestToast} role="status">
+            <SpriteArt style={guestStyle(guest)} scale={2} className={styles.goalFace} />
+            <span>אורח היום מחכה לך</span>
+          </p>}
           <p className={styles.live} role="status" aria-live="polite">{status}</p>
-          {burst && <p key={burst.n} className={styles.burst} aria-hidden>{burst.name}</p>}
+          {burst && <p key={burst.n} className={styles.burst} data-daily={burst.daily || undefined} aria-hidden>{burst.name}</p>}
           {opening && <Opening mode={opening} current={heroKey} onPick={pickHero}
             onStay={() => { setPicking(false); world.current?.focus() }} />}
           {/* Every answer comes back inside the frame the question was asked in. */}
@@ -416,8 +540,38 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
       {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find} onClose={closeSheet} />}
       {sheet?.kind === 'local' && stop.locals[sheet.index] &&
         <LocalCard local={stop.locals[sheet.index]} era={stop.era} period={stop.period} index={sheet.index} onClose={closeSheet} quiet={quiet} autoRead={voiceOn && hasVoice} />}
+      {sheet?.kind === 'guest' && guest && <PanelSheet title="אורח היום" onClose={closeSheet}>
+        <div className={styles.guestCard}>
+          <SpriteArt style={guestStyle(guest)} scale={4} whole className={styles.guestCardArt} />
+          <p className={styles.guestCardText}>אורח היום מחכה בתחנה <b dir="ltr">{guest.station + 1}</b>: {stops[guest.station].scene}</p>
+          <div className={styles.winRow}>
+            <button type="button" className={styles.primary} onClick={() => { setSheet(null); goTo(guest.station) }}>לנסוע לשם ←</button>
+            <button type="button" className={styles.soft} onClick={closeSheet}>להישאר כאן</button>
+          </div>
+        </div>
+      </PanelSheet>}
+      {sheet?.kind === 'sticker' && (() => {
+        const at = stops[sheet.station]
+        const person = sheet.local === 'host' ? at : at.locals[sheet.local]
+        if (!person) return null
+        const back = () => { setAlbumPage(sheet.station); setSheet({ kind: 'journal' }) }
+        return <LocalCard local={{ id: person.id, name: person.name, years: person.years, place: person.place, bio: person.bio, feminine: person.feminine, portrait: person.portrait }}
+          host={sheet.local === 'host'} era={at.era} period={at.period} index={sheet.local === 'host' ? 0 : sheet.local}
+          onClose={back} quiet={quiet} autoRead={voiceOn && hasVoice} />
+      })()}
+      {sheet?.kind === 'albumFind' && <FindCard stop={stops[sheet.station]} kind={sheet.find}
+        onClose={() => { setAlbumPage(sheet.station); setSheet({ kind: 'journal' }) }} />}
       {sheet?.kind === 'hall' && <HallSheet hall={hall} onClose={closeSheet} quiet={quiet} autoRead={voiceOn && hasVoice} />}
-      {sheet?.kind === 'journal' && <Journal stops={stops} progress={progress} index={index}
+      {sheet?.kind === 'journal' && <AlbumSheet stops={stops} album={album} page={albumPage} onPage={setAlbumPage} index={index}
+        fresh={fresh} onSeen={markSeen} guestKey={guestSticker} streak={streak} calm={quiet === true}
+        onOpen={(s: Sticker) => {
+          const card = { kind: 'sticker' as const, station: s.station, local: s.kind === 'host' ? 'host' as const : s.local ?? 0 }
+          setSheet(card)
+          const at = stops[s.station]
+          const person = card.local === 'host' ? at : at.locals[card.local]
+          if (person) readCard({ kind: 'local', local: { id: person.id, name: person.name, years: person.years, place: person.place, bio: person.bio, feminine: person.feminine, portrait: person.portrait } })
+        }}
+        onOpenFind={(station, find) => { setSheet({ kind: 'albumFind', station, find }); readCard({ kind: 'find', stop: stops[station], find }) }}
         onClose={closeSheet} onJump={goTo}>
         <section className={styles.story} aria-label="התחנה הזאת">
           <ol className={styles.pipline} aria-label={`התקדמות: ${progress.done} מתוך ${stops.length}`}>
@@ -449,7 +603,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
           </a>}
           <p className={styles.help}>חצים או WASD להליכה · הקשה על המפה הולכת לשם · Enter פותח · Escape עוצר</p>
         </section>
-      </Journal>}
+      </AlbumSheet>}
       {sheet?.kind === 'more' && <PanelSheet title="עוד" onClose={closeSheet} className={styles.moreSheet}>
         <div className={styles.moreGrid}>
           <a className={styles.moreItem} href="/he"><span aria-hidden className={styles.morePic}>🏛</span><span>לאתר אוצר חכמים</span></a>
@@ -499,13 +653,13 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
           </button>
           <button type="button" className={styles.key} onClick={openHall} disabled={blocked}
             aria-label={`בית המדרש: ${hall.completed} מתוך ${BUNDLE_ORDER.length} חלקים`} title="בית המדרש: חלקים שנבנים ממה שאספתם ומי שפגשתם">
-            <span aria-hidden className={styles.keyPic}>🕯</span>
-            <span aria-hidden className={styles.keyWord}>בית <b dir="ltr">{hall.completed}/{BUNDLE_ORDER.length}</b></span>
+            <span aria-hidden className={styles.keyPic}>🕯<b dir="ltr" className={styles.keyCount}>{hall.completed}/{BUNDLE_ORDER.length}</b></span>
+            <span aria-hidden className={styles.keyWord}>בית</span>
           </button>
-          <button type="button" className={styles.key} onClick={() => setSheet({ kind: 'journal' })} disabled={blocked}
-            aria-label={`יומן המסע: ${countFinds(progress)} גילויים`}>
-            <span aria-hidden className={styles.keyPic}>📖</span>
-            <span aria-hidden className={styles.keyWord}>יומן <b dir="ltr">{countFinds(progress)}</b></span>
+          <button type="button" className={styles.key} onClick={() => { setAlbumPage(index); setSheet({ kind: 'journal' }) }} disabled={blocked}
+            aria-label={`אלבום המסע: ${album.earned} מדבקות מתוך ${album.total}${fresh.size ? ', יש מדבקה חדשה' : ''}`}>
+            <span aria-hidden className={styles.keyPic}>📖<b dir="ltr" className={styles.keyCount}>{album.earned}/{album.total}</b>{fresh.size > 0 && <i className={styles.keyDot} />}</span>
+            <span aria-hidden className={styles.keyWord}>אלבום</span>
           </button>
           {hasVoice && <button type="button" className={styles.key} aria-pressed={voiceOn} onClick={toggleVoice} disabled={opening !== null}
             title="הקראה: כל כרטיס שנפתח מוקרא בקול של המכשיר"

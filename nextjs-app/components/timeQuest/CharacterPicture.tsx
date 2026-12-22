@@ -70,7 +70,11 @@ export function CharacterPicture({ picture, accent, react }: { picture: Picture;
  * window (round 28): the target in the objective pill (head and shoulders) and
  * the two travellers on the opening (whole). Decorative: the name stands beside it.
  */
-export function SpriteArt({ style, scale, whole = false, className }: { style: FigureStyle; scale: number; whole?: boolean; className?: string }) {
+export const SILHOUETTE = '#3a2f1e'
+
+export function SpriteArt({ style, scale, whole = false, className, silhouette = false }: { style: FigureStyle; scale: number; whole?: boolean; className?: string
+  /** A flat dark shape of the same figure: a sticker not earned yet (round 29). */
+  silhouette?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const w = (whole ? SHEET_W : FIGURE_CROP.size) * scale
   const h = (whole ? SHEET_H : FIGURE_CROP.size) * scale
@@ -83,7 +87,13 @@ export function SpriteArt({ style, scale, whole = false, className }: { style: F
     const sprite = frameOf(buildSheet(style), 'south', 0)
     const ox = whole ? 0 : -FIGURE_CROP.x * scale, oy = whole ? 0 : -FIGURE_CROP.y * scale
     ctx.drawImage(sprite, ox, oy, sprite.width * scale, sprite.height * scale)
-  }, [style, scale, whole, w, h])
+    if (silhouette) {
+      ctx.globalCompositeOperation = 'source-in'
+      ctx.fillStyle = SILHOUETTE
+      ctx.fillRect(0, 0, w, h)
+      ctx.globalCompositeOperation = 'source-over'
+    }
+  }, [style, scale, whole, w, h, silhouette])
   return <canvas ref={canvas} className={className} width={w} height={h} aria-hidden
     style={{ width: w, height: h, imageRendering: 'pixelated' }} />
 }

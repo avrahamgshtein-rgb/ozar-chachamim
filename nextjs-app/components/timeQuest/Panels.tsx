@@ -10,7 +10,7 @@ import { hostStyle, localStyle } from './locals'
 import styles from './TimeQuest.module.css'
 import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import { CHALLENGE_LABEL, explain, orderMatches, sourceOf, type Challenge } from './puzzles'
-import { FIND_KINDS, type FindKind, type Progress, foundAt } from './progress'
+import { type FindKind } from './progress'
 import { cardKey, questSpeech, type SpeechCard } from './readAloud'
 import { HallCanvas } from './HallCanvas'
 import { BUNDLE_ORDER, type HallState } from './hallTypes'
@@ -295,12 +295,14 @@ export function FindCard({ stop, kind, onClose }: { stop: TimeStop; kind: FindKi
  * opening sentence of the entry. The game puts nothing in their mouth, so what
  * is shown here is the same text their page carries, and the link goes there.
  */
-export function LocalCard({ local, era, period, index, onClose, quiet, autoRead }: {
+export function LocalCard({ local, era, period, index, onClose, quiet, autoRead, host = false }: {
   local: QuestLocal; era: string; period: Period; index: number; onClose: () => void; quiet?: boolean | null; autoRead?: boolean
+  /** The station's host, opened from the album: the same card, in the host's own figure. */
+  host?: boolean
 }) {
   const facts = [local.years, local.place].filter(Boolean).join(' · ')
   // The figure is the one standing in the street: the same function dresses both.
-  const style = useMemo(() => localStyle(period, index, local.feminine), [period, index, local.feminine])
+  const style = useMemo(() => host ? hostStyle(period, local.feminine) : localStyle(period, index, local.feminine), [host, period, index, local.feminine])
   const dialogue = {
     picture: useMemo(() => pictureFor(local.portrait, style), [local.portrait, style]),
     accent: ERA_COLORS[period],
@@ -311,30 +313,6 @@ export function LocalCard({ local, era, period, index, onClose, quiet, autoRead 
     <a className={styles.source} href={`/he/sage/${local.id}`}>
       {local.feminine ? 'לדף שלה באוצר חכמים' : 'לדף שלו באוצר חכמים'} ←
     </a>
-  </Sheet>
-}
-
-export function Journal({ stops, progress, index, onClose, onJump, children }: {
-  stops: TimeStop[]; progress: Progress; index: number; onClose: () => void; onJump: (i: number) => void
-  /** This station's story and checklist (round 28 moved them here from beside the stage). */
-  children?: React.ReactNode
-}) {
-  return <Sheet title="יומן המסע" onClose={onClose} wide>
-    {children}
-    <ol className={styles.journal}>
-      {stops.map((stop, i) => {
-        const finds = foundAt(progress, stop.id)
-        return <li key={stop.id} data-current={i === index || undefined}>
-          <button type="button" disabled={i > progress.done} onClick={() => { onJump(i); onClose() }}>
-            <b dir="ltr">{String(i + 1).padStart(2, '0')}</b>
-            <span>{stop.era} · {stop.name}</span>
-          </button>
-          <span className={styles.pips} aria-label={`${finds.length} מתוך ${FIND_KINDS.length} גילויים`}>
-            {FIND_KINDS.map(kind => <i key={kind} data-on={finds.includes(kind) || undefined} title={FIND_TITLE[kind]} />)}
-          </span>
-        </li>
-      })}
-    </ol>
   </Sheet>
 }
 
