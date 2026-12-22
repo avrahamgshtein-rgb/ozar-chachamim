@@ -7,65 +7,25 @@ import { buildTimeQuest } from '../lib/timeQuest'
 import { ALL_PERIODS, type Period } from '../lib/types'
 import {
   CALM_GATE, FLASH, GATE, GOLD, PALETTE_STEPS, blendAt, canSkip, gateFrame, gateLength, gatePalette, gatePhase,
-  gateText, paletteOf, switchTime, type GateFrame,
+  BAND_COLOURS, TEXT_BAND, WALKER_MIN_SCALE, gateText, gateWalkers, paletteOf, switchTime,
 } from '../components/timeQuest/gate'
 import {
   ARRIVAL_CHORD, D_DORIAN, GATE_ARPEGGIO, MASTER_GAIN, SCORE, cueLength, freq, soundChosen, type CueName,
 } from '../components/timeQuest/sfx'
 import { HALL_PARTS, hallRects } from '../components/timeQuest/hallArt'
 import { HALL_PART_ORDER, type HallPartId } from '../components/timeQuest/hallTypes'
-import { viewSize } from '../components/timeQuest/world'
+import { frameLayout } from '../components/timeQuest/format'
+import { SHEET_H, SHEET_W, buildSheet, frameOf } from '../components/timeQuest/figures'
+import { HEROES, HERO_KEYS } from '../components/timeQuest/heroes'
+import { drawSprite, findCross, installFakeCanvas, raster, type FakeCanvas } from './timeQuestPixels'
 
-const STAGES = [viewSize(390, 312), viewSize(820, 461), viewSize(1180, 600)]
+// The world's windows in the children's frame (round 28): a phone, a desktop
+// and a phone held sideways (format.ts gives the stage, world.ts the window).
+const STAGES = [frameLayout(390, 844).view, frameLayout(1440, 900).view, frameLayout(844, 390).view]
 const ENDS = { from: 'patriarchs' as Period, to: 'exodus' as Period }
 const TIMES = (step: number, len: number = GATE.total) => Array.from({ length: Math.ceil(len / step) }, (_, i) => i * step)
 
-// ---------- a grid, and a cross detector over it ----------
-
-type Grid = { w: number; h: number; px: (string | null)[] }
-function raster(frame: Pick<GateFrame, 'rects'>, w: number, h: number): Grid {
-  const px: (string | null)[] = new Array(w * h).fill(null)
-  for (const r of frame.rects) {
-    for (let y = Math.max(0, r.y); y < Math.min(h, r.y + r.h); y++)
-      for (let x = Math.max(0, r.x); x < Math.min(w, r.x + r.w); x++) px[y * w + x] = r.color
-  }
-  return { w, h, px }
-}
-
-/**
- * A cross is a plus of one colour: a centre block with an arm block on each of
- * its four sides, and none of that colour in the four corner blocks. Blocks are
- * 1 to 3 pixels on each axis, independently, so a 1 px plus sparkle, a 2 px one
- * and a Latin cross of a 2 px post and a 1 px beam are all found (the same
- * geometry the Beit Midrash test forbids, read off pixels instead of rects).
- */
-function findCross(g: Grid): string | null {
-  const at = (x: number, y: number) => (x < 0 || y < 0 || x >= g.w || y >= g.h) ? null : g.px[y * g.w + x]
-  const all = (x0: number, y0: number, bw: number, bh: number, c: string) => {
-    for (let y = y0; y < y0 + bh; y++) for (let x = x0; x < x0 + bw; x++) if (at(x, y) !== c) return false
-    return true
-  }
-  const none = (x0: number, y0: number, bw: number, bh: number, c: string) => {
-    for (let y = y0; y < y0 + bh; y++) for (let x = x0; x < x0 + bw; x++) if (at(x, y) === c) return false
-    return true
-  }
-  for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {
-    const c = at(x, y)
-    if (!c) continue
-    // Necessary for every block size: the four neighbours are c and the pixel
-    // up and to the left (inside the first corner block) is not. This rejects
-    // the inside of every filled area at once.
-    if (at(x - 1, y - 1) === c || at(x - 1, y) !== c || at(x, y - 1) !== c) continue
-    for (let bw = 1; bw <= 3; bw++) for (let bh = 1; bh <= 3; bh++) {
-      if (!all(x, y, bw, bh, c)) continue
-      if (!all(x - bw, y, bw, bh, c) || !all(x + bw, y, bw, bh, c) || !all(x, y - bh, bw, bh, c) || !all(x, y + bh, bw, bh, c)) continue
-      if (none(x - bw, y - bh, bw, bh, c) && none(x + bw, y - bh, bw, bh, c) && none(x - bw, y + bh, bw, bh, c) && none(x + bw, y + bh, bw, bh, c)) {
-        return `${c} at ${x},${y} (${bw}x${bh})`
-      }
-    }
-  }
-  return null
-}
+// ---------- the cross detector (tests/timeQuestPixels.ts) ----------
 
 test('the cross detector catches a planted plus, a 2 px plus and the old Latin cross', () => {
   const plant = (rects: { x: number; y: number; w: number; h: number }[]) =>
@@ -158,7 +118,8 @@ test('the motion passage really has a door, a corridor and a stream', () => {
   ok(gateFrame(2000, w, h, ENDS, false).rects.some(r => r.w <= 2 && r.h <= 2), 'flecks')
   ok(gateFrame(3500, w, h, ENDS, false).arches >= 1)
   equal(gateFrame(4150, w, h, ENDS, false).arches, 0, 'the door has thinned to nothing')
-  equal(gateFrame(4150, w, h, ENDS, false).rects.length, 0)
+  // Only the words' band is left (round 27's review put the words on it, G2).
+  ok(gateFrame(4150, w, h, ENDS, false).rects.every(r => (BAND_COLOURS as readonly string[]).includes(r.color)))
 })
 
 test('exactly one flash, pale gold, shorter than 150 ms', () => {
@@ -197,7 +158,7 @@ test('the palette is the origin\'s at the start and the destination\'s at the en
   for (const c of startCols) ok([GOLD, ...a.light].includes(c), c)
   const endCols = new Set(gateFrame(3400, w, h, ENDS, false).rects.map(r => r.color))
   const b = paletteOf(ENDS.to)
-  for (const c of endCols) ok([GOLD, b.bg, b.core, ...b.rings, ...b.depth, ...b.shade].includes(c), c)
+  for (const c of endCols) ok([GOLD, b.bg, b.core, ...b.rings, ...b.depth, ...b.shade, ...BAND_COLOURS].includes(c), c)
 })
 
 // ---------- text, on the real eleven stations ----------
@@ -297,4 +258,113 @@ test('the passage adds no analytics event and its dev hook is inert in productio
   }
   const src = readFileSync(join(__dirname, '../components/timeQuest/GatePassage.tsx'), 'utf8')
   ok(/if \(process\.env\.NODE_ENV === 'production'\) return\s+const el = host\.current as \(HTMLDivElement & \{ questGateAt/.test(src))
+})
+
+// ---------- the pair crossing (round 27's review, G1) ----------
+
+installFakeCanvas()
+const SHEETS = Object.fromEntries(HERO_KEYS.map(k => [k, { hero: buildSheet(HEROES[k].figure), mate: buildSheet(HEROES[k].mate) }]))
+
+function frameWithWalkers(t: number, w: number, h: number, ends: typeof ENDS, calm: boolean, key: 'saltiel' | 'shira') {
+  const g = raster(gateFrame(t, w, h, ends, calm), w, h)
+  for (const one of gateWalkers(t, w, h, calm).sort((a, b) => a.y - b.y)) {
+    const sprite = frameOf(SHEETS[key][one.who], one.facing, one.frame) as unknown as FakeCanvas
+    const dw = Math.round(SHEET_W * one.scale), dh = Math.round(SHEET_H * one.scale)
+    drawSprite(g, sprite, Math.round(one.x - dw / 2), Math.round(one.y - dh + 3 * one.scale), dw, dh)
+  }
+  return g
+}
+
+test('the traveller and his companion are seen in every phase: in, through and out', () => {
+  for (const { w, h } of STAGES) {
+    for (const t of [100, 500, 850, 1200, 2000, 3100, 3300, 3700]) {
+      const pair = gateWalkers(t, w, h, false)
+      equal(pair.length, 2, `${w}x${h} t=${t}`)
+      ok(pair.some(p => p.who === 'hero') && pair.some(p => p.who === 'mate'))
+      for (const one of pair) {
+        ok(one.x > 0 && one.x < w && one.y > 0 && one.y <= h, `${w}x${h} t=${t}: on the stage`)
+        // Never smaller than about 12 buffer rows (the sprite's 32 rows at half size: 16).
+        ok(SHEET_H * one.scale >= 12, `${w}x${h} t=${t}: ${SHEET_H * one.scale} rows`)
+      }
+    }
+    // Into the door, seen from behind; out of it, towards us.
+    equal(gateWalkers(400, w, h, false)[0].facing, 'north')
+    equal(gateWalkers(2000, w, h, false)[0].facing, 'north')
+    equal(gateWalkers(3400, w, h, false)[0].facing, 'south')
+    // They walk: the feet move up into the door, and on down out of it.
+    ok(gateWalkers(100, w, h, false)[1].y > gateWalkers(850, w, h, false)[1].y, 'walking up to the door')
+    ok(gateWalkers(1000, w, h, false)[1].y > gateWalkers(3100, w, h, false)[1].y, 'walking on into the light')
+    ok(gateWalkers(3250, w, h, false)[1].y < gateWalkers(3800, w, h, false)[1].y, 'stepping out')
+    // Smaller in the corridor, in steps, never under half size.
+    const scales = new Set(TIMES(50).filter(t => t >= GATE.open && t < GATE.through).map(t => gateWalkers(t, w, h, false)[0].scale))
+    ok(scales.size >= 2 && Math.min(...scales) === WALKER_MIN_SCALE, [...scales].join(','))
+    // A two-frame bob in the corridor.
+    const frames = new Set(TIMES(30).filter(t => t >= GATE.open && t < GATE.through).map(t => gateWalkers(t, w, h, false)[1].frame))
+    deepEqual([...frames].sort(), [0, 1])
+    // Out, and still there to the last frame (the street's traveller is hidden
+    // for the whole passage, so this pair is the one of him on the screen),
+    // then gone with the passage.
+    equal(gateWalkers(GATE.total - 1, w, h, false).length, 2)
+    deepEqual(gateWalkers(GATE.total, w, h, false), [])
+  }
+})
+
+test('calm mode: the pair stands still under the card', () => {
+  const { w, h } = STAGES[0]
+  const first = JSON.stringify(gateWalkers(0, w, h, true))
+  for (const t of TIMES(37, 900)) equal(JSON.stringify(gateWalkers(t, w, h, true)), first, `t=${t}`)
+  ok(gateWalkers(0, w, h, true).every(p => p.frame === 0 && p.facing === 'south'))
+})
+
+test('no frame with the pair in it draws a cross, for either pair, on any stage', () => {
+  for (const { w, h } of STAGES) {
+    for (const key of HERO_KEYS) {
+      for (let i = 0; i < ALL_PERIODS.length - 1; i += 3) {
+        const ends = { from: ALL_PERIODS[i], to: ALL_PERIODS[i + 1] }
+        for (const t of [...TIMES(83), ...TIMES(150, 900).map(t => -t)]) {
+          const calm = t < 0
+          const where = findCross(frameWithWalkers(Math.abs(t), w, h, ends, calm, key))
+          equal(where, null, `${key} ${ends.from} -> ${ends.to}, ${w}x${h}, t=${t}: ${where}`)
+        }
+      }
+    }
+  }
+})
+
+// ---------- the words of the passage stand on a dark band (G2) ----------
+
+test('the era and the count stand on a dark band in the upper third, never on the light', () => {
+  for (const { w, h } of STAGES) {
+    const y0 = Math.round(h * TEXT_BAND.top), y1 = Math.round(h * TEXT_BAND.bottom)
+    ok(y1 <= h / 3 + 1, 'the band is in the upper third')
+    for (const t of [1000, 2000, 3000, 3500, 4100]) {
+      const g = raster(gateFrame(t, w, h, ENDS, false), w, h)
+      // Every pixel inside the band (between its edge lines) is the band's own colour.
+      const inside = new Set<string | null>()
+      for (let y = y0 + 1; y < y1 - 1; y++) for (let x = 0; x < w; x++) inside.add(g.px[y * w + x])
+      equal(inside.size, 1, `${w}x${h} t=${t}: the band is one flat colour (${[...inside].join(',')})`)
+      // And it is dark: the light's own colours are not there.
+      const [c] = [...inside]
+      ok(c !== null && parseInt(c.slice(1, 3), 16) < 40, `${w}x${h} t=${t}: dark (${c})`)
+    }
+    // The light at the end of the corridor is below the band.
+    const cy = Math.floor(h * .52)
+    ok(cy - Math.round(Math.min(w, h) * .16) * 1.4 >= y1 - 2, `${w}x${h}: the light stands clear of the band`)
+  }
+  // Before the corridor there are no words, so no band.
+  const { w, h } = STAGES[0]
+  const early = raster(gateFrame(300, w, h, ENDS, false), w, h)
+  equal(early.px[Math.round(h * .15) * w + 2], null)
+})
+
+test('one traveller at a time: the street hides its own while the passage is up', () => {
+  const quest = readFileSync(join(__dirname, '../components/timeQuest/TimeQuest.tsx'), 'utf8')
+  ok(/away=\{passage !== null\}/.test(quest), 'the game tells the street when the traveller is in the passage')
+  const world = readFileSync(join(__dirname, '../components/timeQuest/WorldCanvas.tsx'), 'utf8')
+  ok(/if \(sheet && !awayRef\.current\)/.test(world), 'the street draws neither him nor the companion while he is away')
+  // And the pair is drawn at every moment of the passage, calm or not.
+  for (const calm of [false, true]) {
+    const { w, h } = STAGES[0]
+    for (let t = 0; t < gateLength(calm); t += 20) equal(gateWalkers(t, w, h, calm).filter(p => p.who === 'hero').length, 1, `t=${t} calm=${calm}`)
+  }
 })

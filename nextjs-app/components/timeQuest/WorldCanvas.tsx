@@ -13,6 +13,7 @@ import { PROP_H, PROP_W, placeProps, propSprite, type PlacedProp } from './props
 import { makeCrowd, stepCrowd, type Walker } from './crowd'
 import { hostStyle, keepClearOf, placeLocals, type Standing } from './locals'
 import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
+import { SPARKLE_MS, chevronBob, chevronPlace, chevronRects, sparkleRects } from './format'
 import {
   TILE_W, WORLD_H, WORLD_W, camera, cellOf, clearLine, directionFor, distance, facingOf, findPath,
   worldH, worldW,
@@ -26,6 +27,9 @@ export type WorldHandle = {
   stop: () => void
   focus: () => void
   position: () => Point
+  /** The dashboard's d-pad (round 28): hold a direction, and let it go. */
+  press: (key: string) => void
+  release: (key: string) => void
 }
 
 type Props = {
@@ -48,6 +52,10 @@ type Props = {
   /** The host of this century is a woman: four of the eleven are. */
   guideFeminine: boolean
   frozen: boolean
+  /** The traveller is in the gate's passage, which draws him: the street leaves him out. */
+  away?: boolean
+  /** Show the gold chevron over the host: the person this station asks you to meet. */
+  target: boolean
   onCollect: (id: string) => void
   /** The player reached something worth opening: 'guide', or a marker's id. */
   onInteract: (id: string) => void
@@ -130,7 +138,7 @@ function artwork(name: string) {
 
 type Mote = { x: number; y: number; vx: number; vy: number; life: number; max: number }
 
-export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, guideFeminine, hero, mate, markers, locals, met, frozen, onCollect, onInteract, onNearChange, onStatus }: Props) {
+export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, guideFeminine, hero, mate, markers, locals, met, frozen, target, away, onCollect, onInteract, onNearChange, onStatus }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const shellRef = useRef<HTMLDivElement>(null)
   /** Where the camera stood for the frame now on the canvas; see questView. */
@@ -197,6 +205,28 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
   markerRef.current = markers
   frozenRef.current = frozen
   calmRef.current = calm
+  const targetRef = useRef(target)
+  targetRef.current = target
+  const awayRef = useRef(away)
+  awayRef.current = away
+  /** Where the chevron was drawn in the last frame (dev hook). */
+  const chevronDrawn = useRef<ReturnType<typeof chevronPlace> | null>(null)
+  // A find picked up is a small event: a ring of sparkles where it lay. A
+  // marker that turns from waiting to taken while the station is on screen
+  // sparkles once; one already taken when the station opened does not.
+  const sparkles = useRef<{ x: number; y: number; born: number; colours: [string, string] }[]>([])
+  const takenBefore = useRef<Map<string, boolean> | null>(null)
+  useEffect(() => {
+    const before = takenBefore.current
+    const now = new Map(markers.map(m => [m.id, m.taken]))
+    takenBefore.current = now
+    if (!before) return
+    for (const m of markers) {
+      if (!m.taken || before.get(m.id) !== false) continue
+      const [bright, , spark] = MARKER_COLOUR[m.kind]
+      sparkles.current.push({ x: m.at.x, y: m.at.y - 11, born: clock.current, colours: [bright, spark] })
+    }
+  }, [markers])
 
   useEffect(() => {
     // The system setting is the default; the game's own switch overrides it, so a
@@ -313,6 +343,9 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
           }),
           names: localsRef.current.map(l => l.name),
           frozen: frozenRef.current,
+          chevron: chevronDrawn.current,
+          sparkles: sparkles.current.map(sp => ({ x: Math.round(sp.x - cam.current.x), y: Math.round(sp.y - cam.current.y) })),
+          guide: { x: map.poi.guide.x, y: map.poi.guide.y },
         })
         host.questWalkTo = devWalk
         // Dev only: the traveller as he is drawn, beside the same frame with no
@@ -394,6 +427,13 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     stop: () => { route.current = []; arrive.current = null },
     focus: () => canvasRef.current?.focus(),
     position: () => pos.current,
+    press: (key: string) => {
+      if (frozenRef.current) return
+      held.current.add(key); route.current = []
+      const dir = directionFor(key)
+      if (dir) nudge.current = { dx: dir.dx, dy: dir.dy, t: .11 }
+    },
+    release: (key: string) => { held.current.delete(key) },
   }), [walkTo])
 
   /** One fixed update of the world: input, movement, camera, air. */
@@ -747,6 +787,10 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
             sx(map.poi.guide.x) - SHEET_W / 2, sy(map.poi.guide.y) - SHEET_H + 3)
         },
       })
+    }
+    // The traveller and his companion: not while they are crossing the gate of
+    // time, where the passage draws them (one of him on the screen at a time).
+    if (sheet && !awayRef.current) {
       items.push({
         y: mateAt.current.y + .4, paint: () => {
           shadow(mateAt.current.x, mateAt.current.y, 6, .42)
@@ -856,6 +900,22 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     edge.addColorStop(1, `rgba(10,8,16,${scene.vignette})`)
     ctx.fillStyle = edge
     ctx.fillRect(0, 0, w, h)
+
+    // Over the light and the corners, so they stay the colours they are.
+    const flat = (rects: { x: number; y: number; w: number; h: number; color: string }[]) => {
+      for (const r of rects) { ctx.fillStyle = r.color; ctx.fillRect(r.x, r.y, r.w, r.h) }
+    }
+    sparkles.current = sparkles.current.filter(s => (time - s.born) * 1000 < SPARKLE_MS)
+    for (const s of sparkles.current) flat(sparkleRects((time - s.born) * 1000, sx(s.x), sy(s.y), s.colours, calmRef.current))
+    // Where to go, without reading: the gold chevron over the person this
+    // station asks you to meet, or at the edge of the window pointing the way.
+    // Not while he is within reach: the key prompt stands there then.
+    chevronDrawn.current = null
+    if (targetRef.current && !talking) {
+      const place = chevronPlace(map.poi.guide, { x: cx, y: cy }, { w, h })
+      flat(chevronRects(place, chevronBob(time, calmRef.current)))
+      chevronDrawn.current = place
+    }
 
     // The whole station in the corner: where you are, where the camera looks and
     // what is still waiting. Drawn here so it stays as crisp as the world.
@@ -979,20 +1039,19 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       onKeyUp={event => held.current.delete(event.key.toLowerCase())}
       onBlur={() => held.current.clear()}
     />
-    <PressPad
-      onPress={key => { held.current.add(key); route.current = []; const dir = directionFor(key); if (dir) nudge.current = { dx: dir.dx, dy: dir.dy, t: .11 } }}
-      onRelease={key => held.current.delete(key)}
-      disabled={frozen}
-    />
   </div>
 }
 
-/** The thumb controls. Held, not tapped, so a long street costs one press. */
-function PressPad({ onPress, onRelease, disabled }: { onPress: (key: string) => void; onRelease: (key: string) => void; disabled: boolean }) {
+/**
+ * The thumb controls. Held, not tapped, so a long street costs one press. Since
+ * round 28 they sit in the dashboard under the world, not over it: a diamond of
+ * round keys on a phone, one row on a wide screen.
+ */
+export function PressPad({ onPress, onRelease, disabled }: { onPress: (key: string) => void; onRelease: (key: string) => void; disabled: boolean }) {
   const keys: [string, string, string][] = [
     ['arrowup', '▲', 'למעלה'], ['arrowleft', '◀', 'שמאלה'], ['arrowdown', '▼', 'למטה'], ['arrowright', '▶', 'ימינה'],
   ]
-  return <div className={styles.pad} dir="ltr" aria-hidden={disabled}>
+  return <div className={styles.pad} dir="ltr" aria-hidden={disabled} role="group" aria-label="הליכה">
     {keys.map(([key, glyph, label]) => <button
       key={key} type="button" className={styles[`pad_${key}`]} aria-label={label} disabled={disabled}
       onPointerDown={event => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); onPress(key) }}

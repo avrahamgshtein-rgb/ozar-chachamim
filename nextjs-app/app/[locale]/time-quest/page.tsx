@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
-import { SiteTopBar } from '@/components/layout/SiteTopBar'
 import { TimeQuest } from '@/components/timeQuest/TimeQuest'
 import { isValidLocale } from '@/lib/i18n'
 import { getAllConnections, getAllSages, getSageById } from '@/lib/serverData'
@@ -24,10 +23,11 @@ export default async function TimeQuestPage({params}: {params: Promise<{locale: 
     for (const id of [link.source, link.target]) degree.set(id, (degree.get(id) ?? 0) + 1)
   }
   const stops = buildTimeQuest(getSageById, getAllSages, id => degree.get(id) ?? 0)
-  return <div className="h-dvh overflow-y-auto">
-    <SiteTopBar locale="he" path="/time-quest" />
-    <main id="main">
-      <TimeQuest stops={stops} pairs={teachingPairs(getAllConnections(), meetableIds(stops))} />
-    </main>
-  </div>
+  // The game is the whole window (round 28, the children's format): no site bar
+  // above the world, no page scroll. The way back to the site, and the music
+  // switch the bar carried, are in the game's own "more" panel. Fixed, so the
+  // layout's footer under it adds no scroll either.
+  return <main id="main" className="fixed inset-0 overflow-hidden">
+    <TimeQuest stops={stops} pairs={teachingPairs(getAllConnections(), meetableIds(stops))} />
+  </main>
 }

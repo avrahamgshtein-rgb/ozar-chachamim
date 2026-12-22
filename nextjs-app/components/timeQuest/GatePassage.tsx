@@ -1,9 +1,10 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Period } from '@/lib/types'
 import styles from './TimeQuest.module.css'
-import { GATE, canSkip, gateFrame, gateLength, gatePhase, gateText, switchTime, type GateText } from './gate'
+import { GATE, canSkip, gateFrame, gateLength, gatePhase, gateText, gateWalkers, switchTime, type GateText } from './gate'
+import { SHEET_H, SHEET_W, buildSheet, frameOf, type FigureStyle } from './figures'
 import { buzz, playCue, stopCue } from './sfx'
 import { viewSize } from './world'
 
@@ -17,8 +18,10 @@ export interface GateStation { period: Period; era: string; name: string; years:
  * as before. It never starts or stops speech, and nothing here is stopped from
  * an effect cleanup but its own animation frame and listeners.
  */
-export function GatePassage({ from, to, n, total, calm, onSwitch, onDone }: {
+export function GatePassage({ from, to, n, total, calm, hero, mate, onSwitch, onDone }: {
   from: GateStation; to: GateStation; n: number; total: number; calm: boolean
+  /** The traveller and his companion, drawn crossing (the street's own figures). */
+  hero: FigureStyle; mate: FigureStyle
   /** Put the next station on the stage (called once, under cover). */
   onSwitch: () => void
   /** The passage is over (or was skipped): the overlay goes. */
@@ -36,6 +39,10 @@ export function GatePassage({ from, to, n, total, calm, onSwitch, onDone }: {
   const textKey = useRef('')
   const props = useRef({ from, to, n, total, calm, onSwitch, onDone })
   props.current = { from, to, n, total, calm, onSwitch, onDone }
+  // The same sheets the street draws them from: there is no second traveller.
+  const sheets = useMemo(() => typeof document === 'undefined' ? null : { hero: buildSheet(hero), mate: buildSheet(mate) }, [hero, mate])
+  const sheetsRef = useRef(sheets)
+  sheetsRef.current = sheets
 
   const elapsed = () => frozen.current ?? (start.current === null ? 0 : performance.now() - start.current)
 
@@ -64,6 +71,15 @@ export function GatePassage({ from, to, n, total, calm, onSwitch, onDone }: {
       const frame = gateFrame(t, w, h, { from: p.from.period, to: p.to.period }, p.calm)
       if (frame.dim > 0) { ctx.fillStyle = `rgba(4,5,8,${frame.dim})`; ctx.fillRect(0, 0, w, h) }
       for (const r of frame.rects) { ctx.fillStyle = r.color; ctx.fillRect(r.x, r.y, r.w, r.h) }
+      const made = sheetsRef.current
+      if (made) {
+        const walkers = gateWalkers(t, w, h, p.calm).sort((a, b) => a.y - b.y)
+        for (const one of walkers) {
+          const sprite = frameOf(made[one.who], one.facing, one.frame)
+          const dw = Math.round(SHEET_W * one.scale), dh = Math.round(SHEET_H * one.scale)
+          ctx.drawImage(sprite, Math.round(one.x - dw / 2), Math.round(one.y - dh + 3 * one.scale), dw, dh)
+        }
+      }
       if (frame.flash) {
         ctx.globalAlpha = frame.flash.alpha
         ctx.fillStyle = frame.flash.color

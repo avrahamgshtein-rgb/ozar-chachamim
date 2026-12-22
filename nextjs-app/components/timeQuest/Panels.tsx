@@ -77,7 +77,7 @@ const FIND_TITLE: Record<FindKind, string> = {
  * in TIME_QUEST_ITERATIONS.md. The page itself is never dimmed and never
  * locked, which is why there is no scroll lock here.
  */
-function Sheet({ title, badge, onClose, children, wide, dialogue, speech, quiet, autoRead }: { title: string; badge?: string; onClose: () => void; children: React.ReactNode; wide?: boolean; dialogue?: { picture: Picture; accent: string; meta: React.ReactNode; foot?: React.ReactNode; react?: { ok: boolean; n: number } | null }; speech?: SpeechCard; quiet?: boolean | null; autoRead?: boolean }) {
+export function Sheet({ title, badge, onClose, children, wide, dialogue, speech, quiet, autoRead, className }: { title: string; badge?: string; onClose: () => void; children: React.ReactNode; wide?: boolean; className?: string; dialogue?: { picture: Picture; accent: string; meta: React.ReactNode; foot?: React.ReactNode; react?: { ok: boolean; n: number } | null }; speech?: SpeechCard; quiet?: boolean | null; autoRead?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const key = speech ? cardKey(speech) : null
   const hasVoice = useHebrewVoice()
@@ -121,7 +121,7 @@ function Sheet({ title, badge, onClose, children, wide, dialogue, speech, quiet,
     return () => document.removeEventListener('keydown', key, true)
   }, [])
   return <div className={styles.sheetWrap} role="dialog" aria-modal="true" aria-label={title}>
-    <div className={`${styles.sheet}${wide ? ` ${styles.sheetWide}` : ''}${dialogue ? ` ${styles.dialogue}` : ''}`} ref={box} tabIndex={-1} onClickCapture={tap}>
+    <div className={`${styles.sheet}${wide ? ` ${styles.sheetWide}` : ''}${dialogue ? ` ${styles.dialogue}` : ''}${className ? ` ${className}` : ''}`} ref={box} tabIndex={-1} onClickCapture={tap}>
       <div className={styles.sheetHead}>
         {badge && <span className={styles.badge}>{badge}</span>}
         <h2>{title}</h2>
@@ -314,10 +314,13 @@ export function LocalCard({ local, era, period, index, onClose, quiet, autoRead 
   </Sheet>
 }
 
-export function Journal({ stops, progress, index, onClose, onJump }: {
+export function Journal({ stops, progress, index, onClose, onJump, children }: {
   stops: TimeStop[]; progress: Progress; index: number; onClose: () => void; onJump: (i: number) => void
+  /** This station's story and checklist (round 28 moved them here from beside the stage). */
+  children?: React.ReactNode
 }) {
   return <Sheet title="יומן המסע" onClose={onClose} wide>
+    {children}
     <ol className={styles.journal}>
       {stops.map((stop, i) => {
         const finds = foundAt(progress, stop.id)

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import styles from './TimeQuest.module.css'
 import { FIGURE_CROP, LARGE_QUERY, MEDIUM_QUERY, PICTURE_PX, figureScale, type Picture } from './dialogue'
-import { buildSheet, frameOf } from './figures'
+import { SHEET_H, SHEET_W, buildSheet, frameOf, type FigureStyle } from './figures'
 
 /** The largest picture the screen has room for; a phone gets the smallest. */
 function usePictureSize(): number {
@@ -63,4 +63,27 @@ export function CharacterPicture({ picture, accent, react }: { picture: Picture;
       <a href={picture.href} data-portrait-credit>{picture.credit}</a>
     </figcaption>}
   </figure>
+}
+
+/**
+ * A character's street figure at a whole-number scale, outside a dialogue
+ * window (round 28): the target in the objective pill (head and shoulders) and
+ * the two travellers on the opening (whole). Decorative: the name stands beside it.
+ */
+export function SpriteArt({ style, scale, whole = false, className }: { style: FigureStyle; scale: number; whole?: boolean; className?: string }) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const w = (whole ? SHEET_W : FIGURE_CROP.size) * scale
+  const h = (whole ? SHEET_H : FIGURE_CROP.size) * scale
+  useEffect(() => {
+    const el = canvas.current
+    const ctx = el?.getContext('2d')
+    if (!el || !ctx) return
+    ctx.imageSmoothingEnabled = false
+    ctx.clearRect(0, 0, w, h)
+    const sprite = frameOf(buildSheet(style), 'south', 0)
+    const ox = whole ? 0 : -FIGURE_CROP.x * scale, oy = whole ? 0 : -FIGURE_CROP.y * scale
+    ctx.drawImage(sprite, ox, oy, sprite.width * scale, sprite.height * scale)
+  }, [style, scale, whole, w, h])
+  return <canvas ref={canvas} className={className} width={w} height={h} aria-hidden
+    style={{ width: w, height: h, imageRendering: 'pixelated' }} />
 }

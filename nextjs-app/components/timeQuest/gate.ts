@@ -104,8 +104,8 @@ export interface GatePalette {
   bg: string
   rings: [string, string, string]
   core: string
-  /** Derived, in steps: the door's light from its inside to its centre. */
-  light: [string, string, string]
+  /** Derived, in five steps: the door's light from its inside to its centre. */
+  light: [string, string, string, string, string]
   /** Derived: the corridor's depth, from its walls to the light at its end. */
   depth: [string, string, string, string]
   /** Derived: the shadowed inner edge of each ring colour. */
@@ -144,7 +144,7 @@ type Base = Pick<GatePalette, 'rim' | 'inner' | 'bg' | 'rings' | 'core'>
 function derive(b: Base): GatePalette {
   return {
     ...b,
-    light: [b.inner, mix(b.inner, b.core, .5), b.core],
+    light: [b.inner, mix(b.inner, b.core, .25), mix(b.inner, b.core, .5), mix(b.inner, b.core, .75), b.core],
     depth: [b.bg, mix(b.bg, b.rings[2], .5), mix(b.bg, b.rings[1], .45), mix(b.bg, b.core, .55)],
     shade: b.rings.map(c => mix(c, b.bg, .5)) as [string, string, string],
   }
@@ -353,6 +353,87 @@ export function fleckColour(to: Period, pal: GatePalette): string {
  * door stands on the ground.
  */
 export function gateFrame(t: number, W: number, H: number, ends: GateEnds, calm: boolean): GateFrame {
+  const frame = passageFrame(t, W, H, ends, calm)
+  // The words stand on a dark band in the upper third from the moment there
+  // are words: never on the light at the end of the corridor (round 27's review).
+  if (!calm && t >= GATE.open && t < GATE.total) textBand(frame.rects, W, H)
+  return frame
+}
+
+/** Where the words of the passage stand, as fractions of the stage's height. */
+export const TEXT_BAND = { top: .05, bottom: .28 } as const
+export const BAND_COLOURS = ['#0b0d13', '#6a5530'] as const
+const [BAND, BAND_EDGE] = BAND_COLOURS
+
+/** The band itself: flat dark, one muted-gold line on each edge. */
+export function textBand(out: GateRect[], W: number, H: number) {
+  const y0 = Math.round(H * TEXT_BAND.top), y1 = Math.round(H * TEXT_BAND.bottom)
+  out.push({ x: 0, y: y0, w: W, h: y1 - y0, color: BAND })
+  out.push({ x: 0, y: y0, w: W, h: 1, color: BAND_EDGE })
+  out.push({ x: 0, y: y1 - 1, w: W, h: 1, color: BAND_EDGE })
+}
+
+/** The doorway's size when it stands whole on the street (before and after the corridor). */
+export const doorScale = (W: number, H: number): number => Math.max(8, Math.round(Math.min(H * .3, W * .22)))
+
+/**
+ * The traveller and his companion crossing (round 27's review: the child must
+ * see himself cross). Their own street figures (figures.ts), placed here:
+ * - open: they walk up the street into the doorway, seen from behind;
+ * - through: they are in the corridor, walking on into the light, smaller in
+ *   steps (never under half size: 16 of the sprite's 32 rows);
+ * - arrive: they step out of the closing doorway towards us, and stand there
+ *   until the passage ends and the street's own traveller is shown again.
+ * The street's traveller and companion are not drawn while the passage is up
+ * (WorldCanvas `away`): one of him on the screen at every moment.
+ * Calm mode: they stand still under the card. `x` is the figure's middle and
+ * `y` its feet, in buffer pixels; `scale` multiplies the 22x32 sprite.
+ */
+export interface GateWalker {
+  who: 'hero' | 'mate'
+  x: number
+  y: number
+  scale: number
+  facing: 'north' | 'south'
+  frame: number
+}
+
+/** The smallest the pair is drawn in the corridor. */
+export const WALKER_MIN_SCALE = .5
+
+export function gateWalkers(t: number, W: number, H: number, calm: boolean): GateWalker[] {
+  if (t < 0 || t >= gateLength(calm)) return []
+  const cx = Math.floor(W / 2), cy = Math.floor(H * .52)
+  const S1 = doorScale(W, H)
+  const sill = Math.round(cy + 1.2 * S1)
+  const pair = (x: number, y: number, scale: number, facing: 'north' | 'south', frame: number, behind: number, mateFrame = (frame + 1) % 4): GateWalker[] => [
+    { who: 'mate', x: x + Math.round(10 * scale), y: y + behind, scale, facing, frame: mateFrame },
+    { who: 'hero', x: x - Math.round(6 * scale), y, scale, facing, frame },
+  ]
+  if (calm) return pair(cx, Math.min(H - 3, Math.round(H * .9)), 1, 'south', 0, 0, 0)
+  const walk = Math.floor(t / 125) % 4
+  if (t < GATE.open) {
+    const u = t / GATE.open
+    const from = Math.min(H - 10, sill + 34)
+    const y = Math.round(from + (sill - 1 - from) * u)
+    return pair(cx, y, 1, 'north', walk, 8)
+  }
+  if (t < GATE.through) {
+    const p = (t - GATE.open) / (GATE.through - GATE.open)
+    const scale = p < .35 ? 1 : p < .7 ? .75 : WALKER_MIN_SCALE
+    // On towards the light, along the corridor's floor; a two-frame bob.
+    const y = Math.round(sill - 1 - (sill - 1 - (cy + 10)) * p)
+    const bob = Math.floor(t / 180) % 2
+    return pair(cx, y, scale, 'north', bob, 0, 1 - bob)
+  }
+  // They stay until the passage ends: the street's own traveller is hidden
+  // for the whole passage (WorldCanvas `away`), so there is one of him, always.
+  const v = (t - GATE.through) / 700
+  const y = Math.round(sill + 16 * Math.min(1, v))
+  return pair(cx, y, 1, 'south', v < 1 ? walk : 0, -7)
+}
+
+function passageFrame(t: number, W: number, H: number, ends: GateEnds, calm: boolean): GateFrame {
   const rects: GateRect[] = []
   const frame: GateFrame = { dim: 0, rects, flash: null, arches: 0 }
   if (t < 0 || t >= gateLength(calm)) return frame
@@ -360,7 +441,7 @@ export function gateFrame(t: number, W: number, H: number, ends: GateEnds, calm:
 
   const cx = Math.floor(W / 2), cy = Math.floor(H * .52)
   const pal = gatePalette(t, ends.from, ends.to)
-  const S1 = Math.max(8, Math.round(Math.min(H * .3, W * .22)))
+  const S1 = doorScale(W, H)
   const cover = coverScale(W, H, cx, cy)
 
   if (t < GATE.open) {
@@ -368,8 +449,9 @@ export function gateFrame(t: number, W: number, H: number, ends: GateEnds, calm:
     frame.dim = DIM * step(u, 4)
     const s = Math.round(S1 * (1 - (1 - u) * (1 - u)))
     if (s >= 3) {
-      // The light inside the door, brighter towards its middle, in flat steps.
-      ;[1, .62, .3].forEach((k, i) => {
+      // The light inside the door, brighter towards its middle, in five flat
+      // steps (three left it a flat cream shape at 300 ms: round 27's review).
+      ;[1, .8, .6, .4, .2].forEach((k, i) => {
         const r = Math.round((s - 2) * k)
         if (r >= 2) fillDoor(rects, W, H, cx, cy, r, r, pal.light[i])
       })

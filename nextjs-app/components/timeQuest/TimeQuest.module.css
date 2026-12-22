@@ -947,6 +947,8 @@
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
+  /* The words are sized by the stage, not the window (cqw, cqh below). */
+  container-type: size;
 }
 .gateCanvas {
   display: block;
@@ -966,11 +968,19 @@
   color: #fff3d2;
   text-shadow: 2px 2px 0 #07090d, -1px -1px 0 #07090d, 1px -1px 0 #07090d, -1px 1px 0 #07090d;
 }
-.gateText { inset-block-start: 50%; transform: translateY(-50%); }
-.gateArrive { inset-block-end: 14%; }
+/* On the dark band gate.ts draws in the upper third (TEXT_BAND: 5% to 28% of
+   the stage), never on the light at the corridor's end. */
+.gateText, .gateArrive {
+  inset-block-start: 5%;
+  height: 23%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 94%;
+}
 .gateEra, .gateName {
   margin: 0;
-  font-size: clamp(1.35rem, 5.2vw, 2.4rem);
+  font-size: clamp(1.2rem, min(7.4cqw, 9cqh), 3rem);
   font-weight: 800;
   letter-spacing: .01em;
   line-height: 1.15;
@@ -978,7 +988,7 @@
 }
 .gateCount, .gateYears {
   margin: .35rem 0 0;
-  font-size: clamp(.85rem, 2.6vw, 1.05rem);
+  font-size: clamp(.85rem, min(3.8cqw, 4.6cqh), 1.35rem);
   font-weight: 700;
   color: var(--gold);
   animation: gateIn .24s steps(3, end) both;
@@ -1014,3 +1024,319 @@
 .quest[data-calm] .gateName,
 .quest[data-calm] .gateCount,
 .quest[data-calm] .gateYears { animation: none; }
+
+/* ---------- the children's format (round 28) ----------
+   One screen and no scroll: the world above, a dashboard of round picture
+   buttons under it on parchment, in the station's own colours (--era-* from
+   scenes.ts). The heights follow format.ts::frameLayout (--dash-h). */
+.quest { height: 100%; overflow-y: auto; }
+.quest[data-quest-play] { overflow: hidden; padding: 0; background: #0b0d11; }
+.frame {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.frame .stageWrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.frame .stage { aspect-ratio: auto; height: 100%; max-height: none; min-height: 0; }
+
+.dash {
+  flex: none;
+  box-sizing: content-box;
+  height: var(--dash-h);
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-inline: 8px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--era-glow) 22%, #f6ead0) 0%, #efe0bd 100%);
+  /* Drawn inside the band, so the band is exactly --dash-h tall (frameLayout). */
+  box-shadow: inset 0 3px 0 var(--era-shade), inset 0 6px 0 color-mix(in srgb, var(--era-tint) 55%, #fff6dd);
+  color: #2a2016;
+}
+.dashKeys {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-auto-rows: auto;
+  gap: 4px;
+  align-content: center;
+}
+
+/* The d-pad: a diamond of round keys on a phone, one row on a wide screen. */
+.dash .pad {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  display: block;
+  width: 148px;
+  height: 148px;
+  flex: none;
+}
+.dash .pad button {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  color: #fff7e2;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--era-robe) 70%, #fff) 0%, var(--era-robe) 55%, var(--era-shade) 100%);
+  border: 2px solid #2a2016;
+  box-shadow: 0 3px 0 #2a2016;
+}
+.dash .pad button:active { transform: translateY(2px); box-shadow: 0 1px 0 #2a2016; }
+.dash .pad_arrowup { left: 46px; top: 0; }
+.dash .pad_arrowleft { left: 0; top: 46px; }
+.dash .pad_arrowright { left: 92px; top: 46px; }
+.dash .pad_arrowdown { left: 46px; top: 92px; }
+
+.key, .act {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  min-width: 56px;
+}
+.keyPic {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 1.55rem;
+  line-height: 1;
+  background: radial-gradient(circle at 50% 35%, #fffaf0 0%, color-mix(in srgb, var(--era-glow) 45%, #fff3d8) 70%);
+  border: 2px solid var(--era-shade);
+  box-shadow: 0 3px 0 var(--era-shade);
+}
+.keyWord { font-size: 12px; line-height: 14px; font-weight: 700; white-space: nowrap; }
+.keyWord b { color: #7a4d12; }
+.key:active .keyPic, .act:active .keyPic { transform: translateY(2px); box-shadow: 0 1px 0 var(--era-shade); }
+.key[aria-pressed='true'] .keyPic { background: radial-gradient(circle at 50% 35%, #fff6c8, #f0c267); border-color: #7a4d12; }
+.key:disabled, .act:disabled { opacity: .5; cursor: not-allowed; }
+/* The large action button: twice as wide, gold, the thing to press. */
+.act { grid-column: span 2; order: 9; }
+.act .keyPic {
+  width: 116px;
+  border-radius: 28px;
+  font-size: 1.9rem;
+  background: radial-gradient(circle at 50% 30%, #fff3c4 0%, #ffd36b 55%, #e0a94a 100%);
+  border-color: #7a4d12;
+  box-shadow: 0 3px 0 #7a4d12;
+}
+.dash :focus-visible { outline: 3px solid #0f6d62; outline-offset: 2px; border-radius: 30px; }
+
+.frame[data-mode='slim'] .dash { justify-content: center; gap: 18px; }
+.frame[data-mode='slim'] .dash .pad { width: auto; height: 56px; display: flex; gap: 4px; }
+.frame[data-mode='slim'] .dash .pad button { position: static; }
+.frame[data-mode='slim'] .dashKeys { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 56px; }
+.frame[data-mode='slim'] .act { grid-column: span 2; order: 0; }
+.frame[data-mode='slim'] .dash .pad_arrowup { order: 1; }
+.frame[data-mode='slim'] .dash .pad_arrowdown { order: 2; }
+.frame[data-mode='slim'] .dash .pad_arrowleft { order: 0; }
+.frame[data-mode='slim'] .dash .pad_arrowright { order: 3; }
+
+/* Where to go: the person's face, the gold chevron and the name. */
+.goal {
+  position: absolute;
+  inset-block-start: .45rem;
+  inset-inline-start: .45rem;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .2rem .7rem .2rem .25rem;
+  background: #fbf1d8f0;
+  color: #2a2016;
+  border: 2px solid #2a2016;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #2a2016;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  max-width: 62%;
+}
+.goalFace { border-radius: 50%; background: color-mix(in srgb, var(--era-glow) 45%, #fff); flex: none; }
+.goalMark {
+  width: 16px;
+  height: 12px;
+  flex: none;
+  background: #ffd36b;
+  clip-path: polygon(0 0, 38% 0, 50% 30%, 62% 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 0 0 #241a07);
+  outline: 0;
+}
+.goalName { font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.frame .hudTop { inset-block-start: .5rem; inset-inline-end: .5rem; }
+.frame .live { inset-block-start: auto; inset-block-end: .55rem; }
+
+/* A find picked up: its name, large, for a moment, on a parchment plate with
+   a dark pixel edge, so it reads on a yellow tent as on the sea. Full strength
+   from 0.16 s to 1.44 s of its 1.6 s (FIND_NAME_MS), then gone. */
+.burst {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 24%;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: 88%;
+  padding: .25rem .9rem .35rem;
+  text-align: center;
+  pointer-events: none;
+  font-size: clamp(1.4rem, 6.5vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #2a1a06;
+  background: #fbf1d8;
+  border: 3px solid #241a07;
+  border-radius: 6px;
+  box-shadow: 0 4px 0 #241a07, inset 0 -3px 0 #e8d3a2;
+  animation: burstIn 1.6s steps(1, end) both;
+  z-index: 40;
+}
+@keyframes burstIn {
+  0% { transform: translateY(8px) scale(.8); opacity: 0 }
+  4% { transform: translateY(3px) scale(.92); opacity: .7 }
+  10% { transform: scale(1.06); opacity: 1 }
+  14% { transform: none; opacity: 1 }
+  90% { transform: none; opacity: 1 }
+  95% { transform: none; opacity: .5 }
+  100% { transform: none; opacity: 0 }
+}
+.quest[data-calm] .burst { animation: none; }
+@media (prefers-reduced-motion: reduce) { .burst { animation: none; } }
+
+/* The opening: the game's name, the two travellers large, one sound choice. */
+.opening {
+  position: absolute;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, #0b0d11cc 0%, #0b0d11ee 55%, #0b0d11f6 100%);
+  overflow-y: auto;
+}
+.openingTitle { margin: 0; font-size: clamp(2.4rem, 12vw, 4.2rem); font-weight: 900; color: #fff3d2; text-shadow: 4px 4px 0 #241a07; line-height: 1; }
+.openingTitle em { font-style: normal; color: var(--gold); }
+.openingAsk { margin: 0; font-size: 1.15rem; font-weight: 700; color: #f6ecd4; }
+.openingCards { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+.openingCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .15rem;
+  min-width: 9.5rem;
+  padding: .8rem .9rem .7rem;
+  border-radius: 1.1rem;
+  border: 3px solid #6b5f48;
+  background: linear-gradient(180deg, #fbf1d8, #ead7ac);
+  color: #2a2016;
+  cursor: pointer;
+  font: inherit;
+  box-shadow: 0 5px 0 #241a07;
+}
+.openingCard[data-on] { border-color: #f0c267; outline: 4px solid #f0c267; outline-offset: 2px; }
+.openingFigures { display: flex; align-items: flex-end; gap: .3rem; }
+.openingName { font-size: 1.5rem; font-weight: 900; }
+.openingLine { font-size: 1rem; font-weight: 700; color: #6b4a1a; }
+.openingSound { display: flex; gap: .8rem; }
+.openingGo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .1rem;
+  min-width: 8rem;
+  min-height: 56px;
+  padding: .55rem 1rem;
+  border-radius: 1rem;
+  border: 3px solid #7a4d12;
+  background: radial-gradient(circle at 50% 30%, #fff3c4 0%, #ffd36b 60%, #e0a94a 100%);
+  color: #241a07;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #7a4d12;
+}
+.openingGo[data-quiet] { background: linear-gradient(180deg, #fbf1d8, #e1cd9f); border-color: #6b5f48; box-shadow: 0 4px 0 #6b5f48; }
+.openingGoPic { font-size: 1.9rem; line-height: 1; }
+.openingStay { font: inherit; min-height: 44px; padding: .5rem .9rem; border-radius: 8px; border: 1px solid #6b5f48; background: #1b2029; color: var(--ink); cursor: pointer; }
+
+/* The "more" panel: everything that is not play, in the dashboard's own
+   parchment and round picture keys, in the station's colours. Styled through
+   its own class: the dialogue cards share Sheet and keep their look. */
+.moreSheet {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--era-glow) 22%, #f6ead0) 0%, #efe0bd 100%);
+  border: 3px solid var(--era-shade);
+  box-shadow: 0 -6px 0 color-mix(in srgb, var(--era-tint) 40%, transparent), 0 -8px 30px #0008;
+  color: #2a2016;
+}
+.moreSheet .sheetHead { background: color-mix(in srgb, var(--era-glow) 30%, #f6ead0); border-bottom: 2px solid var(--era-shade); backdrop-filter: none; }
+.moreSheet .sheetHead h2 { color: #2a2016; font-size: 1.3rem; font-weight: 900; }
+.moreSheet .close {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #fffaf0 0%, color-mix(in srgb, var(--era-glow) 45%, #fff3d8) 70%);
+  border: 2px solid var(--era-shade);
+  box-shadow: 0 3px 0 var(--era-shade);
+  color: #2a2016;
+  font-weight: 900;
+}
+.moreSheet .foot { color: #5b4a2e; }
+.moreGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .55rem; }
+.moreItem {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 64px;
+  padding: .3rem .7rem .3rem .4rem;
+  border-radius: 34px;
+  border: 2px solid var(--era-shade);
+  background: #fbf3df;
+  box-shadow: 0 3px 0 var(--era-shade);
+  color: #2a2016;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.moreItem:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--era-shade); }
+.moreItem:disabled { opacity: .45; cursor: not-allowed; }
+.moreItem:focus-visible { outline: 3px solid #0f6d62; outline-offset: 2px; }
+/* The picture first, in a round key like the dashboard's. */
+.morePic, .moreItem > svg, .moreItem > :global(.music-bars) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 1.55rem;
+  line-height: 1;
+  background: radial-gradient(circle at 50% 35%, #fffaf0 0%, color-mix(in srgb, var(--era-glow) 45%, #fff3d8) 70%);
+  border: 2px solid var(--era-shade);
+}
+.moreItem > svg { padding: 14px; color: #5b3a10; }
+.moreItem > :global(.music-bars) { display: inline-flex; align-items: flex-end; justify-content: center; padding: 16px; color: #5b3a10; }
+.story { display: grid; gap: .1rem; margin-bottom: .6rem; }
+.story .pipline { margin-bottom: .45rem; }

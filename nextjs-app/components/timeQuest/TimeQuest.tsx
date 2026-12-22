@@ -10,7 +10,14 @@ const NumberGate = dynamic(() => import('./NumberGate'), { ssr: false })
 import type { TimeStop } from '@/lib/timeQuest'
 import styles from './TimeQuest.module.css'
 import mapFile from '../../public/time-quest/maps.json'
-import { WorldCanvas, type Marker, type WorldHandle } from './WorldCanvas'
+import { PressPad, WorldCanvas, type Marker, type WorldHandle } from './WorldCanvas'
+import { Opening } from './Opening'
+import { SpriteArt } from './CharacterPicture'
+import { hostStyle } from './locals'
+import { SCENES } from './scenes'
+import { FIND_NAME_MS, chooseSound, frameLayout, openingShown, type FrameLayout, type SoundChoice } from './format'
+import { getSoundtrack } from '@/lib/soundtrack'
+import { SoundtrackToggle } from '@/components/ui/SoundtrackToggle'
 import { decodeMap, type MapFile, type StationMap } from './world'
 import { ARCS, arcFor } from './chapters'
 import { FIELD_NOTES, OBJECTS } from './fieldNotes'
@@ -18,7 +25,7 @@ import { challengeFor, gateKindFor } from './puzzles'
 import { track } from '@/lib/analytics'
 import { cardKey, questSpeech, type SpeechCard } from './readAloud'
 import { speakLines, stopSpeaking, useHebrewVoice } from './voice'
-import { Encounter, FindCard, Gate, HallSheet, Journal, LocalCard } from './Panels'
+import { Encounter, FindCard, Gate, HallSheet, Journal, LocalCard, Sheet as PanelSheet } from './Panels'
 import { deriveHall, hallWorld } from './beitMidrash'
 import { GatePassage } from './GatePassage'
 import { playCue, stopCue } from './sfx'
@@ -31,7 +38,28 @@ import {
 
 const FILE = mapFile as unknown as MapFile
 type Sheet = null | { kind: 'encounter' } | { kind: 'gate' } | { kind: 'find'; find: FindKind }
-  | { kind: 'journal' } | { kind: 'local'; index: number } | { kind: 'hall' }
+  | { kind: 'journal' } | { kind: 'local'; index: number } | { kind: 'hall' } | { kind: 'more' }
+
+/**
+ * The window's size, read after mount and on every resize: the frame of the
+ * children's format follows format.ts::frameLayout exactly (round 28).
+ */
+function useFrameLayout(): FrameLayout {
+  const [layout, setLayout] = useState<FrameLayout>(() => frameLayout(390, 844))
+  useEffect(() => {
+    const read = () => setLayout(frameLayout(window.innerWidth, window.innerHeight))
+    read()
+    window.addEventListener('resize', read)
+    return () => window.removeEventListener('resize', read)
+  }, [])
+  return layout
+}
+
+/** What a find is called: the marker's label, and the name that stands large when it is picked up. */
+function markerLabel(period: TimeStop['period'], kind: FindKind): string {
+  return kind === 'clue' ? 'רמז לחידה' : kind === 'lore' ? FIELD_NOTES[period].name
+    : kind === 'object' ? OBJECTS[period].title : kind === 'find1' ? 'מציאה בצד הדרך' : 'מציאה נוספת'
+}
 
 const EMPTY: Progress = { done: 0, current: 0, finished: false, found: {}, met: {} }
 const COLLECT_WORD: Record<FindKind, string> = {
@@ -57,6 +85,9 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   const [voiceOn, setVoiceOn] = useState(false)
   // The passage through the gate of time, while it runs (round 27).
   const [passage, setPassage] = useState<null | { from: number; to: number; calm: boolean }>(null)
+  // The name of a find picked up, large on the screen for a moment (round 28).
+  const [burst, setBurst] = useState<{ name: string; n: number } | null>(null)
+  const layout = useFrameLayout()
   const hasVoice = useHebrewVoice()
   const world = useRef<WorldHandle>(null)
   // What the game's own measurement has already sent in this page view, so a
@@ -153,10 +184,18 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
 
   const record = useCallback((next: Progress) => { setProgress(next); save(next) }, [])
 
+  const burstTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const announce = useCallback((name: string) => {
+    setBurst(b => ({ name, n: (b?.n ?? 0) + 1 }))
+    if (burstTimer.current) clearTimeout(burstTimer.current)
+    burstTimer.current = setTimeout(() => setBurst(null), FIND_NAME_MS)
+  }, [])
+  useEffect(() => () => { if (burstTimer.current) clearTimeout(burstTimer.current) }, [])
+
   const collect = useCallback((id: string) => {
     const kind = id as FindKind
     if (!FIND_KINDS.includes(kind)) return
-    if (!hasFind(progressRef.current, stop.id, kind)) playCue('find')
+    if (!hasFind(progressRef.current, stop.id, kind)) { playCue('find'); announce(markerLabel(stop.period, kind)) }
     setProgress(current => {
       if (hasFind(current, stop.id, kind)) return current
       const next = withFind(current, stop.id, kind)
@@ -164,7 +203,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
       return next
     })
     setStatus(COLLECT_WORD[kind])
-  }, [stop.id])
+  }, [stop.id, stop.period, announce])
 
   // Read a card aloud when the visitor has asked for that. Always called from
   // the handler that opens the card (a click, a tap on the prompt button, Enter),
@@ -197,18 +236,19 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
     }
     const kind = id as FindKind
     if (kind === 'lore' || kind === 'object') {
+      if (!hasFind(progressRef.current, stop.id, kind)) announce(markerLabel(stop.period, kind))
       setProgress(current => { const next = withFind(current, stop.id, kind); save(next); return next })
       setSheet({ kind: 'find', find: kind })
       readCard({ kind: 'find', stop, find: kind })
     }
-  }, [stop, readCard, once])
+  }, [stop, readCard, once, announce])
 
   const markers: Marker[] = useMemo(() => ([
-    { id: 'clue', kind: 'clue' as const, at: map.poi.clue, label: 'רמז לחידה' },
-    { id: 'lore', kind: 'lore' as const, at: map.poi.lore, label: FIELD_NOTES[stop.period].name },
-    { id: 'object', kind: 'object' as const, at: map.poi.object, label: OBJECTS[stop.period].title },
-    { id: 'find1', kind: 'find' as const, at: map.poi.find1, label: 'מציאה בצד הדרך' },
-    { id: 'find2', kind: 'find' as const, at: map.poi.find2, label: 'מציאה נוספת' },
+    { id: 'clue', kind: 'clue' as const, at: map.poi.clue, label: markerLabel(stop.period, 'clue') },
+    { id: 'lore', kind: 'lore' as const, at: map.poi.lore, label: markerLabel(stop.period, 'lore') },
+    { id: 'object', kind: 'object' as const, at: map.poi.object, label: markerLabel(stop.period, 'object') },
+    { id: 'find1', kind: 'find' as const, at: map.poi.find1, label: markerLabel(stop.period, 'find1') },
+    { id: 'find2', kind: 'find' as const, at: map.poi.find2, label: markerLabel(stop.period, 'find2') },
   ]).map(marker => ({ ...marker, taken: finds.includes(marker.id as FindKind) })), [map, stop.period, finds])
 
   function finishStation() {
@@ -280,43 +320,50 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
     </div></div>
   }
 
-  return <div className={styles.quest} dir="rtl" lang="he" data-calm={quiet === true || undefined}>
-    <div className={styles.wrap}>
-      <div className={styles.bar}>
-        <span className={styles.brand}>שערי <em>הזמן</em></span>
-        <ol className={styles.pipline} aria-label={`התקדמות: ${progress.done} מתוך ${stops.length}`}>
-          {stops.map((s, i) => <li key={s.id} data-on={i < progress.done || undefined} data-here={i === index || undefined} title={s.era} />)}
-        </ol>
-        <button type="button" className={styles.soft} onClick={openHall} aria-label={`בית המדרש: ${hall.completed} מתוך ${BUNDLE_ORDER.length} חלקים`}
-          title="בית המדרש: חלקים שנבנים ממה שאספתם ומי שפגשתם"><span aria-hidden>🕯</span><span className={styles.wide}> בית המדרש</span> <b dir="ltr">{hall.completed}/{BUNDLE_ORDER.length}</b></button>
-        <button type="button" className={styles.soft} onClick={() => setSheet({ kind: 'journal' })}>יומן <b dir="ltr">{countFinds(progress)}</b></button>
-        <button type="button" className={styles.soft} aria-pressed={quiet === true}
-          title="מצב תנועה מופחתת: ההליכה מיידית והמצלמה אינה גולשת"
-          onClick={() => { const next = quiet === true ? false : true; setQuiet(next); saveCalm(next) }}>
-          {quiet === true ? '●' : '○'}<span className={styles.narrow}> תנועה</span><span className={styles.wide}> מופחתת</span>
-        </button>
-        {hasVoice && <button type="button" className={styles.soft} aria-pressed={voiceOn}
-          title="הקראה: כל כרטיס שנפתח מוקרא בקול של המכשיר"
-          aria-label={voiceOn ? 'הקראה: פעילה. לחצו לכיבוי' : 'הקראה: כבויה. לחצו להפעלה'}
-          onClick={() => {
-            const next = !voiceOn
-            setVoiceOn(next); saveVoice(next)
-            if (!next) stopSpeaking()
-            track('quest_voice', { state: next ? 'on' : 'off' })
-          }}>
-          {voiceOn ? '●' : '○'}<span> הקראה</span>
-        </button>}
-        <button type="button" className={styles.soft} onClick={() => setPicking(true)}
-          title="להחליף בין שאלתי והמגיד לשירה והמספרת">{hero.name}<span className={styles.wide}> ו{hero.companion}</span></button>
-        <button type="button" className={styles.soft} onClick={() => setNumbers(true)}
-          title="שער המספרים: תרגילי חיבור וחיסור בלי מילים"
-          aria-label="שער המספרים: תרגילי חיבור וחיסור"><b dir="ltr">+ −</b></button>
-        <button type="button" className={styles.soft} disabled={!ready || (!progress.done && !countFinds(progress))}
-          onClick={() => { if (window.confirm('לאפס את המסע ולהתחיל מהתחנה הראשונה?')) { record(EMPTY); setPassage(null); setIndex(0) } }} aria-label="איפוס המסע"><span className={styles.narrow}>איפוס</span><span className={styles.sign} aria-hidden="true">↺</span></button>
-      </div>
+  // The opening is for a first visit; "change traveller" opens its cards alone.
+  const opening = openingShown(ready, heroKey) ? 'first' as const : picking ? 'change' as const : null
+  const pickHero = (key: HeroKey, sound: SoundChoice | null) => {
+    setHeroKey(key); saveHero(key); setPicking(false)
+    // Inside the press: iOS lets a page speak, and play music, only in a gesture.
+    if (sound) chooseSound(sound, {
+      setVoice: on => { setVoiceOn(on); saveVoice(on) },
+      musicPlaying: () => getSoundtrack()?.getState().playing === true,
+      toggleMusic: () => { void getSoundtrack()?.toggle() },
+      speak: () => { speakLines('opening', ['שערי הזמן', objective]) },
+    })
+    requestAnimationFrame(() => world.current?.focus())
+  }
+  const toggleVoice = () => {
+    const next = !voiceOn
+    setVoiceOn(next); saveVoice(next)
+    if (!next) stopSpeaking()
+    track('quest_voice', { state: next ? 'on' : 'off' })
+  }
+  const closeSheet = () => { setSheet(null); world.current?.focus() }
 
-      <div className={styles.console}>
-        <div className={styles.stageWrap}>
+  // The one large action button shows what it will do, with a picture: speak
+  // to who is near, look at what is near, go on through the open gate, or walk
+  // to the meeting.
+  const action = near
+    ? (near.kind === 'guide' || near.kind === 'local'
+      ? { pic: '💬', word: 'לדבר', label: `לדבר עם ${near.label}`, run: () => interact(near.id) }
+      : { pic: '🔍', word: 'לבחון', label: `לבחון: ${near.label}`, run: () => interact(near.id) })
+    : solved
+      ? { pic: '🚪', word: index === stops.length - 1 ? 'לסיום' : 'הלאה', label: index === stops.length - 1 ? 'לסיום המסע' : 'לתחנה הבאה', run: finishStation }
+      : { pic: '👣', word: 'למפגש', label: `ללכת אל ${stop.name}`, run: () => world.current?.walkTo(map.poi.guide, () => interact('guide')) }
+  const scene = SCENES[stop.period]
+  const frameVars = {
+    ['--dash-h' as string]: `${layout.dashH}px`,
+    ['--era-glow' as string]: scene.glow,
+    ['--era-tint' as string]: scene.tint,
+    ['--era-robe' as string]: scene.guide.robe,
+    ['--era-shade' as string]: scene.guide.shade,
+  }
+  const blocked = sheet !== null || passage !== null || opening !== null
+
+  return <div className={styles.quest} dir="rtl" lang="he" data-calm={quiet === true || undefined} data-quest-play="">
+    <div className={styles.frame} data-mode={layout.mode} style={frameVars}>
+      <div className={styles.stageWrap}>
           <WorldCanvas
             handle={world}
             key={stop.period}
@@ -329,7 +376,9 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
             hero={hero.figure}
             mate={hero.mate}
             markers={markers}
-            frozen={sheet !== null || passage !== null}
+            frozen={blocked}
+            away={passage !== null}
+            target={ready && !solved && opening === null}
             onCollect={collect}
             locals={stop.locals}
             onInteract={interact}
@@ -342,59 +391,41 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
             <span className={styles.chip}><b dir="ltr">{String(index + 1).padStart(2, '0')}</b> {stop.scene}</span>
             <span className={styles.chipSoft}>{stop.era}</span>
           </div>
-          <p className={styles.objective}><span aria-hidden>❯</span> {objective}</p>
-          {near && <div className={styles.prompt}>
-            <button type="button" className={styles.primary} onClick={() => interact(near.id)}>
-              {near.kind === 'guide' || near.kind === 'local' ? `לדבר עם ${near.label}` : `לבחון: ${near.label}`}
-            </button>
-            <span className={styles.promptKey} aria-hidden>Enter</span>
-          </div>}
+          {/* A face to walk to, not a sentence to read: the person, the gold
+              chevron and the name. The sentence stays for a screen reader and
+              as the title; pressing it walks there. */}
+          <p className={styles.srOnly}>{objective}</p>
+          {ready && !solved && opening === null && <button type="button" className={styles.goal} title={objective} aria-label={objective}
+            onClick={() => world.current?.walkTo(map.poi.guide, () => interact('guide'))}>
+            <SpriteArt style={hostStyle(stop.period, stop.feminine)} scale={2} className={styles.goalFace} />
+            <span className={styles.goalMark} aria-hidden />
+            <span className={styles.goalName} aria-hidden>{stop.name}</span>
+          </button>}
           <p className={styles.live} role="status" aria-live="polite">{status}</p>
-          {(heroKey === null && ready) || picking ? <div className={styles.choose} role="dialog" aria-modal="false" aria-label="בחירת דמות">
-            <p className={styles.chooseTitle}>במי לצאת לדרך?</p>
-            <div className={styles.chooseRow}>
-              {HERO_KEYS.map(key => {
-                const h = HEROES[key]
-                return <button type="button" key={key} className={styles.chooseCard} data-on={key === heroKey || undefined}
-                  onClick={() => { setHeroKey(key); saveHero(key); setPicking(false) }}>
-                  <span className={styles.chooseName}>{h.name} <em>ו{h.companion}</em></span>
-                  <span className={styles.chooseText}>{h.blurb}</span>
-                  <span className={styles.chooseBook}>מתוך «{h.book}»</span>
-                </button>
-              })}
-            </div>
-            {picking && <button type="button" className={styles.soft} onClick={() => setPicking(false)}>להישאר עם {hero.name}</button>}
-          </div> : null}
-          {/* Every answer comes back inside the frame the question was asked in.
-              These used to open over the whole page, which is what made the game
-              read as a web page with a canvas in it rather than as a place. */}
+          {burst && <p key={burst.n} className={styles.burst} aria-hidden>{burst.name}</p>}
+          {opening && <Opening mode={opening} current={heroKey} onPick={pickHero}
+            onStay={() => { setPicking(false); world.current?.focus() }} />}
+          {/* Every answer comes back inside the frame the question was asked in. */}
       {sheet?.kind === 'encounter' && <Encounter stop={stop} hasClue={finds.includes('clue')}
-        onSolved={afterEncounter} onClose={() => { setSheet(null); world.current?.focus() }}
+        onSolved={afterEncounter} onClose={closeSheet}
         onAnswer={ok => { playCue(ok ? 'right' : 'wrong'); track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'host' }) }}
         autoRead={voiceOn && hasVoice} quiet={quiet} />}
       {sheet?.kind === 'gate' && <Gate challenge={challenge} stops={stops}
-        onSolved={finishStation} onClose={() => { setSheet(null); world.current?.focus() }}
+        onSolved={finishStation} onClose={closeSheet}
         onAnswer={ok => { playCue(ok ? 'right' : 'wrong'); track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'gate' }) }} />}
-      {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find}
-        onClose={() => { setSheet(null); world.current?.focus() }} />}
+      {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find} onClose={closeSheet} />}
       {sheet?.kind === 'local' && stop.locals[sheet.index] &&
-        <LocalCard local={stop.locals[sheet.index]} era={stop.era} period={stop.period} index={sheet.index} onClose={() => setSheet(null)} quiet={quiet} autoRead={voiceOn && hasVoice} />}
-      {sheet?.kind === 'hall' && <HallSheet hall={hall} onClose={() => { setSheet(null); world.current?.focus() }} quiet={quiet} autoRead={voiceOn && hasVoice} />}
+        <LocalCard local={stop.locals[sheet.index]} era={stop.era} period={stop.period} index={sheet.index} onClose={closeSheet} quiet={quiet} autoRead={voiceOn && hasVoice} />}
+      {sheet?.kind === 'hall' && <HallSheet hall={hall} onClose={closeSheet} quiet={quiet} autoRead={voiceOn && hasVoice} />}
       {sheet?.kind === 'journal' && <Journal stops={stops} progress={progress} index={index}
-        onClose={() => setSheet(null)} onJump={goTo} />}
-          {numbers && <NumberGate onClose={() => setNumbers(false)} />}
-          {passage && stops[passage.to] && <GatePassage
-            key={passage.to}
-            from={stops[passage.from]} to={stops[passage.to]}
-            n={passage.to + 1} total={stops.length} calm={passage.calm}
-            onSwitch={() => setIndex(passage.to)}
-            onDone={() => { setPassage(null); requestAnimationFrame(() => world.current?.focus()) }} />}
-        </div>
-
-        <aside className={styles.side}>
+        onClose={closeSheet} onJump={goTo}>
+        <section className={styles.story} aria-label="התחנה הזאת">
+          <ol className={styles.pipline} aria-label={`התקדמות: ${progress.done} מתוך ${stops.length}`}>
+            {stops.map((s, i) => <li key={s.id} data-on={i < progress.done || undefined} data-here={i === index || undefined} title={s.era} />)}
+          </ol>
           <p className={styles.micro}>{arc.title}</p>
           <p className={styles.arcQuestion}>{arc.question}</p>
-          <h2 className={styles.sceneName}>{stop.scene}</h2>
+          <h3 className={styles.sceneName}>{stop.scene}</h3>
           <ul className={styles.tasks}>
             <li data-on={finds.includes('clue') || undefined}><b>◆</b> רמז לחידה</li>
             <li data-on={finds.includes('lore') || undefined}><b>✦</b> {finds.includes('lore') ? FIELD_NOTES[stop.period].name : 'נקודת עניין'}</li>
@@ -411,48 +442,84 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
             <span className={styles.shareBar}><span style={{ width: `${share.percent}%` }} /></span>
             <span dir="ltr">{share.percent}%</span> מהתחנה
           </p>
-          <div className={styles.sideActions}>
-            <button type="button" className={styles.primary} onClick={() => world.current?.walkTo(map.poi.guide, () => interact('guide'))}>
-              אל המפגש ←
-            </button>
-            {solved && <button type="button" className={styles.primary} onClick={finishStation}>
-              {index === stops.length - 1 ? 'לסיום המסע' : 'לתחנה הבאה ←'}
-            </button>}
-          </div>
           {tie && <a className={styles.tie} href={tie.href}>
             <span className={styles.tieHead}>{tie.exact ? `${hero.name} פגשה אותה בספר` : `באותה תקופה אצל ${hero.name}`}</span>
             <span className={styles.tieName}>{tie.exact ? '' : `${tie.n}. `}{tie.title}</span>
             <span className={styles.tieWhen}>{tie.when}</span>
           </a>}
           <p className={styles.help}>חצים או WASD להליכה · הקשה על המפה הולכת לשם · Enter פותח · Escape עוצר</p>
-        </aside>
+        </section>
+      </Journal>}
+      {sheet?.kind === 'more' && <PanelSheet title="עוד" onClose={closeSheet} className={styles.moreSheet}>
+        <div className={styles.moreGrid}>
+          <a className={styles.moreItem} href="/he"><span aria-hidden className={styles.morePic}>🏛</span><span>לאתר אוצר חכמים</span></a>
+          <SoundtrackToggle locale="he" withLabel className={styles.moreItem} />
+          <button type="button" className={styles.moreItem} aria-pressed={quiet === true}
+            title="מצב תנועה מופחתת: ההליכה מיידית והמצלמה אינה גולשת"
+            onClick={() => { const next = quiet === true ? false : true; setQuiet(next); saveCalm(next) }}>
+            <span aria-hidden className={styles.morePic}>{quiet === true ? '🐢' : '🐇'}</span><span>תנועה מופחתת: {quiet === true ? 'פועלת' : 'כבויה'}</span>
+          </button>
+          <button type="button" className={styles.moreItem} onClick={() => { setSheet(null); setPicking(true) }}
+            title="להחליף בין שאלתי והמגיד לשירה והמספרת">
+            <span aria-hidden className={styles.morePic}><SpriteArt style={hero.figure} scale={1} /></span><span>להחליף דמות ({hero.name})</span>
+          </button>
+          <button type="button" className={styles.moreItem} onClick={() => { setSheet(null); setNumbers(true) }}
+            aria-label="שער המספרים: תרגילי חיבור וחיסור">
+            <span aria-hidden className={styles.morePic} dir="ltr">+ −</span><span>שער המספרים</span>
+          </button>
+          <a className={styles.moreItem} href="/he/sages"><span aria-hidden className={styles.morePic}>📚</span><span>כל החכמים במאגר</span></a>
+          <button type="button" className={styles.moreItem} disabled={!ready || (!progress.done && !countFinds(progress))}
+            onClick={() => { if (window.confirm('לאפס את המסע ולהתחיל מהתחנה הראשונה?')) { record(EMPTY); setPassage(null); setIndex(0); setSheet(null) } }}
+            aria-label="איפוס המסע"><span aria-hidden className={styles.morePic}>↺</span><span>איפוס המסע</span></button>
+        </div>
+        <p className={styles.foot}>
+          העולמות מאוירים לשם המחשה ואינם שחזור של מקום היסטורי. שמות הדמויות, השנים והתקופות לקוחים מכרטיסי אוצר חכמים.
+          ההתקדמות נשמרת בדפדפן הזה בלבד.
+        </p>
+      </PanelSheet>}
+          {numbers && <NumberGate onClose={() => setNumbers(false)} />}
+          {passage && stops[passage.to] && <GatePassage
+            key={passage.to}
+            from={stops[passage.from]} to={stops[passage.to]}
+            n={passage.to + 1} total={stops.length} calm={passage.calm}
+            hero={hero.figure} mate={hero.mate}
+            onSwitch={() => setIndex(passage.to)}
+            onDone={() => { setPassage(null); requestAnimationFrame(() => world.current?.focus()) }} />}
       </div>
 
-      <nav className={styles.timeline} aria-label="תחנות המסע">
-        {ARCS.map(group => <section key={group.key} data-active={arc.key === group.key || undefined}>
-          <h3>{group.title}</h3>
-          <ol>{stops.map((s, i) => group.periods.includes(s.period) && <li key={s.id}>
-            <button type="button" aria-current={i === index ? 'step' : undefined} disabled={!ready || i > progress.done} onClick={() => goTo(i)}>
-              <b dir="ltr">{String(i + 1).padStart(2, '0')}</b> {s.era}
-              {i < progress.done && (() => {
-                // A station that is only open shows a tick; one whose century
-                // was walked through shows how much of it was really done, so
-                // the timeline says where there is still somebody to talk to.
-                const was = stationShare(progress, s.id, s.locals.map(l => l.id), true)
-                return was.percent === 100
-                  ? <span aria-label="הושלם במלואה"> ✓</span>
-                  : <span aria-label={`${was.percent} אחוז מהתחנה`} dir="ltr"> {was.percent}%</span>
-              })()}
-            </button>
-          </li>)}</ol>
-        </section>)}
-      </nav>
-
-      <footer className={styles.foot}>
-        העולמות מאוירים לשם המחשה ואינם שחזור של מקום היסטורי. שמות הדמויות, השנים והתקופות לקוחים מכרטיסי אוצר חכמים.
-        ההתקדמות נשמרת בדפדפן הזה בלבד. <a className={styles.source} href="/he/sages">לכל כרטיסי החכמים ←</a>
-      </footer>
+      {/* The dashboard: round picture buttons on parchment, in the station's own
+          colours. The d-pad sits here, not over the world. */}
+      <div className={styles.dash} dir="ltr" aria-label="לוח המשחק" role="toolbar">
+        <PressPad onPress={key => world.current?.press(key)} onRelease={key => world.current?.release(key)} disabled={blocked} />
+        <div className={styles.dashKeys} dir="rtl">
+          <button type="button" className={styles.act} onClick={action.run} disabled={!ready || blocked}
+            aria-label={action.label} title={action.label} aria-keyshortcuts={near ? 'Enter' : undefined} data-act={action.word}>
+            <span aria-hidden className={styles.keyPic}>{action.pic}</span>
+            <span aria-hidden className={styles.keyWord}>{action.word}</span>
+          </button>
+          <button type="button" className={styles.key} onClick={openHall} disabled={blocked}
+            aria-label={`בית המדרש: ${hall.completed} מתוך ${BUNDLE_ORDER.length} חלקים`} title="בית המדרש: חלקים שנבנים ממה שאספתם ומי שפגשתם">
+            <span aria-hidden className={styles.keyPic}>🕯</span>
+            <span aria-hidden className={styles.keyWord}>בית <b dir="ltr">{hall.completed}/{BUNDLE_ORDER.length}</b></span>
+          </button>
+          <button type="button" className={styles.key} onClick={() => setSheet({ kind: 'journal' })} disabled={blocked}
+            aria-label={`יומן המסע: ${countFinds(progress)} גילויים`}>
+            <span aria-hidden className={styles.keyPic}>📖</span>
+            <span aria-hidden className={styles.keyWord}>יומן <b dir="ltr">{countFinds(progress)}</b></span>
+          </button>
+          {hasVoice && <button type="button" className={styles.key} aria-pressed={voiceOn} onClick={toggleVoice} disabled={opening !== null}
+            title="הקראה: כל כרטיס שנפתח מוקרא בקול של המכשיר"
+            aria-label={voiceOn ? 'הקראה: פעילה. לחצו לכיבוי' : 'הקראה: כבויה. לחצו להפעלה'}>
+            <span aria-hidden className={styles.keyPic}>{voiceOn ? '🔊' : '🔈'}</span>
+            <span aria-hidden className={styles.keyWord}>הקראה</span>
+          </button>}
+          <button type="button" className={styles.key} onClick={() => setSheet({ kind: 'more' })} disabled={blocked}
+            aria-label="עוד: מוזיקה, תנועה, דמות, איפוס ויציאה לאתר" aria-haspopup="dialog">
+            <span aria-hidden className={styles.keyPic}>⋯</span>
+            <span aria-hidden className={styles.keyWord}>עוד</span>
+          </button>
+        </div>
+      </div>
     </div>
-
   </div>
 }
