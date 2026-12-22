@@ -20,6 +20,8 @@ import { cardKey, questSpeech, type SpeechCard } from './readAloud'
 import { speakLines, stopSpeaking, useHebrewVoice } from './voice'
 import { Encounter, FindCard, Gate, HallSheet, Journal, LocalCard } from './Panels'
 import { deriveHall, hallWorld } from './beitMidrash'
+import { GatePassage } from './GatePassage'
+import { playCue, stopCue } from './sfx'
 import { BUNDLE_ORDER, type BundleId, type TeachPair } from './hallTypes'
 import {
   FINDS_PER_STATION, FIND_KINDS, countFinds, countMet, foundAt, hasFind, hasMet, load, loadCalm, loadHero, loadVoice, metAt,
@@ -53,6 +55,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   const [status, setStatus] = useState('')
   const [solved, setSolved] = useState(false)
   const [voiceOn, setVoiceOn] = useState(false)
+  // The passage through the gate of time, while it runs (round 27).
+  const [passage, setPassage] = useState<null | { from: number; to: number; calm: boolean }>(null)
   const hasVoice = useHebrewVoice()
   const world = useRef<WorldHandle>(null)
   // What the game's own measurement has already sent in this page view, so a
@@ -152,6 +156,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   const collect = useCallback((id: string) => {
     const kind = id as FindKind
     if (!FIND_KINDS.includes(kind)) return
+    if (!hasFind(progressRef.current, stop.id, kind)) playCue('find')
     setProgress(current => {
       if (hasFind(current, stop.id, kind)) return current
       const next = withFind(current, stop.id, kind)
@@ -218,7 +223,12 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
     record({ ...progress, done, current: last ? index : index + 1, finished: last && done === stops.length })
     setSheet(null)
     if (last) requestAnimationFrame(() => summary.current?.focus())
-    else { setIndex(index + 1); setStatus('השער נפתח. התחנה הבאה.') }
+    else {
+      // The station changes under cover of the passage (GatePassage calls back).
+      const calm = quiet ?? (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true)
+      setPassage({ from: index, to: index + 1, calm })
+      setStatus('השער נפתח. התחנה הבאה.')
+    }
   }
 
   function afterEncounter() {
@@ -228,6 +238,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   }
 
   function goTo(next: number) {
+    if (passage) { setPassage(null); stopCue() }
     setIndex(next)
     const moved = { ...progress, current: next }
     record(moved)
@@ -301,7 +312,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
           title="שער המספרים: תרגילי חיבור וחיסור בלי מילים"
           aria-label="שער המספרים: תרגילי חיבור וחיסור"><b dir="ltr">+ −</b></button>
         <button type="button" className={styles.soft} disabled={!ready || (!progress.done && !countFinds(progress))}
-          onClick={() => { if (window.confirm('לאפס את המסע ולהתחיל מהתחנה הראשונה?')) { record(EMPTY); setIndex(0) } }} aria-label="איפוס המסע"><span className={styles.narrow}>איפוס</span><span className={styles.sign} aria-hidden="true">↺</span></button>
+          onClick={() => { if (window.confirm('לאפס את המסע ולהתחיל מהתחנה הראשונה?')) { record(EMPTY); setPassage(null); setIndex(0) } }} aria-label="איפוס המסע"><span className={styles.narrow}>איפוס</span><span className={styles.sign} aria-hidden="true">↺</span></button>
       </div>
 
       <div className={styles.console}>
@@ -318,7 +329,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
             hero={hero.figure}
             mate={hero.mate}
             markers={markers}
-            frozen={sheet !== null}
+            frozen={sheet !== null || passage !== null}
             onCollect={collect}
             locals={stop.locals}
             onInteract={interact}
@@ -359,11 +370,11 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
               read as a web page with a canvas in it rather than as a place. */}
       {sheet?.kind === 'encounter' && <Encounter stop={stop} hasClue={finds.includes('clue')}
         onSolved={afterEncounter} onClose={() => { setSheet(null); world.current?.focus() }}
-        onAnswer={ok => track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'host' })}
+        onAnswer={ok => { playCue(ok ? 'right' : 'wrong'); track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'host' }) }}
         autoRead={voiceOn && hasVoice} quiet={quiet} />}
       {sheet?.kind === 'gate' && <Gate challenge={challenge} stops={stops}
         onSolved={finishStation} onClose={() => { setSheet(null); world.current?.focus() }}
-        onAnswer={ok => track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'gate' })} />}
+        onAnswer={ok => { playCue(ok ? 'right' : 'wrong'); track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'gate' }) }} />}
       {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find}
         onClose={() => { setSheet(null); world.current?.focus() }} />}
       {sheet?.kind === 'local' && stop.locals[sheet.index] &&
@@ -372,6 +383,12 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
       {sheet?.kind === 'journal' && <Journal stops={stops} progress={progress} index={index}
         onClose={() => setSheet(null)} onJump={goTo} />}
           {numbers && <NumberGate onClose={() => setNumbers(false)} />}
+          {passage && stops[passage.to] && <GatePassage
+            key={passage.to}
+            from={stops[passage.from]} to={stops[passage.to]}
+            n={passage.to + 1} total={stops.length} calm={passage.calm}
+            onSwitch={() => setIndex(passage.to)}
+            onDone={() => { setPassage(null); requestAnimationFrame(() => world.current?.focus()) }} />}
         </div>
 
         <aside className={styles.side}>

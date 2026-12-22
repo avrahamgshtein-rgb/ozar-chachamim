@@ -935,3 +935,82 @@
   .hallTop { flex-direction: column; margin: 0; }
   .hallArt { width: 100%; }
 }
+
+/* ---------- the gate of time (round 27) ----------
+   The passage is drawn into a buffer the size of the world's own and blown
+   up the same way, so the gate is made of street pixels. The text over it is
+   the game's heading type; it appears in steps, never as a smooth fade. */
+.gate {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.gateCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.gateText, .gateArrive, .gateCard {
+  position: absolute;
+  inset-inline: 0;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: 86%;
+  text-align: center;
+  pointer-events: none;
+  color: #fff3d2;
+  text-shadow: 2px 2px 0 #07090d, -1px -1px 0 #07090d, 1px -1px 0 #07090d, -1px 1px 0 #07090d;
+}
+.gateText { inset-block-start: 50%; transform: translateY(-50%); }
+.gateArrive { inset-block-end: 14%; }
+.gateEra, .gateName {
+  margin: 0;
+  font-size: clamp(1.35rem, 5.2vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1.15;
+  animation: gateIn .24s steps(3, end) both;
+}
+.gateCount, .gateYears {
+  margin: .35rem 0 0;
+  font-size: clamp(.85rem, 2.6vw, 1.05rem);
+  font-weight: 700;
+  color: var(--gold);
+  animation: gateIn .24s steps(3, end) both;
+}
+.gateHint {
+  position: absolute;
+  inset-block-end: .55rem;
+  inset-inline: 0;
+  margin: 0 auto;
+  width: fit-content;
+  font-size: .74rem;
+  color: #11151b;
+  background: #e9d9b1e6;
+  border-radius: 4px;
+  padding: .12rem .55rem;
+  pointer-events: none;
+}
+@keyframes gateIn { from { opacity: 0 } to { opacity: 1 } }
+
+/* Calm mode: one still card, nothing moves. */
+.gateCard {
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  background: #0e1216;
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  padding: .7rem 1.4rem;
+  text-shadow: none;
+}
+.gateCardTitle { margin: 0; font-size: 1.3rem; font-weight: 800; color: var(--gold); }
+.gateCardEra { margin: .25rem 0 0; font-size: 1rem; color: var(--ink); }
+.quest[data-calm] .gateEra,
+.quest[data-calm] .gateName,
+.quest[data-calm] .gateCount,
+.quest[data-calm] .gateYears { animation: none; }
