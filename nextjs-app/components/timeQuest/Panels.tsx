@@ -10,7 +10,7 @@ import { hostStyle, localStyle } from './locals'
 import styles from './TimeQuest.module.css'
 import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import { CHALLENGE_LABEL, explain, orderMatches, sourceOf, type Challenge } from './puzzles'
-import { FIND_KINDS, type FindKind, type Progress, foundAt } from './progress'
+import { type FindKind } from './progress'
 import { cardKey, questSpeech, type SpeechCard } from './readAloud'
 import { HallCanvas } from './HallCanvas'
 import { BUNDLE_ORDER, type HallState } from './hallTypes'
@@ -77,7 +77,7 @@ const FIND_TITLE: Record<FindKind, string> = {
  * in TIME_QUEST_ITERATIONS.md. The page itself is never dimmed and never
  * locked, which is why there is no scroll lock here.
  */
-function Sheet({ title, badge, onClose, children, wide, dialogue, speech, quiet, autoRead }: { title: string; badge?: string; onClose: () => void; children: React.ReactNode; wide?: boolean; dialogue?: { picture: Picture; accent: string; meta: React.ReactNode; foot?: React.ReactNode; react?: { ok: boolean; n: number } | null }; speech?: SpeechCard; quiet?: boolean | null; autoRead?: boolean }) {
+export function Sheet({ title, badge, onClose, children, wide, dialogue, speech, quiet, autoRead, className }: { title: string; badge?: string; onClose: () => void; children: React.ReactNode; wide?: boolean; className?: string; dialogue?: { picture: Picture; accent: string; meta: React.ReactNode; foot?: React.ReactNode; react?: { ok: boolean; n: number } | null }; speech?: SpeechCard; quiet?: boolean | null; autoRead?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const key = speech ? cardKey(speech) : null
   const hasVoice = useHebrewVoice()
@@ -121,7 +121,7 @@ function Sheet({ title, badge, onClose, children, wide, dialogue, speech, quiet,
     return () => document.removeEventListener('keydown', key, true)
   }, [])
   return <div className={styles.sheetWrap} role="dialog" aria-modal="true" aria-label={title}>
-    <div className={`${styles.sheet}${wide ? ` ${styles.sheetWide}` : ''}${dialogue ? ` ${styles.dialogue}` : ''}`} ref={box} tabIndex={-1} onClickCapture={tap}>
+    <div className={`${styles.sheet}${wide ? ` ${styles.sheetWide}` : ''}${dialogue ? ` ${styles.dialogue}` : ''}${className ? ` ${className}` : ''}`} ref={box} tabIndex={-1} onClickCapture={tap}>
       <div className={styles.sheetHead}>
         {badge && <span className={styles.badge}>{badge}</span>}
         <h2>{title}</h2>
@@ -295,12 +295,14 @@ export function FindCard({ stop, kind, onClose }: { stop: TimeStop; kind: FindKi
  * opening sentence of the entry. The game puts nothing in their mouth, so what
  * is shown here is the same text their page carries, and the link goes there.
  */
-export function LocalCard({ local, era, period, index, onClose, quiet, autoRead }: {
+export function LocalCard({ local, era, period, index, onClose, quiet, autoRead, host = false }: {
   local: QuestLocal; era: string; period: Period; index: number; onClose: () => void; quiet?: boolean | null; autoRead?: boolean
+  /** The station's host, opened from the album: the same card, in the host's own figure. */
+  host?: boolean
 }) {
   const facts = [local.years, local.place].filter(Boolean).join(' · ')
   // The figure is the one standing in the street: the same function dresses both.
-  const style = useMemo(() => localStyle(period, index, local.feminine), [period, index, local.feminine])
+  const style = useMemo(() => host ? hostStyle(period, local.feminine) : localStyle(period, index, local.feminine), [host, period, index, local.feminine])
   const dialogue = {
     picture: useMemo(() => pictureFor(local.portrait, style), [local.portrait, style]),
     accent: ERA_COLORS[period],
@@ -311,27 +313,6 @@ export function LocalCard({ local, era, period, index, onClose, quiet, autoRead 
     <a className={styles.source} href={`/he/sage/${local.id}`}>
       {local.feminine ? 'לדף שלה באוצר חכמים' : 'לדף שלו באוצר חכמים'} ←
     </a>
-  </Sheet>
-}
-
-export function Journal({ stops, progress, index, onClose, onJump }: {
-  stops: TimeStop[]; progress: Progress; index: number; onClose: () => void; onJump: (i: number) => void
-}) {
-  return <Sheet title="יומן המסע" onClose={onClose} wide>
-    <ol className={styles.journal}>
-      {stops.map((stop, i) => {
-        const finds = foundAt(progress, stop.id)
-        return <li key={stop.id} data-current={i === index || undefined}>
-          <button type="button" disabled={i > progress.done} onClick={() => { onJump(i); onClose() }}>
-            <b dir="ltr">{String(i + 1).padStart(2, '0')}</b>
-            <span>{stop.era} · {stop.name}</span>
-          </button>
-          <span className={styles.pips} aria-label={`${finds.length} מתוך ${FIND_KINDS.length} גילויים`}>
-            {FIND_KINDS.map(kind => <i key={kind} data-on={finds.includes(kind) || undefined} title={FIND_TITLE[kind]} />)}
-          </span>
-        </li>
-      })}
-    </ol>
   </Sheet>
 }
 

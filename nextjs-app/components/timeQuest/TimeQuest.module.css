@@ -474,28 +474,6 @@
 .answers button:disabled { opacity: .55; cursor: default; }
 .feedback { margin: 0; min-height: 1.4em; font-size: .86rem; color: #ffd98a; }
 
-.journal { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
-.journal li { display: flex; align-items: center; gap: .5rem; }
-.journal li[data-current] button { border-color: var(--teal); }
-.journal button {
-  flex: 1 1 auto;
-  text-align: start;
-  font: inherit;
-  font-size: .85rem;
-  min-height: 40px;
-  color: var(--ink);
-  background: #1c222b;
-  border: 1px solid #2b323c;
-  border-radius: 7px;
-  padding: .35rem .5rem;
-  cursor: pointer;
-}
-.journal button:disabled { opacity: .4; cursor: not-allowed; }
-.journal button b { color: var(--gold); margin-inline-end: .4rem; }
-.pips { display: flex; gap: 3px; }
-.pips i { width: 8px; height: 8px; border-radius: 2px; background: #2d3540; display: block; }
-.pips i[data-on] { background: #8ee4a8; }
-
 .compare { margin: 0; font-size: .86rem; color: var(--dim); }
 
 /* ---------- finish ---------- */
@@ -934,4 +912,895 @@
   .hallLayout { display: grid; grid-template-columns: 140px 1fr; gap: .75rem; align-items: start; }
   .hallTop { flex-direction: column; margin: 0; }
   .hallArt { width: 100%; }
+}
+
+/* ---------- the gate of time (round 27) ----------
+   The passage is drawn into a buffer the size of the world's own and blown
+   up the same way, so the gate is made of street pixels. The text over it is
+   the game's heading type; it appears in steps, never as a smooth fade. */
+.gate {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  /* The words are sized by the stage, not the window (cqw, cqh below). */
+  container-type: size;
+}
+.gateCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.gateText, .gateArrive, .gateCard {
+  position: absolute;
+  inset-inline: 0;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: 86%;
+  text-align: center;
+  pointer-events: none;
+  color: #fff3d2;
+  text-shadow: 2px 2px 0 #07090d, -1px -1px 0 #07090d, 1px -1px 0 #07090d, -1px 1px 0 #07090d;
+}
+/* On the dark band gate.ts draws in the upper third (TEXT_BAND: 5% to 28% of
+   the stage), never on the light at the corridor's end. */
+.gateText, .gateArrive {
+  inset-block-start: 5%;
+  height: 23%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 94%;
+}
+.gateEra, .gateName {
+  margin: 0;
+  font-size: clamp(1.2rem, min(7.4cqw, 9cqh), 3rem);
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1.15;
+  animation: gateIn .24s steps(3, end) both;
+}
+.gateCount, .gateYears {
+  margin: .35rem 0 0;
+  font-size: clamp(.85rem, min(3.8cqw, 4.6cqh), 1.35rem);
+  font-weight: 700;
+  color: var(--gold);
+  animation: gateIn .24s steps(3, end) both;
+}
+.gateHint {
+  position: absolute;
+  inset-block-end: .55rem;
+  inset-inline: 0;
+  margin: 0 auto;
+  width: fit-content;
+  font-size: .74rem;
+  color: #11151b;
+  background: #e9d9b1e6;
+  border-radius: 4px;
+  padding: .12rem .55rem;
+  pointer-events: none;
+}
+@keyframes gateIn { from { opacity: 0 } to { opacity: 1 } }
+
+/* Calm mode: one still card, nothing moves. */
+.gateCard {
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  background: #0e1216;
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  padding: .7rem 1.4rem;
+  text-shadow: none;
+}
+.gateCardTitle { margin: 0; font-size: 1.3rem; font-weight: 800; color: var(--gold); }
+.gateCardEra { margin: .25rem 0 0; font-size: 1rem; color: var(--ink); }
+.quest[data-calm] .gateEra,
+.quest[data-calm] .gateName,
+.quest[data-calm] .gateCount,
+.quest[data-calm] .gateYears { animation: none; }
+
+/* ---------- the children's format (round 28) ----------
+   One screen and no scroll: the world above, a dashboard of round picture
+   buttons under it on parchment, in the station's own colours (--era-* from
+   scenes.ts). The heights follow format.ts::frameLayout (--dash-h). */
+.quest { height: 100%; overflow-y: auto; }
+.quest[data-quest-play] { overflow: hidden; padding: 0; background: #0b0d11; }
+.frame {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.frame .stageWrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.frame .stage { aspect-ratio: auto; height: 100%; max-height: none; min-height: 0; }
+
+.dash {
+  flex: none;
+  box-sizing: content-box;
+  height: var(--dash-h);
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-inline: 8px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--era-glow) 22%, #f6ead0) 0%, #efe0bd 100%);
+  /* Drawn inside the band, so the band is exactly --dash-h tall (frameLayout). */
+  box-shadow: inset 0 3px 0 var(--era-shade), inset 0 6px 0 color-mix(in srgb, var(--era-tint) 55%, #fff6dd);
+  color: #2a2016;
+}
+.dashKeys {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-auto-rows: auto;
+  gap: 4px;
+  align-content: center;
+}
+
+/* The d-pad: a diamond of round keys on a phone, one row on a wide screen. */
+.dash .pad {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  display: block;
+  width: 148px;
+  height: 148px;
+  flex: none;
+}
+.dash .pad button {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  color: #fff7e2;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--era-robe) 70%, #fff) 0%, var(--era-robe) 55%, var(--era-shade) 100%);
+  border: 2px solid #2a2016;
+  box-shadow: 0 3px 0 #2a2016;
+}
+.dash .pad button:active { transform: translateY(2px); box-shadow: 0 1px 0 #2a2016; }
+.dash .pad_arrowup { left: 46px; top: 0; }
+.dash .pad_arrowleft { left: 0; top: 46px; }
+.dash .pad_arrowright { left: 92px; top: 46px; }
+.dash .pad_arrowdown { left: 46px; top: 92px; }
+
+.key, .act {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  min-width: 56px;
+}
+.keyPic {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 1.55rem;
+  line-height: 1;
+  background: radial-gradient(circle at 50% 35%, #fffaf0 0%, color-mix(in srgb, var(--era-glow) 45%, #fff3d8) 70%);
+  border: 2px solid var(--era-shade);
+  box-shadow: 0 3px 0 var(--era-shade);
+}
+.keyWord { font-size: 12px; line-height: 14px; font-weight: 700; white-space: nowrap; }
+.keyWord b { color: #7a4d12; }
+.key:active .keyPic, .act:active .keyPic { transform: translateY(2px); box-shadow: 0 1px 0 var(--era-shade); }
+.key[aria-pressed='true'] .keyPic { background: radial-gradient(circle at 50% 35%, #fff6c8, #f0c267); border-color: #7a4d12; }
+.key:disabled, .act:disabled { opacity: .5; cursor: not-allowed; }
+/* The large action button: twice as wide, gold, the thing to press. */
+.act { grid-column: span 2; order: 9; }
+.act .keyPic {
+  width: 116px;
+  border-radius: 28px;
+  font-size: 1.9rem;
+  background: radial-gradient(circle at 50% 30%, #fff3c4 0%, #ffd36b 55%, #e0a94a 100%);
+  border-color: #7a4d12;
+  box-shadow: 0 3px 0 #7a4d12;
+}
+.dash :focus-visible { outline: 3px solid #0f6d62; outline-offset: 2px; border-radius: 30px; }
+
+.frame[data-mode='slim'] .dash { justify-content: center; gap: 18px; }
+.frame[data-mode='slim'] .dash .pad { width: auto; height: 56px; display: flex; gap: 4px; }
+.frame[data-mode='slim'] .dash .pad button { position: static; }
+.frame[data-mode='slim'] .dashKeys { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 56px; }
+.frame[data-mode='slim'] .act { grid-column: span 2; order: 0; }
+.frame[data-mode='slim'] .dash .pad_arrowup { order: 1; }
+.frame[data-mode='slim'] .dash .pad_arrowdown { order: 2; }
+.frame[data-mode='slim'] .dash .pad_arrowleft { order: 0; }
+.frame[data-mode='slim'] .dash .pad_arrowright { order: 3; }
+
+/* Where to go: the person's face, the gold chevron and the name. */
+.goal {
+  position: absolute;
+  inset-block-start: .45rem;
+  inset-inline-start: .45rem;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .2rem .7rem .2rem .25rem;
+  background: #fbf1d8f0;
+  color: #2a2016;
+  border: 2px solid #2a2016;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #2a2016;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  max-width: 62%;
+}
+.goalFace { border-radius: 50%; background: color-mix(in srgb, var(--era-glow) 45%, #fff); flex: none; }
+.goalMark {
+  width: 16px;
+  height: 12px;
+  flex: none;
+  background: #ffd36b;
+  clip-path: polygon(0 0, 38% 0, 50% 30%, 62% 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 0 0 #241a07);
+  outline: 0;
+}
+.goalName { font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.frame .hudTop { inset-block-start: .5rem; inset-inline-end: .5rem; }
+.frame .live { inset-block-start: auto; inset-block-end: .55rem; }
+
+/* A find picked up: its name, large, for a moment, on a parchment plate with
+   a dark pixel edge, so it reads on a yellow tent as on the sea. Full strength
+   from 0.16 s to 1.44 s of its 1.6 s (FIND_NAME_MS), then gone. */
+.burst {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 24%;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: 88%;
+  padding: .25rem .9rem .35rem;
+  text-align: center;
+  pointer-events: none;
+  font-size: clamp(1.4rem, 6.5vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #2a1a06;
+  background: #fbf1d8;
+  border: 3px solid #241a07;
+  border-radius: 6px;
+  box-shadow: 0 4px 0 #241a07, inset 0 -3px 0 #e8d3a2;
+  animation: burstIn 1.6s steps(1, end) both;
+  z-index: 40;
+}
+@keyframes burstIn {
+  0% { transform: translateY(8px) scale(.8); opacity: 0 }
+  4% { transform: translateY(3px) scale(.92); opacity: .7 }
+  10% { transform: scale(1.06); opacity: 1 }
+  14% { transform: none; opacity: 1 }
+  90% { transform: none; opacity: 1 }
+  95% { transform: none; opacity: .5 }
+  100% { transform: none; opacity: 0 }
+}
+.quest[data-calm] .burst { animation: none; }
+@media (prefers-reduced-motion: reduce) { .burst { animation: none; } }
+
+/* The opening: the game's name, the two travellers large, one sound choice. */
+.opening {
+  position: absolute;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, #0b0d11cc 0%, #0b0d11ee 55%, #0b0d11f6 100%);
+  overflow-y: auto;
+}
+.openingTitle { margin: 0; font-size: clamp(2.4rem, 12vw, 4.2rem); font-weight: 900; color: #fff3d2; text-shadow: 4px 4px 0 #241a07; line-height: 1; }
+.openingTitle em { font-style: normal; color: var(--gold); }
+.openingAsk { margin: 0; font-size: 1.15rem; font-weight: 700; color: #f6ecd4; }
+.openingCards { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+.openingCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .15rem;
+  min-width: 9.5rem;
+  padding: .8rem .9rem .7rem;
+  border-radius: 1.1rem;
+  border: 3px solid #6b5f48;
+  background: linear-gradient(180deg, #fbf1d8, #ead7ac);
+  color: #2a2016;
+  cursor: pointer;
+  font: inherit;
+  box-shadow: 0 5px 0 #241a07;
+}
+.openingCard[data-on] { border-color: #f0c267; outline: 4px solid #f0c267; outline-offset: 2px; }
+.openingFigures { display: flex; align-items: flex-end; gap: .3rem; }
+.openingName { font-size: 1.5rem; font-weight: 900; }
+.openingLine { font-size: 1rem; font-weight: 700; color: #6b4a1a; }
+.openingSound { display: flex; gap: .8rem; }
+.openingGo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .1rem;
+  min-width: 8rem;
+  min-height: 56px;
+  padding: .55rem 1rem;
+  border-radius: 1rem;
+  border: 3px solid #7a4d12;
+  background: radial-gradient(circle at 50% 30%, #fff3c4 0%, #ffd36b 60%, #e0a94a 100%);
+  color: #241a07;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #7a4d12;
+}
+.openingGo[data-quiet] { background: linear-gradient(180deg, #fbf1d8, #e1cd9f); border-color: #6b5f48; box-shadow: 0 4px 0 #6b5f48; }
+.openingGoPic { font-size: 1.9rem; line-height: 1; }
+.openingStay { font: inherit; min-height: 44px; padding: .5rem .9rem; border-radius: 8px; border: 1px solid #6b5f48; background: #1b2029; color: var(--ink); cursor: pointer; }
+
+/* The "more" panel: everything that is not play, in the dashboard's own
+   parchment and round picture keys, in the station's colours. Styled through
+   its own class: the dialogue cards share Sheet and keep their look. */
+.moreSheet {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--era-glow) 22%, #f6ead0) 0%, #efe0bd 100%);
+  border: 3px solid var(--era-shade);
+  box-shadow: 0 -6px 0 color-mix(in srgb, var(--era-tint) 40%, transparent), 0 -8px 30px #0008;
+  color: #2a2016;
+}
+.moreSheet .sheetHead { background: color-mix(in srgb, var(--era-glow) 30%, #f6ead0); border-bottom: 2px solid var(--era-shade); backdrop-filter: none; }
+.moreSheet .sheetHead h2 { color: #2a2016; font-size: 1.3rem; font-weight: 900; }
+.moreSheet .close {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #fffaf0 0%, color-mix(in srgb, var(--era-glow) 45%, #fff3d8) 70%);
+  border: 2px solid var(--era-shade);
+  box-shadow: 0 3px 0 var(--era-shade);
+  color: #2a2016;
+  font-weight: 900;
+}
+.moreSheet .foot { color: #5b4a2e; }
+.moreGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .55rem; }
+.moreItem {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 64px;
+  padding: .3rem .7rem .3rem .4rem;
+  border-radius: 34px;
+  border: 2px solid var(--era-shade);
+  background: #fbf3df;
+  box-shadow: 0 3px 0 var(--era-shade);
+  color: #2a2016;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.moreItem:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--era-shade); }
+.moreItem:disabled { opacity: .45; cursor: not-allowed; }
+.moreItem:focus-visible { outline: 3px solid #0f6d62; outline-offset: 2px; }
+/* The picture first, in a round key like the dashboard's. */
+.morePic, .moreItem > svg, .moreItem > :global(.music-bars) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 1.55rem;
+  line-height: 1;
+  background: radial-gradient(circle at 50% 35%, #fffaf0 0%, color-mix(in srgb, var(--era-glow) 45%, #fff3d8) 70%);
+  border: 2px solid var(--era-shade);
+}
+.moreItem > svg { padding: 14px; color: #5b3a10; }
+.moreItem > :global(.music-bars) { display: inline-flex; align-items: flex-end; justify-content: center; padding: 16px; color: #5b3a10; }
+.story { display: grid; gap: .1rem; margin-bottom: .6rem; }
+.story .pipline { margin-bottom: .45rem; }
+
+/* ---------- round 29: one look for every card ----------
+   Every sheet of the game is parchment in the station's colours, as the "עוד"
+   panel became in round 28: dark ink on light ground, the station's shade as
+   the border, a round ✕. The variables the cards' own rules read are set
+   again inside the sheet, so a line written for the old navy glass reads dark
+   here without a rule of its own. The fallbacks serve the finished journey's
+   house, which opens outside the station's frame. */
+.sheet, .numbersPanel, .win {
+  --ink: #2a1a06;
+  --dim: #4a3518;
+  --gold: #5a3600;
+  --teal: #054238;
+  --edge: var(--era-shade, #6b4a1c);
+  --panel: #fbf3df;
+  --panel2: #fffaf0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--era-glow, #e9c98a) 22%, #f6ead0) 0%, #efe0bd 100%);
+  border: 3px solid var(--era-shade, #6b4a1c);
+  box-shadow: 0 -6px 0 color-mix(in srgb, var(--era-tint, #c9a15a) 40%, transparent), 0 -8px 30px #0008;
+  color: var(--ink);
+}
+.sheetHead { background: color-mix(in srgb, var(--era-glow, #e9c98a) 30%, #f6ead0); border-bottom: 2px solid var(--era-shade, #6b4a1c); backdrop-filter: none; }
+.sheetHead h2 { color: #2a1a06; font-size: 1.25rem; font-weight: 900; }
+.badge { background: var(--era-shade, #6b4a1c); color: #fff8e6; }
+.sheet .close, .sheet .listen, .numbersClose {
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #fffaf0 0%, color-mix(in srgb, var(--era-glow, #e9c98a) 45%, #fff3d8) 70%);
+  border: 2px solid var(--era-shade, #6b4a1c);
+  box-shadow: 0 3px 0 var(--era-shade, #6b4a1c);
+  color: #2a1a06;
+  font-weight: 900;
+  font-size: 1rem;
+}
+.sheet .listen[aria-pressed="true"] { background: #f0c267; color: #241a07; }
+.sheet .soft, .win .soft {
+  background: #fbf3df;
+  color: #2a1a06;
+  border: 2px solid var(--era-shade, #6b4a1c);
+  box-shadow: 0 3px 0 var(--era-shade, #6b4a1c);
+  font-weight: 800;
+}
+.sheet .soft b, .win .soft b { color: #5a3600; }
+.sheet .speech { background: #fffaf0; border: 2px solid var(--era-shade, #6b4a1c); border-inline-start-width: 5px; color: #2a1a06; }
+.sheet .clueLine, .sheet .feedback { color: #5a2e00; font-weight: 700; }
+.sheet .cardItem { background: #fffaf0; border: 2px dashed var(--era-shade, #6b4a1c); color: #2a1a06; }
+.sheet .slots span { background: #fffaf0; border: 1px solid var(--era-shade, #6b4a1c); color: #2a1a06; }
+.sheet .source, .win a.source { color: #054238; }
+.sheet .answers button {
+  min-height: 56px;
+  background: #fbf3df;
+  color: #2a1a06;
+  border: 2px solid var(--era-shade, #6b4a1c);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--era-shade, #6b4a1c);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.sheet .answers button:hover:not(:disabled) { background: #fff6e2; }
+.sheet .answers button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--era-shade, #6b4a1c); }
+.sheet .answers button[data-result='correct'] { border-color: #14532d; background: #d9f2df; }
+.sheet .answers button[data-result='retry'] { border-color: #8a3a1a; background: #f7ddd0; }
+.sheet .answers button:disabled { opacity: 1; color: #4a3518; background: #efe3c6; }
+.sheet .compare, .sheet .detail { color: #4a3518; }
+.sheet :focus-visible, .numbersPanel :focus-visible, .win :focus-visible { outline: 3px solid #054238; }
+.dlgFoot { background: color-mix(in srgb, var(--era-glow, #e9c98a) 14%, #f3e5c4); border-top: 2px dashed var(--era-shade, #6b4a1c); }
+.dlgFoot .answers button::before { color: #5a3600; }
+.dlgPic figcaption a { color: #4a3518; }
+
+/* The dialogue: the name on a tab, what is said in a bubble whose tail points
+   at the speaker, the type at 18 px and more, and the choices as big buttons. */
+.dialogue .sheetHead { background: transparent; border-bottom: 0; padding-block-end: 0; align-items: flex-end; }
+.dialogue .sheetHead h2 {
+  flex: 0 1 auto;
+  padding: .3rem 1rem .25rem;
+  background: color-mix(in srgb, var(--era-glow, #e9c98a) 55%, #fff3d8);
+  border: 2px solid var(--era-shade, #6b4a1c);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  font-size: 1.3rem;
+  margin-inline-end: auto;
+}
+.dlgTalk .speech, .dlgTalk p, .dlgTalk .ask { font-size: 1.125rem; line-height: 1.65; }
+.dlgTalk .speech {
+  position: relative;
+  border-radius: 16px;
+  border-width: 2px;
+  border-inline-start-width: 2px;
+  box-shadow: 0 3px 0 var(--era-shade, #6b4a1c);
+}
+/* Phone: the picture stands above, so the tail points up at it. */
+.dlgTalk > .speech:first-child::before, .dlgTalk > :first-child .speech::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -12px;
+  inset-inline-start: 26px;
+  border: 10px solid transparent;
+  border-top: 0;
+  border-bottom: 12px solid var(--era-shade, #6b4a1c);
+}
+.dlgTalk > .speech:first-child::after, .dlgTalk > :first-child .speech::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -8px;
+  inset-inline-start: 28px;
+  border: 8px solid transparent;
+  border-top: 0;
+  border-bottom: 9px solid #fffaf0;
+}
+.dlgMeta { color: #4a3518; }
+@media (max-width: 699px), (max-height: 559px) {
+  .dlgTalk .speech { font-size: 1.125rem; line-height: 1.6; }
+  .dlgFoot .answers button { min-height: 56px; padding-block: .3rem; }
+  .dlgFoot .feedback { font-size: 1rem; }
+}
+/* Wide: the picture stands to the side, so the tail points sideways at it. */
+@media (min-width: 700px) and (min-height: 560px) {
+  .dlgTalk > .speech:first-child::before, .dlgTalk > :first-child .speech::before {
+    inset-block-start: 18px;
+    inset-inline-start: -14px;
+    border: 10px solid transparent;
+    border-inline-start: 0;
+    border-inline-end: 14px solid var(--era-shade, #6b4a1c);
+  }
+  .dlgTalk > .speech:first-child::after, .dlgTalk > :first-child .speech::after {
+    inset-block-start: 20px;
+    inset-inline-start: -10px;
+    border: 8px solid transparent;
+    border-inline-start: 0;
+    border-inline-end: 11px solid #fffaf0;
+  }
+}
+
+/* The number gate and the finished journey in the same parchment. */
+.numbersPanel { border-radius: 16px; }
+.numbersPanel .sumNum, .numbersPanel .sumAsk { color: #2a1a06; }
+.numbersPanel .sumOp { color: #5a3600; }
+.numbersPanel .sumAsk { color: #054238; }
+.numbersClose:hover { background: #fff6e2; }
+.win { border-radius: 16px; margin: 1rem auto; padding: 1rem; max-width: 760px; }
+.win p, .win .winList a span { color: #4a3518; }
+.win h2 { color: #2a1a06; }
+.win .winList li { background: #fbf3df; border-color: var(--era-shade, #6b4a1c); color: #2a1a06; }
+.win .winFinds i { background: #d8c9a6; }
+
+/* ---------- round 29: the album ----------
+   A phone: the album is the whole screen, a book held in two hands. A wide
+   screen: a spread, the station's host and finds on one side and its street on
+   the other. Names on stickers at 14 px and more (16 on a wide screen), at most
+   two lines, never cut inside a word; a find carries no caption at all. */
+.albumSheet { max-height: 92%; display: flex; flex-direction: column; }
+.albumSheet .sheetBody { flex: 1 1 auto; grid-template-rows: auto 1fr; gap: .45rem; padding-block: .5rem .7rem; overflow: auto; }
+.albumCover { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1rem; font-size: 1rem; font-weight: 800; color: #2a1a06; }
+.albumCover b { color: #5a3600; }
+.albumStreak { color: #5a2e00; }
+.albumPage {
+  display: grid;
+  gap: .5rem;
+  padding: 0 .5rem .6rem;
+  border-radius: 14px;
+  border: 3px solid var(--era-shade, #6b4a1c);
+  background: color-mix(in srgb, var(--era-glow, #e9c98a) 14%, #fffaf0);
+  touch-action: pan-y;
+  align-content: start;
+}
+/* The band: the page's station in its own colours, its number large. */
+.albumNav {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin-inline: -.5rem;
+  padding: .45rem .5rem;
+  border-radius: 11px 11px 0 0;
+  background: color-mix(in srgb, var(--era-glow, #e9c98a) 60%, #fffaf0);
+  border-bottom: 3px solid var(--era-shade, #6b4a1c);
+  box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--era-tint, #c9a15a) 35%, transparent);
+}
+.albumNum {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #2a1a06;
+  color: var(--era-glow, #e9c98a);
+  border: 3px solid var(--era-shade, #6b4a1c);
+  font-size: 1.55rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.albumTitle { flex: 1 1 auto; min-width: 0; margin: 0; display: grid; text-align: start; font-size: 1.2rem; line-height: 1.2; font-weight: 900; color: #2a1a06; }
+.albumScene { font-size: 1rem; font-weight: 700; color: #2a1a06; }
+.albumTurn {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--era-shade, #6b4a1c);
+  background: radial-gradient(circle at 50% 35%, #fffaf0 0%, color-mix(in srgb, var(--era-glow, #e9c98a) 45%, #fff3d8) 70%);
+  box-shadow: 0 3px 0 var(--era-shade, #6b4a1c);
+  color: #2a1a06;
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+.albumTurn:disabled { opacity: .35; cursor: default; }
+/* The stamp of a finished station: a round ink mark, set down at a slant. */
+.albumStamp {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 3px solid #8a1c10;
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 5px #8a1c10;
+  color: #8a1c10;
+  font-size: 1.5rem;
+  font-weight: 900;
+  transform: rotate(var(--stamp, -12deg));
+  opacity: .92;
+}
+.albumStory summary { cursor: pointer; font-weight: 800; color: #2a1a06; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+.albumGo { justify-self: center; min-height: 44px; padding-block: .3rem; }
+.albumSpread { display: grid; gap: .6rem; }
+.albumTop { display: flex; align-items: center; justify-content: center; gap: .8rem; }
+.albumGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row dense; gap: .5rem .4rem; align-content: start; }
+.sticker[data-long] { grid-column: span 2; }
+/* The finds: a tidy block of three over two, centred. */
+.albumFinds { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; width: calc(3 * 56px + 2 * 6px); }
+.albumSaid {
+  position: absolute;
+  inset-inline: -1rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: calc(100% + 2rem);
+  margin-inline: auto;
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  background: #2a1a06;
+  color: #fff3c4;
+  font-size: 1rem;
+  font-weight: 800;
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.sticker {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 5px 4px 4px;
+  border-radius: 12px;
+  background: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px var(--era-shade, #6b4a1c), 0 3px 0 2px var(--era-shade, #6b4a1c);
+  transform: rotate(var(--tilt, 0deg));
+  font: inherit;
+  color: #2a1a06;
+  cursor: default;
+}
+button.sticker { cursor: pointer; }
+.sticker[data-kind='find'] { width: 56px; height: 56px; min-height: 0; padding: 0; align-content: center; }
+.sticker:not([data-earned]) { background: #e4d6b4; border-color: #e4d6b4; box-shadow: 0 0 0 2px #8a7a58; }
+.sticker[data-big] { flex: none; width: 140px; padding-inline: 6px; }
+.stickerArt { display: block; }
+.stickerMark { font-size: 1.6rem; line-height: 1; color: #5a3600; }
+.sticker:not([data-earned]) .stickerMark { color: #3a2f1e; font-weight: 900; }
+.stickerAsk {
+  position: absolute;
+  inset-block-start: 22%;
+  inset-inline-start: 50%;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-inline-start: -.9rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #3a2f1e;
+  border: 2px solid #f6ead0;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #fff8e6;
+}
+.stickerName {
+  justify-self: stretch;
+  max-width: 100%;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
+  min-height: 2.4em;
+}
+.sticker[data-big] .stickerName { font-size: 16px; min-height: 0; }
+.keepWord { white-space: nowrap; }
+.stickerNew {
+  position: absolute;
+  inset-block-start: -9px;
+  inset-inline-end: -8px;
+  padding: 0 .35rem;
+  border-radius: 6px;
+  background: #c8331e;
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 900;
+  transform: rotate(8deg);
+}
+.sticker[data-new] { animation: stickerPop .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes stickerPop { from { transform: scale(.5) rotate(var(--tilt, 0deg)); } to { transform: rotate(var(--tilt, 0deg)); } }
+.sticker[data-guest] { border-color: #f0c267; box-shadow: 0 0 0 3px #b07a10, 0 0 14px 4px #ffd36b, 0 3px 0 3px #5a3600; }
+.quest[data-calm] .sticker[data-new] { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sticker[data-new] { animation: none; } }
+/* A wide screen: a spread of two pages, the figures and the names larger. */
+@media (min-width: 900px) and (min-height: 600px) {
+  .albumSheet.sheetWide { width: min(960px, 96%); }
+  .albumSpread { grid-template-columns: auto 1fr; align-items: start; gap: 1.2rem; padding-inline: .4rem; }
+  .albumTop { flex-direction: column; gap: .9rem; padding-inline-end: 1.2rem; border-inline-end: 2px dashed var(--era-shade, #6b4a1c); }
+  /* A wide street wraps as a centred row of stickers, the last row centred too. */
+  .albumGrid { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: .8rem .7rem; }
+  .albumGrid .sticker { width: 112px; }
+  .albumGrid .sticker[data-long] { width: calc(2 * 112px + .7rem); }
+  .albumFinds { width: calc(3 * 68px + 2 * 8px); gap: 8px; }
+  .sticker[data-kind='find'] { width: 68px; height: 68px; }
+  .stickerMark { font-size: 2rem; }
+  .sticker[data-big] { width: 176px; }
+  .stickerName { font-size: 16px; }
+  .sticker[data-big] .stickerName { font-size: 18px; }
+  .albumNum { width: 60px; height: 60px; font-size: 1.85rem; }
+  .albumTitle { font-size: 1.35rem; }
+  .albumScene { font-size: 1.1rem; }
+}
+
+/* The dashboard's album key: a red dot while a sticker is waiting to be seen. */
+.keyPic { position: relative; }
+/* The count rides on the key as a badge, so the word under it stays one short word. */
+.keyCount {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #2a1a06;
+  color: #fff3c4;
+  box-shadow: 0 0 0 1px #fff8e6;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.keyDot {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d12c14;
+  border: 2px solid #fff8e6;
+}
+
+/* ---------- round 29: the guest of the day ---------- */
+.guestChip {
+  position: absolute;
+  inset-block-start: 3.7rem;
+  inset-inline-start: .45rem;
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 56px;
+  padding: .15rem .7rem .15rem .3rem;
+  background: #fff3c4f2;
+  color: #2a1a06;
+  border: 2px solid #5a3600;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #5a3600;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.guestStar { font-size: 1.1rem; }
+.guestWord { font-size: .9rem; }
+.guestToast {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 38%;
+  margin: 0 auto;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .35rem 1rem .35rem .4rem;
+  background: #fbf1d8;
+  color: #2a1a06;
+  border: 3px solid #241a07;
+  border-radius: 999px;
+  box-shadow: 0 4px 0 #241a07;
+  font-size: 1.15rem;
+  font-weight: 900;
+  pointer-events: none;
+  z-index: 41;
+  animation: sheetIn .25s ease both;
+}
+.burst[data-daily] { background: #fff3c4; border-color: #5a3600; box-shadow: 0 4px 0 #5a3600, 0 0 24px 6px #ffd36b; }
+.guestCard { display: grid; justify-items: center; gap: .6rem; text-align: center; }
+.guestCardArt { border-radius: 16px; background: color-mix(in srgb, var(--era-glow, #e9c98a) 45%, #fff); padding: 6px; }
+.guestCardText { margin: 0; font-size: 1.1rem; font-weight: 700; color: #2a1a06; }
+.guestCard .primary, .guestCard .soft { min-height: 56px; }
+.numbersPanel .choice { background: #fbf3df; color: #2a1a06; border: 2px solid var(--era-shade, #6b4a1c); box-shadow: 0 3px 0 var(--era-shade, #6b4a1c); }
+.numbersPanel .choice:hover:not(:disabled) { background: #fff6e2; }
+.numbersPanel .choice[data-right] { background: #14532d; border-color: #0f3f22; color: #fff; }
+.numbersPanel .choice[data-wrong] { background: #f1d6cc; border-color: #8a3a1a; color: #5a2e00; text-decoration: line-through; }
+.numbersPanel .countPip[data-gone] { background: #d8c9a6; }
+.numbersPanel .star { color: #8a7a58; }
+.numbersPanel .star[data-on] { color: #9a6400; }
+.numbersPanel .solved { color: #2a1a06; font-size: 16px; font-weight: 700; }
+.numbersPanel .solvedMark { color: #0f3f22; }
+.numbersPanel .cap { color: #5a3600; border-color: #5a3600; }
+.sheet .foot { color: #4a3518; font-size: .8rem; }
+.numbersPanel .rung { background: #e4d6b4; border-color: #8a7a58; }
+.numbersPanel .rung[data-on] { background: #b07a10; border-color: #5a3600; }
+.numbersPanel .countPlus { color: #5a3600; }
+/* The station's story and checklist, now the album's first block (round 29). */
+.sheet .tasks li { background: #fffaf0; border: 1px solid #b9a57a; color: #4a3518; }
+.sheet .tasks li b { color: #4a3518; }
+.sheet .tasks li[data-on] { color: #2a1a06; border-color: #14532d; background: #dff1e2; }
+.sheet .tasks li[data-on] b { color: #14532d; }
+.sheet .tasks li span { opacity: 1; }
+.sheet .share[data-full] { color: #14532d; }
+.sheet .shareBar { background: #fffaf0; border-color: #b9a57a; }
+.sheet .shareBar > span { background: linear-gradient(90deg, #8a7a58, #1f6b3c); }
+.sheet .share[data-full] .shareBar > span { background: #1f6b3c; }
+.sheet .help { color: #4a3518; }
+.sheet .tie { border-color: var(--era-shade, #6b4a1c); background: #fffaf0; }
+.sheet .tieHead { color: #5a3600; }
+.sheet .tieWhen { opacity: 1; color: #4a3518; }
+.sheet .pipline li { background: #d8c9a6; box-shadow: inset 0 0 0 1px #8a7a58; }
+.sheet .pipline li[data-on] { background: linear-gradient(180deg, #e0a94a, #a8741e); }
+/* A burst says what just happened, so it stands over the card the same press
+   opened (talking to the guest opens his card): above the sheet's layer. */
+.burst { z-index: 61; }
+.burst[data-daily] { inset-block-start: 9%; }
+/* A phone: the album is the whole screen, over the dashboard (which nothing
+   can press while a card is open), so a street of twelve fits without a scroll. */
+@media (max-width: 699px) {
+  .albumSheet { position: fixed; inset: 0; z-index: 70; width: 100%; max-height: none; height: 100dvh; border-radius: 0; border-width: 0; }
+  .albumSheet .sheetHead { padding-block: .35rem .3rem; }
+  .albumSheet .sheetBody { flex: 1 1 auto; gap: .4rem; padding: .4rem .45rem .5rem; }
+  .albumPage { gap: .45rem; padding: 0 .4rem .5rem; }
+  .albumNav { margin-inline: -.4rem; padding: .35rem .4rem; }
+}
+
+/* The Beit Midrash on parchment (round 29, review): a row not yet built is plain
+   parchment, a built one the gold of a finished part with a green check; the
+   house is a framed picture on the page. */
+.sheet .hallItem { background: #fffaf0; border: 2px solid #b9a57a; color: #4a3518; }
+.sheet .hallItem[data-done] { background: #fff3c4; border-color: #5a3600; color: #2a1a06; box-shadow: 0 2px 0 #5a3600; }
+.sheet .hallName { color: #2a1a06; font-size: 1rem; }
+.sheet .hallRule { color: #4a3518; font-size: .85rem; }
+.sheet .hallItem { padding-block: .22rem; }
+.sheet .hallCount { color: #5a3600; }
+.sheet .hallMark { color: #4a3518; }
+.sheet .hallItem[data-done] .hallMark { color: #14532d; font-weight: 900; }
+.sheet .hallArt canvas {
+  padding: 4px;
+  background: linear-gradient(180deg, #cfe6ee 0%, #f3ead2 100%);
+  border: 4px solid var(--era-shade, #6b4a1c);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px #fffaf0, 0 3px 0 var(--era-shade, #6b4a1c);
 }

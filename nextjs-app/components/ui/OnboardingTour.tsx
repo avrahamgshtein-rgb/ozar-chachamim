@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
-import { useAppStore } from '@/store/useAppStore'
 import type { Locale } from '@/lib/types'
 
 const STORAGE_KEY = 'ozar-tour-v1'
@@ -106,7 +105,6 @@ export function OnboardingTour({ locale }: { locale: Locale }) {
   const cardRef   = useRef<HTMLDivElement>(null)
   const primaryRef = useRef<HTMLButtonElement>(null)
   const returnFocusRef = useRef<HTMLElement | null>(null)
-  const isLoaded = useAppStore(s => s.isLoaded)
   const isHe = locale === 'he'
   const t = T[locale]
   const titleId = useId()
@@ -120,16 +118,8 @@ export function OnboardingTour({ locale }: { locale: Locale }) {
     setActive(true)
   }, [])
 
-  // Launch on first visit (after data settles) or via the header help button
-  useEffect(() => {
-    let seen = true
-    try { seen = localStorage.getItem(STORAGE_KEY) === '1' } catch { /* noop */ }
-    if (!seen && isLoaded) {
-      const timer = setTimeout(start, 900)
-      return () => clearTimeout(timer)
-    }
-  }, [isLoaded, start])
-
+  // Launched only from the header's help button ("?"). It used to open by itself on a first visit, a modal
+  // before any content; the home page now opens on its front door (components/home/HomeDoor.tsx) instead.
   useEffect(() => {
     window.addEventListener('ozar-start-tour', start)
     return () => window.removeEventListener('ozar-start-tour', start)

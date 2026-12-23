@@ -216,13 +216,18 @@ test('a sage without a portrait gets the hero text directly, with no wrapper; on
   // the text is defined once, as a fragment, so both branches hold the same elements
   assert.equal((page.match(/const heroText = \(\s*<>/g) ?? []).length, 1)
   assert.equal((page.match(/\{heroText\}|: heroText\}/g) ?? []).length, 2)
-  // the era chip, years, place, name and tags are all in the text and nothing of them stayed behind in the hero
+  // the era chip, years, place and name are all in the text and nothing of them stayed behind in the hero
   const heroTextAt = page.indexOf('const heroText')
   const heroTextEnd = page.indexOf('</>\n  )', heroTextAt)
   const text = page.slice(heroTextAt, heroTextEnd)
-  for (const piece of ['<EraChip', '<MetaChip icon="calendar">', '<MetaChip icon="pin">', '<h1 dir="auto"', 'shownField(sage)', 'shownTags(sage)']) {
+  for (const piece of ['<EraChip', '<MetaChip icon="calendar">', '<MetaChip icon="pin">', '<h1 dir="auto"', 'shownField(sage)']) {
     assert.ok(text.includes(piece), `${piece} is in the hero text`)
   }
+  // the tags left the hero on 2026-12-23 (they pushed the core idea off a phone's first screen): once on the page, under the biography
+  assert.equal((page.match(/shownTags\(sage\)/g) ?? []).length, 1)
+  assert.ok(!text.includes('shownTags(sage)'), 'the tags are not in the hero text')
+  const tagsAt = page.indexOf('{tagChips}')
+  assert.ok(tagsAt > page.indexOf('whitespace-pre-line') && tagsAt < page.indexOf('id="listen"'), 'the tags come after the biography and before the episode')
   const header = page.slice(page.indexOf('<header\n            className="sage-hero'), page.indexOf('</header>'))
   assert.ok(!header.includes('<EraChip') && !header.includes('<h1'), 'the hero holds the text only through heroText')
 })

@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
-const NEW_EVENTS = ['quest_open', 'quest_station', 'quest_meet', 'quest_answer', 'quest_finish', 'quest_voice', 'quest_hall', 'quest_bundle']
+const NEW_EVENTS = ['quest_open', 'quest_station', 'quest_meet', 'quest_answer', 'quest_finish', 'quest_voice', 'quest_hall', 'quest_bundle', 'quest_daily']
 const DIR = join(__dirname, '..', 'components', 'timeQuest')
 const ANALYTICS = readFileSync(join(__dirname, '..', 'lib', 'analytics.ts'), 'utf8')
 
@@ -33,7 +33,7 @@ test('every new quest event is fired from the game, exactly where it belongs', (
 })
 
 test('no track() call in the game carries a sage name, a sage id, a question or its text (events hold only periods and coarse bands)', () => {
-  const ALLOWED = new Set(['locale', 'period', 'ok', 'kind', 'stations', 'met', 'state', 'step', 'bundle'])
+  const ALLOWED = new Set(['locale', 'period', 'ok', 'kind', 'stations', 'met', 'state', 'step', 'bundle', 'streak'])
   const FORBIDDEN_WORDS = /\b(name|label|id|ids|question|bio|note|choices|answer|title|years|place|local|sage)\b/
   let seen = 0
   for (const { f, src } of files) {

@@ -79,10 +79,12 @@ interface ChatWidgetProps {
   initialSubject?: AskSubject
   /** The sage whose page this is: its citations link to headings in place. */
   pageSageId?: string
+  /** Open at once, as if the chat button had been pressed (ChatLauncher mounts the widget on that press). */
+  initialOpen?: boolean
 }
 
-export function ChatWidget({ locale, placement = 'app', initialSubject, pageSageId }: ChatWidgetProps) {
-  const [isOpen, setIsOpen] = useState(false)
+export function ChatWidget({ locale, placement = 'app', initialSubject, pageSageId, initialOpen = false }: ChatWidgetProps) {
+  const [isOpen, setIsOpen] = useState(initialOpen)
   const [messages, setMessages] = useState<ChatMessageView[]>([])
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
@@ -102,7 +104,7 @@ export function ChatWidget({ locale, placement = 'app', initialSubject, pageSage
   messagesRef.current = messages
   const checkedRef = useRef(false)
   /** Where focus goes once the panel has rendered: set by whoever opened it. */
-  const focusOnOpen = useRef<'starter' | 'input' | null>(null)
+  const focusOnOpen = useRef<'starter' | 'input' | null>(initialOpen ? 'input' : null)
   const returnFocus = useRef<HTMLElement | null>(null)
   const isRtl = locale === 'he'
   const onPage = placement === 'page'

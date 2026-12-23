@@ -386,6 +386,19 @@ export function camera(
  */
 export const VIEW_H_CAP = 248
 
+/**
+ * How tall the traveller stands on screen, in CSS px, at the least (round 28,
+ * the children's format). The owner set his size on 2026-12-11; on a 390x844
+ * phone that was 52.8 px (a 468 px stage showing 248 rows). When the world
+ * took the whole phone (680 px of stage) the fixed cap above would have shown
+ * 248 rows again, drawing him at 77 px in a window 142 px wide: so on a tall
+ * stage the window grows instead, until he is this size again.
+ */
+export const TRAVELLER_PX = 53
+/** The narrowest slice of the street any stage shows: today's phone window. */
+export const MIN_VIEW_W = 198
+const FIGURE_ROWS = 28
+
 /** How wide a slice of the world to show. Narrower on a phone, so the player stays large. */
 export function viewSize(stageW: number, stageH: number): { w: number; h: number } {
   // How much of the street is on screen. The reference art shows a whole
@@ -398,18 +411,27 @@ export function viewSize(stageW: number, stageH: number): { w: number; h: number
   // again the same day, when the station grew from one street into a town and
   // he asked to see more of it: he now stands at about an eighth, between the
   // two, so the town reads as a place and his face is still a face.
+  // A stage the width of a whole desktop window (the children's format, round
+  // 28) gets a wider slice again, so he keeps about the size he had there
+  // (75 px then, 84 px now) instead of doubling.
   const aspect = stageH / Math.max(1, stageW)
-  let w = stageW < 520 ? 240 : stageW < 820 ? 300 : 372
+  let w = stageW < 520 ? 240 : stageW < 820 ? 300 : stageW < 1100 ? 372 : 480
   let h = Math.round((w * aspect) / 2) * 2
   // A tall stage used to be zoomed OUT by this: the window was taken from the
   // width and the height followed the shape, so a portrait phone showed almost
   // the whole world and the traveller came out smaller there than on a desktop
   // (measured: 348 of the 360 rows at 360x640). The height is capped and the
   // width recomputed from it, so whichever way the stage is shaped the walker
-  // keeps about a sixth of its height.
-  if (h > VIEW_H_CAP) {
-    h = VIEW_H_CAP
+  // keeps about a sixth of its height. The cap rises on a stage tall enough
+  // that it would draw him larger than TRAVELLER_PX.
+  const cap = Math.min(TILE_H, Math.max(VIEW_H_CAP, Math.round(stageH * FIGURE_ROWS / TRAVELLER_PX / 2) * 2))
+  if (h > cap) {
+    h = cap
     w = Math.round(h / Math.max(.35, aspect) / 2) * 2
+  }
+  if (w < MIN_VIEW_W) {
+    w = MIN_VIEW_W
+    h = Math.round((w * aspect) / 2) * 2
   }
   h = Math.max(96, Math.min(TILE_H, h))
   w = Math.max(120, Math.min(TILE_W, w))
