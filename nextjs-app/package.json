@@ -25,6 +25,8 @@
     "test:share": "tsx tests/share.test.ts",
     "test:yearsbidi": "tsx tests/yearsBidi.test.ts",
     "test:homedoor": "tsx tests/homeDoor.test.ts",
+    "test:graphsettle": "tsx tests/graphSettle.test.ts",
+    "test:sagefirstscreen": "tsx tests/sageFirstScreen.test.ts",
     "test:listen": "tsx tests/listen.test.ts",
     "test:today": "tsx tests/today.test.ts",
     "test:riddle": "tsx tests/riddle.test.ts",

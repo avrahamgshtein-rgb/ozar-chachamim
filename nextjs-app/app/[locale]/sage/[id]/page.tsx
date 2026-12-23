@@ -31,7 +31,7 @@ import { SUPPORT_TITLE } from '@/lib/projectSupport'
 import { SagePortrait } from '@/components/sages/SagePortrait'
 import { hasPortrait } from '@/lib/portraits'
 import { Toaster } from '@/components/sages/Toast'
-import { ChatWidget } from '@/components/chat/ChatWidget'
+import { ChatLauncher } from '@/components/chat/ChatLauncher'
 import type { AskSubject } from '@/components/chat/askAbout'
 import type { Locale, Sage } from '@/lib/types'
 import { SITE_URL } from '@/lib/siteUrl'
@@ -60,6 +60,8 @@ const S = {
   wikisourceButton: { he: 'ויקיטקסט', en: 'Wikisource', ru: 'Викитека' },
   wikipediaEn: { he: 'ויקיפדיה (אנגלית)', en: 'Wikipedia', ru: 'Википедия (англ.)' },
   minRead: { he: 'דק׳', en: 'min', ru: 'мин' },
+  // the short label of the support link in the top bar (its aria-label is SUPPORT_TITLE)
+  support: { he: 'תמיכה', en: 'Support', ru: 'Поддержка' },
   back: { he: 'חזרה לאוצר חכמים', en: 'Back to Ozar Chachamim', ru: 'Назад в Озар Хахамим' },
   breadcrumbs: { he: 'פירורי לחם', en: 'Breadcrumbs', ru: 'Навигационная цепочка' },
   language: { he: 'שפה', en: 'Language', ru: 'Язык' },
@@ -247,15 +249,16 @@ export default async function SagePage({ params }: PageProps) {
         <p dir="auto" className="mt-4 font-sans text-sm text-ink-400">{shownField(sage)}</p>
       )}
 
-      {sage.tags && sage.tags.length > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-1.5">
-          {shownTags(sage).map((tag, i) => (
-            <li key={`${i}-${tag}`} dir="auto" className="rounded-full border border-ink-700/40 bg-ink-800/60 px-2.5 py-0.5 text-xs text-ink-300">{tag}</li>
-          ))}
-        </ul>
-      )}
     </>
   )
+  // The tags: under the biography since 2026-12-23 (in the hero they pushed the core idea off a phone's first screen).
+  const tagChips = sage.tags && sage.tags.length > 0 ? (
+    <ul className="sage-tags mt-4 flex flex-wrap gap-1.5">
+      {shownTags(sage).map((tag, i) => (
+        <li key={`${i}-${tag}`} dir="auto" className="rounded-full border border-ink-700/40 bg-ink-800/60 px-2.5 py-0.5 text-xs text-ink-300">{tag}</li>
+      ))}
+    </ul>
+  ) : null
 
   return (
     <>
@@ -282,7 +285,12 @@ export default async function SagePage({ params }: PageProps) {
               <li aria-current="page" dir="auto" className="truncate text-ink-300">{name}</li>
             </ol>
 
-            <div className="ms-auto flex flex-shrink-0 items-center gap-1.5">
+            <div className="ms-auto flex flex-shrink-0 items-center gap-1 sm:gap-1.5">
+              <Link href={`/${loc}/support`} aria-label={SUPPORT_TITLE[loc]} title={SUPPORT_TITLE[loc]}
+                className="sage-bar-support flex h-9 items-center gap-1 rounded-lg border border-gold-500/40 px-2 text-xs sm:gap-1.5 sm:px-2.5 font-semibold text-gold-300 transition-colors hover:border-gold-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                <span aria-hidden className="text-sm">♡</span>
+                <span className="sage-bar-support-label">{S.support[loc]}</span>
+              </Link>
               <ShareButton title={name} text={tagline ?? undefined} locale={loc} />
               <span className="hidden sm:contents"><PrintButton locale={loc} /></span>
               <SoundtrackToggle
@@ -321,89 +329,122 @@ export default async function SagePage({ params }: PageProps) {
               </div>
             ) : heroText}
 
-            <div className="no-print mt-6 flex flex-wrap gap-2">
-              <Link href={`/${loc}/support`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gold-500/40 px-4 py-2 text-sm font-semibold text-gold-300 hover:border-gold-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
-                <span aria-hidden>♡</span>
-                {SUPPORT_TITLE[loc]}
-              </Link>
-              {researchDocs.length > 0 && (
-                <a href="#research"
-                  className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors hover:brightness-125"
-                  style={{ borderColor: `${accent}66`, background: `${accent}22` }}>
-                  <svg className="h-4 w-4 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z" />
-                  </svg>
-                  <span className="text-ink-50">{S.readResearch[loc]}</span>
-                  <span className="text-xs text-ink-400">· {researchMinutes} {S.minRead[loc]}</span>
-                </a>
-              )}
-              {sage.spotify_url && (
-                <a href="#listen"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#1DB954]/35 bg-[#1DB954]/10 px-4 py-2 text-sm text-ink-100 transition-colors hover:border-[#1DB954]/60 hover:bg-[#1DB954]/15">
-                  <svg className="h-4 w-4 text-[#1ed760] [[data-theme=light]_&]:text-[#11773a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M3 18v-6a9 9 0 0 1 18 0v6" /><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z" />
-                  </svg>
-                  {S.listen[loc]}
-                </a>
-              )}
-              {videos.length > 0 && (
-                <a href="#video"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#ff3b3b]/35 bg-[#ff3b3b]/10 px-4 py-2 text-sm text-ink-100 transition-colors hover:border-[#ff3b3b]/60 hover:bg-[#ff3b3b]/15">
-                  <svg className="h-4 w-4 text-[#ff6b6b] [[data-theme=light]_&]:text-[#b3002a]" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                    <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
-                  </svg>
-                  {S.watch[loc]}
-                </a>
-              )}
+            {/* the lead: his core idea, the first thing read after who he is (it appears once on the page) */}
+            {sage.core_concept && (
+              <section aria-labelledby="sage-lead-title" className="sage-lead mt-5 md:mt-8">
+                <h2 id="sage-lead-title" className="mb-2 text-xs font-sans font-semibold uppercase tracking-widest text-ink-500">{t.coreConcept}</h2>
+                <blockquote dir="auto" className="border-s-[3px] ps-5 py-1 font-serif text-lg italic leading-relaxed text-ink-100 md:text-xl" style={{ borderColor: accent }}>
+                  {sage.core_concept}
+                </blockquote>
+              </section>
+            )}
+
+            {/* primary: only what this page holds (research, episode, video), at most three */}
+            {(researchDocs.length > 0 || sage.spotify_url || videos.length > 0) && (
+              <div className="no-print mt-6 flex flex-wrap gap-2">
+                {researchDocs.length > 0 && (
+                  <a href="#research"
+                    className="sage-primary-action inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors hover:brightness-125"
+                    style={{ borderColor: `${accent}66`, background: `${accent}22` }}>
+                    <svg className="h-4 w-4 text-gold-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z" />
+                    </svg>
+                    <span className="text-ink-50">{S.readResearch[loc]}</span>
+                    <span className="text-xs text-ink-400">· {researchMinutes} {S.minRead[loc]}</span>
+                  </a>
+                )}
+                {sage.spotify_url && (
+                  <a href="#listen"
+                    className="sage-primary-action inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#1DB954]/35 bg-[#1DB954]/10 px-4 py-2 text-sm text-ink-100 transition-colors hover:border-[#1DB954]/60 hover:bg-[#1DB954]/15">
+                    <svg className="h-4 w-4 text-[#1ed760] [[data-theme=light]_&]:text-[#11773a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M3 18v-6a9 9 0 0 1 18 0v6" /><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z" />
+                    </svg>
+                    {S.listen[loc]}
+                  </a>
+                )}
+                {videos.length > 0 && (
+                  <a href="#video"
+                    className="sage-primary-action inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#ff3b3b]/35 bg-[#ff3b3b]/10 px-4 py-2 text-sm text-ink-100 transition-colors hover:border-[#ff3b3b]/60 hover:bg-[#ff3b3b]/15">
+                    <svg className="h-4 w-4 text-[#ff6b6b] [[data-theme=light]_&]:text-[#b3002a]" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                      <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+                    </svg>
+                    {S.watch[loc]}
+                  </a>
+                )}
+              </div>
+            )}
+
+            {/* secondary: everything else, one row that scrolls sideways on a phone, an ordinary wrapping row from 768 px */}
+            <ul role="list" className="sage-strip no-print mt-3">
               {hasWritings && (
-                <a href="#writings"
-                  className="inline-flex items-center gap-2 rounded-full border border-ink-700/50 bg-ink-800/40 px-4 py-2 text-sm text-ink-200 transition-colors hover:border-gold-500/40 hover:text-gold-300">
-                  <span aria-hidden>📜</span>
-                  {sefaria ? S.sefariaButton[loc] : S.wikisourceButton[loc]}
-                </a>
+                <li>
+                  <a href="#writings"
+                    className="inline-flex items-center gap-2 rounded-full border border-ink-700/50 bg-ink-800/40 px-4 py-2 text-sm text-ink-200 transition-colors hover:border-gold-500/40 hover:text-gold-300">
+                    <span aria-hidden>📜</span>
+                    {sefaria ? S.sefariaButton[loc] : S.wikisourceButton[loc]}
+                  </a>
+                </li>
               )}
               {quiz && (
-                <a href="#quiz"
-                  className="inline-flex items-center gap-2 rounded-full border border-gold-500/35 bg-gold-500/10 px-4 py-2 text-sm text-ink-100 transition-colors hover:border-gold-500/60 hover:bg-gold-500/15">
-                  <span aria-hidden className="text-gold-400">★</span>
-                  {S.quiz[loc]}
-                </a>
+                <li>
+                  <a href="#quiz"
+                    className="inline-flex items-center gap-2 rounded-full border border-gold-500/35 bg-gold-500/10 px-4 py-2 text-sm text-ink-100 transition-colors hover:border-gold-500/60 hover:bg-gold-500/15">
+                    <span aria-hidden className="text-gold-400">★</span>
+                    {S.quiz[loc]}
+                  </a>
+                </li>
               )}
+              <li><AskSageButton subject={askSubject} locale={loc} /></li>
               {kidsStops.map(({ route, station }) => (
-                <a key={`${route.key}-${station.n}`} href={`/he/kids#${stationAnchor(route.key, station.n)}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-ink-700/50 bg-ink-800/40 px-4 py-2 text-sm text-ink-200 transition-colors hover:border-gold-500/40 hover:text-gold-300">
-                  <span aria-hidden>🧭</span>
-                  {`תחנה ${station.n} ב${route.title} (לילדים)`}
-                </a>
+                <li key={`${route.key}-${station.n}`}>
+                  <a href={`/he/kids#${stationAnchor(route.key, station.n)}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-ink-700/50 bg-ink-800/40 px-4 py-2 text-sm text-ink-200 transition-colors hover:border-gold-500/40 hover:text-gold-300">
+                    <span aria-hidden>🧭</span>
+                    {`תחנה ${station.n} ב${route.title} (לילדים)`}
+                  </a>
+                </li>
               ))}
-              <AskSageButton subject={askSubject} locale={loc} />
-              <Link href={`/${loc}?sage=${raw.id}`}
-                className="inline-flex items-center gap-2 rounded-full border border-ink-700/50 bg-ink-800/40 px-4 py-2 text-sm text-ink-200 transition-colors hover:border-gold-500/40 hover:text-gold-300">
-                <span aria-hidden className="font-mono text-xs">⬡</span>
-                {S.showInGraph[loc]}
-              </Link>
+              <li>
+                <Link href={`/${loc}?sage=${raw.id}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-ink-700/50 bg-ink-800/40 px-4 py-2 text-sm text-ink-200 transition-colors hover:border-gold-500/40 hover:text-gold-300">
+                  <span aria-hidden className="font-mono text-xs">⬡</span>
+                  {S.showInGraph[loc]}
+                </Link>
+              </li>
               {/* a plain link: prefetching the tower (every sage's position) from every sage page would be waste */}
-              <a href={towerPath(loc, raw.id)}
-                className="inline-flex items-center gap-2 rounded-full border border-ink-700/50 bg-ink-800/40 px-4 py-2 text-sm text-ink-200 transition-colors hover:border-gold-500/40 hover:text-gold-300">
-                <span aria-hidden>🌌</span>
-                {S.showInTower[loc]}
-              </a>
+              <li>
+                <a href={towerPath(loc, raw.id)}
+                  className="inline-flex items-center gap-2 rounded-full border border-ink-700/50 bg-ink-800/40 px-4 py-2 text-sm text-ink-200 transition-colors hover:border-gold-500/40 hover:text-gold-300">
+                  <span aria-hidden>🌌</span>
+                  {S.showInTower[loc]}
+                </a>
+              </li>
               {/* the connect page ships a net of its own: a plain link, nothing to prefetch from every sage page */}
-              <a href={connectHref(loc, raw.id)}
-                className="inline-flex items-center gap-2 rounded-full border border-ink-700/50 bg-ink-800/40 px-4 py-2 text-sm text-ink-200 transition-colors hover:border-gold-500/40 hover:text-gold-300">
-                <span aria-hidden>🔗</span>
-                {S.connectToOther[loc]}
-              </a>
-            </div>
+              <li>
+                <a href={connectHref(loc, raw.id)}
+                  className="inline-flex items-center gap-2 rounded-full border border-ink-700/50 bg-ink-800/40 px-4 py-2 text-sm text-ink-200 transition-colors hover:border-gold-500/40 hover:text-gold-300">
+                  <span aria-hidden>🔗</span>
+                  {S.connectToOther[loc]}
+                </a>
+              </li>
+            </ul>
           </header>
 
           {untranslated && S.untranslated[loc] && (
             <p className="mt-4 rounded-lg border border-ink-700/40 bg-ink-800/40 px-3 py-2 text-xs text-ink-400">{S.untranslated[loc]}</p>
           )}
 
-          {/* ── Listen + overview + related ───────────────────── */}
-          <div className={`mt-8 grid grid-cols-1 gap-8 lg:gap-12 ${relatedCount > 0 ? 'lg:grid-cols-[minmax(0,1fr)_20rem]' : 'max-w-4xl'}`}>
+          {/* ── Biography, listen, watch, works + related ──────── */}
+          <div className={`mt-6 grid grid-cols-1 gap-8 md:mt-8 lg:gap-12 ${relatedCount > 0 ? 'lg:grid-cols-[minmax(0,1fr)_20rem]' : 'max-w-4xl'}`}>
             <div className="min-w-0 space-y-8">
+              {sage.bio && (
+                <Section title={t.biography}>
+                  <p dir="auto" className="whitespace-pre-line text-[15px] leading-loose text-ink-200">{sage.bio}</p>
+                  {tagChips}
+                </Section>
+              )}
+              {!sage.bio && tagChips}
+
               {sage.spotify_url && (
                 <div id="listen" className="scroll-mt-20">
                   <SpotifyListen url={sage.spotify_url} locale={loc} name={name} />
@@ -427,20 +468,6 @@ export default async function SagePage({ params }: PageProps) {
                     </details>
                   )}
                 </div>
-              )}
-
-              {sage.core_concept && (
-                <Section title={t.coreConcept}>
-                  <blockquote dir="auto" className="border-s-[3px] ps-5 py-1 font-serif text-lg italic leading-relaxed text-ink-100 md:text-xl" style={{ borderColor: accent }}>
-                    {sage.core_concept}
-                  </blockquote>
-                </Section>
-              )}
-
-              {sage.bio && (
-                <Section title={t.biography}>
-                  <p dir="auto" className="whitespace-pre-line text-[15px] leading-loose text-ink-200">{sage.bio}</p>
-                </Section>
               )}
 
               {sage.works && sage.works.length > 0 && (
@@ -520,7 +547,8 @@ export default async function SagePage({ params }: PageProps) {
           </footer>
         </main>
         <Toaster />
-        <ChatWidget locale={loc} placement="page" initialSubject={askSubject} pageSageId={raw.id} />
+        {/* the code of the chat loads only when it is asked for (components/chat/ChatLauncher.tsx) */}
+        <ChatLauncher locale={loc} initialSubject={askSubject} pageSageId={raw.id} />
       </div>
     </>
   )
