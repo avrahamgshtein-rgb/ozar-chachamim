@@ -141,7 +141,10 @@ test('no sheet row that speaks the app\'s id space holds another sage\'s episode
   }
   assert.ok(live > 500, `rows in the app's id space: ${live}`)
   assert.deepEqual(bad, [], bad.join('\n       '))
-  assert.equal(live, record.counts.sheet_rows_whose_id_and_name_match_a_live_node)
+  // the record holds the count of 2026-12-21 (543); every sage added since adds a row (716, Rabbi Yochanan, made it 544),
+  // so the count is a floor: a row may join, none may leave
+  const recorded = record.counts.sheet_rows_whose_id_and_name_match_a_live_node
+  assert.ok(live >= recorded, `rows in the app's id space: ${live}, the record says ${recorded}`)
 })
 
 test('586 links one of the two identical uploads, and the record keeps both ids apart', () => {

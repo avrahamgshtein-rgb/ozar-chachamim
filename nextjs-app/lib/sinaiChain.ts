@@ -99,7 +99,7 @@ export const SINAI_CHAIN: ChainStation[] = [
   },
   { gen: 34, name: { he: 'רבן שמעון', en: 'Rabban Shimon', ru: 'Раббан Шимон' }, match: [] },
   { gen: 35, name: { he: 'רבינו הקדוש', en: 'Rabbi Judah the Prince', ru: 'Рабби Иегуда ха-Наси' }, match: ['רבי יהודה הנשיא'] },
-  { gen: 36, name: { he: 'רבי יוחנן, רב ושמואל', en: 'Rabbi Yochanan, Rav and Shmuel', ru: 'Рабби Йоханан, Рав и Шмуэль' }, match: ['שמואל (האמורא)'] },
+  { gen: 36, name: { he: 'רבי יוחנן, רב ושמואל', en: 'Rabbi Yochanan, Rav and Shmuel', ru: 'Рабби Йоханан, Рав и Шмуэль' }, match: ['שמואל (האמורא)', 'רבי יוחנן בר נפחא'] },
   { gen: 37, name: { he: 'רב הונא', en: 'Rav Huna', ru: 'Рав Хуна' }, match: ['רב הונא'] },
   { gen: 38, name: { he: 'רבה', en: 'Rabbah', ru: 'Рабба' }, match: [] },
   { gen: 39, name: { he: 'רבא', en: 'Rava', ru: 'Рава' }, match: [] },

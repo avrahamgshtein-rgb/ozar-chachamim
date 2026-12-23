@@ -1306,10 +1306,10 @@
     "kind": "m",
     "research": true,
     "quiz": false,
-    "teachers": false,
+    "teachers": true,
     "students": false
    },
-   "line": "📜 Rabbi Abbahu on Ozar Chachamim — the full research: https://www.ozarchachamim.org/en/sage/623?utm_source=youtube&utm_medium=video"
+   "line": "📜 Rabbi Abbahu on Ozar Chachamim — the full research and his teachers: https://www.ozarchachamim.org/en/sage/623?utm_source=youtube&utm_medium=video"
   },
   {
    "row": 82,
@@ -1323,10 +1323,10 @@
     "kind": "m",
     "research": true,
     "quiz": false,
-    "teachers": false,
+    "teachers": true,
     "students": false
    },
-   "line": "📜 Рабби Абаху в «Оцар Хахамим» — полное исследование: https://www.ozarchachamim.org/ru/sage/623?utm_source=youtube&utm_medium=video"
+   "line": "📜 Рабби Абаху в «Оцар Хахамим» — полное исследование и его учителя: https://www.ozarchachamim.org/ru/sage/623?utm_source=youtube&utm_medium=video"
   },
   {
    "row": 83,
@@ -1918,10 +1918,10 @@
     "kind": "m",
     "research": true,
     "quiz": false,
-    "teachers": false,
+    "teachers": true,
     "students": false
    },
-   "line": "📜 Рабби Ханина бар Папа в «Оцар Хахамим» — полное исследование: https://www.ozarchachamim.org/ru/sage/543?utm_source=youtube&utm_medium=video"
+   "line": "📜 Рабби Ханина бар Папа в «Оцар Хахамим» — полное исследование и его учителя: https://www.ozarchachamim.org/ru/sage/543?utm_source=youtube&utm_medium=video"
   },
   {
    "row": 118,
@@ -1935,10 +1935,10 @@
     "kind": "m",
     "research": true,
     "quiz": false,
-    "teachers": false,
+    "teachers": true,
     "students": false
    },
-   "line": "📜 Rabbi Chanina bar Pappa on Ozar Chachamim — the full research: https://www.ozarchachamim.org/en/sage/543?utm_source=youtube&utm_medium=video"
+   "line": "📜 Rabbi Chanina bar Pappa on Ozar Chachamim — the full research and his teachers: https://www.ozarchachamim.org/en/sage/543?utm_source=youtube&utm_medium=video"
   },
   {
    "row": 119,
@@ -7409,10 +7409,10 @@
     "kind": "m",
     "research": true,
     "quiz": false,
-    "teachers": false,
+    "teachers": true,
     "students": false
    },
-   "line": "📜 Rabbah bar bar Chana on Ozar Chachamim — the full research: https://www.ozarchachamim.org/en/sage/8?utm_source=youtube&utm_medium=video"
+   "line": "📜 Rabbah bar bar Chana on Ozar Chachamim — the full research and his teachers: https://www.ozarchachamim.org/en/sage/8?utm_source=youtube&utm_medium=video"
   },
   {
    "row": 443,
@@ -7426,10 +7426,10 @@
     "kind": "m",
     "research": true,
     "quiz": false,
-    "teachers": false,
+    "teachers": true,
     "students": false
    },
-   "line": "📜 Рабба бар бар Хана в «Оцар Хахамим» — полное исследование: https://www.ozarchachamim.org/ru/sage/8?utm_source=youtube&utm_medium=video"
+   "line": "📜 Рабба бар бар Хана в «Оцар Хахамим» — полное исследование и его учителя: https://www.ozarchachamim.org/ru/sage/8?utm_source=youtube&utm_medium=video"
   },
   {
    "row": 444,
@@ -13527,10 +13527,10 @@
     "kind": "m",
     "research": true,
     "quiz": false,
-    "teachers": false,
+    "teachers": true,
     "students": false
    },
-   "line": "📜 רבה בר בר חנה באוצר חכמים — המחקר המלא: https://www.ozarchachamim.org/he/sage/8?utm_source=spotify&utm_medium=podcast"
+   "line": "📜 רבה בר בר חנה באוצר חכמים — המחקר המלא ורבותיו: https://www.ozarchachamim.org/he/sage/8?utm_source=spotify&utm_medium=podcast"
   },
   {
    "sage": "9",
@@ -18553,10 +18553,10 @@
     "kind": "m",
     "research": true,
     "quiz": false,
-    "teachers": false,
+    "teachers": true,
     "students": false
    },
-   "line": "📜 רבי חנינא בר פפא באוצר חכמים — המחקר המלא: https://www.ozarchachamim.org/he/sage/543?utm_source=spotify&utm_medium=podcast"
+   "line": "📜 רבי חנינא בר פפא באוצר חכמים — המחקר המלא ורבותיו: https://www.ozarchachamim.org/he/sage/543?utm_source=spotify&utm_medium=podcast"
   },
   {
    "sage": "546",
@@ -19267,10 +19267,10 @@
     "kind": "m",
     "research": true,
     "quiz": false,
-    "teachers": false,
+    "teachers": true,
     "students": false
    },
-   "line": "📜 רבי אבהו באוצר חכמים — המחקר המלא: https://www.ozarchachamim.org/he/sage/623?utm_source=spotify&utm_medium=podcast"
+   "line": "📜 רבי אבהו באוצר חכמים — המחקר המלא ורבותיו: https://www.ozarchachamim.org/he/sage/623?utm_source=spotify&utm_medium=podcast"
   },
   {
    "sage": "624",
@@ -19957,6 +19957,20 @@
     "students": false
    },
    "line": "📜 שבתי בן דב באוצר חכמים — הדף שלו: https://www.ozarchachamim.org/he/sage/715?utm_source=spotify&utm_medium=podcast"
+  },
+  {
+   "sage": "716",
+   "label": "רבי יוחנן בר נפחא",
+   "name": "רבי יוחנן בר נפחא",
+   "episode": "https://open.spotify.com/episode/5V5Ce27vuP3UjlUNxCXc6c",
+   "claims": {
+    "kind": "m",
+    "research": false,
+    "quiz": false,
+    "teachers": true,
+    "students": true
+   },
+   "line": "📜 רבי יוחנן בר נפחא באוצר חכמים — הדף שלו ורבותיו ותלמידיו: https://www.ozarchachamim.org/he/sage/716?utm_source=spotify&utm_medium=podcast"
   }
  ],
  "unresolved": [

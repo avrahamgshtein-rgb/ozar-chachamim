@@ -1,3 +1,9 @@
 [build]
   command = "npm run build"
   publish = "public"
+
+# The Supabase publishable key is public by design (it ships to every browser),
+# so Netlify's secret scanner must not fail the build over it. Every other
+# variable is still scanned.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_ANON_KEY"

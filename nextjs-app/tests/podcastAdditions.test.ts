@@ -99,7 +99,7 @@ test('the counts of the record agree with the corpus the app serves', () => {
   assert.equal(rec.counts.added, IDS.length)
   assert.equal(rec.counts.links_added, 0)
   assert.equal(rec.counts.sages_after - rec.counts.sages_before, IDS.length)
-  assert.equal(sages.length, rec.counts.sages_after)
+  assert.ok(sages.length >= rec.counts.sages_after, `the app serves ${sages.length} sages, fewer than the ${rec.counts.sages_after} after this batch`)
 })
 
 test('an id still belongs to the sage it was written for, in both copies of data.json', () => {
