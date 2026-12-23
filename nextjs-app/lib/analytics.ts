@@ -49,6 +49,7 @@ export type AnalyticsEvent =
   | 'quest_hall'          // the Beit Midrash card was opened                { state: open }
   | 'quest_bundle'        // a bundle was completed in play, never on load { bundle: foundation|walls|shelves|lamp|window|roof }
   | 'quest_voice'         // the game's read-aloud switch was turned       { state: on|off }
+  | 'quest_daily'         // the day's guest was met for the first time today { streak: 1|2-3|4-7|8+ }
 
 type Props = Record<string, string | number | boolean | null>
 

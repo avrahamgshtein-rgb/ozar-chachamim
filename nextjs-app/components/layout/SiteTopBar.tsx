@@ -17,9 +17,11 @@ const INDEX_TITLE: Record<Locale, string> = {
  * back to the home page, a way back to the map, and the same page in the other
  * two languages. Visually it matches the sage page's sticky bar.
  */
-export function SiteTopBar({ locale, path = '', followUrl = false }: {
+export function SiteTopBar({ locale, path = '', followUrl = false, home = false }: {
   locale: Locale
   path?: string
+  /** The home page's own bar (components/home/HomeDoor.tsx): no "back to the map" link, which would lead to this very page. */
+  home?: boolean
   /** The language links follow the address as the page changes it (see LocaleLinks). */
   followUrl?: boolean
 }) {
@@ -49,7 +51,7 @@ export function SiteTopBar({ locale, path = '', followUrl = false }: {
             <span aria-hidden>📚</span>
             <span className="hidden sm:inline ms-1.5">{INDEX_LABEL[locale]}</span>
           </a>
-          <Link
+          {!home && <Link
             href={`/${locale}`}
             className={cn(
               'hidden sm:inline-flex items-center rounded-xl px-3 py-1.5 min-h-[36px] font-sans text-xs',
@@ -57,7 +59,7 @@ export function SiteTopBar({ locale, path = '', followUrl = false }: {
             )}
           >
             {t.backToMap}
-          </Link>
+          </Link>}
           <SoundtrackToggle
             locale={locale}
             className="justify-center h-9 w-9 rounded-xl glass-light border border-ink-600/40 text-ink-300 transition-colors hover:border-gold-500/30 hover:text-ink-100"
