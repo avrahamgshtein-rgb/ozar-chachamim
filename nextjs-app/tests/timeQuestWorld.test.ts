@@ -447,7 +447,11 @@ test('the camera shows the town without ever losing the traveller in it', () => 
     // bigger zoom and then, once a station became a town, to see more of it, so
     // these windows hold him between a sixth and a tenth of the stage height:
     // out far enough that the place reads, close enough that he is a person.
-    ok(h <= 28 * 10, `${sw}x${sh}: the walker is smaller than a tenth of the stage (h=${h})`)
+    // Round 28 (the children's format) gave the world the whole phone: a 640 px
+    // stage then shows 352 rows, more than ten figures, and that is right - the
+    // owner's rule is the traveller's size on screen, which stays about 50 px.
+    // The old bound (h <= 280) was a stand-in for that rule on the shorter stage.
+    ok(28 * sh / h >= 48, `${sw}x${sh}: the walker is drawn under 48 px (h=${h})`)
     ok(h >= 28 * 5, `${sw}x${sh}: the window is too tight to show a street (h=${h})`)
     ok(w <= TILE_W && h <= TILE_H, `${sw}x${sh}: the window fits inside one painting`)
     // A single-tile world is the smallest a station can be; the camera must not

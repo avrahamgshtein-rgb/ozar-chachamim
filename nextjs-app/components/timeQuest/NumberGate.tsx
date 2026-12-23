@@ -35,6 +35,16 @@ export default function NumberGate({ onClose }: { onClose: () => void }) {
     return () => { if (timer.current) clearTimeout(timer.current) }
   }, [])
 
+  // Escape closes it, as it closes every other card of the game (round 29),
+  // listening on the document so a stray focus never leaves the child inside.
+  const shut = useRef(onClose)
+  shut.current = onClose
+  useEffect(() => {
+    const key = (event: KeyboardEvent) => { if (event.key === 'Escape') { event.stopPropagation(); shut.current() } }
+    document.addEventListener('keydown', key, true)
+    return () => document.removeEventListener('keydown', key, true)
+  }, [])
+
   const press = (choice: number) => {
     if (!sum || right !== null || wrong.includes(choice)) return
     const correct = choice === sum.answer
@@ -54,9 +64,9 @@ export default function NumberGate({ onClose }: { onClose: () => void }) {
   const level = levelAt(gate.step)
   const pips = sum ? pipsFor(sum) : null
 
-  return <div className={styles.numbers} role="dialog" aria-label="שער המספרים: תרגילי חיבור וחיסור">
+  return <div className={styles.numbers} role="dialog" aria-modal="true" aria-label="שער המספרים: תרגילי חיבור וחיסור">
     <div className={styles.numbersPanel} ref={panel} tabIndex={-1}>
-      <button className={styles.numbersClose} onClick={onClose} aria-label="סגירה">✕</button>
+      <button className={styles.numbersClose} onClick={onClose} aria-label="סגירה (Escape)">✕</button>
 
       {/* The rung, as dots: how far up the ladder, without a number to read. */}
       <div className={styles.rungs} aria-label={`שלב ${gate.step} מתוך ${LEVELS.length}`}>

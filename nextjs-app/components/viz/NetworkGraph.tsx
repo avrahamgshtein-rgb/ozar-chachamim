@@ -11,6 +11,8 @@ import type { Locale, Period, Region } from '@/lib/types'
 import { locationToRegion, regionsOf } from '@/lib/regions'
 import { displayName, displayNameShort, labelParts } from '@/lib/displayName'
 import { shownLocation } from '@/lib/contentOverlay'
+import { createSettleDriver, REVEAL_ALPHA } from '@/components/viz/graphSettle'
+import type { SettleDriver, SettleScheduler } from '@/components/viz/graphSettle'
 
 type ColorMode = 'era' | 'region'
 
@@ -92,6 +94,24 @@ function reducedMotion(): boolean {
   return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 }
 
+/** The browser's clock and queues for the settle driver: a macrotask through
+ * MessageChannel (not setTimeout, clamped to 4 ms when nested; not an animation
+ * frame, throttled in a hidden tab), frames through requestAnimationFrame. */
+const browserScheduler: SettleScheduler = {
+  now: () => performance.now(),
+  macrotask: cb => {
+    const ch = new MessageChannel()
+    let live = true
+    ch.port1.onmessage = () => { ch.port1.close(); if (live) cb() }
+    ch.port2.postMessage(0)
+    return () => { live = false; ch.port1.close() }
+  },
+  frame: cb => { const id = requestAnimationFrame(() => cb()); return () => cancelAnimationFrame(id) },
+}
+
+/** How long the settled network takes to fade in. */
+const REVEAL_MS = 350
+
 function escapeHtml(s: string): string {
   return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
 }
@@ -152,6 +172,7 @@ const UI_TEXT = {
   zoomOut:     { he: 'הקטנה', en: 'Zoom out', ru: 'Отдалить' },
   fit:         { he: 'התאם לתצוגה', en: 'Fit to view', ru: 'Вписать в экран' },
   pathFinder:  { he: 'מוצא מסלול', en: 'Path Finder', ru: 'Поиск пути' },
+  arranging:   { he: 'מסדר את רשת הקשרים…', en: 'Arranging the network…', ru: 'Выстраиваем сеть связей…' },
   links:       { he: 'קשרים', en: 'links', ru: 'связей' },
 } satisfies Record<string, Record<Locale, string>>
 
@@ -170,6 +191,9 @@ export function NetworkGraph({ locale }: NetworkGraphProps) {
   const containerRef  = useRef<HTMLDivElement>(null)
   const svgElRef      = useRef<SVGSVGElement | null>(null)
   const simRef        = useRef<import('d3').Simulation<any, any> | null>(null)
+  /** Steps the simulation (d3's own timer never runs): see graphSettle.ts. */
+  const driverRef     = useRef<SettleDriver | null>(null)
+  const progressRef   = useRef<HTMLDivElement | null>(null)
   const zoomRef       = useRef<import('d3').ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const nodeSelRef    = useRef<import('d3').Selection<any, any, any, any> | null>(null)
   const colorModeRef  = useRef<ColorMode>('region')
@@ -210,6 +234,8 @@ export function NetworkGraph({ locale }: NetworkGraphProps) {
   const [focusId, setFocusId] = useState<string | null>(null)
   const [focusDepth, setFocusDepth] = useState<1 | 2>(1)
   const [path, setPath] = useState<GraphPath | null>(null)
+  // The first layout is computed out of sight; this shows the status line meanwhile
+  const [arranging, setArranging] = useState(false)
 
   const { sages, connections, selectSage, filteredSages, selectedSageId, sageMap, activeTab } = useAppStore()
 
@@ -319,6 +345,7 @@ export function NetworkGraph({ locale }: NetworkGraphProps) {
 
       d3.select(container).selectAll('svg').remove()
       simRef.current?.stop()
+      driverRef.current?.cancel()
 
       const svg = d3.select(container)
         .append('svg')
@@ -372,7 +399,10 @@ export function NetworkGraph({ locale }: NetworkGraphProps) {
         grad.append('stop').attr('offset', '50%').attr('stop-color', c1)
       })
 
+      // Not shown (and not touchable) until the layout has settled
       const g = svg.append('g').attr('class', 'ng-scene')
+        .style('opacity', 0)
+        .style('pointer-events', 'none')
 
       // No historical-event bars here: in this free force layout x is not
       // time, so a dated vertical line only cut through arbitrary nodes. The
@@ -453,6 +483,8 @@ export function NetworkGraph({ locale }: NetworkGraphProps) {
         .force('x', d3.forceX((d: any) => eraX(d.period)).strength(ERA_PULL_IDLE))
         .force('y', d3.forceY(H / 2).strength(0.05))
         .force('collide', d3.forceCollide((d: any) => d.r + 5).strength(0.9))
+        // never d3's timer: the driver below ticks it
+        .stop()
 
       simRef.current = sim
 
@@ -516,6 +548,7 @@ export function NetworkGraph({ locale }: NetworkGraphProps) {
 
       // ── Labels (screen space, above everything) ──────────────────────────
       const labelLayer = svg.append('g').attr('class', 'ng-labels').attr('pointer-events', 'none')
+        .style('opacity', 0)
       let transform = d3.zoomIdentity
       const measureCtx = document.createElement('canvas').getContext('2d')
       const widthCache = new Map<string, number>()
@@ -849,7 +882,7 @@ export function NetworkGraph({ locale }: NetworkGraphProps) {
         // are for tapping and the canvas for pinching and panning.
         .filter((ev: any) => !ev.ctrlKey && !ev.button && ev.type !== 'touchstart')
         .clickDistance(6)
-        .on('start', (ev, d) => { if (!ev.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y })
+        .on('start', (ev, d) => { if (!ev.active) { sim.alphaTarget(0.3); driverRef.current?.kick() } d.fx = d.x; d.fy = d.y })
         .on('drag',  (ev, d) => { d.fx = ev.x; d.fy = ev.y })
         .on('end',   (ev, d) => { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null })
       node.call(drag as any)
@@ -969,7 +1002,8 @@ export function NetworkGraph({ locale }: NetworkGraphProps) {
           `Q${round(cx)},${round(cy)} ${round(bx + (cx - bx) / vl * rb)},${round(by + (cy - by) / vl * rb)}`
       }
       let lastTickLabels = 0
-      sim.on('tick', () => {
+      /** Positions → scene: called by the driver, once a frame at most. */
+      const drawTick = () => {
         link.each(function (l: any) { l._d = linkPath(l); this.setAttribute('d', l._d) })
         hitLink.attr('d', (l: any) => l._d)
         node.attr('cx', (d: any) => d.x).attr('cy', (d: any) => d.y)
@@ -981,29 +1015,52 @@ export function NetworkGraph({ locale }: NetworkGraphProps) {
         positionLabels()
         const now = performance.now()
         if (now - lastTickLabels > 400) { lastTickLabels = now; relabel() }
+      }
+
+      const driver = createSettleDriver(sim, browserScheduler, {
+        draw: drawTick,
+        isHidden: () => !!container.closest('.hidden'),
+        onProgress: p => { if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})` },
+        onSettled: () => {
+          if (!mounted) return
+          relabel()
+          // One fit, at once, to whatever is in front: a deep-linked sage's
+          // neighbourhood, a filter subset, or all (parked while hidden).
+          fitCurrent(0)
+          const fade = reducedMotion() ? 'none' : `opacity ${REVEAL_MS}ms ease-out`
+          g.style('transition', fade).style('opacity', 1).style('pointer-events', null)
+          labelLayer.style('transition', fade).style('opacity', 1)
+          setArranging(false)
+        },
+        // the silent last ticks are in: one more draw (by the driver), no fit, no fade
+        onFinished: () => { if (mounted) relabel() },
+        onEnd: () => {
+          relabel()
+          if (!userMovedRef.current && !container.closest('.hidden')) fitCurrent(600)
+        },
+      }, {
+        // The early reveal (alpha < 0.01, the last third of the ticks finished out of sight) is for the whole
+        // network fitted to the screen, where those ticks move a circle by under a pixel. An arrival that opens
+        // zoomed in (a deep-linked sage, a filter) would show them as a jump of up to ~11 px (measured), so it
+        // waits for the full settle.
+        revealAlpha: selectedSageId || filteredSages.length !== sages.length ? sim.alphaMin() : REVEAL_ALPHA,
       })
-      sim.on('end', () => {
-        relabel()
-        if (!userMovedRef.current && !container.closest('.hidden')) fitCurrent(600)
-      })
+      driverRef.current = driver
 
       apiRef.current = { restyle, relabel, drawPath, hood }
+      setArranging(true)
+      driver.start()
       if (mounted) setGraphVersion(v => v + 1)
     }
 
     build()
 
-    // Zoom-to-fit once after simulation settles (~2s) — to whatever is in
-    // front: a deep-linked sage's neighbourhood, a filter subset, or all.
-    const fitTimer = setTimeout(() => {
-      if (!mounted) return
-      fitCurrent(800)
-    }, 2000)
-
     return () => {
       mounted = false
+      driverRef.current?.cancel()
+      driverRef.current = null
       simRef.current?.stop()
-      clearTimeout(fitTimer)
+      setArranging(false)
       apiRef.current = null
       if (onFontsLoaded) document.fonts?.removeEventListener?.('loadingdone', onFontsLoaded)
       resizeObs?.disconnect()
@@ -1062,7 +1119,9 @@ export function NetworkGraph({ locale }: NetworkGraphProps) {
         const linkForce = sim.force('link') as { strength?: (v: number) => unknown } | undefined
         linkForce?.strength?.(noFilter ? LINK_STRENGTH_IDLE : LINK_STRENGTH_FILTERED)
         // Never cool a simulation that is still settling (e.g. right after build)
-        sim.alpha(Math.max(sim.alpha(), 0.45)).restart()
+        sim.alpha(Math.max(sim.alpha(), 0.45))
+        // during the first, silent settle this only lets it run on
+        driverRef.current?.kick()
       })
     }
 
@@ -1084,6 +1143,8 @@ export function NetworkGraph({ locale }: NetworkGraphProps) {
   // ── Replay a fit that was parked while the tab was hidden ────────────────
   useEffect(() => {
     if (activeTab !== 'graph') return
+    // a layout that moved while hidden was not drawn
+    driverRef.current?.show()
     // labels were measured against a 0×0 box while hidden
     requestAnimationFrame(() => apiRef.current?.relabel())
     if (!pendingFitRef.current) return
@@ -1236,6 +1297,22 @@ export function NetworkGraph({ locale }: NetworkGraphProps) {
           <p className="text-ink-500 font-sans text-sm animate-pulse">
             {tr(locale, 'טוען רשת...', 'Loading network...', 'Загрузка сети...')}
           </p>
+        </div>
+      )}
+
+      {sages.length > 0 && arranging && (
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div role="status" className="flex flex-col items-center gap-2">
+            <p className="text-ink-400 font-sans text-sm">{UI_TEXT.arranging[locale]}</p>
+            {/* ticks done / ticks needed, written straight to the DOM by the driver */}
+            <div aria-hidden style={{ width: 160, height: 2, borderRadius: 1, overflow: 'hidden', background: 'rgba(201,151,58,0.18)' }}>
+              <div
+                ref={progressRef}
+                style={{ width: '100%', height: '100%', background: 'var(--gold-400)',
+                  transform: 'scaleX(0)', transformOrigin: locale === 'he' ? 'right' : 'left' }}
+              />
+            </div>
+          </div>
         </div>
       )}
 

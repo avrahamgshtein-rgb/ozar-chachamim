@@ -1,0 +1,23 @@
+/* The door or the app (components/home/HomeGate.tsx). <html data-home="app"> is set by the inline script of
+   app/[locale]/page.tsx before the first paint when the address asks for the app, and by the gate afterwards,
+   so the door is never painted under a deep link. */
+.app { display: none; }
+:global(html[data-home='app']) .app { display: block; }
+:global(html[data-home='app']) .door { display: none; }
+
+/* The faces strip: a sideways scroll on phones, no scrollbar drawn (the cut-off face at the edge says "more") */
+.strip { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.strip::-webkit-scrollbar { display: none; }
+
+/* A face lifts a little under the pointer or the keyboard; nothing moves for a visitor who asked for less motion */
+.face { transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
+.tile:hover .face, .tile:focus-visible .face { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) {
+  .face { transition: none; }
+  .tile:hover .face, .tile:focus-visible .face { transform: none; }
+}
+
+/* The sections arrive one after another */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 500ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
