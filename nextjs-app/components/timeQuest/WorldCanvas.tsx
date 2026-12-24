@@ -15,6 +15,8 @@ import { hostStyle, keepClearOf, placeLocals, type Standing } from './locals'
 import { FIG_H, PLAYER_STYLE, SHEET_H, SHEET_W, buildSheet, frameOf, type FigureStyle, type Sheet } from './figures'
 import { type ChevronDir, SPARKLE_MS, chevronBob, chevronPlace, chevronRects, sparkleRects } from './format'
 import { type Box, clearOfHud, guestEdgeRects, guestEdgeSpot, guestPlateHalf, starArm, starRects } from './daily'
+import { FOOT_ROW, decodeDepth, figureDepth, hiddenAt, lookTour, nightMix, NIGHT_FADE_MS, occludeSprite, type AnyCourtMap } from './court'
+import { altarFireRects, bowlFlameRects, gemRects, smokeRects } from './courtArt'
 import {
   TILE_W, WORLD_H, WORLD_W, camera, cellOf, clearLine, directionFor, distance, facingOf, findPath,
   worldH, worldW,
@@ -68,6 +70,14 @@ type Props = {
   onInteract: (id: string) => void
   onNearChange: (what: { kind: 'guide' | 'local' | MarkerKind; label: string; id: string } | null) => void
   onStatus: (text: string) => void
+  /** Rounds 30-31: set, this canvas shows a rendered scene, the Women's Court or the Court of Israel (and `map` is its `station`). */
+  court?: AnyCourtMap | null
+  /** Where the traveller and the companion stand when this map opens; absent, the spawn. Given, no glide from the host. */
+  start?: { me: Point; mate?: Point } | null
+  /** A scene only: its night (the picture turns, the fires burn, the camera rises once). */
+  night?: boolean
+  /** A scene only (round 31): the camera rises once to `look` and comes back when the map opens, not calm. */
+  tourOnOpen?: boolean
 }
 
 const SPEED = 46 // world pixels a second
@@ -143,9 +153,70 @@ function artwork(name: string) {
   return image
 }
 
+/**
+ * The court's pictures (round 30), kept for the session by their address. Not
+ * `artwork`: that one is the streets' and knows only their folder, and a court
+ * is one picture that `composeTown` must never mirror.
+ */
+const COURT_ART = new Map<string, HTMLImageElement>()
+function courtImage(url: string) {
+  const held = COURT_ART.get(url)
+  if (held) return held
+  const image = new Image()
+  image.decoding = 'async'
+  image.src = url
+  COURT_ART.set(url, image)
+  return image
+}
+/**
+ * The court's depth, read once: fetched as bytes and decoded with no colour
+ * conversion (the PNG carries no colour chunk, and a converted byte would be a
+ * wrong depth), one getImageData, then kept. Never read again per frame.
+ */
+const COURT_DEPTH = new Map<string, Promise<Uint16Array | null>>()
+function courtDepth(url: string): Promise<Uint16Array | null> {
+  const held = COURT_DEPTH.get(url)
+  if (held) return held
+  const made = (async () => {
+    try {
+      const blob = await (await fetch(url)).blob()
+      const bitmap = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+      const canvas = document.createElement('canvas')
+      canvas.width = bitmap.width
+      canvas.height = bitmap.height
+      const g = canvas.getContext('2d', { willReadFrequently: true })
+      if (!g) return null
+      g.drawImage(bitmap, 0, 0)
+      // The size is read before close(): a closed bitmap reports 0 x 0, and a
+      // depth decoded at that size is empty, which hid nobody (found in the browser).
+      const { width, height } = bitmap
+      const data = g.getImageData(0, 0, width, height).data
+      bitmap.close()
+      const decoded = decodeDepth(data, width, height)
+      return decoded.length === width * height && width > 0 ? decoded : null
+    } catch {
+      return null
+    }
+  })()
+  COURT_DEPTH.set(url, made)
+  made.then(d => { if (!d) COURT_DEPTH.delete(url) })
+  return made
+}
+/** A sprite frame's own pixels, read once per frame canvas (the sheets never change). */
+const FRAME_PIXELS = new WeakMap<HTMLCanvasElement, Uint8ClampedArray>()
+function framePixels(src: HTMLCanvasElement): Uint8ClampedArray | null {
+  const held = FRAME_PIXELS.get(src)
+  if (held) return held
+  const g = src.getContext('2d')
+  if (!g) return null
+  const data = g.getImageData(0, 0, src.width, src.height).data
+  FRAME_PIXELS.set(src, data)
+  return data
+}
+
 type Mote = { x: number; y: number; vx: number; vy: number; life: number; max: number }
 
-export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, guideFeminine, hero, mate, markers, locals, met, frozen, target, away, guest = null, guestGuide = false, onCollect, onInteract, onNearChange, onStatus }: Props) {
+export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, guideHint, guideFeminine, hero, mate, markers, locals, met, frozen, target, away, guest = null, guestGuide = false, onCollect, onInteract, onNearChange, onStatus, court = null, start = null, night = false, tourOnOpen = false }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const shellRef = useRef<HTMLDivElement>(null)
   /** Where the camera stood for the frame now on the canvas; see questView. */
@@ -164,7 +235,25 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
    * rather than drawing a tile at a time keeps the frame to a single blit, and
    * rather than shipping a wider webp per station it costs nothing on the wire.
    */
-  const town = useRef<HTMLCanvasElement | null>(null)
+  const town = useRef<HTMLCanvasElement | HTMLImageElement | null>(null)
+  // Round 30, the Women's Court. All of it is inert in a street.
+  const courtRef = useRef(court)
+  courtRef.current = court
+  const startRef = useRef(start)
+  startRef.current = start
+  const nightArt = useRef<HTMLImageElement | null>(null)
+  const depth = useRef<Uint16Array | null>(null)
+  /** When the night last turned (clock seconds), and which way. */
+  const nightAt = useRef(-1e9)
+  const nightTo = useRef(false)
+  const nightSeen = useRef<boolean | null>(null)
+  const nightNow = useRef(0)
+  /** Seconds into the camera's rise to the Heichal; -1 when it is not rising. */
+  const tourT = useRef(-1)
+  const tourK = useRef(0)
+  /** What the last occlusion of each figure hid and showed (dev hook). */
+  const occluded = useRef({ player: { hidden: 0, shown: 0 }, mate: { hidden: 0, shown: 0 } })
+  const scratch = useRef<{ canvas: HTMLCanvasElement; g: CanvasRenderingContext2D; data: ImageData } | null>(null)
   const sheets = useRef<{ player: Sheet; guide: Sheet; mate: Sheet } | null>(null)
   const pos = useRef<Point>(map.spawn)
   const face = useRef<Facing>('west')
@@ -224,7 +313,8 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
   const hudBoxes = useRef<Box[]>([])
   const hudRead = useRef(0)
   const targetRef = useRef(target)
-  targetRef.current = target
+  // No host in the court (round 30), so nothing there to point at.
+  targetRef.current = target && !court
   const awayRef = useRef(away)
   awayRef.current = away
   /** Where the chevron was drawn in the last frame (dev hook). */
@@ -285,9 +375,11 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
 
   useEffect(() => {
     setReady(false)
-    pos.current = map.spawn
+    const inCourt = courtRef.current
+    const begin = startRef.current
+    pos.current = begin?.me ?? map.spawn
     face.current = 'west'
-    mateAt.current = mateSpot(map, map.spawn)
+    mateAt.current = begin?.mate ?? mateSpot(map, pos.current)
     mateFace.current = 'west'
     mateRoute.current = []
     route.current = []
@@ -295,8 +387,56 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     nearRef.current = null
     motes.current = []
     dust.current = []
-    cam.current = camera(map.poi.guide, view.w, view.h, worldW(map), worldH(map))
-    intro.current = 1.5
+    // The Court of Israel opens with the camera's rise: the Heichal's top is above the window.
+    tourT.current = inCourt && tourOnOpen && !calmRef.current ? 0 : -1
+    tourK.current = 0
+    // A map opened at a given place (the court's door and back) opens on the
+    // traveller: there is no host to glide from, or he was just seen.
+    const glide = !inCourt && !begin
+    cam.current = camera(glide ? map.poi.guide : pos.current, view.w, view.h, worldW(map), worldH(map))
+    intro.current = glide ? 1.5 : 0
+    if (inCourt) {
+      // The court: one picture, never mirrored, and the night's picture beside it.
+      const day = courtImage(inCourt.art.day)
+      nightArt.current = courtImage(inCourt.art.night)
+      const show = () => {
+        art.current = day
+        town.current = day
+        mini.current = null
+        setReady(true)
+      }
+      if (day.complete && day.naturalWidth) show(); else { day.onload = show; day.onerror = () => setReady(true) }
+      depth.current = null
+      courtDepth(inCourt.art.depth).then(d => { if (courtRef.current === inCourt) depth.current = d })
+      // Nobody else is in the court: no props, passers-by, animals, birds or sages.
+      props.current = []
+      crowd.current = []
+      critters.current = []
+      birds.current = []
+      standing.current = []
+      if (process.env.NODE_ENV !== 'production') {
+        const host = shellRef.current as (HTMLDivElement & { questCourt?: unknown; questWalkTo?: unknown }) | null
+        if (host) {
+          // A browser check walks him in the court as it does in a street (see devWalk).
+          host.questWalkTo = devWalk
+          host.questCourt = () => ({
+            depthReady: depth.current !== null && depth.current.length === worldW(map) * worldH(map),
+            night: nightNow.current,
+            tour: tourK.current,
+            player: { x: pos.current.x, y: pos.current.y, ...occluded.current.player },
+            mate: { ...occluded.current.mate },
+            paintedCam: { x: painted.current.x, y: painted.current.y },
+          })
+        }
+      }
+      return () => { day.onload = null }
+    }
+    nightArt.current = null
+    depth.current = null
+    if (process.env.NODE_ENV !== 'production') {
+      const host = shellRef.current as (HTMLDivElement & { questCourt?: unknown }) | null
+      if (host && host.questCourt) host.questCourt = undefined
+    }
     const image = artwork(map.art)
     const show = () => {
       art.current = image
@@ -410,6 +550,21 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map])
 
+  // The night of the court: a turn starts the cross-fade from wherever the last
+  // one had got to, and the first turn to night (not calm) starts the camera's rise.
+  useEffect(() => {
+    const was = nightSeen.current
+    nightSeen.current = night
+    if (was === null) { nightTo.current = night; nightAt.current = -1e9; return }
+    if (was === night) return
+    const now = clock.current
+    const since = (now - nightAt.current) * 1000
+    nightTo.current = night
+    nightAt.current = since < NIGHT_FADE_MS ? now - (NIGHT_FADE_MS - since) / 1000 : now
+    tourT.current = night && !calmRef.current && courtRef.current ? 0 : -1
+    tourK.current = 0
+  }, [night])
+
   /**
    * Dev only: send the traveller somewhere from a browser check. Driving him by
    * synthesised clicks meant inverting the screen-to-world mapping by hand, and
@@ -452,6 +607,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     focus: () => canvasRef.current?.focus(),
     position: () => pos.current,
     guestWay: () => {
+      if (courtRef.current) return null
       const g = guestRef.current
       const at = g === 'host' ? map.poi.guide : typeof g === 'number' ? standing.current.find(sage => sage.index === g)?.pos : undefined
       if (!at) return null
@@ -528,7 +684,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // The legs keep pace with the ground: at half speed the stride is half as
     // quick, so the first steps of a walk do not skate.
     walkPhase.current = moving.current ? walkPhase.current + dt * 7.5 * Math.max(GAIT_FLOOR, gait.current) : 0
-    if (moving.current && !calmNow && Math.random() < dt * 9) {
+    if (moving.current && !calmNow && !courtRef.current && Math.random() < dt * 9) {
       dust.current.push({ x: pos.current.x + (Math.random() - .5) * 4, y: pos.current.y, vx: (Math.random() - .5) * 4, vy: -3 - Math.random() * 4, life: 0, max: .45 })
     }
 
@@ -546,9 +702,32 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       x: pos.current.x + look.x * lead,
       y: pos.current.y + look.y * lead * .4,
     }
+    // A scene's night, or arriving in the Court of Israel: the aim rises to the Heichal and comes back, once.
+    // Walking ends it at once; the camera then eases back to him as always.
+    const inCourt = courtRef.current
+    let touring = false
+    if (inCourt && tourT.current >= 0) {
+      if (dx || dy || route.current.length || calmNow) tourT.current = -1
+      // A rise that has not begun waits while a card covers the stage (the
+      // Court of Israel's entry card opens as it arrives): it is there to be seen.
+      else if (tourT.current === 0 && frozenRef.current) { /* wait */ }
+      else {
+        tourT.current += dt
+        const tour = lookTour(tourT.current)
+        tourK.current = tour.k
+        if (tour.done) tourT.current = -1
+        else {
+          aim.x += (inCourt.look.x - aim.x) * tour.k
+          aim.y += (inCourt.look.y - aim.y) * tour.k
+          touring = true
+        }
+      }
+      if (tourT.current < 0) tourK.current = 0
+    }
     const want = camera(aim, view.w, view.h, worldW(map), worldH(map))
     if (dx || dy || route.current.length) intro.current = 0
     if (calmNow) { cam.current = want; intro.current = 0 }
+    else if (touring) cam.current = want
     else if (intro.current > 0) {
       intro.current = Math.max(0, intro.current - dt)
       const t = 1 - intro.current / 1.5
@@ -561,7 +740,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     }
 
     if (!calmNow) {
-      if (motes.current.length < scene.airCount && Math.random() < dt * 22) {
+      if (!inCourt && motes.current.length < scene.airCount && Math.random() < dt * 22) {
         motes.current.push({
           x: cam.current.x + Math.random() * view.w, y: cam.current.y + Math.random() * view.h,
           vx: scene.air === 'rain' ? -4 : (Math.random() - .3) * 7,
@@ -577,7 +756,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
 
     // What is within reach, and what that should say on screen.
     let found: { kind: 'guide' | 'local' | MarkerKind; label: string; id: string } | null = null
-    if (distance(pos.current, map.poi.guide) <= TALK) found = { kind: 'guide', label: guideName, id: 'guide' }
+    if (!inCourt && distance(pos.current, map.poi.guide) <= TALK) found = { kind: 'guide', label: guideName, id: 'guide' }
     if (!found) {
       // The one you walked up to is the NEAREST one, not the first in the list:
       // a cramped street packs sages 22 px apart (round 23), so their talking
@@ -651,8 +830,21 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     painted.current.x = cx
     painted.current.y = cy
     ctx.clearRect(0, 0, w, h)
+    const inCourt = courtRef.current
     if (town.current) ctx.drawImage(town.current, cx, cy, w, h, 0, 0, w, h)
     else { ctx.fillStyle = '#1d2228'; ctx.fillRect(0, 0, w, h) }
+    // The court's night, laid over its day: the same geometry, so one depth serves both.
+    let mix = 0
+    if (inCourt) {
+      mix = nightMix((clock.current - nightAt.current) * 1000, nightTo.current, calmRef.current)
+      nightNow.current = mix
+      const dark = nightArt.current
+      if (mix > 0 && dark && dark.complete && dark.naturalWidth) {
+        ctx.globalAlpha = mix
+        ctx.drawImage(dark, cx, cy, w, h, 0, 0, w, h)
+        ctx.globalAlpha = 1
+      }
+    }
 
     const sx = (x: number) => Math.round(x - cx)
     const sy = (y: number) => Math.round(y - cy)
@@ -795,22 +987,50 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
           ctx.globalAlpha = calmRef.current ? .3 : .26 + Math.sin(time * 3 + marker.at.x) * .1
           ctx.fillStyle = halo; ctx.fillRect(mx - 13, my - 13, 26, 26)
           ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'
-          // A facet cut gem: wide at the shoulders, pointed top and bottom.
-          ctx.fillStyle = dark
-          for (let i = 0; i < 5; i++) ctx.fillRect(mx - 1 - i, my - 4 + i, 3 + i * 2, 1)
-          for (let i = 0; i < 4; i++) ctx.fillRect(mx - 4 + i, my + 1 + i, 9 - i * 2, 1)
-          ctx.fillStyle = bright
-          for (let i = 0; i < 4; i++) ctx.fillRect(mx - 1 - i, my - 3 + i, 2 + i * 2, 1)
-          for (let i = 0; i < 3; i++) ctx.fillRect(mx - 3 + i, my + 1 + i, 7 - i * 2, 1)
-          ctx.fillStyle = spark
-          ctx.fillRect(mx - 1, my - 2, 2, 3); ctx.fillRect(mx - 2, my - 1, 1, 1)
+          // A facet cut gem: wide at the shoulders, pointed top and bottom (courtArt.ts).
+          for (const r of gemRects(mx, my, [bright, dark, spark])) { ctx.fillStyle = r.color; ctx.fillRect(r.x, r.y, r.w, r.h) }
         },
       })
     }
 
     const sheet = sheets.current
     const guideFace: Facing = pos.current.x > map.poi.guide.x ? 'east' : 'west'
-    if (sheet) {
+    // A figure in the court: what stands nearer the camera than his feet hides
+    // him, drawn as a dim silhouette. Per sprite only: his frame's own pixels
+    // (read once per frame canvas) against the depth under them.
+    const depth16 = inCourt ? depth.current : null
+    const figure = (src: HTMLCanvasElement, at: Point, r: number, alpha: number, who: 'player' | 'mate') => {
+      const left = Math.round(at.x) - SHEET_W / 2, top = Math.round(at.y) - SHEET_H + 3
+      if (!inCourt) {
+        shadow(at.x, at.y, r, alpha)
+        ctx.drawImage(lit(src), sx(at.x) - SHEET_W / 2, sy(at.y) - SHEET_H + 3)
+        return
+      }
+      const pixels = depth16 ? framePixels(src) : null
+      if (!depth16 || !pixels) {
+        shadow(at.x, at.y, r, alpha)
+        ctx.drawImage(src, left - cx, top - cy)
+        return
+      }
+      const F = figureDepth(inCourt.depth, top)
+      if (!hiddenAt(depth16, ww, wh, Math.round(at.x), top + FOOT_ROW, F, inCourt.depth.eps)) shadow(at.x, at.y, r, alpha)
+      const made = occludeSprite(pixels, SHEET_W, SHEET_H, left, top, depth16, ww, wh, F, inCourt.depth.eps)
+      occluded.current[who] = { hidden: made.hidden, shown: made.shown }
+      let pad = scratch.current
+      if (!pad) {
+        const canvas = document.createElement('canvas')
+        canvas.width = SHEET_W
+        canvas.height = SHEET_H
+        const g = canvas.getContext('2d')
+        if (!g) return
+        pad = { canvas, g, data: g.createImageData(SHEET_W, SHEET_H) }
+        scratch.current = pad
+      }
+      pad.data.data.set(made.rgba)
+      pad.g.putImageData(pad.data, 0, 0)
+      ctx.drawImage(pad.canvas, left - cx, top - cy)
+    }
+    if (sheet && !inCourt) {
       items.push({
         y: map.poi.guide.y, paint: () => {
           shadow(map.poi.guide.x, map.poi.guide.y, 6, .4)
@@ -825,24 +1045,36 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     if (sheet && !awayRef.current) {
       items.push({
         y: mateAt.current.y + .4, paint: () => {
-          shadow(mateAt.current.x, mateAt.current.y, 6, .42)
           const idle = calmRef.current ? 0 : (Math.floor(time * 1.3) % 2)
           const frame = mateMoving.current ? Math.floor(matePhase.current) % 4 : (idle === 1 ? 1 : 0)
-          ctx.drawImage(lit(frameOf(sheet.mate, mateFace.current, frame)),
-            sx(mateAt.current.x) - SHEET_W / 2, sy(mateAt.current.y) - SHEET_H + 3)
+          figure(frameOf(sheet.mate, mateFace.current, frame), mateAt.current, 6, .42, 'mate')
         },
       })
       items.push({
         y: pos.current.y + .5, paint: () => {
-          shadow(pos.current.x, pos.current.y, 6, .45)
           const frame = moving.current ? Math.floor(walkPhase.current) % 4 : 0
-          ctx.drawImage(lit(frameOf(sheet.player, face.current, frame)),
-            sx(pos.current.x) - SHEET_W / 2, sy(pos.current.y) - SHEET_H + 3)
+          figure(frameOf(sheet.player, face.current, frame), pos.current, 6, .45, 'player')
         },
       })
     }
     items.sort((a, b) => a.y - b.y)
     for (const item of items) item.paint()
+
+    // The court's fires, over the figures: the altar's and its smoke always, the
+    // golden lamps' bowls only as the night comes (their light follows it).
+    if (inCourt) {
+      const calmNow = calmRef.current
+      const flat = (rects: { x: number; y: number; w: number; h: number; color: string }[]) => {
+        for (const r of rects) { ctx.fillStyle = r.color; ctx.fillRect(r.x - cx, r.y - cy, r.w, r.h) }
+      }
+      flat(smokeRects(inCourt.smoke.x, inCourt.smoke.y, time, calmNow))
+      inCourt.altar.forEach((p, i) => flat(altarFireRects(p.x, p.y, time, calmNow, i + 1)))
+      if (mix > 0) {
+        ctx.globalAlpha = mix
+        inCourt.flames.forEach((p, i) => flat(bowlFlameRects(p.x, p.y, time, calmNow, i + 1)))
+        ctx.globalAlpha = 1
+      }
+    }
 
     // Birds, over all of it. Two strokes and a gap is a bird at this size, and
     // the gap closing is the wingbeat; anything more careful reads as a smudge.
@@ -874,7 +1106,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     // reference game puts its key cap beside what you can act on. It carries no
     // words: a glyph reads at this size, Hebrew at five pixels tall does not, and
     // the panel beside the map already says what waits there.
-    const talking = distance(pos.current, map.poi.guide) <= TALK
+    const talking = !inCourt && distance(pos.current, map.poi.guide) <= TALK
     const nearMarker = talking ? null : markerRef.current.find(m => !m.taken && distance(pos.current, m.at) <= TOUCH + 4)
     const at = talking ? map.poi.guide : nearMarker?.at
     if (at) {
@@ -902,14 +1134,17 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     }
 
     // Light: a wash for the century, a pool around the meeting, then the corners.
-    ctx.globalCompositeOperation = 'soft-light'
-    ctx.fillStyle = scene.tint
-    ctx.globalAlpha = scene.tintAlpha
-    ctx.fillRect(0, 0, w, h)
-    ctx.globalAlpha = 1
+    // Not in the court: its pictures are already lit, by day and by night.
+    if (!inCourt) {
+      ctx.globalCompositeOperation = 'soft-light'
+      ctx.fillStyle = scene.tint
+      ctx.globalAlpha = scene.tintAlpha
+      ctx.fillRect(0, 0, w, h)
+      ctx.globalAlpha = 1
+    }
     ctx.globalCompositeOperation = 'lighter'
     const gx = sx(map.poi.guide.x), gy = sy(map.poi.guide.y) - 10
-    if (gx > -60 && gx < w + 60) {
+    if (!inCourt && gx > -60 && gx < w + 60) {
       const pulse = calmRef.current ? 26 : 26 + Math.sin(time * 1.8) * 4
       const pool = ctx.createRadialGradient(gx, gy, 2, gx, gy, pulse)
       pool.addColorStop(0, scene.glow); pool.addColorStop(1, 'rgba(0,0,0,0)')
@@ -929,7 +1164,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
 
     const edge = ctx.createRadialGradient(w / 2, h / 2, h * .28, w / 2, h / 2, h * .82)
     edge.addColorStop(0, 'rgba(0,0,0,0)')
-    edge.addColorStop(1, `rgba(10,8,16,${scene.vignette})`)
+    edge.addColorStop(1, `rgba(10,8,16,${inCourt ? Math.min(.2, scene.vignette) : scene.vignette})`)
     ctx.fillStyle = edge
     ctx.fillRect(0, 0, w, h)
 
@@ -964,7 +1199,8 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       }
     }
     const g = guestRef.current
-    const guestAt = g === 'host' ? map.poi.guide : typeof g === 'number' ? standing.current.find(sage => sage.index === g)?.pos : undefined
+    const guestAt = inCourt ? undefined
+      : g === 'host' ? map.poi.guide : typeof g === 'number' ? standing.current.find(sage => sage.index === g)?.pos : undefined
     const arm = starArm(cssPer.current)
     guestDrawn.current = null
     if (guestAt) {
@@ -1036,11 +1272,13 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       ctx.fillStyle = MARKER_COLOUR[marker.kind][0]
       ctx.fillRect(spot[0], spot[1], 2, 2)
     }
-    const guideDot = to(map.poi.guide)
-    ctx.fillStyle = 'rgba(8,10,14,.85)'
-    ctx.fillRect(guideDot[0] - 2, guideDot[1] - 2, 5, 5)
-    ctx.fillStyle = '#ffd36b'
-    ctx.fillRect(guideDot[0] - 1, guideDot[1] - 1, 3, 3)
+    if (!inCourt) {
+      const guideDot = to(map.poi.guide)
+      ctx.fillStyle = 'rgba(8,10,14,.85)'
+      ctx.fillRect(guideDot[0] - 2, guideDot[1] - 2, 5, 5)
+      ctx.fillStyle = '#ffd36b'
+      ctx.fillRect(guideDot[0] - 1, guideDot[1] - 1, 3, 3)
+    }
     const me = to(pos.current)
     ctx.fillStyle = '#16302d'
     ctx.fillRect(me[0] - 1, me[1] - 1, 4, 4)
@@ -1079,7 +1317,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
     canvasRef.current?.focus()
     // Tapping a landmark walks there and opens it on arrival, so reaching
     // something is one press and not two.
-    if (distance(target, map.poi.guide) <= TALK + 6) { walkTo(map.poi.guide, () => onInteract('guide')); onStatus('בדרך אל המפגש…'); return }
+    if (!courtRef.current && distance(target, map.poi.guide) <= TALK + 6) { walkTo(map.poi.guide, () => onInteract('guide')); onStatus('בדרך אל המפגש…'); return }
     const landmark = markerRef.current.find(m => !m.taken && distance(target, m.at) <= TOUCH + 6)
     if (landmark) {
       walkTo(landmark.at, () => { if (landmark.kind !== 'clue' && landmark.kind !== 'find') onInteract(landmark.id) })
@@ -1111,7 +1349,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
           nudge.current = { dx: dir.dx, dy: dir.dy, t: Math.min(.35, (same ? nudge.current.t : 0) + .11) }
           route.current = []
         } else if (event.key === 'Enter' || event.key === ' ') {
-          const here = distance(pos.current, map.poi.guide) <= TALK ? 'guide' : nearRef.current
+          const here = !courtRef.current && distance(pos.current, map.poi.guide) <= TALK ? 'guide' : nearRef.current
           if (here) { event.preventDefault(); onInteract(here) }
         } else if (event.key === 'Escape') { route.current = []; arrive.current = null; onStatus('עצרנו') }
       }}

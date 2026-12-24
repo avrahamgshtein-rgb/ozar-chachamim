@@ -50,6 +50,8 @@ export type AnalyticsEvent =
   | 'quest_bundle'        // a bundle was completed in play, never on load { bundle: foundation|walls|shelves|lamp|window|roof }
   | 'quest_voice'         // the game's read-aloud switch was turned       { state: on|off }
   | 'quest_daily'         // the day's guest was met for the first time today { streak: 1|2-3|4-7|8+ }
+  | 'quest_court'         // a court of the Temple was entered, or its night was seen (once per entry) { stage: enter|azara|night }
+  | 'quest_memory'        // the memory game was finished { pairs: 4|6|8, moves: best|good|more }
 
 type Props = Record<string, string | number | boolean | null>
 

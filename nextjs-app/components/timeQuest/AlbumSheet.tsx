@@ -11,11 +11,11 @@ import type { FindKind } from './progress'
 import { SCENES } from './scenes'
 
 /** A hyphenated word (בא-גד) is one word: it is kept on one line. */
-const keepWords = (text: string) => text.split(/(\S*-\S*)/).map((part, i) => part.includes('-') ? <span key={i} className={styles.keepWord}>{part}</span> : part)
+export const keepWords = (text: string) => text.split(/(\S*-\S*)/).map((part, i) => part.includes('-') ? <span key={i} className={styles.keepWord}>{part}</span> : part)
 
 /** A wide screen gets the album as a spread: bigger figures, bigger names. */
 const WIDE_QUERY = '(min-width: 900px) and (min-height: 600px)'
-function useWide(): boolean {
+export function useWide(): boolean {
   const [wide, setWide] = useState(false)
   useEffect(() => {
     const q = window.matchMedia(WIDE_QUERY)
@@ -36,7 +36,7 @@ const FIND_MARK: Record<FindKind, string> = { clue: '◆', lore: '✦', object: 
  * it. An earned person opens that person's own card (the same card the street
  * opens); nothing new is written about anyone.
  */
-export function AlbumSheet({ stops, album, page, onPage, index, fresh, onSeen, guestKey, streak, calm, onOpen, onOpenFind, onJump, onClose, children }: {
+export function AlbumSheet({ stops, album, page, onPage, index, fresh, onSeen, guestKey, streak, calm, onOpen, onOpenFind, onJump, onClose, onMemory, children }: {
   stops: TimeStop[]
   album: AlbumData
   page: number
@@ -54,6 +54,8 @@ export function AlbumSheet({ stops, album, page, onPage, index, fresh, onSeen, g
   onOpenFind: (station: number, kind: FindKind) => void
   onJump: (station: number) => void
   onClose: () => void
+  /** Round 31: the memory game, offered once a board can be dealt from the earned stickers. */
+  onMemory?: () => void
   /** This station's story and checklist (round 28 moved them into the journal). */
   children?: React.ReactNode
 }) {
@@ -121,6 +123,7 @@ export function AlbumSheet({ stops, album, page, onPage, index, fresh, onSeen, g
       <span>מציאות <b dir="ltr">{album.finds}/{album.findsTotal}</b></span>
       <span>תחנות <b dir="ltr">{album.stations}/{album.stationsTotal}</b></span>
       {streak > 0 && <span className={styles.albumStreak}>🔥 <b dir="ltr">{streak}</b> {streak === 1 ? 'יום' : 'ימים ברצף'}</span>}
+      {onMemory && <button type="button" className={`${styles.primary} ${styles.albumMemory}`} onClick={onMemory}>🃏 משחק הזיכרון</button>}
     </p>
     {/* Each page is its station's: the band in that century's colours, its number large. */}
     <div className={styles.albumPage} data-reached={p.reached ? '' : undefined}
