@@ -1945,3 +1945,23 @@ button.sticker { cursor: pointer; }
   .memoryBoard { grid-auto-rows: clamp(96px, 13svh, 128px); gap: 10px; }
   .memoryName { font-size: 15px; }
 }
+
+/* Back to the previous station: a pill under the station chips, in the HUD
+   column (so the canvas keeps its name plates clear of it). */
+.backStation {
+  pointer-events: auto;
+  min-height: 40px;
+  padding: .2rem .7rem;
+  background: #0e1216cc;
+  color: #f1e6cc;
+  border: 1px solid #5d5240;
+  border-radius: 999px;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+}
+.backStation:hover { border-color: var(--gold); }
+.backStation:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

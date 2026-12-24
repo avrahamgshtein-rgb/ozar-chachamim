@@ -124,6 +124,11 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   // stands when the next map opens (the street's door, or the court's steps).
   const [court, setCourt] = useState<null | { id: SceneId; night: boolean }>(null)
   const [cover, setCover] = useState<null | { to: SceneId | 'street'; calm: boolean }>(null)
+  // Where the cover came from decides where the next map opens: from the street
+  // the court opens at its spawn; down from the Court of Israel, at the steps.
+  // It lives up here with the other hooks: declared below the end screen's early
+  // return, it made the finish throw "Rendered fewer hooks" (the owner's phone, 2026-12-24).
+  const coverFrom = useRef<SceneId | 'street'>('street')
   const [streetStart, setStreetStart] = useState<{ me: Point } | null>(null)
   const nightSent = useRef(false)
   // The name of a find picked up, large on the screen for a moment (round 28).
@@ -570,9 +575,6 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
     requestAnimationFrame(() => world.current?.focus())
   }
   const toDay = () => { if (court) setCourt({ id: court.id, night: false }); setSheet(null); stopSpeaking(); requestAnimationFrame(() => world.current?.focus()) }
-  // Where the cover came from decides where the next map opens: from the street
-  // the court opens at its spawn; down from the Court of Israel, at the steps.
-  const coverFrom = useRef<SceneId | 'street'>('street')
   const coverSwitch = () => {
     if (!cover) return
     coverFrom.current = court ? court.id : 'street'
@@ -655,6 +657,10 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
           <div className={styles.hudTop} hidden={passage !== null} data-quest-hud="">
             <span className={styles.chip}><b dir="ltr">{String(index + 1).padStart(2, '0')}</b> {inAzara ? AZARA_CARDS.azara.title : inCourt ? COURT_CARDS.entry.title : stop.scene}</span>
             <span className={styles.chipSoft}>{stop.era}</span>
+            {/* Back one station, in sight: the album's way back was not found. */}
+            {index > 0 && court === null && cover === null && passage === null && opening === null &&
+              <button type="button" className={styles.backStation} aria-label="חזרה לתחנה הקודמת"
+                onClick={() => goTo(index - 1)}>→ לתחנה הקודמת</button>}
           </div>
           {/* A face to walk to, not a sentence to read: the person, the gold
               chevron and the name. The sentence stays for a screen reader and

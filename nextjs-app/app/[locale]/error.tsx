@@ -1,10 +1,20 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import type { Locale } from '@/lib/types'
 import { tr } from '@/lib/i18n'
+import { isTestHost } from '@/lib/siteUrl'
+
+// The error's own words are shown only where we test (never on the real
+// domain), so a phone on a preview can tell us what broke: `isTestHost`.
+function errorDetail(error: Error & { digest?: string }): string {
+  const lines = [`${error.name}: ${(error.message ?? '').slice(0, 300)}`]
+  if (error.digest) lines.push(`digest: ${error.digest}`)
+  const stack = (error.stack ?? '').split('\n').slice(0, 3).map(l => l.slice(0, 200))
+  return [...lines, ...stack].join('\n')
+}
 
 interface ErrorProps {
   error: Error & { digest?: string }
@@ -15,6 +25,9 @@ interface ErrorProps {
 export default function Error({ error, reset, params }: ErrorProps) {
   const locale = (params?.locale ?? 'he') as Locale
   const isHe = locale === 'he'
+  // Decided after mount, so the server render and the first client render agree.
+  const [detail, setDetail] = useState(false)
+  useEffect(() => { setDetail(isTestHost(window.location.hostname)) }, [])
 
   useEffect(() => {
     // Log to error tracking service (e.g., Sentry)
@@ -63,6 +76,12 @@ export default function Error({ error, reset, params }: ErrorProps) {
             ? 'התרחשה שגיאה בעת טעינת הדף. אנא נסה שוב או חזור לעמוד הבית.'
             : 'An error occurred while loading this page. Please try again or return to the home page.'}
         </p>
+
+        {detail && (
+          <pre dir="ltr" data-error-detail="" className="mb-6 p-3 bg-ink-900/50 rounded text-left text-[11px] text-ink-400 whitespace-pre-wrap break-words select-text">
+            {errorDetail(error)}
+          </pre>
+        )}
 
         {/* Error Details (Dev Only) */}
         {process.env.NODE_ENV === 'development' && error.message && (

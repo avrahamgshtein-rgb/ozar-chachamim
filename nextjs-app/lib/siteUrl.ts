@@ -45,3 +45,15 @@ export const SITE_URL: string = normalise(
 export function absoluteUrl(path = '/'): string {
   return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
 }
+
+/**
+ * A host where we test and never serve the public: a local server, or one of
+ * Vercel's preview and per-deployment addresses. The site's own domain and the
+ * old production host are not test hosts. The error page uses it to say what
+ * broke only there (2026-12-24); it lives here because this is the one file
+ * that may name the hosting provider's address.
+ */
+export function isTestHost(hostname: string): boolean {
+  if (hostname === 'localhost' || hostname === '127.0.0.1') return true
+  return hostname.endsWith('.vercel.app') && !LEGACY_HOSTS.includes(hostname)
+}
