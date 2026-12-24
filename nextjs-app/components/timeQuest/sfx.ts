@@ -39,7 +39,7 @@ export interface Note {
   /** Noise only: the low-pass corner rises from `from` to `to` Hz over the note. */
   sweep?: { from: number; to: number }
 }
-export type CueName = 'gate' | 'right' | 'wrong' | 'find'
+export type CueName = 'gate' | 'right' | 'wrong' | 'find' | 'night'
 
 /** One eighth note at the music's 112 BPM. */
 export const EIGHTH = 60 / 112 / 2
@@ -69,6 +69,13 @@ export const SCORE: Record<CueName, Note[]> = {
   wrong: [tone('D3', 0, .3, 'triangle', .45, .03, .2)],
   // One blip.
   find: [tone('A5', 0, .06, 'square', .22, .005, .07)],
+  // The court's night (round 30): three slow, soft triangle notes rising
+  // through D minor's open chord, never a fanfare. 1.5 s with its release.
+  night: [
+    tone('D4', 0, .5, 'triangle', .3, .06, .5),
+    tone('A4', .25, .5, 'triangle', .26, .06, .5),
+    tone('F5', .5, .4, 'triangle', .2, .06, .6),
+  ],
 }
 
 /** The cue's length in seconds, release included. */

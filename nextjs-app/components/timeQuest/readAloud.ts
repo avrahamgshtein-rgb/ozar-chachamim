@@ -13,6 +13,7 @@ import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import type { Challenge } from './puzzles'
 import type { FindKind } from './progress'
 import type { HallState } from './hallTypes'
+import type { CourtCard } from './courtCards'
 
 export type SpeechCard =
   // The host speaks in two steps, as the card shows them: the intro (name, years,
@@ -22,6 +23,9 @@ export type SpeechCard =
   | { kind: 'find'; stop: TimeStop; find: FindKind }
   | { kind: 'gate'; challenge: Challenge; cluesShown?: number }
   | { kind: 'hall'; hall: HallState }
+  // The Women's Court (round 30): the title, the framing line, then each of the
+  // Mishnah's quotes followed by its reference, as the card shows them.
+  | { kind: 'court'; card: CourtCard }
 
 /** The house's closing line, said once when all six parts stand. */
 export const HALL_WHOLE_LINE = 'בית המדרש שלם! כל הכבוד!'
@@ -83,6 +87,11 @@ export function questSpeech(card: SpeechCard): string[] {
         ...pieces(b.title), ...pieces(b.done ? 'הושלם' : `${b.have} מתוך ${b.need}`), ...pieces(b.rule),
       ]), ...(hall.whole ? pieces(HALL_WHOLE_LINE) : [])]
     }
+    case 'court': {
+      const { card: court } = card
+      return [...pieces(court.title), ...pieces(court.lead),
+        ...court.quotes.flatMap(q => [...pieces(q.text), ...pieces(q.ref)])]
+    }
     case 'gate': {
       const { challenge } = card
       const head = pieces('שער הזמן')
@@ -108,6 +117,7 @@ export function cardKey(card: SpeechCard): string {
     case 'local': return `local:${card.local.id}`
     case 'find': return `find:${card.stop.id}:${card.find === 'lore' ? 'lore' : 'object'}`
     case 'hall': return card.hall.whole ? 'hall:whole' : 'hall'
+    case 'court': return `court:${card.card.id}`
     case 'gate': return `gate:${card.challenge.kind}:${card.challenge.prompt}`
   }
 }

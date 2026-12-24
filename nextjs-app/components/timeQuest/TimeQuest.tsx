@@ -18,7 +18,18 @@ import { SCENES } from './scenes'
 import { FIND_NAME_MS, chooseSound, frameLayout, openingShown, type FrameLayout, type SoundChoice } from './format'
 import { getSoundtrack } from '@/lib/soundtrack'
 import { SoundtrackToggle } from '@/components/ui/SoundtrackToggle'
-import { decodeMap, type MapFile, type StationMap } from './world'
+import { decodeMap, type MapFile, type Point, type StationMap } from './world'
+import courtFile from '../../public/time-quest/court/court.json'
+import azaraFile from '../../public/time-quest/azara/azara.json'
+import { AZARA_SPOT_NAMES, COURT_DOOR_POINT, COURT_SPOT_NAMES, decodeAzara, decodeCourt, type AzaraFile, type CourtFile, type SceneId } from './court'
+import {
+  AZARA_CARDS, AZARA_DOWN_LABEL, AZARA_SPOT_LABEL, AZARA_UP_LABEL, COURT_CARDS, COURT_DAY_ACTION, COURT_DOOR_LABEL, COURT_SPOT_LABEL,
+  cardForAzaraSpot, cardForSpot, type AzaraSpotKey, type CourtSpotKey, type SceneCardId,
+} from './courtCards'
+import { MemoryGame } from './MemoryGame'
+import { memoryPeople, memorySizes, movesBucket } from './memory'
+import { CourtSheet } from './CourtSheet'
+import { CourtCover } from './CourtCover'
 import { ARCS, arcFor } from './chapters'
 import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import { challengeFor, gateKindFor } from './puzzles'
@@ -46,10 +57,22 @@ import {
 } from './progress'
 
 const FILE = mapFile as unknown as MapFile
+/**
+ * The Women's Court (round 30): a scene inside the second-temple station. Its
+ * state is this page view's only (no progress field): where the traveller is,
+ * and whether it is the night of Simchat Beit HaShoeva.
+ */
+const COURT = decodeCourt(courtFile as unknown as CourtFile)
+/** Round 31: the Court of Israel, up the Women's Court's steps. Same shape, same canvas, its own places. */
+const AZARA = decodeAzara(azaraFile as unknown as AzaraFile)
+const SCENE_MAP = { court: COURT, azara: AZARA } as const
+const COURT_STATION = 'second-temple'
 type Sheet = null | { kind: 'encounter' } | { kind: 'gate' } | { kind: 'find'; find: FindKind }
   | { kind: 'journal' } | { kind: 'local'; index: number } | { kind: 'hall' } | { kind: 'more' } | { kind: 'guest' }
   // A sticker pressed in the album: that person's own card, of any station reached (round 29).
   | { kind: 'sticker'; station: number; local: number | 'host' } | { kind: 'albumFind'; station: number; find: FindKind }
+  | { kind: 'court'; card: SceneCardId }
+  | { kind: 'memory' }
 
 /**
  * The window's size, read after mount and on every resize: the frame of the
@@ -96,6 +119,13 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   const [voiceOn, setVoiceOn] = useState(false)
   // The passage through the gate of time, while it runs (round 27).
   const [passage, setPassage] = useState<null | { from: number; to: number; calm: boolean }>(null)
+  // The rendered scenes (rounds 30-31): null in the street, else which court and
+  // whether it is night; the cover while going between them; where the traveller
+  // stands when the next map opens (the street's door, or the court's steps).
+  const [court, setCourt] = useState<null | { id: SceneId; night: boolean }>(null)
+  const [cover, setCover] = useState<null | { to: SceneId | 'street'; calm: boolean }>(null)
+  const [streetStart, setStreetStart] = useState<{ me: Point } | null>(null)
+  const nightSent = useRef(false)
   // The name of a find picked up, large on the screen for a moment (round 28).
   const [burst, setBurst] = useState<{ name: string; n: number; daily?: boolean } | null>(null)
   // The guest of the day (round 29): the day is read on the client, once, at
@@ -207,10 +237,15 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   }, [ids])
 
   useEffect(() => { setSolved(index < progress.done); setSheet(null); setNear(null); stopSpeaking() }, [index, progress.done])
+  // Any change of station leaves the court: it belongs to one street only.
+  useEffect(() => { setCourt(null); setCover(null); setStreetStart(null) }, [index])
 
   // The album, derived like the house: the save is the only record.
   const album = useMemo(() => deriveAlbum(stops, progress, markerLabel), [stops, progress])
   const allEarned = useMemo(() => earnedKeys(album), [album])
+  // The memory game (round 31) deals only earned people; its button shows once a board can be dealt.
+  const memoryEarned = useMemo(() => memoryPeople(album), [album])
+  const memoryOpen = useMemo(() => memorySizes(memoryEarned).length > 0, [memoryEarned])
   useEffect(() => { if (ready && baseline.current === null) baseline.current = new Set(allEarned) }, [ready, allEarned])
   const fresh = useMemo(() => new Set(allEarned.filter(k => baseline.current !== null && !baseline.current.has(k) && !seen.has(k))), [allEarned, seen])
   const markSeen = useCallback((keys: string[]) => setSeen(prev => {
@@ -305,7 +340,48 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   const isGuest = useCallback((station: number, who: 'host' | number) =>
     guest !== null && guest.station === station && (who === 'host' ? guest.kind === 'host' : guest.kind === 'local' && guest.local === who), [guest])
 
+  const isCalm = () => quiet ?? (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true)
+  // One call site for the court's event: stage only, never a name or an id.
+  const courtEvent = useCallback((stage: 'enter' | 'night' | 'azara') => { track('quest_court', { stage: stage }) }, [])
+
   const interact = useCallback((id: string) => {
+    if (id === 'court:enter') {
+      if (stop.period !== COURT_STATION) return
+      setCover({ to: 'court', calm: isCalm() })
+      setStatus('עולים אל עזרת הנשים…')
+      return
+    }
+    if (id === 'court:exit') {
+      setCover({ to: 'street', calm: isCalm() })
+      setStatus('יורדים בחזרה לרחוב…')
+      return
+    }
+    if (id.startsWith('court:')) {
+      const card = cardForSpot(id.slice(6) as CourtSpotKey)
+      if (!card) return
+      setSheet({ kind: 'court', card })
+      readCard({ kind: 'court', card: COURT_CARDS[card] })
+      return
+    }
+    // The Court of Israel (round 31): up from the court's steps card, down by its exit.
+    if (id === 'azara:up') {
+      setSheet(null)
+      setCover({ to: 'azara', calm: isCalm() })
+      setStatus('עולים אל עזרת ישראל…')
+      return
+    }
+    if (id === 'azara:exit') {
+      setCover({ to: 'court', calm: isCalm() })
+      setStatus('יורדים אל עזרת הנשים…')
+      return
+    }
+    if (id.startsWith('azara:')) {
+      const card = cardForAzaraSpot(id.slice(6) as AzaraSpotKey)
+      if (!card) return
+      setSheet({ kind: 'court', card })
+      readCard({ kind: 'court', card: AZARA_CARDS[card] })
+      return
+    }
     if (id === 'guide') {
       setSheet({ kind: 'encounter' }); readCard({ kind: 'encounter', stop })
       if (isGuest(index, 'host')) earnGuest()
@@ -338,7 +414,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
       setSheet({ kind: 'find', find: kind })
       readCard({ kind: 'find', stop, find: kind })
     }
-  }, [stop, readCard, once, announce, index, isGuest, earnGuest])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stop, readCard, once, announce, index, isGuest, earnGuest, quiet])
 
   const markers: Marker[] = useMemo(() => ([
     { id: 'clue', kind: 'clue' as const, at: map.poi.clue, label: markerLabel(stop.period, 'clue') },
@@ -346,7 +423,20 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
     { id: 'object', kind: 'object' as const, at: map.poi.object, label: markerLabel(stop.period, 'object') },
     { id: 'find1', kind: 'find' as const, at: map.poi.find1, label: markerLabel(stop.period, 'find1') },
     { id: 'find2', kind: 'find' as const, at: map.poi.find2, label: markerLabel(stop.period, 'find2') },
-  ]).map(marker => ({ ...marker, taken: finds.includes(marker.id as FindKind) })), [map, stop.period, finds])
+  ] as Omit<Marker, 'taken'>[]).map(marker => ({ ...marker, taken: finds.includes(marker.id as FindKind) }))
+    // The way up into the Women's Court, in the second-temple street only (round 30).
+    .concat(stop.period === COURT_STATION
+      ? [{ id: 'court:enter', kind: 'door' as const, at: COURT_DOOR_POINT, label: COURT_DOOR_LABEL, taken: false }] : []),
+  [map, stop.period, finds])
+  // Inside the court: its places, and the way back down. Nothing in them is collected or stored.
+  const courtMarkers: Marker[] = useMemo(() => COURT_SPOT_NAMES.map(name => ({
+    id: `court:${name}`, kind: name === 'exit' ? 'door' as const : 'place' as const,
+    at: COURT.spots[name], label: COURT_SPOT_LABEL[name], taken: false,
+  })), [])
+  const azaraMarkers: Marker[] = useMemo(() => AZARA_SPOT_NAMES.map(name => ({
+    id: `azara:${name}`, kind: name === 'exit' ? 'door' as const : 'place' as const,
+    at: AZARA.spots[name], label: AZARA_SPOT_LABEL[name], taken: false,
+  })), [])
 
   function finishStation() {
     stopSpeaking()
@@ -376,6 +466,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
 
   function goTo(next: number) {
     if (passage) { setPassage(null); stopCue() }
+    setCourt(null); setCover(null); setStreetStart(null)
     setIndex(next)
     const moved = { ...progress, current: next }
     record(moved)
@@ -441,7 +532,17 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   // The one large action button shows what it will do, with a picture: speak
   // to who is near, look at what is near, go on through the open gate, or walk
   // to the meeting.
-  const action = near
+  const inCourt = court !== null
+  const sceneMap = court ? SCENE_MAP[court.id] : null
+  const inAzara = court?.id === 'azara'
+  const action = near?.kind === 'door'
+    ? { pic: '🚪', word: inAzara ? 'לרדת' : inCourt ? 'לרחוב' : 'לעזרה', label: near.label, run: () => interact(near.id) }
+    : inCourt && !near
+      // In a court the gate of time is never offered: leave first.
+      ? (inAzara
+        ? { pic: '🚪', word: 'לרדת', label: AZARA_DOWN_LABEL, run: () => world.current?.walkTo(AZARA.spots.exit, () => interact('azara:exit')) }
+        : { pic: '🚪', word: 'לרחוב', label: 'חזרה לרחוב', run: () => world.current?.walkTo(COURT.spots.exit, () => interact('court:exit')) })
+    : near
     ? (near.kind === 'guide' || near.kind === 'local'
       ? { pic: '💬', word: 'לדבר', label: `לדבר עם ${near.label}`, run: () => interact(near.id) }
       : { pic: '🔍', word: 'לבחון', label: `לבחון: ${near.label}`, run: () => interact(near.id) })
@@ -456,8 +557,65 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
     ['--era-robe' as string]: scene.guide.robe,
     ['--era-shade' as string]: scene.guide.shade,
   }
-  const blocked = sheet !== null || passage !== null || opening !== null
-  const chipAction = guestChipAction({
+  const blocked = sheet !== null || passage !== null || opening !== null || cover !== null
+  // The night (round 30): from the lamps' card. Turned on in the click, so the
+  // cue and the voice start inside the gesture; the card closes, so the camera's
+  // rise is seen; the Sukkah 5:3 line stays on screen while it is night.
+  const toNight = () => {
+    if (!court) return
+    setCourt({ id: court.id, night: true }); setSheet(null)
+    playCue('night')
+    readCard({ kind: 'court', card: court.id === 'azara' ? AZARA_CARDS.azaraNight : COURT_CARDS.night })
+    if (!nightSent.current) { nightSent.current = true; courtEvent('night') }
+    requestAnimationFrame(() => world.current?.focus())
+  }
+  const toDay = () => { if (court) setCourt({ id: court.id, night: false }); setSheet(null); stopSpeaking(); requestAnimationFrame(() => world.current?.focus()) }
+  // Where the cover came from decides where the next map opens: from the street
+  // the court opens at its spawn; down from the Court of Israel, at the steps.
+  const coverFrom = useRef<SceneId | 'street'>('street')
+  const coverSwitch = () => {
+    if (!cover) return
+    coverFrom.current = court ? court.id : 'street'
+    nightSent.current = false
+    // The new map's canvas reports only changes of what is near, so what was near
+    // on the old map (the door it was entered by) must not outlive it.
+    setNear(null)
+    if (cover.to === 'court') {
+      const fromAzara = court?.id === 'azara'
+      setCourt({ id: 'court', night: false }); setStreetStart(fromAzara ? { me: COURT.spots.steps } : null)
+      if (!fromAzara) courtEvent('enter')
+    } else if (cover.to === 'azara') {
+      setCourt({ id: 'azara', night: false }); setStreetStart(null)
+      courtEvent('azara')
+    } else {
+      setCourt(null); setStreetStart({ me: COURT_DOOR_POINT })
+    }
+  }
+  const coverDone = () => {
+    const to = cover?.to
+    setCover(null)
+    // The entry card opens when the cover has gone, so the voice follows the
+    // screen; it is not inside the click (the cover ran between), so desktop
+    // browsers speak and iOS may wait for the card's own 🔊.
+    if (to === 'court' && coverFrom.current === 'street') {
+      setSheet({ kind: 'court', card: 'entry' })
+      readCard({ kind: 'court', card: COURT_CARDS.entry })
+      setStatus('עזרת הנשים')
+    } else if (to === 'azara') {
+      setSheet({ kind: 'court', card: 'azara' })
+      readCard({ kind: 'court', card: AZARA_CARDS.azara })
+      setStatus('עזרת ישראל')
+    } else if (to === 'court') {
+      setStatus('עזרת הנשים')
+      requestAnimationFrame(() => world.current?.focus())
+    } else {
+      setStatus('חזרנו לרחוב')
+      requestAnimationFrame(() => world.current?.focus())
+    }
+  }
+  const nightLine = inAzara ? AZARA_CARDS.azaraNight : COURT_CARDS.night
+  // In the court the guest's chip steps aside: nobody of the station stands there.
+  const chipAction = inCourt ? null : guestChipAction({
     ready, guestStation: guest ? guest.station : null, earned: guestEarned, index,
     sheetOpen: sheet !== null, passage: passage !== null, opening: opening !== null,
   })
@@ -467,8 +625,12 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
       <div className={styles.stageWrap}>
           <WorldCanvas
             handle={world}
-            key={stop.period}
-            map={map}
+            key={court ? `${stop.period}:${court.id}` : stop.period}
+            map={sceneMap ? sceneMap.station : map}
+            court={sceneMap}
+            start={streetStart}
+            night={court?.night === true}
+            tourOnOpen={inAzara}
             nextArt={nextArt}
             quiet={quiet ?? undefined}
             period={stop.period}
@@ -476,12 +638,12 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
             guideHint={stop.scene}
             hero={hero.figure}
             mate={hero.mate}
-            markers={markers}
+            markers={inAzara ? azaraMarkers : inCourt ? courtMarkers : markers}
             frozen={blocked}
             away={passage !== null}
             target={ready && !solved && opening === null}
-            guest={guestHere}
-            guestGuide={guestGuide}
+            guest={inCourt ? null : guestHere}
+            guestGuide={guestGuide && !inCourt}
             onCollect={collect}
             locals={stop.locals}
             onInteract={interact}
@@ -491,14 +653,14 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
             onStatus={setStatus}
           />
           <div className={styles.hudTop} hidden={passage !== null} data-quest-hud="">
-            <span className={styles.chip}><b dir="ltr">{String(index + 1).padStart(2, '0')}</b> {stop.scene}</span>
+            <span className={styles.chip}><b dir="ltr">{String(index + 1).padStart(2, '0')}</b> {inAzara ? AZARA_CARDS.azara.title : inCourt ? COURT_CARDS.entry.title : stop.scene}</span>
             <span className={styles.chipSoft}>{stop.era}</span>
           </div>
           {/* A face to walk to, not a sentence to read: the person, the gold
               chevron and the name. The sentence stays for a screen reader and
               as the title; pressing it walks there. */}
           <p className={styles.srOnly}>{objective}</p>
-          {ready && !solved && opening === null && passage === null && <button type="button" className={styles.goal} data-quest-hud-item="" title={objective} aria-label={objective}
+          {ready && !solved && opening === null && passage === null && !inCourt && <button type="button" className={styles.goal} data-quest-hud-item="" title={objective} aria-label={objective}
             onClick={() => world.current?.walkTo(map.poi.guide, () => interact('guide'))}>
             <SpriteArt style={hostStyle(stop.period, stop.feminine)} scale={2} className={styles.goalFace} />
             <span className={styles.goalMark} aria-hidden />
@@ -521,11 +683,16 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
               <SpriteArt style={guestStyle(guest)} scale={2} className={styles.goalFace} />
               <span aria-hidden className={styles.guestWord}>אורח היום</span>
             </button>}
-          {toast && guest && !guestEarned && opening === null && <p className={styles.guestToast} role="status">
+          {toast && guest && !guestEarned && opening === null && !inCourt && <p className={styles.guestToast} role="status">
             <SpriteArt style={guestStyle(guest)} scale={2} className={styles.goalFace} />
             <span>אורח היום מחכה לך</span>
           </p>}
           <p className={styles.live} role="status" aria-live="polite">{status}</p>
+          {court?.night && sheet === null && cover === null && <div className={styles.courtNight}>
+            <p className={styles.courtNightLine}><b>{nightLine.title}</b> {nightLine.quotes[0].text}</p>
+            <p className={styles.courtNightRef}>{nightLine.quotes[0].ref}</p>
+            <button type="button" className={styles.soft} onClick={toDay}>{COURT_DAY_ACTION}</button>
+          </div>}
           {burst && <p key={burst.n} className={styles.burst} data-daily={burst.daily || undefined} aria-hidden>{burst.name}</p>}
           {opening && <Opening mode={opening} current={heroKey} onPick={pickHero}
             onStay={() => { setPicking(false); world.current?.focus() }} />}
@@ -561,8 +728,16 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
       })()}
       {sheet?.kind === 'albumFind' && <FindCard stop={stops[sheet.station]} kind={sheet.find}
         onClose={() => { setAlbumPage(sheet.station); setSheet({ kind: 'journal' }) }} />}
+      {sheet?.kind === 'court' && <CourtSheet card={sheet.card} night={court?.night === true}
+        onNight={toNight} onDay={toDay} onClose={closeSheet} quiet={quiet} autoRead={voiceOn && hasVoice}
+        extra={sheet.card === 'steps' && court?.id === 'court' ? { label: AZARA_UP_LABEL, onAction: () => interact('azara:up') } : undefined} />}
+      {sheet?.kind === 'memory' && <MemoryGame earned={memoryEarned} quiet={quiet} calm={isCalm()}
+        onClose={() => setSheet({ kind: 'journal' })}
+        onFinish={r => track('quest_memory', { pairs: String(r.pairs) as '4' | '6' | '8', moves: movesBucket(r.moves, r.pairs) })} />}
+      {cover && <CourtCover key={cover.to} calm={cover.calm} onSwitch={coverSwitch} onDone={coverDone} />}
       {sheet?.kind === 'hall' && <HallSheet hall={hall} onClose={closeSheet} quiet={quiet} autoRead={voiceOn && hasVoice} />}
       {sheet?.kind === 'journal' && <AlbumSheet stops={stops} album={album} page={albumPage} onPage={setAlbumPage} index={index}
+        onMemory={memoryOpen ? () => setSheet({ kind: 'memory' }) : undefined}
         fresh={fresh} onSeen={markSeen} guestKey={guestSticker} streak={streak} calm={quiet === true}
         onOpen={(s: Sticker) => {
           const card = { kind: 'sticker' as const, station: s.station, local: s.kind === 'host' ? 'host' as const : s.local ?? 0 }
@@ -623,7 +798,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
           </button>
           <a className={styles.moreItem} href="/he/sages"><span aria-hidden className={styles.morePic}>📚</span><span>כל החכמים במאגר</span></a>
           <button type="button" className={styles.moreItem} disabled={!ready || (!progress.done && !countFinds(progress))}
-            onClick={() => { if (window.confirm('לאפס את המסע ולהתחיל מהתחנה הראשונה?')) { record(EMPTY); setPassage(null); setIndex(0); setSheet(null) } }}
+            onClick={() => { if (window.confirm('לאפס את המסע ולהתחיל מהתחנה הראשונה?')) { record(EMPTY); setPassage(null); setCourt(null); setCover(null); setStreetStart(null); setIndex(0); setSheet(null) } }}
             aria-label="איפוס המסע"><span aria-hidden className={styles.morePic}>↺</span><span>איפוס המסע</span></button>
         </div>
         <p className={styles.foot}>

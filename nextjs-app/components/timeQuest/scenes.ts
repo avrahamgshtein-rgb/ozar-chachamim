@@ -78,10 +78,13 @@ export const SCENES: Record<Period, SceneStyle> = {
 }
 
 /** The marker icons, painted as pixels so they sit in the world and not on a label. */
-export type MarkerKind = 'clue' | 'lore' | 'object' | 'find'
+/** 'door' and 'place' are the Women's Court's (round 30): the way in from the street, and a place inside it. */
+export type MarkerKind = 'clue' | 'lore' | 'object' | 'find' | 'door' | 'place'
 export const MARKER_COLOUR: Record<MarkerKind, [string, string, string]> = {
   clue: ['#ffe27a', '#c9992f', '#fff6cf'],
   lore: ['#7ee0ff', '#2a7fa8', '#d9f6ff'],
   object: ['#ffb37a', '#b4652c', '#ffe0c2'],
   find: ['#c8ff9d', '#4f9a3a', '#eaffdc'],
+  door: ['#fff0b8', '#c89a3c', '#ffffff'],
+  place: ['#e6d3a8', '#8a7656', '#fbf2dc'],
 }
