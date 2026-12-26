@@ -138,6 +138,9 @@
 .stage[data-ready] .canvas { opacity: 1; }
 
 /* ---------- heads-up chrome over the world ---------- */
+.templeDoor { pointer-events: auto; min-height: 44px; padding: .4rem .8rem; border-radius: 12px; border: 2px solid #6b4a1c; background: #fbf3df; color: #2a1a06; box-shadow: 0 3px 0 #6b4a1c; font: inherit; font-weight: 800; cursor: pointer; }
+.templeDoor:disabled { opacity: .5; cursor: default; }
+
 .hudTop {
   position: absolute;
   inset-block-start: .5rem;

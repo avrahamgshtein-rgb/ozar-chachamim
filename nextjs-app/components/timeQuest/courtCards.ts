@@ -12,6 +12,8 @@
  * young priests did). `tests/timeQuestCourtCards.test.ts` holds all of it.
  */
 
+import type { TempleSceneId } from './temple/types'
+
 export type CourtSpotKey = 'exit' | 'steps' | 'balcony' | 'lamp1' | 'lamp2' | 'lamp3' | 'lamp4' | 'nazir' | 'wood' | 'lepers' | 'oil'
 export type CourtCardId = 'entry' | 'balcony' | 'steps' | 'nazir' | 'wood' | 'lepers' | 'oil' | 'lamps' | 'night'
 /** The Court of Israel's cards (round 31); no id is also a Women's Court id, so `court:<id>` keys stay one each. */
@@ -173,6 +175,16 @@ export const AZARA_SPOT_LABEL: Record<AzaraSpotKey, string> = {
   altar: 'המזבח',
   duchan: 'הדוכן',
   heichal: 'האולם וההיכל',
+}
+
+/** The ways into the Temple windows (round 32): the courts' button, and the extra action of five cards. */
+export const TEMPLE_MAP_LABEL = '🕍 מפת המקדש'
+export const TEMPLE_ACTIONS: Partial<Record<SceneCardId, { label: string; place: TempleSceneId }>> = {
+  wood: { label: 'להיכנס אל לשכת העצים', place: 'wood' },
+  nazir: { label: 'להיכנס אל לשכת הנזירים', place: 'nazir' },
+  oil: { label: 'להיכנס אל לשכת בית שמניה', place: 'oil' },
+  heichal: { label: 'להביט אל תוך ההיכל', place: 'heichal' },
+  altar: { label: 'לראות את עבודת המזבח', place: 'altar' },
 }
 
 export const COURT_DOOR_LABEL = 'אל עזרת הנשים'

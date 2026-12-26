@@ -1,0 +1,229 @@
+/* The Temple windows: a layer above the game, in the game's parchment and gold.
+   Cards are the game's own (TimeQuest.module.css); this is only the layout of
+   the map, the window and what floats over the picture. */
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  background: #0b0d11;
+  color: #f3e8d0;
+  /* The game's own card variables: the standalone page has no .quest around it. */
+  --ink: #f3e8d0;
+  --dim: #b9ab92;
+  --gold: #f0c267;
+  --teal: #2bb0a0;
+  --panel: #171b22;
+  --panel2: #11141a;
+  --edge: #35302c;
+}
+.layer[data-calm] *, .layer[data-calm] *::after { animation: none !important; transition: none !important; }
+.layer :focus-visible { outline: 3px solid #6ff0da; outline-offset: 2px; }
+
+/* ---------- buttons ---------- */
+.btn, .btnGold, .back {
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 48px;
+  min-width: 48px;
+  padding: .5rem .9rem;
+  border-radius: 14px;
+  border: 2px solid #6b4a1c;
+  background: #fbf3df;
+  color: #2a1a06;
+  box-shadow: 0 3px 0 #6b4a1c;
+}
+.btnGold { background: linear-gradient(180deg, #ffd98a, #e0a94a); border-color: #8d6522; box-shadow: 0 3px 0 #7d5a20; }
+.btn:disabled, .btnGold:disabled { opacity: .5; cursor: default; }
+
+/* ---------- the map ---------- */
+.map {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: radial-gradient(130% 70% at 50% 0%, #3a2c17 0%, #0d0f14 70%);
+  padding: max(.75rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left));
+}
+.map:focus { outline: none; }
+.mapInner { max-width: 760px; margin: 0 auto; }
+.mapTitle { margin: .9rem 0 .2rem; font-size: 1.7rem; font-weight: 900; text-align: center; color: #ffd98a; }
+.mapLine { margin: 0 0 .6rem; text-align: center; font-size: 1.05rem; }
+.group { margin: 1rem 0 .5rem; font-size: 1.15rem; font-weight: 800; color: #f0c267; border-bottom: 2px solid #6b4a1c; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: .65rem; }
+.tile {
+  font: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: .3rem;
+  align-content: start;
+  text-align: start;
+  min-height: 112px;
+  padding: .65rem .8rem .8rem;
+  border-radius: 16px;
+  border: 3px solid #6b4a1c;
+  background: linear-gradient(180deg, #f9efd6, #efe0bd);
+  color: #2a1a06;
+  box-shadow: 0 4px 0 #6b4a1c;
+}
+.tile strong { font-size: 1.2rem; }
+.tileTop { display: flex; justify-content: space-between; align-items: center; min-height: 1.6rem; }
+.access { font-size: .8rem; font-weight: 800; border-radius: 999px; padding: .1rem .6rem; background: #6b4a1c; color: #fff8e6; }
+.access[data-access="walk"] { background: #14532d; }
+.marks { display: flex; gap: .35rem; font-size: 1.2rem; font-weight: 900; color: #14532d; }
+.blurb { font-size: .92rem; line-height: 1.45; color: #4a3518; }
+
+/* ---------- the window ---------- */
+.window { position: absolute; inset: 0; overflow: hidden; }
+.window:focus { outline: none; }
+.canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.canvas[hidden] { display: none; }
+/* Physical left and top: the engine's points are measured from the canvas's left. */
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.pill, .stand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  font: inherit;
+  cursor: pointer;
+  color: #2a1a06;
+}
+.pill {
+  min-height: 44px;
+  white-space: nowrap;
+  padding: .35rem .9rem;
+  border-radius: 999px;
+  border: 2px solid #6b4a1c;
+  background: #fbf3dff0;
+  box-shadow: 0 2px 8px #0009;
+  font-weight: 800;
+  font-size: .98rem;
+}
+.stand {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid #fff3c4;
+  background: #e0a94ad9;
+  box-shadow: 0 2px 10px #000a;
+  font-size: 1.4rem;
+}
+
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: max(.5rem, env(safe-area-inset-top)) max(.6rem, env(safe-area-inset-right)) .6rem max(.6rem, env(safe-area-inset-left));
+  background: linear-gradient(180deg, #06080ce6, #06080c00);
+}
+.heading { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; min-width: 0; }
+.heading h1 { margin: 0; font-size: 1.25rem; font-weight: 900; text-shadow: 0 1px 4px #000; }
+.chip { font-size: .8rem; font-weight: 800; border-radius: 999px; padding: .1rem .6rem; background: #f0c267; color: #241a07; }
+
+.loading, .hint {
+  position: absolute;
+  inset-inline: 1rem;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  text-align: center;
+  padding: .5rem .9rem;
+  border-radius: 14px;
+  background: #06080cd9;
+  font-weight: 700;
+  pointer-events: none;
+}
+.loading { top: 45%; }
+.hint { bottom: calc(9.6rem + env(safe-area-inset-bottom)); }
+
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  padding: .6rem max(.6rem, env(safe-area-inset-right)) max(.7rem, env(safe-area-inset-bottom)) max(.6rem, env(safe-area-inset-left));
+  background: linear-gradient(0deg, #06080ce6, #06080c00);
+}
+.barRow { display: flex; justify-content: center; gap: .5rem; }
+.barRow button { flex: 1 1 0; max-width: 220px; min-height: 56px; padding-inline: .4rem; }
+/* the places to stand: one row that scrolls sideways, the current one in gold */
+.places { display: flex; align-items: center; gap: .4rem; overflow-x: auto; scrollbar-width: none; padding-block: .1rem; }
+.places::-webkit-scrollbar { display: none; }
+.placesLabel { flex: 0 0 auto; font-size: .85rem; font-weight: 800; color: #fff3c4; text-shadow: 0 1px 3px #000; }
+.place {
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 44px;
+  padding: .3rem .85rem;
+  border-radius: 999px;
+  border: 2px solid #fff3c4;
+  background: #1c140ad9;
+  color: #fff3c4;
+}
+.place[aria-pressed='true'] { background: linear-gradient(180deg, #ffd98a, #e0a94a); border-color: #8d6522; color: #241a07; }
+.place:disabled { opacity: .6; cursor: default; }
+
+/* ---------- the service player ---------- */
+.player {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(640px, 100%);
+  max-height: 42%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #f9efd6, #efe0bd);
+  color: #2a1a06;
+  border: 3px solid #6b4a1c;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.playerText { overflow-y: auto; min-height: 0; padding: .45rem .85rem; }
+.playerText h2 { margin: 0 0 .2rem; font-size: 1.1rem; font-weight: 900; }
+.playerText q { display: block; line-height: 1.6; }
+.count, .ref { margin: 0; font-size: .78rem; font-weight: 700; color: #5a3600; }
+.done { margin: .4rem 0; font-weight: 900; color: #14532d; }
+.playerButtons { display: flex; gap: .4rem; padding: .4rem .6rem .65rem; }
+.playerButtons button { flex: 1 1 0; padding-inline: .3rem; }
+
+/* A phone on its side: little height, so the panel may take more of it. */
+@media (max-height: 480px) {
+  .player { max-height: 62%; }
+  .hint { bottom: 8.4rem; }
+}
+
+/* ---------- inside the game's cards ---------- */
+.choices { display: grid; gap: .5rem; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.question { margin: 0; font-size: 1.15rem; }
+.result { margin: 0; text-align: center; font-size: 1.3rem; font-weight: 900; }
+.star { margin: 0; text-align: center; font-size: 3rem; }
+
+/* ---------- without 3D ---------- */
+.flat {
+  position: absolute;
+  inset: 4.6rem 0 0;
+  overflow-y: auto;
+  padding: .8rem max(.8rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(.8rem, env(safe-area-inset-left));
+  background: linear-gradient(180deg, #f9efd6, #efe0bd);
+  color: #2a1a06;
+  display: grid;
+  gap: .7rem;
+  align-content: start;
+}
+.flat h2 { margin: 0; font-size: 1.2rem; font-weight: 900; }
+.flat p { margin: 0; }
+.flatList { display: flex; flex-wrap: wrap; gap: .6rem; }
+.details { border: 2px solid #6b4a1c; border-radius: 12px; background: #fffaf0; padding: 0 .8rem; }
+.details summary { cursor: pointer; font-weight: 800; min-height: 48px; display: flex; align-items: center; }
+.details li { display: grid; gap: .15rem; margin-bottom: .7rem; }

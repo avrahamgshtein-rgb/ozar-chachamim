@@ -25,6 +25,7 @@ import { AZARA_SPOT_NAMES, COURT_DOOR_POINT, COURT_SPOT_NAMES, decodeAzara, deco
 import {
   AZARA_CARDS, AZARA_DOWN_LABEL, AZARA_SPOT_LABEL, AZARA_UP_LABEL, COURT_CARDS, COURT_DAY_ACTION, COURT_DOOR_LABEL, COURT_SPOT_LABEL,
   cardForAzaraSpot, cardForSpot, type AzaraSpotKey, type CourtSpotKey, type SceneCardId,
+  TEMPLE_ACTIONS, TEMPLE_MAP_LABEL,
 } from './courtCards'
 import { MemoryGame } from './MemoryGame'
 import { memoryPeople, memorySizes, movesBucket } from './memory'
@@ -34,6 +35,8 @@ import { ARCS, arcFor } from './chapters'
 import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import { challengeFor, gateKindFor } from './puzzles'
 import { track } from '@/lib/analytics'
+import type { TempleSceneId } from './temple/types'
+import type { TempleStage } from './temple/TempleVisit'
 import { cardKey, questSpeech, type SpeechCard } from './readAloud'
 import { speakLines, stopSpeaking, useHebrewVoice } from './voice'
 import { Encounter, FindCard, Gate, HallSheet, LocalCard, Sheet as PanelSheet } from './Panels'
@@ -67,6 +70,8 @@ const COURT = decodeCourt(courtFile as unknown as CourtFile)
 const AZARA = decodeAzara(azaraFile as unknown as AzaraFile)
 const SCENE_MAP = { court: COURT, azara: AZARA } as const
 const COURT_STATION = 'second-temple'
+/** The Temple windows (round 32), fetched only when opened: the game's first load does not grow. */
+const TempleVisit = dynamic(() => import('./temple/TempleVisit').then(m => m.TempleVisit), { ssr: false })
 type Sheet = null | { kind: 'encounter' } | { kind: 'gate' } | { kind: 'find'; find: FindKind }
   | { kind: 'journal' } | { kind: 'local'; index: number } | { kind: 'hall' } | { kind: 'more' } | { kind: 'guest' }
   // A sticker pressed in the album: that person's own card, of any station reached (round 29).
@@ -131,6 +136,9 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   const coverFrom = useRef<SceneId | 'street'>('street')
   const [streetStart, setStreetStart] = useState<{ me: Point } | null>(null)
   const nightSent = useRef(false)
+  // The Temple windows over the court (round 32): null when closed. Page view
+  // only: nothing of it is in the game's save.
+  const [temple, setTemple] = useState<null | { place: TempleSceneId | null }>(null)
   // The name of a find picked up, large on the screen for a moment (round 28).
   const [burst, setBurst] = useState<{ name: string; n: number; daily?: boolean } | null>(null)
   // The guest of the day (round 29): the day is read on the client, once, at
@@ -243,7 +251,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
 
   useEffect(() => { setSolved(index < progress.done); setSheet(null); setNear(null); stopSpeaking() }, [index, progress.done])
   // Any change of station leaves the court: it belongs to one street only.
-  useEffect(() => { setCourt(null); setCover(null); setStreetStart(null) }, [index])
+  useEffect(() => { setCourt(null); setCover(null); setStreetStart(null); setTemple(null) }, [index])
 
   // The album, derived like the house: the save is the only record.
   const album = useMemo(() => deriveAlbum(stops, progress, markerLabel), [stops, progress])
@@ -533,6 +541,11 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
     track('quest_voice', { state: next ? 'on' : 'off' })
   }
   const closeSheet = () => { setSheet(null); world.current?.focus() }
+  // The Temple layer: the court underneath stays as it is (place, day or night).
+  const openTemple = (place: TempleSceneId | null) => { stopSpeaking(); setSheet(null); setTemple({ place }) }
+  const closeTemple = () => { setTemple(null); requestAnimationFrame(() => world.current?.focus()) }
+  // One call site for the windows' event: a stage and a place's fixed slug.
+  const templeEvent = (stage: TempleStage, at?: TempleSceneId) => track('quest_temple', { stage: stage, place: at ?? 'map' })
 
   // The one large action button shows what it will do, with a picture: speak
   // to who is near, look at what is near, go on through the open gate, or walk
@@ -562,7 +575,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
     ['--era-robe' as string]: scene.guide.robe,
     ['--era-shade' as string]: scene.guide.shade,
   }
-  const blocked = sheet !== null || passage !== null || opening !== null || cover !== null
+  const blocked = sheet !== null || passage !== null || opening !== null || cover !== null || temple !== null
+  const templeAction = sheet?.kind === 'court' ? TEMPLE_ACTIONS[sheet.card] : undefined
   // The night (round 30): from the lamps' card. Turned on in the click, so the
   // cue and the voice start inside the gesture; the card closes, so the camera's
   // rise is seen; the Sukkah 5:3 line stays on screen while it is night.
@@ -623,7 +637,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   })
 
   return <div className={styles.quest} dir="rtl" lang="he" data-calm={quiet === true || undefined} data-quest-play="">
-    <div className={styles.frame} data-mode={layout.mode} style={frameVars}>
+    <div className={styles.frame} data-mode={layout.mode} inert={temple !== null}
+      style={temple ? { ...frameVars, visibility: 'hidden' } : frameVars}>
       <div className={styles.stageWrap}>
           <WorldCanvas
             handle={world}
@@ -661,6 +676,10 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
             {index > 0 && court === null && cover === null && passage === null && opening === null &&
               <button type="button" className={styles.backStation} aria-label="חזרה לתחנה הקודמת"
                 onClick={() => goTo(index - 1)}>→ לתחנה הקודמת</button>}
+            {/* Inside either court: the way to the Temple's windows. */}
+            {court !== null && cover === null && passage === null &&
+              <button type="button" className={styles.templeDoor} data-quest-hud-item="" disabled={blocked}
+                onClick={() => openTemple(null)}>{TEMPLE_MAP_LABEL}</button>}
           </div>
           {/* A face to walk to, not a sentence to read: the person, the gold
               chevron and the name. The sentence stays for a screen reader and
@@ -736,7 +755,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
         onClose={() => { setAlbumPage(sheet.station); setSheet({ kind: 'journal' }) }} />}
       {sheet?.kind === 'court' && <CourtSheet card={sheet.card} night={court?.night === true}
         onNight={toNight} onDay={toDay} onClose={closeSheet} quiet={quiet} autoRead={voiceOn && hasVoice}
-        extra={sheet.card === 'steps' && court?.id === 'court' ? { label: AZARA_UP_LABEL, onAction: () => interact('azara:up') } : undefined} />}
+        extra={sheet.card === 'steps' && court?.id === 'court' ? { label: AZARA_UP_LABEL, onAction: () => interact('azara:up') }
+          : templeAction ? { label: templeAction.label, onAction: () => openTemple(templeAction.place) } : undefined} />}
       {sheet?.kind === 'memory' && <MemoryGame earned={memoryEarned} quiet={quiet} calm={isCalm()}
         onClose={() => setSheet({ kind: 'journal' })}
         onFinish={r => track('quest_memory', { pairs: String(r.pairs) as '4' | '6' | '8', moves: movesBucket(r.moves, r.pairs) })} />}
@@ -856,5 +876,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
         </div>
       </div>
     </div>
+    {temple && <TempleVisit hero={heroKey ?? 'saltiel'} calm={isCalm()} autoRead={voiceOn && hasVoice}
+      initial={temple.place} onClose={closeTemple} onEvent={templeEvent} />}
   </div>
 }
