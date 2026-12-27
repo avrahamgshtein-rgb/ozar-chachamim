@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { LEGACY_HOSTS, isTestHost } from '../lib/siteUrl'
+import { cameFromGame, clearFromGame, isSagePath, markFromGame } from '../lib/backToGame'
 
 // The owner could not find the way back (2026-12-24): a button on the stage,
 // and an error page that says what broke where we test. Source-level checks.
@@ -62,4 +63,27 @@ test('no hook is called after the end screen returns early', () => {
   const late = lines.slice(at + 1).map((l, i) => [at + 2 + i, l] as const)
     .filter(([, l]) => /(^|[^A-Za-z0-9_.])use[A-Z][A-Za-z]*\s*[<(]/.test(l) && !l.trim().startsWith('//') && !l.trim().startsWith('*'))
   deepEqual(late.map(([n, l]) => `${n}: ${l.trim().slice(0, 80)}`), [])
+})
+
+// The owner's phone, 2026-12-27: a sage's page opened from the game had no way back to it.
+test('a sage page opened from the game offers the way back', () => {
+  for (const p of ['/he/sage/505', '/he/sage/505/', '/en/sage/2', '/he/sages']) ok(isSagePath(p), p)
+  for (const p of ['/he', '/he/time-quest', '/he/tower/505', '/he/sage', '/he/sage/2/x']) ok(!isSagePath(p), p)
+  equal(cameFromGame(), false, 'no storage: no button, and nothing thrown')
+  const kept = new Map<string, string>()
+  ;(globalThis as { sessionStorage?: unknown }).sessionStorage = {
+    getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => { kept.set(k, v) }, removeItem: (k: string) => { kept.delete(k) },
+  }
+  markFromGame(); equal(cameFromGame(), true)
+  clearFromGame(); equal(cameFromGame(), false)
+  delete (globalThis as { sessionStorage?: unknown }).sessionStorage
+  // One listener in the game covers every link; it sits above the end screen's return (the hooks test below it).
+  ok(/addEventListener\('click', leaving, true\)/.test(quest))
+  for (const page of ['app/[locale]/sage/[id]/page.tsx', 'app/[locale]/sages/page.tsx'])
+    ok(/<BackToGame locale=\{/.test(readFileSync(join(root, page), 'utf8')), page)
+})
+
+test('the opening: the two travellers stand side by side, and a low screen can still scroll to the top', () => {
+  ok(/\.openingCards\s*\{[^}]*grid-template-columns:\s*1fr 1fr/.test(css))
+  ok(/\.opening\s*\{[^}]*justify-content:\s*safe center/.test(css))
 })

@@ -49,6 +49,7 @@ import {
   DIR_WORD, GUEST_GUIDE_MS, guestChipAction,
 } from './daily'
 import { dayNumber } from '@/lib/today'
+import { clearFromGame, isSagePath, markFromGame } from '@/lib/backToGame'
 import { localStyle } from './locals'
 import { deriveHall, hallWorld } from './beitMidrash'
 import { GatePassage } from './GatePassage'
@@ -181,6 +182,17 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   const map: StationMap = useMemo(() => decodeMap(stop.period, FILE.maps[stop.period]), [stop.period])
   useEffect(() => { setQuiet(loadCalm()); setHeroKey(loadHero()); setVoiceOn(loadVoice()) }, [])
   useEffect(() => () => stopSpeaking(), [])
+  // A link out to a sage's page leaves a mark, so that page can offer the way back (lib/backToGame.ts).
+  // One listener for every link of the game, the end screen's included.
+  useEffect(() => {
+    clearFromGame()
+    const leaving = (e: MouseEvent) => {
+      const link = e.target instanceof Element ? e.target.closest('a') : null
+      if (link && link.origin === location.origin && isSagePath(link.pathname)) markFromGame()
+    }
+    document.addEventListener('click', leaving, true)
+    return () => document.removeEventListener('click', leaving, true)
+  }, [])
   useEffect(() => { once('open', () => track('quest_open', { locale: 'he' })) }, [once])
 
   const nextArt = useMemo(() => {

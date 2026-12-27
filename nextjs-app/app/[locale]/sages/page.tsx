@@ -6,6 +6,7 @@ import { getAllSages } from '@/lib/serverData'
 import { sageIndexGroups } from '@/lib/sageIndex'
 import { SAGE_INDEX_TEXT } from '@/lib/sageIndexText'
 import { SageIndex } from '@/components/sages/SageIndex'
+import { BackToGame } from '@/components/sages/BackToGame'
 import { SiteTopBar } from '@/components/layout/SiteTopBar'
 
 interface PageProps {
@@ -32,6 +33,7 @@ export default async function SagesIndexPage({ params }: PageProps) {
       <main id="main">
         <SageIndex locale={locale} groups={sageIndexGroups(locale)} />
       </main>
+      <BackToGame locale={locale} />
     </div>
   )
 }

@@ -1198,7 +1198,10 @@
 .quest[data-calm] .burst { animation: none; }
 @media (prefers-reduced-motion: reduce) { .burst { animation: none; } }
 
-/* The opening: the game's name, the two travellers large, one sound choice. */
+/* The opening: the game's name, the two travellers side by side, one sound
+   choice: all of it on one phone screen (the owner's phone, 2026-12-27: the
+   cards stood one above the other and pushed the name off the top). "safe"
+   keeps the top reachable on a screen lower than the content. */
 .opening {
   position: absolute;
   inset: 0;
@@ -1206,7 +1209,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   gap: .8rem;
   padding: 1rem;
   background: linear-gradient(180deg, #0b0d11cc 0%, #0b0d11ee 55%, #0b0d11f6 100%);
@@ -1215,14 +1218,14 @@
 .openingTitle { margin: 0; font-size: clamp(2.4rem, 12vw, 4.2rem); font-weight: 900; color: #fff3d2; text-shadow: 4px 4px 0 #241a07; line-height: 1; }
 .openingTitle em { font-style: normal; color: var(--gold); }
 .openingAsk { margin: 0; font-size: 1.15rem; font-weight: 700; color: #f6ecd4; }
-.openingCards { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+.openingCards { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; width: min(100%, 21rem); }
 .openingCard {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: .15rem;
-  min-width: 9.5rem;
-  padding: .8rem .9rem .7rem;
+  min-width: 0;
+  padding: .55rem .4rem .5rem;
   border-radius: 1.1rem;
   border: 3px solid #6b5f48;
   background: linear-gradient(180deg, #fbf1d8, #ead7ac);
@@ -1233,8 +1236,8 @@
 }
 .openingCard[data-on] { border-color: #f0c267; outline: 4px solid #f0c267; outline-offset: 2px; }
 .openingFigures { display: flex; align-items: flex-end; gap: .3rem; }
-.openingName { font-size: 1.5rem; font-weight: 900; }
-.openingLine { font-size: 1rem; font-weight: 700; color: #6b4a1a; }
+.openingName { font-size: 1.25rem; font-weight: 900; }
+.openingLine { font-size: .95rem; font-weight: 700; color: #6b4a1a; }
 .openingSound { display: flex; gap: .8rem; }
 .openingGo {
   display: flex;
