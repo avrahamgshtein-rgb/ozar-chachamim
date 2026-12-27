@@ -31,6 +31,13 @@ export interface Progress {
   met: Record<string, string[]>
 }
 
+/**
+ * A station is remembered by its host's roster id, so a new host needs the old
+ * one's id here, or everything collected in that station is dropped as unknown.
+ * 2026-12-27: Hillel (505) took the Second Temple from Ben Sira (1).
+ */
+const FORMER_HOSTS: Record<string, string> = { '1': '505' }
+
 const isKind = (value: unknown): value is FindKind => typeof value === 'string' && (FIND_KINDS as string[]).includes(value)
 
 export function readProgress(raw: unknown, ids: string[]): Progress {
@@ -42,8 +49,11 @@ export function readProgress(raw: unknown, ids: string[]): Progress {
   const current = typeof value.current === 'number' && Number.isInteger(value.current) && value.current >= 0 && value.current <= latest ? value.current : latest
   const finished = len > 0 && done === len && value.finished !== false
 
+  const stationOf = (id: string) => allowed.has(id) ? id : FORMER_HOSTS[id] ?? id
+
   const found: Record<string, FindKind[]> = {}
-  const add = (id: string, kind: FindKind) => {
+  const add = (key: string, kind: FindKind) => {
+    const id = stationOf(key)
     if (!allowed.has(id)) return
     const list = found[id] ?? (found[id] = [])
     if (!list.includes(kind)) list.push(kind)
@@ -62,9 +72,12 @@ export function readProgress(raw: unknown, ids: string[]): Progress {
 
   const met: Record<string, string[]> = {}
   if (value.met && typeof value.met === 'object') {
-    for (const [id, ids] of Object.entries(value.met as Record<string, unknown>)) {
-      if (!allowed.has(id) || !Array.isArray(ids)) continue
-      for (const sage of ids) {
+    for (const [key, sages] of Object.entries(value.met as Record<string, unknown>)) {
+      const id = stationOf(key)
+      if (!allowed.has(id) || !Array.isArray(sages)) continue
+      // The former host now stands in the street, and whoever finished his station has met him.
+      const all = id !== key && done > ids.indexOf(id) ? [...sages, key] : sages
+      for (const sage of all) {
         if (typeof sage !== 'string') continue
         const list = met[id] ?? (met[id] = [])
         if (!list.includes(sage)) list.push(sage)
