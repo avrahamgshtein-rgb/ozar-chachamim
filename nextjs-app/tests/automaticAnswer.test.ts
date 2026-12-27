@@ -62,7 +62,11 @@ async function main() {
     const byKind = (links: typeof he, kind: string) => links.filter(l => l.kind === kind)
     assert.deepEqual(byKind(he, 'page').map(l => l.href), ['/he/sage/594'])
     assert.deepEqual(byKind(he, 'research').map(l => l.href), ['/he/sage/594#research'])
-    assert.equal(byKind(he, 'listen').length, 0, 'Rashi has no episode, so no chip for one')
+    // Rashi's episode was attached to his card on 2026-12-27; R. Yom-Tov Lipmann Heller (328) has none in the podcast (tests/episodeLinks.test.ts)
+    assert.deepEqual(byKind(he, 'listen').map(l => l.href), ['/he/sage/594#listen'])
+    const heller = referralAnswer(await ask('מי היה רבי יום טוב ליפמן הלר?', 'he'), 'he').links
+    assert.equal(byKind(heller, 'page')[0]?.href, '/he/sage/328', 'he is the sage the answer leads with')
+    assert.equal(byKind(heller, 'listen').length, 0, 'he has no episode, so no chip for one')
     assert.ok(byKind(he, 'related').length >= 1 && byKind(he, 'related').every(l => /^\/he\/sage\/\d+$/.test(l.href)), 'relatives link to their pages')
     // the Rambam has an episode, and a Sefaria or Wikisource page decides the writings chip
     const rambam = referralAnswer(await ask('מי היה הרמב״ם?', 'he'), 'he').links

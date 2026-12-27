@@ -81,9 +81,12 @@
   "520",
   "525",
   "526",
+  "531",
   "533",
   "541",
   "549",
+  "562",
+  "564",
   "565",
   "567",
   "590",
@@ -2778,6 +2781,33 @@
    ],
    "note": "AI illustration; box clear of the dark figure on the left"
   },
+  "544": {
+   "label": "רבי יוסף שלמה דלמדיגו – יש״ר מקנדיה",
+   "episode": "2lm6saPwtEQcZ8XmgdEkfP",
+   "title": "יש\"ר מקנדיה - בין גלילאו לבית המדרש",
+   "image": "2f8666e1ade9ac324011d73d",
+   "kind": "illustration",
+   "crop": [
+    215,
+    78,
+    240
+   ],
+   "note": "a dark cover; a wall map with a small illegible place name behind him, the star ornament on the bookcase almost wholly outside",
+   "title_confirmed": "יש\"ר מקנדיה is his acronym (Yosef Shlomo, the physician) and stands in his roster label with gershayim"
+  },
+  "545": {
+   "label": "רבי יצחק חזקיה למפרונטי",
+   "episode": "7AaAvHK6I1c5sZj4vCcH9w",
+   "title": "רבי יצחק למפרונטי - הרב, הרופא ומחבר \"פחד יצחק\"",
+   "image": "3a615e7f3b395b09e189f1b2",
+   "kind": "illustration",
+   "crop": [
+    370,
+    60,
+    270
+   ],
+   "note": "a painted likeness in a beret at the right of the cover"
+  },
   "550": {
    "label": "רבן שמעון בן גמליאל הראשון",
    "episode": "3VkOzr5s5Qg4QmzPUe7nWG",
@@ -2934,6 +2964,19 @@
    ],
    "note": "AI illustration; the star mark is at the bottom right, outside the box"
   },
+  "589": {
+   "label": "רבי נתן מברסלב (מנמירוב)",
+   "episode": "0EBG5lPyponPFy7vAgSaR4",
+   "title": "אור ברסלב: תורת רבי נחמן ומפעל רבי נתן",
+   "image": "5001fb691b2b3989cecc457c",
+   "kind": "illustration",
+   "crop": [
+    180,
+    50,
+    280
+   ],
+   "note": "one figure on the cover of an episode about R. Nachman and R. Natan together; taken as R. Natan: an old man with a white beard, writing (R. Nachman died at 38, and R. Natan wrote his teachings down); the star watermark at the bottom right of the cover is outside the crop"
+  },
   "591": {
    "label": "רבן גמליאל דיבנה",
    "episode": "0ufYEm4mK1VJIuNFrlPD8h",
@@ -2960,6 +3003,19 @@
    ],
    "note": "infographic; box under the title text and clear of the soldier at the right"
   },
+  "594": {
+   "label": "רש\"י (רבי שלמה יצחקי)",
+   "episode": "6v1BTcJ3ATMmHTBzU1yJ4Y",
+   "title": "רש\"י - חכם שפתח את התורה והתלמוד לכל יהודי",
+   "image": "0f99d87a26df0511c8c0930a",
+   "kind": "illustration",
+   "crop": [
+    165,
+    110,
+    270
+   ],
+   "note": "at his desk writing a scroll, vineyards in the window; the church on the hill is right of the crop"
+  },
   "597": {
    "label": "שמואל הנגיד",
    "episode": "3YUANz5PhKviQJ1xCDKbVQ",
@@ -2985,6 +3041,32 @@
     160
    ],
    "note": "he stands small in a wide scene; the smallest crop that holds his head and shoulders. A faint line drawing of a town facade touches the right edge"
+  },
+  "599": {
+   "label": "רבי ישעיה הלוי הורוויץ (השל״ה הקדוש)",
+   "episode": "10Qa3MdUjeFYKGrqVagXvn",
+   "title": "השל\"ה הקדוש ואור החיים הקדוש – שני קולות, מהפכה אחת",
+   "image": "4fd39744216f917eb5b99791",
+   "kind": "illustration",
+   "crop": [
+    5,
+    60,
+    260
+   ],
+   "note": "two figures facing each other, the Shelah and the Or HaChaim; he is the left one, who holds the book lettered Shnei Luchot HaBrit; the crop holds him alone, above the book"
+  },
+  "600": {
+   "label": "רבי אברהם בן הרמב״ם",
+   "episode": "7fi48FzfLZ1fjjSa9o0Z8w",
+   "title": "ר' אברהם בן הרמב\"ם – הבן שלא הסתפק בצל של אביו",
+   "image": "25c6a3e632831ae237f37a19",
+   "kind": "illustration",
+   "crop": [
+    195,
+    248,
+    240
+   ],
+   "note": "seen from the front in a turban; the two lit pictures at his sides are outside the crop"
   },
   "601": {
    "label": "רבנו חזקיה די סילוה (פרי חדש)",
@@ -3233,6 +3315,19 @@
    ],
    "note": "AI illustration"
   },
+  "627": {
+   "label": "רבי אברהם בן שלמה הלוי בוקראט",
+   "episode": "7fW2S1VJ1vA7F76rHg5Eq3",
+   "title": "רבי אברהם בוקראט - החכם שגורש מספרד ויצא להגנתו של רש\"י",
+   "image": "af121867a040071dc40d8e42",
+   "kind": "illustration",
+   "crop": [
+    165,
+    30,
+    270
+   ],
+   "note": "the crop keeps the two city names, the map and the lettered books out; small walkers of the background street at its left edge"
+  },
   "629": {
    "label": "מרים הנביאה",
    "episode": "7kOM2DavDUXYPcc4dWRv9A",
@@ -3349,6 +3444,32 @@
     255
    ],
    "note": "AI painting; the sage writing, the title page of Beit Shmuel at the right (outside the box, x>=405); the coat of a second scholar behind him shows at the right edge, his face does not"
+  },
+  "646": {
+   "label": "רבי חיים בנבנשתי (בעל כנסת הגדולה)",
+   "episode": "0kAaubmh6YSEQXDa91J4z7",
+   "title": "רבי חיים בנבנשת - הפוסק שהכניס את עולם ההלכה ל\"כנסת הגדולה\" ונקלע לסערת משיח השקר",
+   "image": "d0a2c2bb17e3f38501faee4b",
+   "kind": "illustration",
+   "crop": [
+    185,
+    124,
+    285
+   ],
+   "note": "a poster cover with panels and a title banner; the crop holds the central figure alone and starts under the banner, clear of all text"
+  },
+  "647": {
+   "label": "רבי אליהו די וידאש (בעל ראשית חכמה)",
+   "episode": "76K7eIOsiEZILwlbUJNdg0",
+   "title": "רבי אליהו די וידאש - כיצד הופכים את סודות התורה לדרך חיים?",
+   "image": "db75c5aad2998430cac9e4f4",
+   "kind": "illustration",
+   "crop": [
+    125,
+    20,
+    290
+   ],
+   "note": "writing by an oil lamp, Safed in the window; whole head in, no text"
   },
   "657": {
    "label": "רבי יאיר חיים בכרך (בעל חוות יאיר)",
@@ -5195,9 +5316,15 @@
   },
   "531": {
    "label": "הרב רפאל יהודה מנחם לוי – רבי יהודה מרגוזה",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "2vnsQe29gJwAhGdJrpMnOx",
+   "reason": "photo",
+   "note": "an old sepia photograph, soft, head and shoulders filling the cover; approved under the owner's category approval of photographs; no star watermark",
+   "crop": [
+    0,
+    0,
+    640
+   ],
+   "image": "157d965f9bb6221a7a362e95"
   },
   "532": {
    "label": "הרבנית בת שבע אסתר קניבסקי",
@@ -5234,18 +5361,6 @@
     620
    ],
    "image": "074eea39e70a6ffb42dbdf9e"
-  },
-  "544": {
-   "label": "רבי יוסף שלמה דלמדיגו – יש״ר מקנדיה",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
-  "545": {
-   "label": "רבי יצחק חזקיה למפרונטי",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
   },
   "546": {
    "label": "רבי ישראל ליפשיץ",
@@ -5315,21 +5430,39 @@
   },
   "562": {
    "label": "הרב אהרן קוטלר",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "1CTQVDse1sl99TfKNyAhFV",
+   "reason": "photo",
+   "note": "a colour photograph, head and shoulders filling the cover; approved under the owner's category approval of photographs; no star watermark",
+   "crop": [
+    0,
+    0,
+    640
+   ],
+   "image": "4e80c800410746abb3645535"
   },
   "563": {
    "label": "הרב יוסף יצחק שניאורסון (הריי\"צ)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "3QkTdyejekA0sKfiRWF9aY",
+   "reason": "photo",
+   "note": "a black-and-white photograph of a man with no visible head covering; not added to _approved_photos, it waits for the owner to confirm the picture; no star watermark",
+   "crop": [
+    60,
+    60,
+    560
+   ],
+   "image": "4bc294141c68a8f41178a1c1"
   },
   "564": {
    "label": "הרב לורד יונתן זקס",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "5Nb4q8asPUOY9pKmsbsGe3",
+   "reason": "photo",
+   "note": "uncertain: between a photograph and a realistic AI picture, so it carries the picture caption; approved under the owner's category approval of photographs",
+   "crop": [
+    190,
+    190,
+    270
+   ],
+   "image": "4f728ea50ec484cd758288dd"
   },
   "565": {
    "label": "הרב מרדכי עטיה",
@@ -5369,9 +5502,9 @@
   },
   "569": {
    "label": "יוסל מרוסהיים",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "7CQqiqIUABgFPBcrTXHbAk",
+   "reason": "quality",
+   "note": "a painting signed by a modern artist (Wagner, 197.); the head is about 90 px high and turned away in profile"
   },
   "570": {
    "label": "יעקב אבינו",
@@ -5445,12 +5578,6 @@
    "reason": "quality",
    "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
   },
-  "589": {
-   "label": "רבי נתן מברסלב (מנמירוב)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
   "590": {
    "label": "רבי רפאל ברוך טולידאנו",
    "episode": "4XGMsg0fqvcNjnBiTSe0hE",
@@ -5469,12 +5596,6 @@
    "reason": "quality",
    "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
   },
-  "594": {
-   "label": "רש\"י (רבי שלמה יצחקי)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
   "595": {
    "label": "שלמה המלך",
    "episode": "",
@@ -5483,18 +5604,6 @@
   },
   "596": {
    "label": "שמואל הנביא",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
-  "599": {
-   "label": "רבי ישעיה הלוי הורוויץ (השל״ה הקדוש)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
-  "600": {
-   "label": "רבי אברהם בן הרמב״ם",
    "episode": "",
    "reason": "no-episode",
    "note": "no spotify_url"
@@ -5525,9 +5634,9 @@
   },
   "612": {
    "label": "ר' משה מנדלסון (רמבמ\"ן)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
+   "episode": "3fqImlQRUNZZRwEQZYA2xE",
+   "reason": "quality",
+   "note": "a dark painted close-up: the top of the head is cut by the edge of the cover, so no crop holds it whole"
   },
   "614": {
    "label": "סוליקא חג'ואל",
@@ -5558,12 +5667,6 @@
     490
    ],
    "image": "2108ebd5a9a70717a8526ef4"
-  },
-  "627": {
-   "label": "רבי אברהם בן שלמה הלוי בוקראט",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
   },
   "628": {
    "label": "רבי מאיר אבן אלדבי",
@@ -5617,18 +5720,6 @@
   },
   "645": {
    "label": "רבי שלמה סיריליו",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
-  "646": {
-   "label": "רבי חיים בנבנשתי (בעל כנסת הגדולה)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
-  "647": {
-   "label": "רבי אליהו די וידאש (בעל ראשית חכמה)",
    "episode": "",
    "reason": "no-episode",
    "note": "no spotify_url"
