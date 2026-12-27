@@ -256,8 +256,17 @@ test('the roads: he stands on the Rambam\'s list, and the students the Rambam an
 
 test('the chat finds him for "רבי יוחנן" and Rabban Yochanan ben Zakkai for "רבן יוחנן בן זכאי", in every language', () => {
   const first = (q: string, loc: 'he' | 'en' | 'ru') => extractMentionedSages(q, sages, localNamesFor(sages, loc)).map(m => m.sage.id)
-  for (const q of ['מי היה רבי יוחנן?', 'ספר לי על רבי יוחנן', 'מה לימד רבי יוחנן וריש לקיש?', 'מי היה רבי יוחנן בר נפחא?']) {
+  for (const q of ['מי היה רבי יוחנן?', 'ספר לי על רבי יוחנן', 'מי היה רבי יוחנן בר נפחא?']) {
     assert.equal(first(q, 'he')[0], '716', q)
+  }
+  // A question that also names ריש לקיש in full: since he joined the roster on 27 December 2026 (721)
+  // the matcher leads with him, by its own rule that the sage more of whose name the question holds
+  // comes first ("ריש לקיש" is his whole label, "רבי יוחנן" is two words of four). Both are found.
+  {
+    const q = 'מה לימד רבי יוחנן וריש לקיש?'
+    const ids = first(q, 'he')
+    assert.equal(ids[0], '721', q)
+    assert.ok(ids.includes('716'), `${q}: Rabbi Yochanan is not offered`)
   }
   for (const q of ['רבן יוחנן בן זכאי', 'מי היה רבן יוחנן בן זכאי?', 'מה עשה רבי יוחנן בן זכאי ביבנה']) {
     assert.equal(first(q, 'he')[0], '592', q)
