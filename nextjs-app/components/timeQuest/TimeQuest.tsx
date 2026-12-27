@@ -8,6 +8,7 @@ import dynamic from 'next/dynamic'
 // until then, and the game's own bundle is unchanged for everyone else.
 const NumberGate = dynamic(() => import('./NumberGate'), { ssr: false })
 import type { TimeStop } from '@/lib/timeQuest'
+import type { TalkPerson, TalkTopicId } from './talkTypes'
 import styles from './TimeQuest.module.css'
 import mapFile from '../../public/time-quest/maps.json'
 import { PressPad, WorldCanvas, type Marker, type WorldHandle } from './WorldCanvas'
@@ -541,6 +542,31 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
     track('quest_voice', { state: next ? 'on' : 'off' })
   }
   const closeSheet = () => { setSheet(null); world.current?.focus() }
+  // The conversations (round 33). Events carry the century and fixed words only.
+  const asker = { name: hero.name, feminine: hero.key === 'shira' }
+  const talked = (period: TimeStop['period'], who: 'host' | 'local') => (topic: TalkTopicId | 'walk') => {
+    track('quest_talk', { period: period, topic: topic, who: who })
+  }
+  const answeredAsk = (period: TimeStop['period']) => (ok: boolean) => {
+    playCue(ok ? 'right' : 'wrong')
+    track('quest_answer', { period: period, ok: ok ? 'yes' : 'no', kind: 'talk' })
+  }
+  const waitsAt = (n: number) => ({ line: `מחכה בתחנה ${n + 1}: ${stops[n].scene}` })
+  // Someone in this street: close the card, walk to him, and open his on arrival.
+  const whereInStreet = (person: TalkPerson) => {
+    const at = person.at
+    if (!at) return {}
+    if (at.station !== index) return waitsAt(at.station)
+    return { walk: () => {
+      stopSpeaking()
+      setSheet(null)
+      world.current?.focus()
+      const n = at.local
+      if (n === 'host') world.current?.walkTo(map.poi.guide, () => interact('guide'))
+      else world.current?.walkToLocal(n, () => interact(`local:${n}`))
+    } }
+  }
+  const whereFromAlbum = (person: TalkPerson) => person.at ? waitsAt(person.at.station) : {}
   // The Temple layer: the court underneath stays as it is (place, day or night).
   const openTemple = (place: TempleSceneId | null) => { stopSpeaking(); setSheet(null); setTemple({ place }) }
   const closeTemple = () => { setTemple(null); requestAnimationFrame(() => world.current?.focus()) }
@@ -722,7 +748,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
           {opening && <Opening mode={opening} current={heroKey} onPick={pickHero}
             onStay={() => { setPicking(false); world.current?.focus() }} />}
           {/* Every answer comes back inside the frame the question was asked in. */}
-      {sheet?.kind === 'encounter' && <Encounter stop={stop} hasClue={finds.includes('clue')}
+      {sheet?.kind === 'encounter' && <Encounter key={stop.id} stop={stop} hasClue={finds.includes('clue')}
+        asker={asker} onTalk={talked(stop.period, 'host')} onAsk={answeredAsk(stop.period)} whereOf={court ? undefined : whereInStreet}
         onSolved={afterEncounter} onClose={closeSheet}
         onAnswer={ok => { playCue(ok ? 'right' : 'wrong'); track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'host' }) }}
         autoRead={voiceOn && hasVoice} quiet={quiet} />}
@@ -731,7 +758,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
         onAnswer={ok => { playCue(ok ? 'right' : 'wrong'); track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'gate' }) }} />}
       {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find} onClose={closeSheet} />}
       {sheet?.kind === 'local' && stop.locals[sheet.index] &&
-        <LocalCard local={stop.locals[sheet.index]} era={stop.era} period={stop.period} index={sheet.index} onClose={closeSheet} quiet={quiet} autoRead={voiceOn && hasVoice} />}
+        <LocalCard key={stop.locals[sheet.index].id} local={stop.locals[sheet.index]} era={stop.era} period={stop.period} index={sheet.index} onClose={closeSheet} quiet={quiet} autoRead={voiceOn && hasVoice}
+          asker={asker} onTalk={talked(stop.period, 'local')} onAsk={answeredAsk(stop.period)} whereOf={court ? undefined : whereInStreet} />}
       {sheet?.kind === 'guest' && guest && <PanelSheet title="אורח היום" onClose={closeSheet}>
         <div className={styles.guestCard}>
           <SpriteArt style={guestStyle(guest)} scale={4} whole className={styles.guestCardArt} />
@@ -747,7 +775,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
         const person = sheet.local === 'host' ? at : at.locals[sheet.local]
         if (!person) return null
         const back = () => { setAlbumPage(sheet.station); setSheet({ kind: 'journal' }) }
-        return <LocalCard local={{ id: person.id, name: person.name, years: person.years, place: person.place, bio: person.bio, feminine: person.feminine, portrait: person.portrait }}
+        return <LocalCard key={person.id} asker={asker} onTalk={talked(at.period, sheet.local === 'host' ? 'host' : 'local')} onAsk={answeredAsk(at.period)} whereOf={whereFromAlbum}
+          local={{ id: person.id, name: person.name, years: person.years, place: person.place, bio: person.bio, feminine: person.feminine, portrait: person.portrait, talk: person.talk }}
           host={sheet.local === 'host'} era={at.era} period={at.period} index={sheet.local === 'host' ? 0 : sheet.local}
           onClose={back} quiet={quiet} autoRead={voiceOn && hasVoice} />
       })()}
@@ -770,7 +799,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
           setSheet(card)
           const at = stops[s.station]
           const person = card.local === 'host' ? at : at.locals[card.local]
-          if (person) readCard({ kind: 'local', local: { id: person.id, name: person.name, years: person.years, place: person.place, bio: person.bio, feminine: person.feminine, portrait: person.portrait } })
+          if (person) readCard({ kind: 'local', local: { id: person.id, name: person.name, years: person.years, place: person.place, bio: person.bio, feminine: person.feminine, portrait: person.portrait, talk: person.talk } })
         }}
         onOpenFind={(station, find) => { setSheet({ kind: 'albumFind', station, find }); readCard({ kind: 'find', stop: stops[station], find }) }}
         onClose={closeSheet} onJump={goTo}>

@@ -1968,3 +1968,31 @@ button.sticker { cursor: pointer; }
 }
 .backStation:hover { border-color: var(--gold); }
 .backStation:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- a conversation (round 33) ---------- */
+.talkFoot { display: grid; gap: .4rem; min-width: 0; }
+/* A phone: one row that scrolls sideways, so the foot stays short. */
+.topics { display: flex; gap: .4rem; min-width: 0; overflow-x: auto; padding: 2px 2px 5px; }
+.sheet .topic {
+  flex: none;
+  min-height: 44px;
+  padding: .3rem .8rem;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: #fbf3df;
+  color: #2a1a06;
+  border: 2px solid var(--era-shade, #6b4a1c);
+  border-radius: 999px;
+  box-shadow: 0 2px 0 var(--era-shade, #6b4a1c);
+}
+.sheet .topic[aria-pressed="true"] { background: #f0c267; color: #241a07; }
+@media (min-width: 700px) { .topics { flex-wrap: wrap; overflow: visible; } }
+.exchange { display: grid; gap: .55rem; min-width: 0; }
+.dlgTalk .askerLine { margin: 0; font-size: 1rem; font-weight: 900; color: #5a3600; }
+/* With the question above it, the answer's bubble has no tail to point. */
+.dlgTalk .exchange[data-topic] .speech::before, .dlgTalk .exchange[data-topic] .speech::after { display: none; }
+.dlgTalk .askCount, .dlgFoot .askCount { margin: 0; font-size: .85rem; font-weight: 700; color: #4a3518; }
+.dlgFoot .ask { margin: 0; font-size: 1.125rem; line-height: 1.4; color: #2a1a06; outline: none; }
+.dlgTalk .whereLine { margin: 0; font-size: 1rem; color: #4a3518; }

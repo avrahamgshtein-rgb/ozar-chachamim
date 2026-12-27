@@ -27,6 +27,8 @@ import {
 export type Marker = { id: string; kind: MarkerKind; at: Point; label: string; taken: boolean }
 export type WorldHandle = {
   walkTo: (target: Point, onArrive?: () => void) => void
+  /** Walk up to the n-th street sage and stop beside him (round 33). */
+  walkToLocal: (n: number, onArrive?: () => void) => void
   stop: () => void
   focus: () => void
   position: () => Point
@@ -603,6 +605,14 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
 
   useImperativeHandle(handle, () => ({
     walkTo,
+    walkToLocal: (n: number, onArrive?: () => void) => {
+      const at = standing.current.find(sage => sage.index === n)?.pos
+      if (!at) return
+      // A step to one side, inside talking range, so the two are both seen.
+      const beside = [{ x: at.x + 10, y: at.y }, { x: at.x - 10, y: at.y }, { x: at.x, y: at.y + 10 }]
+        .find(p => standable(map, p.x, p.y))
+      walkTo(beside ?? at, onArrive)
+    },
     stop: () => { route.current = []; arrive.current = null },
     focus: () => canvasRef.current?.focus(),
     position: () => pos.current,
@@ -622,7 +632,7 @@ export function WorldCanvas({ handle, map, nextArt, quiet, period, guideName, gu
       if (dir) nudge.current = { dx: dir.dx, dy: dir.dy, t: .11 }
     },
     release: (key: string) => { held.current.delete(key) },
-  }), [walkTo])
+  }), [walkTo, map])
 
   /** One fixed update of the world: input, movement, camera, air. */
   const advance = useCallback((dt: number) => {

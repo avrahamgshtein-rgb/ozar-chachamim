@@ -2,6 +2,8 @@ import { bookTies, type BookTie } from './questBookTie'
 import type { RouteKey } from './kidsJourney'
 import { ALL_PERIODS, ERA_LABELS, type Connection, type Period, type Sage } from './types'
 import type { TeachPair } from '../components/timeQuest/hallTypes'
+import { NO_TALK, type CharacterTalk } from '../components/timeQuest/talkTypes'
+import { talkFor, type TalkWorld } from './timeQuestTalk'
 import { labelParts } from './displayName'
 import { portraitAlt, portraitCredit, portraitOf } from './portraits'
 import { isPerson } from './person'
@@ -13,7 +15,9 @@ import mapFile from '../public/time-quest/maps.json'
 const MAPS = mapFile as unknown as MapFile
 
 type Encounter = { id: string; scene: string; question: string; choices: [string, string, string]; correct: 0 | 1 | 2; note: string; art: 'camp' | 'hills' | 'city' | 'river' | 'study' }
-export type TimeStop = Encounter & { period: Period; era: string; name: string; years: string; place: string; bio: string; feminine: boolean; book: Partial<Record<RouteKey, BookTie>>; locals: QuestLocal[]; portrait: QuestFace | null }
+export type TimeStop = Encounter & { period: Period; era: string; name: string; years: string; place: string; bio: string; feminine: boolean; book: Partial<Record<RouteKey, BookTie>>; locals: QuestLocal[]; portrait: QuestFace | null
+  /** What the traveller can ask the host and what the host asks back (round 33); see lib/timeQuestTalk.ts. */
+  talk: CharacterTalk }
 
 /**
  * Another sage of the same century, standing somewhere in the station.
@@ -29,6 +33,8 @@ export type QuestLocal = {
   id: string; name: string; years: string; place: string; bio: string; feminine: boolean
   /** His face from his podcast episode, when the site has one; see `portraitFor`. */
   portrait: QuestFace | null
+  /** What the traveller can ask and what the sage asks back (round 33); see lib/timeQuestTalk.ts. */
+  talk: CharacterTalk
 }
 /**
  * How many of the century's sages stand in its station.
@@ -118,6 +124,7 @@ function localsFor(period: Period, exclude: string, all: Sage[], want: number, l
     bio: opening(sage.bio, 190),
     feminine: (sage.tags ?? []).includes('נשים'),
     portrait: portraitFor(sage.id, labelParts(sage.label).name),
+    talk: NO_TALK,
   }))
 }
 
@@ -159,9 +166,11 @@ export function buildTimeQuest(
   getSage: (id: string) => Sage | null,
   getAll: () => Sage[] = () => [],
   links: (id: string) => number = () => 0,
+  /** The merged corpus links: what a character names when asked who taught him. None: nobody is named. */
+  connections: Connection[] = [],
 ): TimeStop[] {
   const all = getAll()
-  return ALL_PERIODS.map(period => {
+  const stops: TimeStop[] = ALL_PERIODS.map(period => {
     const encounter = STOPS[period]
     const sage = getSage(encounter.id)
     if (!sage || sage.period !== period) throw new Error('Time Quest: invalid catalog reference ' + encounter.id + ' (' + period + ')')
@@ -179,8 +188,32 @@ export function buildTimeQuest(
       bio: opening(sage.bio, 255),
       locals: localsFor(period, encounter.id, all, LOCALS_PER_STATION, links),
       portrait: portraitFor(encounter.id, labelParts(sage.label).name),
+      talk: NO_TALK,
     }
   })
+  // The conversations are built last: an answer that names a teacher says where
+  // he stands in the game, and a question's wrong options come from the whole cast.
+  const where: TalkWorld['where'] = new Map()
+  const cast: TalkWorld['cast'] = []
+  stops.forEach((stop, station) => {
+    const add = (person: { id: string; name: string; place: string; feminine: boolean }, local: number | 'host') => {
+      if (where.has(person.id)) return
+      where.set(person.id, { station, local })
+      cast.push({ id: person.id, name: person.name, period: stop.period, place: person.place, works: getSage(person.id)?.works ?? [], feminine: person.feminine })
+    }
+    add(stop, 'host')
+    stop.locals.forEach((local, i) => add(local, i))
+  })
+  const world: TalkWorld = { getSage, connections, where, cast, degree: links }
+  for (const stop of stops) {
+    const host = getSage(stop.id)
+    if (host) stop.talk = talkFor(host, stop.bio, world)
+    for (const local of stop.locals) {
+      const sage = getSage(local.id)
+      if (sage) local.talk = talkFor(sage, local.bio, world)
+    }
+  }
+  return stops
 }
 
 /** Everyone the traveller can speak to: each station's host and the sages in its street. */

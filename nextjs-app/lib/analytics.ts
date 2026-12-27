@@ -44,7 +44,7 @@ export type AnalyticsEvent =
   | 'quest_open'          // the game Gates of Time was opened            { locale }
   | 'quest_station'       // a station became the current one (once per station per page view) { period }
   | 'quest_meet'          // the card of a sage of the century opened for the first time { period }
-  | 'quest_answer'        // the host's question or the time gate was answered, right or wrong { period, ok: yes|no, kind: host|gate }
+  | 'quest_answer'        // the host's question or the time gate was answered, right or wrong { period, ok: yes|no, kind: host|gate|talk }
   | 'quest_finish'        // the whole journey was finished                { stations, met: '0-20'|'21-50'|'51-85'|'86+' }
   | 'quest_hall'          // the Beit Midrash card was opened                { state: open }
   | 'quest_bundle'        // a bundle was completed in play, never on load { bundle: foundation|walls|shelves|lamp|window|roof }
@@ -53,6 +53,7 @@ export type AnalyticsEvent =
   | 'quest_court'         // a court of the Temple was entered, or its night was seen (once per entry) { stage: enter|azara|night }
   | 'quest_temple'        // the Temple windows: the map, a window, a service, the questions { stage: map|open|service|quiz, place: <scene id>|map }
   | 'quest_memory'        // the memory game was finished { pairs: 4|6|8, moves: best|good|more }
+  | 'quest_talk'          // a character was asked something, or walked to from an answer { period, topic: <topic id>|walk, who: host|local }
 
 type Props = Record<string, string | number | boolean | null>
 
