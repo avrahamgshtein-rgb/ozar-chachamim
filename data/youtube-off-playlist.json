@@ -1,5 +1,5 @@
 {
- "_about": "Official owner uploads independently verified and not in the checked-in playlist snapshot (original verification 2026-12-04).",
+ "_about": "Official owner uploads independently verified and not in the checked-in playlist snapshot (original verification 2026-12-04). 2026-12-27: added 18 videos for sages 717–722, verified by exact publication titles, owner handle and channel ID, oEmbed and public watch-page player metadata (lengthSeconds); language mapped from the independently identified publication variants and matching titles and descriptions, confirmed in the neutral English watch-page UI for all 18. The YouTube Data API was unavailable (403); defaultLanguage was not read, and no playback test is implied.",
  "channel_id": "UCzTbziZCqE5QD7yZvNWFy0A",
  "sages": {
   "556": {
@@ -284,6 +284,144 @@
      "lang": "ru",
      "seconds": 389,
      "title": "Рабби Йоханан бар Напаха - величайший амора Земли Израиля, учивший искать истину со смирением"
+    }
+   ]
+  },
+  "717": {
+   "label": "רבי אלעזר הקפר",
+   "videos": [
+    {
+     "id": "PiQVdYxYRsk",
+     "lang": "he",
+     "seconds": 1601,
+     "title": "רבי אלעזר הקפר - מדוע דווקא מי שמשפיל את עצמו הוא שנשאר לעמוד?"
+    },
+    {
+     "id": "7091yq1rMvQ",
+     "lang": "en",
+     "seconds": 517,
+     "title": "Rabbi Elazar HaKappar - Why Is It the One Who Humbles Himself Who Remains Standing?"
+    },
+    {
+     "id": "N4aEsviRKh8",
+     "lang": "ru",
+     "seconds": 534,
+     "title": "Рабби Эльазар ха-Каппар - Почему именно тот, кто смиряет себя, остаётся стоять?"
+    }
+   ]
+  },
+  "718": {
+   "label": "רבי יהושע בן לוי",
+   "videos": [
+    {
+     "id": "L4zqGBJM4RY",
+     "lang": "he",
+     "seconds": 1029,
+     "title": "רבי יהושע בן לוי - כיצד הופך לימוד תורה עם הנכד למעמד הר סיני?"
+    },
+    {
+     "id": "Uanr7MZ1z4U",
+     "lang": "en",
+     "seconds": 453,
+     "title": "Rabbi Yehoshua ben Levi - How Can Studying Torah with Your Grandson Bring You Back to Sinai?"
+    },
+    {
+     "id": "ew_LSxc91UQ",
+     "lang": "ru",
+     "seconds": 630,
+     "title": "Рабби Йегошуа бен Леви - Как, изучая Тору с внуком, вновь оказаться у горы Синай?"
+    }
+   ]
+  },
+  "719": {
+   "label": "רבי חנינא בן דוסא",
+   "videos": [
+    {
+     "id": "sup3MzkkwdQ",
+     "lang": "he",
+     "seconds": 1436,
+     "title": "רבי חנינא בן דוסא - כיצד זוכים שהמעשים יהיו מרובים מן החכמה?"
+    },
+    {
+     "id": "DE5GrBPsvbs",
+     "lang": "en",
+     "seconds": 643,
+     "title": "Rabbi Hanina ben Dosa - How Can We Merit Having Our Deeds Surpass Our Wisdom?"
+    },
+    {
+     "id": "E3D5xa94uiw",
+     "lang": "ru",
+     "seconds": 657,
+     "title": "Рабби Ханина бен Доса - Как удостоиться того, чтобы наши дела превосходили нашу мудрость?"
+    }
+   ]
+  },
+  "720": {
+   "label": "רבי יוסי בן קיסמא",
+   "videos": [
+    {
+     "id": "YfKL5HKFtPg",
+     "lang": "he",
+     "seconds": 959,
+     "title": "רבי יוסי בן קיסמא - מה יקר מכל הזהב שבעולם ומה באמת מלווה את האדם לנצח?"
+    },
+    {
+     "id": "obnBwuIVnRc",
+     "lang": "en",
+     "seconds": 444,
+     "title": "Rabbi Yose ben Kisma - What Is Worth More Than All the Gold in the World and Stays with Us Forever?"
+    },
+    {
+     "id": "5r0kAOIwHaE",
+     "lang": "ru",
+     "seconds": 337,
+     "title": "Рабби Йоси бен Кисма - Что дороже всего золота мира и что сопровождает человека вечно?"
+    }
+   ]
+  },
+  "721": {
+   "label": "ריש לקיש (רבי שמעון בן לקיש)",
+   "videos": [
+    {
+     "id": "9uysCxfTR7A",
+     "lang": "he",
+     "seconds": 1109,
+     "title": "ריש לקיש (רבי שמעון בן לקיש) - כיצד הופכים עוצמה לתורה וזדונות לזכויות?"
+    },
+    {
+     "id": "VfWSpFdh_AA",
+     "lang": "en",
+     "seconds": 323,
+     "title": "Reish Lakish (Rabbi Shimon ben Lakish) - How Can Strength Become Torah and Sins Become Merits?"
+    },
+    {
+     "id": "YVKFqG4-9pY",
+     "lang": "ru",
+     "seconds": 399,
+     "title": "Рейш Лакиш (рабби Шимон бен Лакиш) - Как превратить силу в Тору, а грехи в заслуги?"
+    }
+   ]
+  },
+  "722": {
+   "label": "רבי חנינא סגן הכהנים",
+   "videos": [
+    {
+     "id": "5i432weW9iM",
+     "lang": "he",
+     "seconds": 913,
+     "title": "רבי חנינא סגן הכהנים - כיצד בונים חיים של קדושה, אחריות ושלום"
+    },
+    {
+     "id": "-qxCbHlGxIA",
+     "lang": "en",
+     "seconds": 320,
+     "title": "Rabbi Hanina Segan ha-Kohanim - How to Build a Life of Holiness, Responsibility and Peace"
+    },
+    {
+     "id": "UEpoRgBeOkw",
+     "lang": "ru",
+     "seconds": 431,
+     "title": "Рабби Ханина Сган а-Коаним - Как построить жизнь, основанную на святости, ответственности и мире"
     }
    ]
   }
