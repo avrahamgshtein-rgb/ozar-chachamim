@@ -126,6 +126,24 @@ test('the sages added from the owner’s Drive have their videos, and Theodos of
   assert.equal(sageVideos('485', 'ru').length, 1)
 })
 
+test('the six December 19–26 sages have all three verified official uploads, under the matching language', () => {
+  const expected: Record<string, readonly string[]> = {
+    '717': ['PiQVdYxYRsk', '7091yq1rMvQ', 'N4aEsviRKh8'],
+    '718': ['L4zqGBJM4RY', 'Uanr7MZ1z4U', 'ew_LSxc91UQ'],
+    '719': ['sup3MzkkwdQ', 'DE5GrBPsvbs', 'E3D5xa94uiw'],
+    '720': ['YfKL5HKFtPg', 'obnBwuIVnRc', '5r0kAOIwHaE'],
+    '721': ['9uysCxfTR7A', 'VfWSpFdh_AA', 'YVKFqG4-9pY'],
+    '722': ['5i432weW9iM', '-qxCbHlGxIA', 'UEpoRgBeOkw'],
+  }
+  for (const [sid, ids] of Object.entries(expected)) {
+    assert.equal(getYoutubeEntry(sid)?.label, labels.get(sid))
+    for (const [index, lang] of LANGS.entries()) {
+      const videos = sageVideos(sid, lang)
+      assert.equal(videos[0]?.id, ids[index], sid + '/' + lang)
+    }
+  }
+})
+
 test('a lesson on a weekly portion is not a sage’s video', () => {
   // parashat Ekev, two uploads (rows 79-80 of the playlist): the owner asked for them to stay out
   const used = new Set(youtubeEntries().flatMap(([, e]) => LANGS.flatMap(lang => (e[lang] ?? []).map(v => v.id))))

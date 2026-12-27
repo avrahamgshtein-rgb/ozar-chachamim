@@ -6912,6 +6912,150 @@
      "seconds": 389
     }
    ]
+  },
+  "717": {
+   "label": "רבי אלעזר הקפר",
+   "he": [
+    {
+     "id": "PiQVdYxYRsk",
+     "title": "רבי אלעזר הקפר - מדוע דווקא מי שמשפיל את עצמו הוא שנשאר לעמוד?",
+     "seconds": 1601
+    }
+   ],
+   "en": [
+    {
+     "id": "7091yq1rMvQ",
+     "title": "Rabbi Elazar HaKappar - Why Is It the One Who Humbles Himself Who Remains Standing?",
+     "seconds": 517
+    }
+   ],
+   "ru": [
+    {
+     "id": "N4aEsviRKh8",
+     "title": "Рабби Эльазар ха-Каппар - Почему именно тот, кто смиряет себя, остаётся стоять?",
+     "seconds": 534
+    }
+   ]
+  },
+  "718": {
+   "label": "רבי יהושע בן לוי",
+   "he": [
+    {
+     "id": "L4zqGBJM4RY",
+     "title": "רבי יהושע בן לוי - כיצד הופך לימוד תורה עם הנכד למעמד הר סיני?",
+     "seconds": 1029
+    }
+   ],
+   "en": [
+    {
+     "id": "Uanr7MZ1z4U",
+     "title": "Rabbi Yehoshua ben Levi - How Can Studying Torah with Your Grandson Bring You Back to Sinai?",
+     "seconds": 453
+    }
+   ],
+   "ru": [
+    {
+     "id": "ew_LSxc91UQ",
+     "title": "Рабби Йегошуа бен Леви - Как, изучая Тору с внуком, вновь оказаться у горы Синай?",
+     "seconds": 630
+    }
+   ]
+  },
+  "719": {
+   "label": "רבי חנינא בן דוסא",
+   "he": [
+    {
+     "id": "sup3MzkkwdQ",
+     "title": "רבי חנינא בן דוסא - כיצד זוכים שהמעשים יהיו מרובים מן החכמה?",
+     "seconds": 1436
+    }
+   ],
+   "en": [
+    {
+     "id": "DE5GrBPsvbs",
+     "title": "Rabbi Hanina ben Dosa - How Can We Merit Having Our Deeds Surpass Our Wisdom?",
+     "seconds": 643
+    }
+   ],
+   "ru": [
+    {
+     "id": "E3D5xa94uiw",
+     "title": "Рабби Ханина бен Доса - Как удостоиться того, чтобы наши дела превосходили нашу мудрость?",
+     "seconds": 657
+    }
+   ]
+  },
+  "720": {
+   "label": "רבי יוסי בן קיסמא",
+   "he": [
+    {
+     "id": "YfKL5HKFtPg",
+     "title": "רבי יוסי בן קיסמא - מה יקר מכל הזהב שבעולם ומה באמת מלווה את האדם לנצח?",
+     "seconds": 959
+    }
+   ],
+   "en": [
+    {
+     "id": "obnBwuIVnRc",
+     "title": "Rabbi Yose ben Kisma - What Is Worth More Than All the Gold in the World and Stays with Us Forever?",
+     "seconds": 444
+    }
+   ],
+   "ru": [
+    {
+     "id": "5r0kAOIwHaE",
+     "title": "Рабби Йоси бен Кисма - Что дороже всего золота мира и что сопровождает человека вечно?",
+     "seconds": 337
+    }
+   ]
+  },
+  "721": {
+   "label": "ריש לקיש (רבי שמעון בן לקיש)",
+   "he": [
+    {
+     "id": "9uysCxfTR7A",
+     "title": "ריש לקיש (רבי שמעון בן לקיש) - כיצד הופכים עוצמה לתורה וזדונות לזכויות?",
+     "seconds": 1109
+    }
+   ],
+   "en": [
+    {
+     "id": "VfWSpFdh_AA",
+     "title": "Reish Lakish (Rabbi Shimon ben Lakish) - How Can Strength Become Torah and Sins Become Merits?",
+     "seconds": 323
+    }
+   ],
+   "ru": [
+    {
+     "id": "YVKFqG4-9pY",
+     "title": "Рейш Лакиш (рабби Шимон бен Лакиш) - Как превратить силу в Тору, а грехи в заслуги?",
+     "seconds": 399
+    }
+   ]
+  },
+  "722": {
+   "label": "רבי חנינא סגן הכהנים",
+   "he": [
+    {
+     "id": "5i432weW9iM",
+     "title": "רבי חנינא סגן הכהנים - כיצד בונים חיים של קדושה, אחריות ושלום",
+     "seconds": 913
+    }
+   ],
+   "en": [
+    {
+     "id": "-qxCbHlGxIA",
+     "title": "Rabbi Hanina Segan ha-Kohanim - How to Build a Life of Holiness, Responsibility and Peace",
+     "seconds": 320
+    }
+   ],
+   "ru": [
+    {
+     "id": "UEpoRgBeOkw",
+     "title": "Рабби Ханина Сган а-Коаним - Как построить жизнь, основанную на святости, ответственности и мире",
+     "seconds": 431
+    }
+   ]
   }
  }
 }

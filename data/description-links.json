@@ -20009,10 +20009,10 @@
     "kind": "m",
     "research": false,
     "quiz": false,
-    "teachers": false,
+    "teachers": true,
     "students": false
    },
-   "line": "📜 רבי חנינא בן דוסא באוצר חכמים — הדף שלו: https://www.ozarchachamim.org/he/sage/719?utm_source=spotify&utm_medium=podcast"
+   "line": "📜 רבי חנינא בן דוסא באוצר חכמים — הדף שלו ורבותיו: https://www.ozarchachamim.org/he/sage/719?utm_source=spotify&utm_medium=podcast"
   },
   {
    "sage": "720",
@@ -20037,10 +20037,10 @@
     "kind": "m",
     "research": false,
     "quiz": false,
-    "teachers": false,
+    "teachers": true,
     "students": false
    },
-   "line": "📜 ריש לקיש (רבי שמעון בן לקיש) באוצר חכמים — הדף שלו: https://www.ozarchachamim.org/he/sage/721?utm_source=spotify&utm_medium=podcast"
+   "line": "📜 ריש לקיש (רבי שמעון בן לקיש) באוצר חכמים — הדף שלו ורבותיו: https://www.ozarchachamim.org/he/sage/721?utm_source=spotify&utm_medium=podcast"
   },
   {
    "sage": "722",
