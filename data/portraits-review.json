@@ -2964,6 +2964,19 @@
    ],
    "note": "AI illustration; the star mark is at the bottom right, outside the box"
   },
+  "589": {
+   "label": "רבי נתן מברסלב (מנמירוב)",
+   "episode": "0EBG5lPyponPFy7vAgSaR4",
+   "title": "אור ברסלב: תורת רבי נחמן ומפעל רבי נתן",
+   "image": "5001fb691b2b3989cecc457c",
+   "kind": "illustration",
+   "crop": [
+    180,
+    50,
+    280
+   ],
+   "note": "one figure on the cover of an episode about R. Nachman and R. Natan together; taken as R. Natan: an old man with a white beard, writing (R. Nachman died at 38, and R. Natan wrote his teachings down); the star watermark at the bottom right of the cover is outside the crop"
+  },
   "591": {
    "label": "רבן גמליאל דיבנה",
    "episode": "0ufYEm4mK1VJIuNFrlPD8h",
@@ -3028,6 +3041,19 @@
     160
    ],
    "note": "he stands small in a wide scene; the smallest crop that holds his head and shoulders. A faint line drawing of a town facade touches the right edge"
+  },
+  "599": {
+   "label": "רבי ישעיה הלוי הורוויץ (השל״ה הקדוש)",
+   "episode": "10Qa3MdUjeFYKGrqVagXvn",
+   "title": "השל\"ה הקדוש ואור החיים הקדוש – שני קולות, מהפכה אחת",
+   "image": "4fd39744216f917eb5b99791",
+   "kind": "illustration",
+   "crop": [
+    5,
+    60,
+    260
+   ],
+   "note": "two figures facing each other, the Shelah and the Or HaChaim; he is the left one, who holds the book lettered Shnei Luchot HaBrit; the crop holds him alone, above the book"
   },
   "600": {
    "label": "רבי אברהם בן הרמב״ם",
@@ -5552,12 +5578,6 @@
    "reason": "quality",
    "note": "Cover not reviewed in this media and research sync; existing portrait atlas is unchanged."
   },
-  "589": {
-   "label": "רבי נתן מברסלב (מנמירוב)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
   "590": {
    "label": "רבי רפאל ברוך טולידאנו",
    "episode": "4XGMsg0fqvcNjnBiTSe0hE",
@@ -5584,12 +5604,6 @@
   },
   "596": {
    "label": "שמואל הנביא",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
-  "599": {
-   "label": "רבי ישעיה הלוי הורוויץ (השל״ה הקדוש)",
    "episode": "",
    "reason": "no-episode",
    "note": "no spotify_url"

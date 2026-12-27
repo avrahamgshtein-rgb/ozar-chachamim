@@ -19007,6 +19007,20 @@
    "line": "📜 רבי משה מקוצי (הסמ״ג) באוצר חכמים — המחקר המלא ורבותיו ותלמידיו: https://www.ozarchachamim.org/he/sage/588?utm_source=spotify&utm_medium=podcast"
   },
   {
+   "sage": "589",
+   "label": "רבי נתן מברסלב (מנמירוב)",
+   "name": "רבי נתן מברסלב (מנמירוב)",
+   "episode": "https://open.spotify.com/episode/0EBG5lPyponPFy7vAgSaR4",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": false,
+    "students": false
+   },
+   "line": "📜 רבי נתן מברסלב (מנמירוב) באוצר חכמים — המחקר המלא: https://www.ozarchachamim.org/he/sage/589?utm_source=spotify&utm_medium=podcast"
+  },
+  {
    "sage": "590",
    "label": "רבי רפאל ברוך טולידאנו",
    "name": "רבי רפאל ברוך טולידאנו",
@@ -19103,6 +19117,20 @@
     "students": true
    },
    "line": "📜 רבנו אשר בן יחיאל (הרא״ש) באוצר חכמים — המחקר המלא ורבותיו ותלמידיו: https://www.ozarchachamim.org/he/sage/598?utm_source=spotify&utm_medium=podcast"
+  },
+  {
+   "sage": "599",
+   "label": "רבי ישעיה הלוי הורוויץ (השל״ה הקדוש)",
+   "name": "רבי ישעיה הלוי הורוויץ (השל״ה הקדוש)",
+   "episode": "https://open.spotify.com/episode/10Qa3MdUjeFYKGrqVagXvn",
+   "claims": {
+    "kind": "m",
+    "research": true,
+    "quiz": false,
+    "teachers": true,
+    "students": false
+   },
+   "line": "📜 רבי ישעיה הלוי הורוויץ (השל״ה הקדוש) באוצר חכמים — המחקר המלא ורבותיו: https://www.ozarchachamim.org/he/sage/599?utm_source=spotify&utm_medium=podcast"
   },
   {
    "sage": "600",
