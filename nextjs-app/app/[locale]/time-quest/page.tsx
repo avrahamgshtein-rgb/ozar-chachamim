@@ -22,7 +22,7 @@ export default async function TimeQuestPage({params}: {params: Promise<{locale: 
   for (const link of getAllConnections()) {
     for (const id of [link.source, link.target]) degree.set(id, (degree.get(id) ?? 0) + 1)
   }
-  const stops = buildTimeQuest(getSageById, getAllSages, id => degree.get(id) ?? 0)
+  const stops = buildTimeQuest(getSageById, getAllSages, id => degree.get(id) ?? 0, getAllConnections())
   // The game is the whole window (round 28, the children's format): no site bar
   // above the world, no page scroll. The way back to the site, and the music
   // switch the bar carried, are in the game's own "more" panel. Fixed, so the

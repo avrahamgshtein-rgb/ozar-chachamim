@@ -14,6 +14,7 @@ import type { Challenge } from './puzzles'
 import type { FindKind } from './progress'
 import type { HallState } from './hallTypes'
 import type { CourtCard } from './courtCards'
+import type { TalkAskKind, TalkTopicId } from './talkTypes'
 
 export type SpeechCard =
   // The host speaks in two steps, as the card shows them: the intro (name, years,
@@ -26,6 +27,10 @@ export type SpeechCard =
   // The Women's Court (round 30): the title, the framing line, then each of the
   // Mishnah's quotes followed by its reference, as the card shows them.
   | { kind: 'court'; card: CourtCard }
+  // A conversation (round 33): the traveller's question and the roster's answer,
+  // and what the character asks back with its numbered options.
+  | { kind: 'talk'; id: string; topic: TalkTopicId; asker: string; question: string; answer: string }
+  | { kind: 'ask'; id: string; ask: TalkAskKind; question: string; options: string[] }
 
 /** The house's closing line, said once when all six parts stand. */
 export const HALL_WHOLE_LINE = 'בית המדרש שלם! כל הכבוד!'
@@ -92,6 +97,8 @@ export function questSpeech(card: SpeechCard): string[] {
       return [...pieces(court.title), ...pieces(court.lead),
         ...court.quotes.flatMap(q => [...pieces(q.text), ...pieces(q.ref)])]
     }
+    case 'talk': return [...pieces(`${card.asker}: ${card.question}`), ...pieces(card.answer)]
+    case 'ask': return asked(card.question, card.options)
     case 'gate': {
       const { challenge } = card
       const head = pieces('שער הזמן')
@@ -118,6 +125,8 @@ export function cardKey(card: SpeechCard): string {
     case 'find': return `find:${card.stop.id}:${card.find === 'lore' ? 'lore' : 'object'}`
     case 'hall': return card.hall.whole ? 'hall:whole' : 'hall'
     case 'court': return `court:${card.card.id}`
+    case 'talk': return `talk:${card.id}:${card.topic}`
+    case 'ask': return `ask:${card.id}:${card.ask}`
     case 'gate': return `gate:${card.challenge.kind}:${card.challenge.prompt}`
   }
 }

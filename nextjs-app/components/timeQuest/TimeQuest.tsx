@@ -8,6 +8,7 @@ import dynamic from 'next/dynamic'
 // until then, and the game's own bundle is unchanged for everyone else.
 const NumberGate = dynamic(() => import('./NumberGate'), { ssr: false })
 import type { TimeStop } from '@/lib/timeQuest'
+import type { TalkPerson, TalkTopicId } from './talkTypes'
 import styles from './TimeQuest.module.css'
 import mapFile from '../../public/time-quest/maps.json'
 import { PressPad, WorldCanvas, type Marker, type WorldHandle } from './WorldCanvas'
@@ -25,6 +26,7 @@ import { AZARA_SPOT_NAMES, COURT_DOOR_POINT, COURT_SPOT_NAMES, decodeAzara, deco
 import {
   AZARA_CARDS, AZARA_DOWN_LABEL, AZARA_SPOT_LABEL, AZARA_UP_LABEL, COURT_CARDS, COURT_DAY_ACTION, COURT_DOOR_LABEL, COURT_SPOT_LABEL,
   cardForAzaraSpot, cardForSpot, type AzaraSpotKey, type CourtSpotKey, type SceneCardId,
+  TEMPLE_ACTIONS, TEMPLE_MAP_LABEL,
 } from './courtCards'
 import { MemoryGame } from './MemoryGame'
 import { memoryPeople, memorySizes, movesBucket } from './memory'
@@ -34,6 +36,8 @@ import { ARCS, arcFor } from './chapters'
 import { FIELD_NOTES, OBJECTS } from './fieldNotes'
 import { challengeFor, gateKindFor } from './puzzles'
 import { track } from '@/lib/analytics'
+import type { TempleSceneId } from './temple/types'
+import type { TempleStage } from './temple/TempleVisit'
 import { cardKey, questSpeech, type SpeechCard } from './readAloud'
 import { speakLines, stopSpeaking, useHebrewVoice } from './voice'
 import { Encounter, FindCard, Gate, HallSheet, LocalCard, Sheet as PanelSheet } from './Panels'
@@ -67,6 +71,8 @@ const COURT = decodeCourt(courtFile as unknown as CourtFile)
 const AZARA = decodeAzara(azaraFile as unknown as AzaraFile)
 const SCENE_MAP = { court: COURT, azara: AZARA } as const
 const COURT_STATION = 'second-temple'
+/** The Temple windows (round 32), fetched only when opened: the game's first load does not grow. */
+const TempleVisit = dynamic(() => import('./temple/TempleVisit').then(m => m.TempleVisit), { ssr: false })
 type Sheet = null | { kind: 'encounter' } | { kind: 'gate' } | { kind: 'find'; find: FindKind }
   | { kind: 'journal' } | { kind: 'local'; index: number } | { kind: 'hall' } | { kind: 'more' } | { kind: 'guest' }
   // A sticker pressed in the album: that person's own card, of any station reached (round 29).
@@ -131,6 +137,9 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   const coverFrom = useRef<SceneId | 'street'>('street')
   const [streetStart, setStreetStart] = useState<{ me: Point } | null>(null)
   const nightSent = useRef(false)
+  // The Temple windows over the court (round 32): null when closed. Page view
+  // only: nothing of it is in the game's save.
+  const [temple, setTemple] = useState<null | { place: TempleSceneId | null }>(null)
   // The name of a find picked up, large on the screen for a moment (round 28).
   const [burst, setBurst] = useState<{ name: string; n: number; daily?: boolean } | null>(null)
   // The guest of the day (round 29): the day is read on the client, once, at
@@ -243,7 +252,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
 
   useEffect(() => { setSolved(index < progress.done); setSheet(null); setNear(null); stopSpeaking() }, [index, progress.done])
   // Any change of station leaves the court: it belongs to one street only.
-  useEffect(() => { setCourt(null); setCover(null); setStreetStart(null) }, [index])
+  useEffect(() => { setCourt(null); setCover(null); setStreetStart(null); setTemple(null) }, [index])
 
   // The album, derived like the house: the save is the only record.
   const album = useMemo(() => deriveAlbum(stops, progress, markerLabel), [stops, progress])
@@ -533,6 +542,36 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
     track('quest_voice', { state: next ? 'on' : 'off' })
   }
   const closeSheet = () => { setSheet(null); world.current?.focus() }
+  // The conversations (round 33). Events carry the century and fixed words only.
+  const asker = { name: hero.name, feminine: hero.key === 'shira' }
+  const talked = (period: TimeStop['period'], who: 'host' | 'local') => (topic: TalkTopicId | 'walk') => {
+    track('quest_talk', { period: period, topic: topic, who: who })
+  }
+  const answeredAsk = (period: TimeStop['period']) => (ok: boolean) => {
+    playCue(ok ? 'right' : 'wrong')
+    track('quest_answer', { period: period, ok: ok ? 'yes' : 'no', kind: 'talk' })
+  }
+  const waitsAt = (n: number) => ({ line: `מחכה בתחנה ${n + 1}: ${stops[n].scene}` })
+  // Someone in this street: close the card, walk to him, and open his on arrival.
+  const whereInStreet = (person: TalkPerson) => {
+    const at = person.at
+    if (!at) return {}
+    if (at.station !== index) return waitsAt(at.station)
+    return { walk: () => {
+      stopSpeaking()
+      setSheet(null)
+      world.current?.focus()
+      const n = at.local
+      if (n === 'host') world.current?.walkTo(map.poi.guide, () => interact('guide'))
+      else world.current?.walkToLocal(n, () => interact(`local:${n}`))
+    } }
+  }
+  const whereFromAlbum = (person: TalkPerson) => person.at ? waitsAt(person.at.station) : {}
+  // The Temple layer: the court underneath stays as it is (place, day or night).
+  const openTemple = (place: TempleSceneId | null) => { stopSpeaking(); setSheet(null); setTemple({ place }) }
+  const closeTemple = () => { setTemple(null); requestAnimationFrame(() => world.current?.focus()) }
+  // One call site for the windows' event: a stage and a place's fixed slug.
+  const templeEvent = (stage: TempleStage, at?: TempleSceneId) => track('quest_temple', { stage: stage, place: at ?? 'map' })
 
   // The one large action button shows what it will do, with a picture: speak
   // to who is near, look at what is near, go on through the open gate, or walk
@@ -562,7 +601,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
     ['--era-robe' as string]: scene.guide.robe,
     ['--era-shade' as string]: scene.guide.shade,
   }
-  const blocked = sheet !== null || passage !== null || opening !== null || cover !== null
+  const blocked = sheet !== null || passage !== null || opening !== null || cover !== null || temple !== null
+  const templeAction = sheet?.kind === 'court' ? TEMPLE_ACTIONS[sheet.card] : undefined
   // The night (round 30): from the lamps' card. Turned on in the click, so the
   // cue and the voice start inside the gesture; the card closes, so the camera's
   // rise is seen; the Sukkah 5:3 line stays on screen while it is night.
@@ -623,7 +663,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
   })
 
   return <div className={styles.quest} dir="rtl" lang="he" data-calm={quiet === true || undefined} data-quest-play="">
-    <div className={styles.frame} data-mode={layout.mode} style={frameVars}>
+    <div className={styles.frame} data-mode={layout.mode} inert={temple !== null}
+      style={temple ? { ...frameVars, visibility: 'hidden' } : frameVars}>
       <div className={styles.stageWrap}>
           <WorldCanvas
             handle={world}
@@ -661,6 +702,10 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
             {index > 0 && court === null && cover === null && passage === null && opening === null &&
               <button type="button" className={styles.backStation} aria-label="חזרה לתחנה הקודמת"
                 onClick={() => goTo(index - 1)}>→ לתחנה הקודמת</button>}
+            {/* Inside either court: the way to the Temple's windows. */}
+            {court !== null && cover === null && passage === null &&
+              <button type="button" className={styles.templeDoor} data-quest-hud-item="" disabled={blocked}
+                onClick={() => openTemple(null)}>{TEMPLE_MAP_LABEL}</button>}
           </div>
           {/* A face to walk to, not a sentence to read: the person, the gold
               chevron and the name. The sentence stays for a screen reader and
@@ -703,7 +748,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
           {opening && <Opening mode={opening} current={heroKey} onPick={pickHero}
             onStay={() => { setPicking(false); world.current?.focus() }} />}
           {/* Every answer comes back inside the frame the question was asked in. */}
-      {sheet?.kind === 'encounter' && <Encounter stop={stop} hasClue={finds.includes('clue')}
+      {sheet?.kind === 'encounter' && <Encounter key={stop.id} stop={stop} hasClue={finds.includes('clue')}
+        asker={asker} onTalk={talked(stop.period, 'host')} onAsk={answeredAsk(stop.period)} whereOf={court ? undefined : whereInStreet}
         onSolved={afterEncounter} onClose={closeSheet}
         onAnswer={ok => { playCue(ok ? 'right' : 'wrong'); track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'host' }) }}
         autoRead={voiceOn && hasVoice} quiet={quiet} />}
@@ -712,7 +758,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
         onAnswer={ok => { playCue(ok ? 'right' : 'wrong'); track('quest_answer', { period: stop.period, ok: ok ? 'yes' : 'no', kind: 'gate' }) }} />}
       {sheet?.kind === 'find' && <FindCard stop={stop} kind={sheet.find} onClose={closeSheet} />}
       {sheet?.kind === 'local' && stop.locals[sheet.index] &&
-        <LocalCard local={stop.locals[sheet.index]} era={stop.era} period={stop.period} index={sheet.index} onClose={closeSheet} quiet={quiet} autoRead={voiceOn && hasVoice} />}
+        <LocalCard key={stop.locals[sheet.index].id} local={stop.locals[sheet.index]} era={stop.era} period={stop.period} index={sheet.index} onClose={closeSheet} quiet={quiet} autoRead={voiceOn && hasVoice}
+          asker={asker} onTalk={talked(stop.period, 'local')} onAsk={answeredAsk(stop.period)} whereOf={court ? undefined : whereInStreet} />}
       {sheet?.kind === 'guest' && guest && <PanelSheet title="אורח היום" onClose={closeSheet}>
         <div className={styles.guestCard}>
           <SpriteArt style={guestStyle(guest)} scale={4} whole className={styles.guestCardArt} />
@@ -728,7 +775,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
         const person = sheet.local === 'host' ? at : at.locals[sheet.local]
         if (!person) return null
         const back = () => { setAlbumPage(sheet.station); setSheet({ kind: 'journal' }) }
-        return <LocalCard local={{ id: person.id, name: person.name, years: person.years, place: person.place, bio: person.bio, feminine: person.feminine, portrait: person.portrait }}
+        return <LocalCard key={person.id} asker={asker} onTalk={talked(at.period, sheet.local === 'host' ? 'host' : 'local')} onAsk={answeredAsk(at.period)} whereOf={whereFromAlbum}
+          local={{ id: person.id, name: person.name, years: person.years, place: person.place, bio: person.bio, feminine: person.feminine, portrait: person.portrait, talk: person.talk }}
           host={sheet.local === 'host'} era={at.era} period={at.period} index={sheet.local === 'host' ? 0 : sheet.local}
           onClose={back} quiet={quiet} autoRead={voiceOn && hasVoice} />
       })()}
@@ -736,7 +784,8 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
         onClose={() => { setAlbumPage(sheet.station); setSheet({ kind: 'journal' }) }} />}
       {sheet?.kind === 'court' && <CourtSheet card={sheet.card} night={court?.night === true}
         onNight={toNight} onDay={toDay} onClose={closeSheet} quiet={quiet} autoRead={voiceOn && hasVoice}
-        extra={sheet.card === 'steps' && court?.id === 'court' ? { label: AZARA_UP_LABEL, onAction: () => interact('azara:up') } : undefined} />}
+        extra={sheet.card === 'steps' && court?.id === 'court' ? { label: AZARA_UP_LABEL, onAction: () => interact('azara:up') }
+          : templeAction ? { label: templeAction.label, onAction: () => openTemple(templeAction.place) } : undefined} />}
       {sheet?.kind === 'memory' && <MemoryGame earned={memoryEarned} quiet={quiet} calm={isCalm()}
         onClose={() => setSheet({ kind: 'journal' })}
         onFinish={r => track('quest_memory', { pairs: String(r.pairs) as '4' | '6' | '8', moves: movesBucket(r.moves, r.pairs) })} />}
@@ -750,7 +799,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
           setSheet(card)
           const at = stops[s.station]
           const person = card.local === 'host' ? at : at.locals[card.local]
-          if (person) readCard({ kind: 'local', local: { id: person.id, name: person.name, years: person.years, place: person.place, bio: person.bio, feminine: person.feminine, portrait: person.portrait } })
+          if (person) readCard({ kind: 'local', local: { id: person.id, name: person.name, years: person.years, place: person.place, bio: person.bio, feminine: person.feminine, portrait: person.portrait, talk: person.talk } })
         }}
         onOpenFind={(station, find) => { setSheet({ kind: 'albumFind', station, find }); readCard({ kind: 'find', stop: stops[station], find }) }}
         onClose={closeSheet} onJump={goTo}>
@@ -856,5 +905,7 @@ export function TimeQuest({ stops, pairs = [] }: { stops: TimeStop[]; pairs?: Te
         </div>
       </div>
     </div>
+    {temple && <TempleVisit hero={heroKey ?? 'saltiel'} calm={isCalm()} autoRead={voiceOn && hasVoice}
+      initial={temple.place} onClose={closeTemple} onEvent={templeEvent} />}
   </div>
 }

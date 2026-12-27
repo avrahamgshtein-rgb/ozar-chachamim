@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
-const NEW_EVENTS = ['quest_open', 'quest_station', 'quest_meet', 'quest_answer', 'quest_finish', 'quest_voice', 'quest_hall', 'quest_bundle', 'quest_daily', 'quest_court', 'quest_memory']
+const NEW_EVENTS = ['quest_open', 'quest_station', 'quest_meet', 'quest_answer', 'quest_finish', 'quest_voice', 'quest_hall', 'quest_bundle', 'quest_daily', 'quest_court', 'quest_memory', 'quest_temple', 'quest_talk']
 const DIR = join(__dirname, '..', 'components', 'timeQuest')
 const ANALYTICS = readFileSync(join(__dirname, '..', 'lib', 'analytics.ts'), 'utf8')
 
@@ -28,12 +28,12 @@ test('every new quest event is in the closed AnalyticsEvent list', () => {
 
 test('every new quest event is fired from the game, exactly where it belongs', () => {
   const all = files.flatMap(({ f, src }) => calls(src).map(c => ({ ...c, f })))
-  for (const name of NEW_EVENTS) equal(all.filter(c => c.name === name).length, name === 'quest_answer' ? 2 : 1, `${name} call sites`)
+  for (const name of NEW_EVENTS) equal(all.filter(c => c.name === name).length, name === 'quest_answer' ? 3 : 1, `${name} call sites`)
   for (const c of all) if (c.name.startsWith('quest_')) equal(c.f, 'TimeQuest.tsx')
 })
 
 test('no track() call in the game carries a sage name, a sage id, a question or its text (events hold only periods and coarse bands)', () => {
-  const ALLOWED = new Set(['locale', 'period', 'ok', 'kind', 'stations', 'met', 'state', 'step', 'bundle', 'streak', 'stage', 'pairs', 'moves'])
+  const ALLOWED = new Set(['locale', 'period', 'ok', 'kind', 'stations', 'met', 'state', 'step', 'bundle', 'streak', 'stage', 'pairs', 'moves', 'place', 'topic', 'who'])
   const FORBIDDEN_WORDS = /\b(name|label|id|ids|question|bio|note|choices|answer|title|years|place|local|sage)\b/
   let seen = 0
   for (const { f, src } of files) {

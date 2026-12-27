@@ -16,6 +16,8 @@ import { HallCanvas } from './HallCanvas'
 import { BUNDLE_ORDER, type HallState } from './hallTypes'
 import { speakLines, stopSpeaking, useHebrewVoice, useSpeakingKey } from './voice'
 import { celebrateDelay, tapWhileTyping, typingAllowed, typingPlan, writtenPart } from './typewriter'
+import { askFeedback, askMeLabel, askQuestion, askerLine, hostWarmups, openAsks, topicQuestion } from './talk'
+import type { CharacterTalk, TalkAsk, TalkAskKind, TalkPerson, TalkTopicId } from './talkTypes'
 
 /** What the window tells the lines written inside it: whether to type, and who finishes them. */
 const TypingContext = createContext<{ enabled: boolean; active: { current: (() => void) | null } }>({ enabled: false, active: { current: null } })
@@ -148,11 +150,153 @@ export function Sheet({ title, badge, onClose, children, wide, dialogue, speech,
   </div>
 }
 
-export function Encounter({ stop, hasClue, onSolved, onClose, onAnswer, autoRead, quiet }: {
+/** Where a person named in an answer can be found: a walk to him, or a line saying where he waits. */
+export type WhereOf = (person: TalkPerson) => { walk?: () => void; line?: string }
+type TalkProps = {
+  asker: { name: string; feminine: boolean }
+  onTalk?: (topic: TalkTopicId | 'walk') => void
+  /** A question the character asked back was answered. */
+  onAsk?: (ok: boolean) => void
+  whereOf?: WhereOf
+}
+
+const say = (card: SpeechCard) => speakLines(cardKey(card), questSpeech(card))
+
+/** The child's side of a conversation: which topic is open, and which were asked. */
+function useTopics(id: string, talk: CharacterTalk, feminine: boolean, asker: TalkProps['asker'], autoRead: boolean | undefined, onTalk: TalkProps['onTalk']) {
+  const [topic, setTopic] = useState<TalkTopicId | null>(null)
+  const [seen, setSeen] = useState<ReadonlySet<TalkTopicId>>(() => new Set())
+  const current = talk.topics.find(t => t.id === topic) ?? null
+  const cardFor = (t: CharacterTalk['topics'][number]): SpeechCard =>
+    ({ kind: 'talk', id, topic: t.id, asker: askerLine(asker), question: topicQuestion(t.id, feminine), answer: t.answer })
+  const press = (t: CharacterTalk['topics'][number]) => {
+    setTopic(t.id)
+    setSeen(s => new Set(s).add(t.id))
+    // Spoken from this press, so iOS keeps the gesture.
+    if (autoRead) say(cardFor(t))
+    onTalk?.(t.id)
+  }
+  return { current, seen, press, speech: current ? cardFor(current) : null }
+}
+
+function TopicChips({ talk, feminine, topics }: { talk: CharacterTalk; feminine: boolean; topics: ReturnType<typeof useTopics> }) {
+  if (!talk.topics.length) return null
+  return <div className={styles.topics} role="group" aria-label="מה לשאול">
+    {talk.topics.map(t => <button key={t.id} type="button" data-keeps-typing className={styles.topic}
+      aria-pressed={topics.current?.id === t.id} onClick={() => topics.press(t)}>
+      {topics.seen.has(t.id) && <span aria-hidden>✓ </span>}{topicQuestion(t.id, feminine)}
+    </button>)}
+  </div>
+}
+
+/** What is said: the card's opening until something is asked, then the question and the answer. */
+function Exchange({ opening, feminine, asker, topics, onTalk, whereOf, asking = false }: {
+  opening: string; feminine: boolean; topics: ReturnType<typeof useTopics>
+  /** The character is asking now: the ways out to other people wait until the questions end. */
+  asking?: boolean } & Pick<TalkProps, 'asker' | 'onTalk' | 'whereOf'>) {
+  const box = useRef<HTMLDivElement>(null)
+  const { current } = topics
+  // The new exchange starts at the top of whichever part of the card scrolls.
+  useEffect(() => {
+    const el = box.current
+    if (!el || !current) return
+    for (const scroller of [el.closest<HTMLElement>('[data-dlg]'), el.parentElement]) {
+      if (scroller) scroller.scrollTop += el.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 8
+    }
+  }, [current?.id])
+  return <div ref={box} className={styles.exchange} data-topic={current?.id} aria-live="polite">
+    {current ? <>
+      <p className={styles.askerLine}>{askerLine(asker)}: {topicQuestion(current.id, feminine)}</p>
+      <p className={styles.speech}><Typed key={current.id} text={current.answer} /></p>
+      {!asking && current.people?.map(person => {
+        const where = whereOf?.(person)
+        const walk = where?.walk
+        if (walk) return <button key={person.id} type="button" data-keeps-typing className={styles.soft}
+          onClick={() => { onTalk?.('walk'); walk() }}>ללכת אל {person.name} ←</button>
+        return where?.line ? <p key={person.id} className={styles.whereLine}><bdi>{person.name}</bdi> — {where.line}</p> : null
+      })}
+    </> : <p className={styles.speech}><Typed key="opening" text={opening} /></p>}
+  </div>
+}
+
+/** The questions a character asks back: one at a time, with the same retry pattern as the host's. */
+function useAsking(id: string, autoRead: boolean | undefined, onAsk: TalkProps['onAsk'], answerBack: (ok: boolean) => void) {
+  const [run, setRun] = useState<{ list: TalkAsk[]; i: number } | null>(null)
+  const [choice, setChoice] = useState<number | null>(null)
+  const [missed, setMissed] = useState(0)
+  const [answered, setAnswered] = useState<ReadonlySet<TalkAskKind>>(() => new Set())
+  const ask = run ? run.list[run.i] : null
+  const solved = ask !== null && choice === ask.correct
+  const cardFor = (a: TalkAsk): SpeechCard => ({ kind: 'ask', id, ask: a.kind, question: askQuestion(a.kind), options: a.options })
+  const show = (list: TalkAsk[], i: number) => {
+    setRun({ list, i }); setChoice(null); setMissed(0)
+    if (autoRead) say(cardFor(list[i]))
+  }
+  return {
+    run, ask, solved, choice, missed, answered,
+    speech: ask ? cardFor(ask) : null,
+    start: (list: TalkAsk[]) => show(list, 0),
+    /** The next question; false when this was the last one. */
+    next: () => {
+      if (!run || run.i + 1 >= run.list.length) { setRun(null); return false }
+      show(run.list, run.i + 1)
+      return true
+    },
+    pick: (n: number) => {
+      if (!ask) return
+      const ok = n === ask.correct
+      setChoice(n)
+      if (ok) setAnswered(s => new Set(s).add(ask.kind))
+      else setMissed(m => m + 1)
+      answerBack(ok)
+      onAsk?.(ok)
+    },
+  }
+}
+
+const counter = (i: number, n: number) => <p className={styles.askCount}>שאלה {i} מתוך {n}</p>
+
+function AskHeading({ ask }: { ask: TalkAsk }) {
+  const heading = useRef<HTMLHeadingElement>(null)
+  // The button that led here is gone, so focus moves to the question.
+  useEffect(() => { heading.current?.focus({ preventScroll: true }) }, [ask.kind])
+  return <h3 className={styles.ask} ref={heading} tabIndex={-1}><Typed key={ask.kind} text={askQuestion(ask.kind)} /></h3>
+}
+
+/**
+ * The question sits in the foot with its answers, not in the scrolling part
+ * above: on a phone the picture and three answers leave that part one line
+ * high, and the question was pushed out of sight the moment it was answered.
+ */
+function AskFoot({ asking, feminine, nextLabel, onNext, count }: {
+  asking: ReturnType<typeof useAsking>; feminine: boolean; nextLabel: string; onNext: () => void
+  /** "Question i of n", when there is more than one. */
+  count?: [number, number]
+}) {
+  const { ask, solved, choice, missed } = asking
+  const next = useRef<HTMLButtonElement>(null)
+  useEffect(() => { if (solved) next.current?.focus() }, [solved])
+  if (!ask) return null
+  return <>
+    {count && counter(count[0], count[1])}
+    <AskHeading ask={ask} />
+    <div className={styles.answers}>
+      {ask.options.map((answer, i) => <button
+        key={`${ask.kind}:${i}`} type="button" disabled={solved}
+        data-result={choice === i ? (solved ? 'correct' : 'retry') : undefined}
+        onClick={() => asking.pick(i)}
+      >{answer}</button>)}
+    </div>
+    <p role="status" className={styles.feedback}>{askFeedback(ask, { solved, missed, choice }, feminine)}</p>
+    {solved && <button ref={next} type="button" data-keeps-typing className={styles.primary} onClick={onNext}>{nextLabel}</button>}
+  </>
+}
+
+export function Encounter({ stop, hasClue, onSolved, onClose, onAnswer, autoRead, quiet, asker, onTalk, onAsk, whereOf }: {
   stop: TimeStop; hasClue: boolean; autoRead?: boolean; quiet?: boolean | null; onSolved: () => void; onClose: () => void
   /** Each answer given to the host's question, right or wrong (for the game's own measurement). */
   onAnswer?: (ok: boolean) => void
-}) {
+} & TalkProps) {
   const [line, setLine] = useState(0)
   const [choice, setChoice] = useState<number | null>(null)
   const [missed, setMissed] = useState(0)
@@ -160,6 +304,25 @@ export function Encounter({ stop, hasClue, onSolved, onClose, onAnswer, autoRead
   const [react, setReact] = useState<{ ok: boolean; n: number } | null>(null)
   const solved = choice === stop.correct
   const asked = useRef<HTMLHeadingElement>(null)
+  const topics = useTopics(stop.id, stop.talk, stop.feminine, asker, autoRead, onTalk)
+  const asking = useAsking(stop.id, autoRead, onAsk, ok => setReact(r => ({ ok, n: (r?.n ?? 0) + 1 })))
+  // The warm-ups, fixed when the player pressed on; the host's own question follows them.
+  const [warmups, setWarmups] = useState(0)
+  const warming = asking.ask !== null
+  const total = warmups + 1
+  const question = () => {
+    // The question is spoken from this click, so iOS keeps the gesture; the
+    // intro's key differs, so its card cleanup never stops this one.
+    if (autoRead) say({ kind: 'encounter', stop, step: 'question' })
+  }
+  const goOn = () => {
+    setLine(1)
+    const list = hostWarmups(stop.talk, topics.seen)
+    setWarmups(list.length)
+    if (list.length) asking.start(list)
+    else question()
+  }
+  const nextWarmup = () => { if (!asking.next()) question() }
   // On a short stage the picture and the speech fill the window and the question
   // would sit below the fold, with its answers pinned at the foot and unread.
   // Bring the question to the top of the scrolling part when it appears.
@@ -167,7 +330,9 @@ export function Encounter({ stop, hasClue, onSolved, onClose, onAnswer, autoRead
     const el = asked.current
     const box = el?.closest<HTMLElement>('[data-dlg]')
     if (el && box) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 8
-  }, [line])
+    // After the warm-ups their button is gone, so focus moves to the host's question.
+    if (el && !warming && warmups > 0) el.focus({ preventScroll: true })
+  }, [line, warming])
   const lines = [stop.bio, stop.question].filter(Boolean)
   const systemReduced = useSystemReduced()
   // The right answer is left on screen for the glow and the hop before the game
@@ -181,12 +346,13 @@ export function Encounter({ stop, hasClue, onSolved, onClose, onAnswer, autoRead
   }, [solved])
   const style = useMemo(() => hostStyle(stop.period, stop.feminine), [stop.period, stop.feminine])
   const foot = line === 0
-    ? <button type="button" className={styles.primary} onClick={() => {
-      setLine(1)
-      // The question is spoken from this click, so iOS keeps the gesture; the
-      // intro's key differs, so its card cleanup never stops this one.
-      if (autoRead) { const q: SpeechCard = { kind: 'encounter', stop, step: 'question' }; speakLines(cardKey(q), questSpeech(q)) }
-    }}>להמשיך בשיחה ←</button>
+    ? <>
+      <TopicChips talk={stop.talk} feminine={stop.feminine} topics={topics} />
+      <button type="button" className={styles.primary} onClick={goOn}>להמשיך בשיחה ←</button>
+    </>
+    : warming
+    ? <AskFoot asking={asking} feminine={stop.feminine} nextLabel="לשאלה הבאה ←" onNext={nextWarmup}
+      count={asking.run && total > 1 ? [asking.run.i + 1, total] : undefined} />
     : <>
       <div className={styles.answers}>
         {stop.choices.map((answer, i) => <button
@@ -215,12 +381,18 @@ export function Encounter({ stop, hasClue, onSolved, onClose, onAnswer, autoRead
     foot,
     react,
   }
-  return <Sheet title={stop.name} badge={stop.era} onClose={onClose} dialogue={dialogue} quiet={quiet} autoRead={autoRead} speech={{ kind: 'encounter', stop, step: line === 0 ? 'intro' : 'question' }}>
-    <p className={styles.speech}><Typed text={lines[0]} /></p>
-    {line !== 0 && <>
-      <h3 className={styles.ask} ref={asked}><Typed text={stop.question} /></h3>
-      {hasClue && !solved && <p className={styles.clueLine}>◆ הרמז שאספתם: {stop.note}</p>}
-    </>}
+  const speech: SpeechCard = line === 0
+    ? topics.speech ?? { kind: 'encounter', stop, step: 'intro' }
+    : asking.speech ?? { kind: 'encounter', stop, step: 'question' }
+  return <Sheet title={stop.name} badge={stop.era} onClose={onClose} dialogue={dialogue} quiet={quiet} autoRead={autoRead} speech={speech}>
+    {line === 0 || warming
+      ? <Exchange opening={lines[0]} feminine={stop.feminine} asker={asker} topics={topics} onTalk={onTalk} whereOf={whereOf} asking={warming} />
+      : <>
+        <p className={styles.speech}><Typed text={lines[0]} /></p>
+        {total > 1 && counter(total, total)}
+        <h3 className={styles.ask} ref={asked} tabIndex={-1}><Typed text={stop.question} /></h3>
+        {hasClue && !solved && <p className={styles.clueLine}>◆ הרמז שאספתם: {stop.note}</p>}
+      </>}
     <a className={styles.source} href={`/he/sage/${encodeURIComponent(stop.id)}`}>כרטיס הדמות במאגר ←</a>
   </Sheet>
 }
@@ -294,12 +466,27 @@ export function FindCard({ stop, kind, onClose }: { stop: TimeStop; kind: FindKi
  * Every word of it is the roster's: the name, the years, the place and the
  * opening sentence of the entry. The game puts nothing in their mouth, so what
  * is shown here is the same text their page carries, and the link goes there.
+ *
+ * Since round 33 the card is a conversation: the child picks what to ask, and
+ * each answer is again the roster's own text (lib/timeQuestTalk.ts). The game's
+ * words are the questions only, the child's and the ones the sage asks back.
  */
-export function LocalCard({ local, era, period, index, onClose, quiet, autoRead, host = false }: {
+export function LocalCard({ local, era, period, index, onClose, quiet, autoRead, host = false, asker, onTalk, onAsk, whereOf }: {
   local: QuestLocal; era: string; period: Period; index: number; onClose: () => void; quiet?: boolean | null; autoRead?: boolean
   /** The station's host, opened from the album: the same card, in the host's own figure. */
   host?: boolean
-}) {
+} & TalkProps) {
+  const [react, setReact] = useState<{ ok: boolean; n: number } | null>(null)
+  const topics = useTopics(local.id, local.talk, local.feminine, asker, autoRead, onTalk)
+  const asking = useAsking(local.id, autoRead, onAsk, ok => setReact(r => ({ ok, n: (r?.n ?? 0) + 1 })))
+  const open = openAsks(local.talk, topics.seen, asking.answered)
+  // Back from the questions: focus goes to the first thing that can be said.
+  const chips = useRef<HTMLDivElement>(null)
+  const wasAsking = useRef(false)
+  useEffect(() => {
+    if (wasAsking.current && !asking.ask) chips.current?.querySelector('button')?.focus()
+    wasAsking.current = asking.ask !== null
+  }, [asking.ask])
   const facts = [local.years, local.place].filter(Boolean).join(' · ')
   // The figure is the one standing in the street: the same function dresses both.
   const style = useMemo(() => host ? hostStyle(period, local.feminine) : localStyle(period, index, local.feminine), [host, period, index, local.feminine])
@@ -307,9 +494,19 @@ export function LocalCard({ local, era, period, index, onClose, quiet, autoRead,
     picture: useMemo(() => pictureFor(local.portrait, style), [local.portrait, style]),
     accent: ERA_COLORS[period],
     meta: facts ? <p className={styles.compare}>{facts}</p> : null,
+    foot: asking.ask && asking.run
+      ? <AskFoot asking={asking} feminine={local.feminine} onNext={() => { asking.next() }}
+        count={asking.run.list.length > 1 ? [asking.run.i + 1, asking.run.list.length] : undefined}
+        nextLabel={asking.run.i + 1 < asking.run.list.length ? 'לשאלה הבאה ←' : 'חזרה לשיחה ←'} />
+      : local.talk.topics.length || local.talk.asks.length ? <div ref={chips} className={styles.talkFoot}>
+        <TopicChips talk={local.talk} feminine={local.feminine} topics={topics} />
+        {!open.length && asking.answered.size > 0 && <p role="status" className={styles.feedback}>✓ עניתם על כל השאלות</p>}
+        {open.length > 0 && <button type="button" data-keeps-typing className={styles.primary} onClick={() => asking.start(open)}>{askMeLabel(local.feminine)}</button>}
+      </div> : undefined,
+    react,
   }
-  return <Sheet title={local.name} badge={era} onClose={onClose} dialogue={dialogue} quiet={quiet} autoRead={autoRead} speech={{ kind: 'local', local }}>
-    <p className={styles.speech}><Typed text={local.bio} /></p>
+  return <Sheet title={local.name} badge={era} onClose={onClose} dialogue={dialogue} quiet={quiet} autoRead={autoRead} speech={asking.speech ?? topics.speech ?? { kind: 'local', local }}>
+    <Exchange opening={local.bio} feminine={local.feminine} asker={asker} topics={topics} onTalk={onTalk} whereOf={whereOf} asking={asking.ask !== null} />
     <a className={styles.source} href={`/he/sage/${local.id}`}>
       {local.feminine ? 'לדף שלה באוצר חכמים' : 'לדף שלו באוצר חכמים'} ←
     </a>
