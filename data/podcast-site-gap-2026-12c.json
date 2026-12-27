@@ -1,0 +1,380 @@
+{
+ "_about": "הצלבה חוזרת של פיד ה-RSS של הפודקאסט \"ספרי קודש והיסטוריה מוקלטים\" מול הרוסטר, ב-27 בדצמבר 2026, אחרי data/podcast-site-gap-2026-12.json (18 בדצמבר, 748 פריטים). הפיד נקרא ב-26 בדצמבר 21:06 GMT והכיל 756 פריטים. קובץ דוח בלבד — שום קוד באתר אינו קורא אותו.",
+ "_method": {
+  "episode_id": "לכל אחד מ-756 הפריטים נפתח ה-<link> שלו ונעקב אחרי ההפניות עד open.spotify.com/episode/<id>. כל 756 נפתרו, וכל 756 המזהים שונים זה מזה (resolve_all.py).",
+  "crossmatch": "ההצלבה נעשתה לפי מזהה פרק מול spotify_url של צמתי nextjs-app/public/data.json: 467 ערכים מסוג open.spotify.com/episode, 464 פרקים שונים (שלושה פרקים משותפים לשני חכמים), ו-6 חכמים שקישורם spotifycreators-web.app.link ואינו ניתן לפתירה. כל 464 המזהים המקושרים נמצאו בפיד — אין באתר קישור לפרק שאינו בפיד.",
+  "continuity": "הפריט שהיה ראשון בפיד של 18 בדצמבר (רבי נחוניא בן הקנה) נפתר כעת לאותו מזהה בדיוק (4y9eQi5DIN5v1LjWnMcHjp) והוא פריט 8, ומכאן ששמונת הפריטים הראשונים הם החדשים. סיווג 748 הפריטים הקודמים נלקח מהקובץ של 18 בדצמבר ולא נבנה מחדש.",
+  "sources_fetched": [
+   "https://anchor.fm/s/d8cb2be4/podcast/rss",
+   "nextjs-app/public/data.json"
+  ]
+ },
+ "counts": {
+  "feed_items": 756,
+  "feed_items_resolved": 756,
+  "feed_items_new_since_2026_12_18": 8,
+  "linked_by_spotify_url_after": 470,
+  "linked_by_spotify_url_before": 464,
+  "unlinked_after": 286,
+  "unlinked_before": 292,
+  "missing_from_site_added_now": 6,
+  "sage_on_site_without_spotify_url": 15,
+  "sage_on_site_other_episode_linked": 23,
+  "missing_from_site_left_out": 1,
+  "not_sage": {
+   "audiobook": 69,
+   "parasha": 67,
+   "zini": 82,
+   "topic": 28
+  }
+ },
+ "new_since_last_gap": [
+  {
+   "feed_index": 0,
+   "title": "רבי אלעזר הקפר - מדוע דווקא מי שמשפיל את עצמו הוא שנשאר לעמוד?",
+   "published": "Sat, 26 Dec 2026 21:03:10 GMT",
+   "episode_id": "1X6FhsWccRvegHUOJaYgh1",
+   "episode_url": "https://open.spotify.com/episode/1X6FhsWccRvegHUOJaYgh1",
+   "classification": "added_now",
+   "sage_id": "717"
+  },
+  {
+   "feed_index": 1,
+   "title": "רבי יהושע בן לוי - כיצד הופך לימוד תורה עם הנכד למעמד הר סיני?",
+   "published": "Thu, 24 Dec 2026 16:07:16 GMT",
+   "episode_id": "5dLpb1DRD2zLWp7IGlux8b",
+   "episode_url": "https://open.spotify.com/episode/5dLpb1DRD2zLWp7IGlux8b",
+   "classification": "added_now",
+   "sage_id": "718"
+  },
+  {
+   "feed_index": 2,
+   "title": "רבי חנינא בן דוסא - כיצד זוכים שהמעשים יהיו מרובים מן החכמה?",
+   "published": "Wed, 23 Dec 2026 15:58:18 GMT",
+   "episode_id": "65verj7IWJejC1K5QMTEv4",
+   "episode_url": "https://open.spotify.com/episode/65verj7IWJejC1K5QMTEv4",
+   "classification": "added_now",
+   "sage_id": "719"
+  },
+  {
+   "feed_index": 3,
+   "title": "הרב אליהו זיני - האם יכולה להתקיים יהדות של תורה בלי אומה?",
+   "published": "Wed, 23 Dec 2026 05:38:30 GMT",
+   "episode_id": "68EcfbVSZMihUwnxYSQXsp",
+   "episode_url": "https://open.spotify.com/episode/68EcfbVSZMihUwnxYSQXsp",
+   "classification": "zini",
+   "sage_id": null
+  },
+  {
+   "feed_index": 4,
+   "title": "רבי יוסי בן קיסמא - מה יקר מכל הזהב שבעולם ומה באמת מלווה את האדם לנצח?",
+   "published": "Tue, 22 Dec 2026 17:10:39 GMT",
+   "episode_id": "6JZDlQsdy9gaEfxAYjozDt",
+   "episode_url": "https://open.spotify.com/episode/6JZDlQsdy9gaEfxAYjozDt",
+   "classification": "added_now",
+   "sage_id": "720"
+  },
+  {
+   "feed_index": 5,
+   "title": "ריש לקיש (רבי שמעון בן לקיש) - כיצד הופכים עוצמה לתורה וזדונות לזכויות?",
+   "published": "Mon, 21 Dec 2026 20:56:49 GMT",
+   "episode_id": "4DfPtSZVaZcLs74DvdlqWo",
+   "episode_url": "https://open.spotify.com/episode/4DfPtSZVaZcLs74DvdlqWo",
+   "classification": "added_now",
+   "sage_id": "721"
+  },
+  {
+   "feed_index": 6,
+   "title": "רבי יוחנן בר נפחא - גדול אמוראי ארץ ישראל שלימד אותנו לבקש את האמת בענווה",
+   "published": "Sun, 20 Dec 2026 19:15:39 GMT",
+   "episode_id": "5V5Ce27vuP3UjlUNxCXc6c",
+   "episode_url": "https://open.spotify.com/episode/5V5Ce27vuP3UjlUNxCXc6c",
+   "classification": "zini",
+   "sage_id": null
+  },
+  {
+   "feed_index": 7,
+   "title": "רבי חנינא סגן הכהנים - כיצד בונים חיים של קדושה, אחריות ושלום",
+   "published": "Sat, 19 Dec 2026 21:21:21 GMT",
+   "episode_id": "0ZiFGtos8IBLfLZVVhjyWP",
+   "episode_url": "https://open.spotify.com/episode/0ZiFGtos8IBLfLZVVhjyWP",
+   "classification": "added_now",
+   "sage_id": "722"
+  }
+ ],
+ "sage_on_site_without_spotify_url": [
+  {
+   "sage_id": "646",
+   "sage_label": "רבי חיים בנבנשתי (בעל כנסת הגדולה)",
+   "episode_id": "0kAaubmh6YSEQXDa91J4z7",
+   "episode_url": "https://open.spotify.com/episode/0kAaubmh6YSEQXDa91J4z7",
+   "title": "רבי חיים בנבנשת - הפוסק שהכניס את עולם ההלכה ל\"כנסת הגדולה\" ונקלע לסערת משיח השקר",
+   "sage_spotify_url_now": ""
+  },
+  {
+   "sage_id": "627",
+   "sage_label": "רבי אברהם בן שלמה הלוי בוקראט",
+   "episode_id": "7fW2S1VJ1vA7F76rHg5Eq3",
+   "episode_url": "https://open.spotify.com/episode/7fW2S1VJ1vA7F76rHg5Eq3",
+   "title": "רבי אברהם בוקראט - החכם שגורש מספרד ויצא להגנתו של רש\"י",
+   "sage_spotify_url_now": ""
+  },
+  {
+   "sage_id": "594",
+   "sage_label": "רש\"י (רבי שלמה יצחקי)",
+   "episode_id": "6v1BTcJ3ATMmHTBzU1yJ4Y",
+   "episode_url": "https://open.spotify.com/episode/6v1BTcJ3ATMmHTBzU1yJ4Y",
+   "title": "רש\"י - חכם שפתח את התורה והתלמוד לכל יהודי",
+   "sage_spotify_url_now": ""
+  },
+  {
+   "sage_id": "545",
+   "sage_label": "רבי יצחק חזקיה למפרונטי",
+   "episode_id": "7AaAvHK6I1c5sZj4vCcH9w",
+   "episode_url": "https://open.spotify.com/episode/7AaAvHK6I1c5sZj4vCcH9w",
+   "title": "רבי יצחק למפרונטי - הרב, הרופא ומחבר \"פחד יצחק\"",
+   "sage_spotify_url_now": ""
+  },
+  {
+   "sage_id": "544",
+   "sage_label": "רבי יוסף שלמה דלמדיגו – יש״ר מקנדיה",
+   "episode_id": "2lm6saPwtEQcZ8XmgdEkfP",
+   "episode_url": "https://open.spotify.com/episode/2lm6saPwtEQcZ8XmgdEkfP",
+   "title": "יש\"ר מקנדיה - בין גלילאו לבית המדרש",
+   "sage_spotify_url_now": ""
+  },
+  {
+   "sage_id": "531",
+   "sage_label": "הרב רפאל יהודה מנחם לוי – רבי יהודה מרגוזה",
+   "episode_id": "2vnsQe29gJwAhGdJrpMnOx",
+   "episode_url": "https://open.spotify.com/episode/2vnsQe29gJwAhGdJrpMnOx",
+   "title": "הרב יהודה מרגוזה - הרב שהפך את יפו לשער ההתיישבות היהודית החדשה",
+   "sage_spotify_url_now": ""
+  },
+  {
+   "sage_id": "563",
+   "sage_label": "הרב יוסף יצחק שניאורסון (הריי\"צ)",
+   "episode_id": "3QkTdyejekA0sKfiRWF9aY",
+   "episode_url": "https://open.spotify.com/episode/3QkTdyejekA0sKfiRWF9aY",
+   "title": "חייו ופועלו של רבי יוסף יצחק שניאורסון, האדמו\"ר השישי מליובאוויטש",
+   "sage_spotify_url_now": ""
+  },
+  {
+   "sage_id": "562",
+   "sage_label": "הרב אהרן קוטלר",
+   "episode_id": "1CTQVDse1sl99TfKNyAhFV",
+   "episode_url": "https://open.spotify.com/episode/1CTQVDse1sl99TfKNyAhFV",
+   "title": "רבי אהרן קוטלר ומורשת עולם הישיבות באמריקה",
+   "sage_spotify_url_now": ""
+  },
+  {
+   "sage_id": "599",
+   "sage_label": "רבי ישעיה הלוי הורוויץ (השל״ה הקדוש)",
+   "episode_id": "10Qa3MdUjeFYKGrqVagXvn",
+   "episode_url": "https://open.spotify.com/episode/10Qa3MdUjeFYKGrqVagXvn",
+   "title": "השל\"ה הקדוש ואור החיים הקדוש – שני קולות, מהפכה אחת",
+   "sage_spotify_url_now": ""
+  },
+  {
+   "sage_id": "586",
+   "sage_label": "רבי משה אלשקר (מהר\"ם אלשקר)",
+   "episode_id": "3dHK0nvinmxkP60gS45PMg",
+   "episode_url": "https://open.spotify.com/episode/3dHK0nvinmxkP60gS45PMg",
+   "title": "מהר\"ם אלשקר: ציוני דרך בהלכה, בהגות ובפולמוס הסמיכה",
+   "sage_spotify_url_now": "https://open.spotify.com/episode/5ZGcNxiUNBmEftvUn6Ho5V"
+  },
+  {
+   "sage_id": "589",
+   "sage_label": "רבי נתן מברסלב (מנמירוב)",
+   "episode_id": "0EBG5lPyponPFy7vAgSaR4",
+   "episode_url": "https://open.spotify.com/episode/0EBG5lPyponPFy7vAgSaR4",
+   "title": "אור ברסלב: תורת רבי נחמן ומפעל רבי נתן",
+   "sage_spotify_url_now": ""
+  },
+  {
+   "sage_id": "564",
+   "sage_label": "הרב לורד יונתן זקס",
+   "episode_id": "5Nb4q8asPUOY9pKmsbsGe3",
+   "episode_url": "https://open.spotify.com/episode/5Nb4q8asPUOY9pKmsbsGe3",
+   "title": "מורשת הרב זקס: שגריר התורה בעולם המודרני",
+   "sage_spotify_url_now": ""
+  },
+  {
+   "sage_id": "600",
+   "sage_label": "רבי אברהם בן הרמב״ם",
+   "episode_id": "7fi48FzfLZ1fjjSa9o0Z8w",
+   "episode_url": "https://open.spotify.com/episode/7fi48FzfLZ1fjjSa9o0Z8w",
+   "title": "ר' אברהם בן הרמב\"ם – הבן שלא הסתפק בצל של אביו",
+   "sage_spotify_url_now": ""
+  },
+  {
+   "sage_id": "569",
+   "sage_label": "יוסל מרוסהיים",
+   "episode_id": "7CQqiqIUABgFPBcrTXHbAk",
+   "episode_url": "https://open.spotify.com/episode/7CQqiqIUABgFPBcrTXHbAk",
+   "title": "יוסל מרוזהיים: סנגור היהודים באימפריה",
+   "sage_spotify_url_now": ""
+  },
+  {
+   "sage_id": "612",
+   "sage_label": "ר' משה מנדלסון (רמבמ\"ן)",
+   "episode_id": "3fqImlQRUNZZRwEQZYA2xE",
+   "episode_url": "https://open.spotify.com/episode/3fqImlQRUNZZRwEQZYA2xE",
+   "title": "משה מנדלסון: אבי ההשכלה היהודית והנאורות",
+   "sage_spotify_url_now": ""
+  }
+ ],
+ "sage_on_site_other_episode_linked": [
+  {
+   "sage_id": "155",
+   "sage_label": "הרב שאול ישראלי – הפוסק שבנה גשר בין בית המדרש למדינה",
+   "episode_id": "78GCgJpsbF6oBnW4ctWsIs",
+   "title": "הרב שאול ישראלי - האם מותר לנכרי לכהן בכנסת או במועצת עירייה?"
+  },
+  {
+   "sage_id": "524",
+   "sage_label": "דונה גרציה נשיא",
+   "episode_id": "6G7HdxFuIA1oMznIjRCTyy",
+   "title": "אנקונה לטבריה - דונה גרציה וחכמי דורה"
+  },
+  {
+   "sage_id": "335",
+   "sage_label": "הרבי מליובאוויטש",
+   "episode_id": "7fQ0ISYl8xXKqbqQN9DLub",
+   "title": "הרבי מלובביץ' - חזון השליחות ששינה את פני היהדות"
+  },
+  {
+   "sage_id": "118",
+   "sage_label": "אליהו בן אמוזג – ההוגה שדחו הדורות, אך רעיונו התגלה כגדול מדורותיו",
+   "episode_id": "0iPjEnPRaAPdDjyFsuiNuY",
+   "title": "ירושלים נגד שפינוזה: הרב בן אמוזג והמחשבה שהחזירה את המוסר לעולם"
+  },
+  {
+   "sage_id": "161",
+   "sage_label": "אנדרה נהר",
+   "episode_id": "4ggI5D6J1huglCMpTPzzv8",
+   "title": "אנדרה נהר: אור היהדות הצרפתית ורנסנס המחשבה היהודית"
+  },
+  {
+   "sage_id": "312",
+   "sage_label": "רבי משה מאיוורא",
+   "episode_id": "1DsS6Dm3v0oiFGjxLRAb06",
+   "title": "רבי משה מאיוורא – הרגע שבו הספר הפך לרב"
+  },
+  {
+   "sage_id": "287",
+   "sage_label": "רבי נתן בן רבי מאיר מטרינקטיי",
+   "episode_id": "7ACSP0m0DZ6PtZJIPWd5SG",
+   "title": "רבי נתן בן מאיר מטרינקטיי – החכם שחיבר בין עולמות התורה"
+  },
+  {
+   "sage_id": "44",
+   "sage_label": "הרמב\"ן (רבי משה בן נחמן)",
+   "episode_id": "7tV3u16Il2EgLXbVNFs42V",
+   "title": "הרמב\"ן – המנהיג שגלה מספרד כדי להחיות את ירושלים"
+  },
+  {
+   "sage_id": "118",
+   "sage_label": "אליהו בן אמוזג – ההוגה שדחו הדורות, אך רעיונו התגלה כגדול מדורותיו",
+   "episode_id": "06rVzHioqyl9TL6a9Czjlo",
+   "title": "אליהו בן אמוזג - תיאולוגיה דוגמטית ואפולוגטיקה"
+  },
+  {
+   "sage_id": "118",
+   "sage_label": "אליהו בן אמוזג – ההוגה שדחו הדורות, אך רעיונו התגלה כגדול מדורותיו",
+   "episode_id": "0pQPieVqLpdhKIJOU36Fv8",
+   "title": "אליהו בן אמוזג - ישראל והאדם"
+  },
+  {
+   "sage_id": "273",
+   "sage_label": "הרב אליעזר בן נתן (ראב\"ן)",
+   "episode_id": "1dveSTWbKLgYDNd0wOUQz1",
+   "title": "רבי אליעזר בן נתן – הראב\"ן: החכם שכתב את ספר ההלכה הראשון של אשכנז"
+  },
+  {
+   "sage_id": "118",
+   "sage_label": "אליהו בן אמוזג – ההוגה שדחו הדורות, אך רעיונו התגלה כגדול מדורותיו",
+   "episode_id": "6MvJdYCYizsDHGf9N92yrD",
+   "title": "רב אליהו בן אמוזג - היסטוריה של האיסיים"
+  },
+  {
+   "sage_id": "182",
+   "sage_label": "שיטת בריסק (ר' חיים סולובייצ'יק) והלימוד האקדמי – האם לימוד חיצוני סותר קדושה?",
+   "episode_id": "6JW9WPRRHN1gKDRu5kpTek",
+   "title": "שושלת בריסק: הגות, הנהגה ושיטת הלימוד"
+  },
+  {
+   "sage_id": "166",
+   "sage_label": "הרב יהודא ליאון אשכנזי (מניטו)",
+   "episode_id": "6kdbZYQKZcgk3L1ACrqjNb",
+   "title": "שובו של \"השמש הגדול\"\nהבינה המלאכותית בראי משנת הרב יהודא ליאון אשכנזי (מניטו) וסוד הנחש"
+  },
+  {
+   "sage_id": "92",
+   "sage_label": "רבי אברהם גרשון מקיטוב (1701–1761) – גיס הבעל שם טוב: עלייה לארץ וחסידות מוקדמת",
+   "episode_id": "01xz5zTGvWoVr0m2bHTWV2",
+   "title": "רבי גרשון מקיטוב: גשר הקבלה וחלוץ ההפצה"
+  },
+  {
+   "sage_id": "170",
+   "sage_label": "הרב חיים קניבסקי (1928–2022) – 'שר התורה': פסיקה, שקידה והשפעה בציבור הליטאי",
+   "episode_id": "0Gj9zpkEtz6deqYmEAEcbA",
+   "title": "\"שר התורה\": מורשתו האנציקלופדית של הרב קנייבסקי"
+  },
+  {
+   "sage_id": "182",
+   "sage_label": "שיטת בריסק (ר' חיים סולובייצ'יק) והלימוד האקדמי – האם לימוד חיצוני סותר קדושה?",
+   "episode_id": "2KOs920m1VgodQCROsxEpF",
+   "title": "רב חיים מבריסק: שיטה, היסטוריה, ברית"
+  },
+  {
+   "sage_id": "85",
+   "sage_label": "רבי יהודה רוזאניס (1657–1727) – המשנה למלך: עיון תלמודי ופילוסופיית ההלכה",
+   "episode_id": "7t6gGWYs89onoEkBkBmXhI",
+   "title": "משנה  למלך: מבשר הלמדנות המודרנית"
+  },
+  {
+   "sage_id": "136",
+   "sage_label": "הרב כלפון משה הכהן (1874–1950) – רב ג'רבא: הלכה, הנהגה וציונות דתית בצפון אפריקה",
+   "episode_id": "2WY3JhyOz8yQg0Sjmv7CJV",
+   "title": "הרב חלפון: פוסק הלכה ומנהיג ציוני"
+  },
+  {
+   "sage_id": "118",
+   "sage_label": "אליהו בן אמוזג – ההוגה שדחו הדורות, אך רעיונו התגלה כגדול מדורותיו",
+   "episode_id": "0bcJQ7JfQUQdCYOtuyqXE7",
+   "title": "אליהו בן־אמוזג: פילוסופיה וקבלה, ישראל והאנושות"
+  },
+  {
+   "sage_id": "434",
+   "sage_label": "הרשב״ץ (רבי שמעון בן צמח דוראן)",
+   "episode_id": "28A1XMwikPsqI78hIio4of",
+   "title": "הרשב\"ץ: חכם כולל, פוסק ואנציקלופדאי"
+  },
+  {
+   "sage_id": "151",
+   "sage_label": "עמנואל לוינס",
+   "episode_id": "5snNDWzTdaroR4g0S7gFV0",
+   "title": "לוינס- עימות התרבות המערבית עם היהדות"
+  },
+  {
+   "sage_id": "151",
+   "sage_label": "עמנואל לוינס",
+   "episode_id": "47wjAwRl7tljqqzzdcDWRJ",
+   "title": "תורה ומודרניזם: מאמרו של לוינס"
+  }
+ ],
+ "missing_from_site_left_out": [
+  {
+   "episode_id": "1eeJ3ecsSuJ7qoJk5f4j2J",
+   "title": "פסקל לוי: שילוב מופלא של תורה, מדע וביטחון ישראל",
+   "published": "Sun, 28 Dec 2025 18:45:34 GMT"
+  }
+ ],
+ "observations": [
+  "ששת החכמים שפורסם להם פרק ולא היה להם כרטיס נוספו כעת (717-722); הפרק השביעי מבין החדשים הוא שיעור של הרב אליהו זיני, ואינו פרק חכם.",
+  "פסקל לוי נשאר בחוץ מאותו טעם שנרשם ב-18 בדצמבר: אף מקור שנמשך אינו נותן לו שנת פטירה, ושנת פטירה היא תנאי סף.",
+  "שדות spotify_url שהיו ריקים: ב-18 בדצמבר היו 26 חכמים כאלה, וכעת 15 פרקים עדיין אינם מקושרים לחכם שכבר באתר (12 מהם מולאו מאז, ופרק אחד — \"הכלי יקר\" — הוסר משורת התוספות יום טוב ב-21 בדצמבר, ראו data/episode-link-fix-2026-12-21.json). מילוי שדות אלה הוא החלטת בעל האתר; הם לא נגעו כאן.",
+  "הפרק \"השל''ה הקדוש ואור החיים הקדוש\" ו\"אור ברסלב\" הם פרקים שעוסקים בשני חכמים; ספירתם כאן היא לפי החכם שלשמו הם נרשמו בקובץ של 18 בדצמבר."
+ ]
+}
