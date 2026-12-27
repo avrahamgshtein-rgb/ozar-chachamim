@@ -1818,3 +1818,28 @@ headless דרך CDP, שרת פיתוח): שמירה בתחנה 4, אורח בת�
 חבילות, והמפתח הראשי חילק וחיבר בעצמו בלי מוביל. המפתח הראשי קרא את כל 290
 השאלות ואת כל תשובות האנשים. סבב ראשון: B+ (השאלה נעלמה בטלפון, כפתורי
 ההליכה בזמן השאלות, תקרת הנתונים). סבב שני, אחרי התיקונים: A על מה שנבדק כאן.
+
+## סבב 34: הלל הזקן מארח את בית שני (2026-12-27)
+
+הבקשה של אברהם: בתחנת בית שני עדיפה דמות מוסכמת בעיני חז״ל, לעומת בן סירא
+(ספרו לא נכנס לקאנון).
+
+- **המארח** הוא הלל הזקן (505) במקום בן סירא (1). השאלה: הגר שביקש ללמוד את כל
+  התורה על רגל אחת (שבת ל״א ע״א). שתי התשובות האחרות הן משפטים אמיתיים של
+  שמעון הצדיק ושל שמאי (אבות א׳), וההערה אומרת של מי הם.
+- **הערת השדה**: הלל על הארובה בשלג (יומא ל״ה ע״ב), וההשוואה היא לשמאי ולא
+  לפילון. **החפץ**: שטר הפרוזבול (שביעית י׳, ג׳–ד׳) במקום קולמוס המתרגם. כל
+  הטקסטים נכתבו מול לשון המקור בספריא.
+- **בן סירא עומד עכשיו ברחוב** עם שאר אנשי התקופה: הוא נכנס למקום שהלל פינה,
+  ומספר הדמויות נשאר 114.
+- **שמירות קיימות**: תחנה נשמרת לפי המזהה של המארח שלה, ולכן החלפת מארח מוחקת
+  מה שנאסף בה. `FORMER_HOSTS` ב-`progress.ts` מעביר את `1` אל `505`. מי שמחליף
+  מארח בעתיד מוסיף שם שורה.
+- **מבחנים**: שניים ב-`tests/timeQuest.test.ts` (המארח והמקורות; שמירה ישנה).
+
+## Round 35 (2026-12-27): the owner's phone, on PR 86's preview
+
+1. **"The card of Saltiel and Shira at the start is too big."** At 390 x 844 it had looked right; at 390 x 700, what a phone's browser leaves the page, the two cards stood one above the other (194 x 223 each), the name of the game was cut at the top (y = -9), and after a choice the first card was cut too (y = -14) and could not be scrolled to. Now side by side, 162 x 176, figures at scale 3 and 2: name, question, cards and the sound choice end at y = 456 of the stage's 540. At 320 x 480 the content is higher than the stage and scrolls (`justify-content: safe center`).
+2. **"When I enter the sages' cards from the game there is no button that takes me back."** A floating "חזרה למשחק" on the sage page and on the list of all the sages, only for someone who came from the game in this tab (`lib/backToGame.ts`, `BackToGame.tsx`). Seen in a headless browser: no button on a direct visit; from Hillel's card in the album to his page and back to the same station with the save unchanged; from the end screen, and still there on an English page and the Russian list; back to the end screen.
+
+Not done: it returns to the station, not to the card that was open. Not tried on a real phone.

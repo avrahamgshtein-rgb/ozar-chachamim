@@ -8,7 +8,7 @@ import type { SoundChoice } from './format'
 
 /**
  * The game opens as a game (round 28): its name large, the two travellers of
- * the books as two big picture cards, and one choice about sound, made by the
+ * the books as two picture cards side by side, and one choice about sound, made by the
  * child or the parent. Shown on a first visit only (format.ts::openingShown);
  * "change traveller" in the "more" panel opens the cards alone.
  *
@@ -44,8 +44,8 @@ export function Opening({ mode, current, onPick, onStay }: {
           aria-label={`${h.name} ו${h.companion}`}
           onClick={() => pick(key)}>
           <span className={styles.openingFigures} aria-hidden>
-            <SpriteArt style={h.figure} scale={4} whole />
-            <SpriteArt style={h.mate} scale={3} whole />
+            <SpriteArt style={h.figure} scale={3} whole />
+            <SpriteArt style={h.mate} scale={2} whole />
           </span>
           <span className={styles.openingName}>{h.name}</span>
           <span className={styles.openingLine}>ו{h.companion}</span>

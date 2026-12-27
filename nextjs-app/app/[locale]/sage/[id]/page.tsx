@@ -32,6 +32,7 @@ import { SagePortrait } from '@/components/sages/SagePortrait'
 import { hasPortrait } from '@/lib/portraits'
 import { Toaster } from '@/components/sages/Toast'
 import { ChatLauncher } from '@/components/chat/ChatLauncher'
+import { BackToGame } from '@/components/sages/BackToGame'
 import type { AskSubject } from '@/components/chat/askAbout'
 import type { Locale, Sage } from '@/lib/types'
 import { SITE_URL } from '@/lib/siteUrl'
@@ -549,6 +550,7 @@ export default async function SagePage({ params }: PageProps) {
         <Toaster />
         {/* the code of the chat loads only when it is asked for (components/chat/ChatLauncher.tsx) */}
         <ChatLauncher locale={loc} initialSubject={askSubject} pageSageId={raw.id} />
+        <BackToGame locale={loc} />
       </div>
     </>
   )
