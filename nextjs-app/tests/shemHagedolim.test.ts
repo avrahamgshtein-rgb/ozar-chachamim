@@ -53,6 +53,8 @@ const EPISODES: Record<string, string> = {
   '667': '73xIseG97uujZEc6yfJXK5',
   // 668 (Rabbi Yaakov of Marvege) gained his episode and a Hebrew research report on 2026-12-11 (commit 18435a0)
   '668': '4QsWZrvDU801NPau0KNLEb',
+  // 646's episode of 2026-11-16 and 647's of 2026-12-27 were attached to their cards on 2026-12-27
+  '646': '0kAaubmh6YSEQXDa91J4z7', '647': '76K7eIOsiEZILwlbUJNdg0',
 }
 // the owner's papers: 630, 631 and 634 with this batch, 638 and 660 with the one of 2026-10-27, and fifteen more on 2026-10-27 (phase 2a, the owner's
 // NotebookLM papers of 18 October on sages this batch added: 632, 635, 636, 639, 640, 641, 642, 643, 646, 647, 648, 651, 652, 657, 669;

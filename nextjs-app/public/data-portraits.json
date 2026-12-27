@@ -1685,6 +1685,12 @@
   "w": 384,
   "kind": "illustration"
  },
+ "531": {
+  "label": "הרב רפאל יהודה מנחם לוי – רבי יהודה מרגוזה",
+  "episode": "2vnsQe29gJwAhGdJrpMnOx",
+  "w": 384,
+  "kind": "photo"
+ },
  "533": {
   "label": "חנה סנש",
   "episode": "5RUwWQbbuqsXRPwuJAAvP2",
@@ -1745,6 +1751,18 @@
   "w": 384,
   "kind": "illustration"
  },
+ "544": {
+  "label": "רבי יוסף שלמה דלמדיגו – יש״ר מקנדיה",
+  "episode": "2lm6saPwtEQcZ8XmgdEkfP",
+  "w": 384,
+  "kind": "illustration"
+ },
+ "545": {
+  "label": "רבי יצחק חזקיה למפרונטי",
+  "episode": "7AaAvHK6I1c5sZj4vCcH9w",
+  "w": 384,
+  "kind": "illustration"
+ },
  "549": {
   "label": "רבי שמשון רפאל הירש",
   "episode": "3OlUj4h3cBJk9YdD7WDDwP",
@@ -1780,6 +1798,18 @@
   "episode": "6rC6Xp3rCNJe1Zq2V9DeVz",
   "w": 384,
   "kind": "illustration"
+ },
+ "562": {
+  "label": "הרב אהרן קוטלר",
+  "episode": "1CTQVDse1sl99TfKNyAhFV",
+  "w": 384,
+  "kind": "photo"
+ },
+ "564": {
+  "label": "הרב לורד יונתן זקס",
+  "episode": "5Nb4q8asPUOY9pKmsbsGe3",
+  "w": 384,
+  "kind": "photo"
  },
  "565": {
   "label": "הרב מרדכי עטיה",
@@ -1853,6 +1883,12 @@
   "w": 384,
   "kind": "illustration"
  },
+ "594": {
+  "label": "רש\"י (רבי שלמה יצחקי)",
+  "episode": "6v1BTcJ3ATMmHTBzU1yJ4Y",
+  "w": 384,
+  "kind": "illustration"
+ },
  "597": {
   "label": "שמואל הנגיד",
   "episode": "3YUANz5PhKviQJ1xCDKbVQ",
@@ -1862,6 +1898,12 @@
  "598": {
   "label": "רבנו אשר בן יחיאל (הרא״ש)",
   "episode": "6BNtlabLdRhO0RemLT45oU",
+  "w": 384,
+  "kind": "illustration"
+ },
+ "600": {
+  "label": "רבי אברהם בן הרמב״ם",
+  "episode": "7fi48FzfLZ1fjjSa9o0Z8w",
   "w": 384,
   "kind": "illustration"
  },
@@ -1997,6 +2039,12 @@
   "w": 384,
   "kind": "illustration"
  },
+ "627": {
+  "label": "רבי אברהם בן שלמה הלוי בוקראט",
+  "episode": "7fW2S1VJ1vA7F76rHg5Eq3",
+  "w": 384,
+  "kind": "illustration"
+ },
  "629": {
   "label": "מרים הנביאה",
   "episode": "7kOM2DavDUXYPcc4dWRv9A",
@@ -2048,6 +2096,18 @@
  "643": {
   "label": "רבי שמואל בן אורי שרגא פייבוש (בעל בית שמואל)",
   "episode": "0phf7iRQMctye9TjtzxRhp",
+  "w": 384,
+  "kind": "illustration"
+ },
+ "646": {
+  "label": "רבי חיים בנבנשתי (בעל כנסת הגדולה)",
+  "episode": "0kAaubmh6YSEQXDa91J4z7",
+  "w": 384,
+  "kind": "illustration"
+ },
+ "647": {
+  "label": "רבי אליהו די וידאש (בעל ראשית חכמה)",
+  "episode": "76K7eIOsiEZILwlbUJNdg0",
   "w": 384,
   "kind": "illustration"
  },
