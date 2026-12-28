@@ -4,9 +4,10 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
   ALTAR_AT, HEICHAL, LAMP_X, MENORAH_AT, MENORAH_HEIGHT, TABLE,
-  breadPrims, menorahPrims, stonePrims, tablePrims, goldAltarPrims,
+  breadPrims, menorahPrims, slidingBreadPrims, stonePrims, tablePrims, goldAltarPrims,
 } from '../components/timeQuest/temple/scenes/heichal'
 import { validateScene } from '../components/timeQuest/temple/validate'
+import { stateAfter, stepWalks } from '../components/timeQuest/temple/serviceState'
 import type { Prim } from '../components/timeQuest/temple/types'
 
 const sources = JSON.parse(readFileSync('../data/time-quest-temple-sources.json', 'utf8'))
@@ -71,24 +72,72 @@ test('the golden altar is 1 by 1 by 2, between the two and nearer the door', () 
 test('the three vessels and the stone stand in the inner third', () => {
   const inner = -40 + 40 / 3
   for (const p of [...menorahPrims(), ...stonePrims(), ...tablePrims(), ...goldAltarPrims()]) {
-    const zs = p.k === 'box' || p.k === 'slope' ? [p.lo[2], p.hi[2]] : p.k === 'rod' ? [p.a[2], p.b[2]] : [p.at[2]]
+    const zs = p.k === 'box' || p.k === 'slope' || p.k === 'drape' ? [p.lo[2], p.hi[2]] : p.k === 'rod' ? [p.a[2], p.b[2]] : [p.at[2]]
     for (const z of zs) assert.ok(z > -40 && z <= inner, `z ${z}`)
   }
 })
 
-test('nothing is drawn beyond the parochet', () => {
-  for (const p of HEICHAL.prims) {
-    const z = p.k === 'box' || p.k === 'slope' ? p.hi[2] : p.k === 'rod' ? Math.max(p.a[2], p.b[2]) : p.at[2]
-    assert.ok(z >= -40, `z ${z}`)
-  }
+test('beyond the parochet there is only the inner curtain, an amah behind it, and its floor', () => {
+  const beyond = HEICHAL.prims.filter(p => (p.k === 'box' || p.k === 'slope' || p.k === 'drape' ? p.lo[2] : p.k === 'rod' ? Math.min(p.a[2], p.b[2]) : p.at[2]) < -40.5)
+  const curtains = HEICHAL.prims.filter((p): p is Extract<Prim, { k: 'drape' }> => p.k === 'drape')
+  assert.equal(curtains.length, 2)
+  assert.equal(Math.round((curtains[0].lo[2] - curtains[1].hi[2]) * 1000) / 1000, 1)
+  assert.deepEqual(curtains.map(c => c.loop), ['x-', 'x+'])
+  assert.ok(beyond.every(p => p.k === 'drape' || (p.k === 'box' && p.m === 'pave')))
+  assert.ok(Math.min(...HEICHAL.prims.map(p => (p.k === 'box' || p.k === 'drape' ? p.lo[2] : 0))) >= -41.3)
 })
 
-test('two services, seven things, five stands, four questions', () => {
-  assert.deepEqual(HEICHAL.services.map(s => [s.id, s.steps.length]), [['menorah', 6], ['incense', 4]])
-  assert.equal(HEICHAL.things.length, 7)
-  assert.equal(HEICHAL.stands.length, 5)
+test('four services, eight things, six stands, four questions', () => {
+  assert.deepEqual(HEICHAL.services.map(s => [s.id, s.steps.length]), [['menorah', 6], ['incense', 4], ['bread', 6], ['bow', 3]])
+  assert.equal(HEICHAL.things.length, 8)
+  assert.equal(HEICHAL.stands.length, 6)
   assert.equal(HEICHAL.quiz.length, 4)
   assert.equal(HEICHAL.access, 'view')
   assert.ok(HEICHAL.entry.lead?.includes('{guide}'))
-  assert.ok(HEICHAL.actors.every(a => a.kind === 'priest' && a.hidden && a.at[2] > 0))
+  assert.ok(HEICHAL.actors.every(a => (a.kind === 'priest' || a.kind === 'high-priest') && a.hidden))
+})
+
+test('the parochet is a curtain fastened back at the south, and its card leads into the Holy of Holies', () => {
+  const curtain = HEICHAL.prims.find(p => p.k === 'drape')
+  assert.ok(curtain && curtain.k === 'drape' && curtain.loop === 'x-' && curtain.lo[2] === -40)
+  assert.equal(HEICHAL.cards.parochet.go?.place, 'devir')
+})
+
+test('the exchange of the bread: four in and four before them, and the bread is never off the table', () => {
+  const bread = HEICHAL.services.find(s => s.id === 'bread')!
+  const after = (i: number) => stateAfter(HEICHAL, bread, i)
+  assert.ok(bread.steps[0].quote.text.includes('ביום השבת'))
+  const shown = after(1).actors
+  const moving = Object.entries(shown).filter(([, a]) => !a.hidden).map(([id]) => id)
+  assert.equal(moving.length, 8)
+  for (const id of moving.filter(i => i.startsWith('take'))) assert.ok(shown[id].at[0] < TABLE.lo[0])
+  for (const id of moving.filter(i => i.startsWith('bring'))) assert.ok(shown[id].at[0] > TABLE.hi[0])
+  bread.steps.forEach((step, i) => {
+    const g = after(i).groups
+    assert.notEqual(g.bread, g['bread-slide?'], step.id)
+  })
+  assert.equal(after(bread.steps.length - 1).groups.bread, true)
+  // the bringers set out after those who take, and all eight are seen walking out
+  for (const m of bread.steps[1].moves) assert.equal((m.after ?? 0) > 0, m.actor.startsWith('bring'), m.actor)
+  const left = Object.entries(after(bread.steps.length - 1).actors).filter(([, a]) => !a.hidden).map(([id]) => id)
+  assert.equal(left.length, 8)
+  assert.equal(slidingBreadPrims().length, 2 * 2 * 18)
+})
+
+test('the High Priest, held by three, bows; he leaves and the appointed one enters; then the brothers', () => {
+  const bow = HEICHAL.services.find(s => s.id === 'bow')!
+  const actors = stateAfter(HEICHAL, bow, 0).actors
+  assert.equal(Object.values(actors).filter(a => !a.hidden).length, 4)
+  assert.ok(actors['take-1'].at[0] > actors.kohen.at[0] && actors['take-2'].at[0] < actors.kohen.at[0])
+  assert.equal(actors.kohen.pose, 'bow')
+  const next = stateAfter(HEICHAL, bow, 1).actors
+  assert.equal(next.kohen.hidden, true)
+  assert.deepEqual(Object.entries(next).filter(([, a]) => !a.hidden).map(([id]) => id), ['priest-a'])
+  assert.equal(next['priest-a'].pose, 'bow')
+  // the curtain he lifts is the doorway's, not the one drawn here, so its word stays out
+  assert.equal(bow.steps[1].quote.text, 'נכנס, והשתחוה, ויצא')
+})
+
+test('no walk in the hall takes longer than a step may', () => {
+  for (const service of HEICHAL.services) service.steps.forEach((_, i) => assert.ok(stepWalks(HEICHAL, service, i).seconds <= 11.01, `${service.id} ${i}`))
 })

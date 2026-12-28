@@ -11,7 +11,7 @@ import type { Quote } from '../components/timeQuest/temple/types'
 
 const root = join(__dirname, '..')
 const sources = JSON.parse(readFileSync(join(root, '..', 'data', 'time-quest-temple-sources.json'), 'utf8')) as { texts: { ref: string; he: string }[] }
-const ORDER = ['heichal', 'altar', 'gazit', 'golah', 'moked', 'wood', 'nazir', 'oil', 'chashaim']
+const ORDER = ['heichal', 'devir', 'altar', 'gazit', 'golah', 'moked', 'wood', 'nazir', 'oil', 'chashaim']
 
 test('the registry holds every window once, in map order', () => {
   deepEqual(TEMPLE_SCENES.map(s => s.id), ORDER)

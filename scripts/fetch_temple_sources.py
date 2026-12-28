@@ -2,6 +2,7 @@
 """Fetch the source texts behind the Temple windows of Gates of Time (round 32).
 
     python scripts/fetch_temple_sources.py            # fetch every ref below, write data/time-quest-temple-sources.json
+    python scripts/fetch_temple_sources.py --missing  # fetch only the refs not stored yet
     python scripts/fetch_temple_sources.py --only "Mishnah Tamid 3:9"   # refetch one and merge
 
 Sefaria's v3 texts API, plain GET, version=hebrew; `he` is versions[0].text exactly
@@ -44,6 +45,20 @@ REFS = (
     + rng('Mishneh Torah, Daily Offerings and Additional Offerings', 6, 1, 11)
     + rng('Mishneh Torah, Vessels of the Sanctuary and Those who Serve Therein', 8, 1, 2)
     + ['Mishneh Torah, Vessels of the Sanctuary and Those who Serve Therein 10:1']
+    # round 36: the High Priest, the parochet, the kaporet and the Holy of Holies
+    + rng('Exodus', 25, 10, 22) + ['Exodus 26:32', 'Exodus 26:34', 'Exodus 28:2', 'Exodus 28:4', 'Exodus 28:6', 'Exodus 28:9', 'Exodus 28:12']
+    + rng('Exodus', 28, 15, 21) + ['Exodus 28:29'] + rng('Exodus', 28, 31, 39)
+    + ['Leviticus 24:8', 'Leviticus 16:2', 'Leviticus 16:4', 'Leviticus 16:12', 'Leviticus 16:13', 'Leviticus 16:17', 'Leviticus 16:23', 'Leviticus 16:24',
+       'Leviticus 16:29', 'Leviticus 16:30', 'Leviticus 16:32', 'Leviticus 16:34',
+       'I Kings 6:16', 'I Kings 6:19', 'I Kings 6:20', 'I Kings 8:6', 'I Kings 8:7', 'I Kings 8:9', 'II Chronicles 3:14']
+    + rng('Mishnah Yoma', 1, 1, 7) + rng('Mishnah Yoma', 3, 2, 11) + rng('Mishnah Yoma', 4, 3, 6) + rng('Mishnah Yoma', 5, 2, 2)
+    + rng('Mishnah Yoma', 7, 1, 5) + ['Mishnah Shekalim 6:2', 'Mishnah Shekalim 8:5']
+    + ['Yoma 21b', 'Yoma 52a', 'Yoma 52b', 'Yoma 53a', 'Yoma 53b', 'Yoma 54a']
+    + rng('Mishneh Torah, The Chosen Temple', 4, 1, 3) + ['Mishneh Torah, The Chosen Temple 7:22']
+    + rng('Mishneh Torah, Vessels of the Sanctuary and Those who Serve Therein', 8, 3, 4)
+    + rng('Mishneh Torah, Vessels of the Sanctuary and Those who Serve Therein', 9, 1, 10)
+    + rng('Mishneh Torah, Service on the Day of Atonement', 1, 1, 2) + rng('Mishneh Torah, Service on the Day of Atonement', 2, 1, 3)
+    + rng('Mishneh Torah, Service on the Day of Atonement', 4, 1, 2)
 )
 
 TAG = re.compile(r'<[^>]+>')
@@ -79,6 +94,8 @@ def main():
     doc = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {'texts': []}
     have = {t['ref']: t for t in doc['texts']}
     failed = []
+    if '--missing' in sys.argv:                                    # only the refs above that are not stored yet
+        only = [r for r in REFS if r.lower() not in {k.lower() for k in have} and f'{r}:1'.lower() not in {k.lower() for k in have}]
     for ref in (only or REFS):
         try:
             for e in fetch(ref):

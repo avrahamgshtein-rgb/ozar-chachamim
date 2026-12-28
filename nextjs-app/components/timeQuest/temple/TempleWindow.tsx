@@ -17,8 +17,8 @@ import { questSpeech, type SpeechCard } from '../readAloud'
 import { playCue } from '../sfx'
 import { speakLines, stopSpeaking, useHebrewVoice, useSpeakingKey } from '../voice'
 import { createTempleEngine } from './engine'
-import { placeLabels, templeBadge, withGuide } from './templeProgress'
-import type { LabelSpot, Service, TempleCard, TempleEngine, TempleScene, Thing } from './types'
+import { labelHidden, placeLabels, templeBadge, withGuide } from './templeProgress'
+import type { LabelSpot, Service, TempleCard, TempleEngine, TempleScene, TempleSceneId, Thing } from './types'
 import gameCss from '../TimeQuest.module.css'
 import css from './Temple.module.css'
 
@@ -122,11 +122,13 @@ interface Play { service: Service; i: number; done: boolean }
 
 const HINT_MS = 6000
 
-export function TempleWindow({ scene, hero, calm, autoRead, first, onMap, onWatched, onQuizDone, onService, onQuiz }: {
+export function TempleWindow({ scene, hero, calm, autoRead, first, onMap, onGo, onWatched, onQuizDone, onService, onQuiz }: {
   scene: TempleScene; hero: HeroKey; calm: boolean; autoRead: boolean
   /** The first visit: the entry card is open on arrival. */
   first: boolean
   onMap: () => void
+  /** A card's button leads to another window. */
+  onGo: (place: TempleSceneId) => void
   onWatched: (service: string) => void
   onQuizDone: (right: number) => void
   onService: () => void
@@ -148,6 +150,8 @@ export function TempleWindow({ scene, hero, calm, autoRead, first, onMap, onWatc
   const engine = useRef<TempleEngine | null>(null)
   const labels = useRef(new Map<string, HTMLButtonElement>())
   const spots = useRef<LabelSpot[]>([])
+  const standNow = useRef(scene.start)
+  const playingNow = useRef(false)
   const opener = useRef<HTMLElement | null>(null)
   const run = useRef(0)
   const calmNow = useRef(calm)
@@ -161,7 +165,14 @@ export function TempleWindow({ scene, hero, calm, autoRead, first, onMap, onWatc
       const el = labels.current.get(`${spot.kind}:${spot.id}`)
       return { w: el?.offsetWidth || 56, h: el?.offsetHeight || 56 }
     }
-    const placed = placeLabels(spots.current, sizes, {
+    // A name is left out when its thing cannot be seen, and a view from above or through a wall needs no rings.
+    const here = standNow.current
+    const viewing = Boolean(scene.stands.find(s => s.id === here)?.lift)
+    const shown = spots.current.map(spot => {
+      const thing = spot.kind === 'thing' ? scene.things.find(t => t.id === spot.id) : undefined
+      return (thing && labelHidden(scene, here, thing.at)) || (spot.kind === 'stand' && (viewing || playingNow.current)) ? { ...spot, visible: false } : spot
+    })
+    const placed = placeLabels(shown, sizes, {
       width: box.width,
       top: topBar.current ? topBar.current.getBoundingClientRect().bottom - box.top + 4 : 0,
       bottom: bottom.current ? bottom.current.getBoundingClientRect().top - box.top - 4 : box.height,
@@ -171,7 +182,10 @@ export function TempleWindow({ scene, hero, calm, autoRead, first, onMap, onWatc
       el.style.visibility = at ? 'visible' : 'hidden'
       if (at) el.style.transform = `translate(${at.x}px, ${at.y}px) translate(-50%, -50%)`
     }
-  }, [])
+  }, [scene])
+
+  // While a service plays, the rings on the floor are put away so that nothing lies on the work.
+  useEffect(() => { playingNow.current = Boolean(play); place() }, [play, place])
 
   // The engine lives as long as the window (the window is keyed by its scene,
   // so a new place is a new canvas). Torn down before the awaits end, nothing
@@ -186,7 +200,7 @@ export function TempleWindow({ scene, hero, calm, autoRead, first, onMap, onWatc
         made = await createTempleEngine(THREE, {
           canvas: canvas.current, scene, calm: calmNow.current,
           onLabels: next => { if (!gone) { spots.current = next; place() } },
-          onStand: id => { if (!gone) setStandId(id) },
+          onStand: id => { if (!gone) { standNow.current = id; setStandId(id); place() } },
         })
         if (gone) { made.dispose(); return }
         engine.current = made
@@ -436,6 +450,9 @@ export function TempleWindow({ scene, hero, calm, autoRead, first, onMap, onWatc
       speech={speechOf(`${scene.id}:${card.id}`, card)}>
       {card.lead && <p className={gameCss.courtLead}>{card.lead}</p>}
       <Quotes quotes={card.quotes} />
+      {card.go && <div className={css.actions}>
+        <button type="button" className={gameCss.primary} onClick={() => { run.current++; stopSpeaking(); onGo(card.go!.place) }}>{card.go.label}</button>
+      </div>}
     </Sheet>}
 
     {open?.k === 'list' && <Sheet title="מה יש כאן" onClose={shut} quiet={calm}>

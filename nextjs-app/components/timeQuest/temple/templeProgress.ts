@@ -4,11 +4,11 @@
 // it, the window's few pure decisions, kept here so they can be tested without a
 // browser. Nothing of the journey's saved progress is read or written.
 
-import type { LabelSpot, TempleCard, TempleSceneId } from './types'
+import type { LabelSpot, TempleCard, TempleScene, TempleSceneId, Vec3 } from './types'
 
 export const TEMPLE_KEY = 'ozar-quest-temple'
 
-const SCENE_IDS: readonly TempleSceneId[] = ['heichal', 'altar', 'wood', 'gazit', 'moked', 'nazir', 'oil', 'chashaim', 'golah']
+export const SCENE_IDS: readonly TempleSceneId[] = ['heichal', 'devir', 'altar', 'wood', 'gazit', 'moked', 'nazir', 'oil', 'chashaim', 'golah']
 const isScene = (v: unknown): v is TempleSceneId => typeof v === 'string' && (SCENE_IDS as readonly string[]).includes(v)
 
 export interface TempleProgress {
@@ -69,7 +69,7 @@ export const starred = (p: TempleProgress, id: TempleSceneId, questions: number)
 // ---------- the map ----------
 
 export const MAP_GROUPS: { title: string; ids: TempleSceneId[] }[] = [
-  { title: 'ההיכל', ids: ['heichal'] },
+  { title: 'ההיכל וקודש הקודשים', ids: ['heichal', 'devir'] },
   { title: 'העזרה', ids: ['altar', 'gazit', 'golah', 'moked'] },
   { title: 'לשכות עזרת הנשים', ids: ['wood', 'nazir', 'oil'] },
   { title: 'עוד במקדש', ids: ['chashaim'] },
@@ -89,6 +89,29 @@ export const withGuide = (card: TempleCard, companion: string): TempleCard =>
   card.lead ? { ...card, lead: card.lead.replaceAll('{guide}', companion) } : card
 
 // ---------- the labels over the picture ----------
+
+/** How far a name is still shown from a stand on the floor (amot). */
+export const LABEL_REACH = 36
+
+/**
+ * A thing's name is left out when the eyes cannot see the thing: from a stand on
+ * the floor (not a view from above or through an open wall, which has a `lift`)
+ * a name farther than LABEL_REACH, or behind a hanging curtain.
+ */
+export function labelHidden(scene: TempleScene, standId: string, at: Vec3): boolean {
+  const stand = scene.stands.find(s => s.id === standId)
+  if (!stand || stand.lift) return false
+  const [ex, ez] = stand.at
+  if (Math.hypot(at[0] - ex, at[2] - ez) > LABEL_REACH) return true
+  const cut = new Set(stand.cut ?? [])
+  return scene.prims.some(p => {
+    if (p.k !== 'drape' || (p.g && (cut.has(p.g) || p.g.endsWith('?')))) return false
+    const z = (p.lo[2] + p.hi[2]) / 2
+    if (!((ez - z) * (at[2] - z) < 0)) return false
+    const x = ex + (at[0] - ex) * ((z - ez) / (at[2] - ez))
+    return x > p.lo[0] && x < p.hi[0]
+  })
+}
 
 export interface LabelArea {
   width: number

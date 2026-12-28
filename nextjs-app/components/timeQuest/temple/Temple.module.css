@@ -92,15 +92,15 @@
   color: #2a1a06;
 }
 .pill {
-  min-height: 44px;
+  min-height: 36px;
   white-space: nowrap;
-  padding: .35rem .9rem;
+  padding: .2rem .65rem;
   border-radius: 999px;
   border: 2px solid #6b4a1c;
-  background: #fbf3dff0;
+  background: #fbf3dfe0;
   box-shadow: 0 2px 8px #0009;
   font-weight: 800;
-  font-size: .98rem;
+  font-size: .84rem;
 }
 .stand {
   width: 56px;
@@ -195,6 +195,15 @@
 .done { margin: .4rem 0; font-weight: 900; color: #14532d; }
 .playerButtons { display: flex; gap: .4rem; padding: .4rem .6rem .65rem; }
 .playerButtons button { flex: 1 1 0; padding-inline: .3rem; }
+
+/* A narrow screen: the caption stays small so that the work is seen; its words scroll inside it. */
+@media (max-width: 600px) {
+  .player { max-height: 34%; }
+  .playerText h2 { font-size: 1rem; }
+  .playerText q { line-height: 1.45; font-size: .95rem; }
+  .playerButtons { padding: .3rem .5rem .5rem; }
+  .playerButtons button { min-height: 44px; }
+}
 
 /* A phone on its side: little height, so the panel may take more of it. */
 @media (max-height: 480px) {

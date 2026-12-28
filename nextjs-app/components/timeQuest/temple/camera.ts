@@ -14,8 +14,16 @@ export const PITCH_MAX = 65 * DEG
 export const BASE_VFOV = 60
 export const MIN_HFOV = 75
 export const MAX_VFOV = 95
-export const GLIDE_SECONDS = 0.9
-export const LOOK_SECONDS = 0.6
+/** Walking the eyes: about three amot a second, never a hurried or a dragging walk. */
+export const GLIDE_SPEED = 3
+export const GLIDE_MIN = 1.8
+export const GLIDE_MAX = 5
+/** Turning them: at most this fast at the peak, in not less than and not more than these seconds. */
+export const TURN_RATE = 70 * DEG
+export const TURN_MIN = 0.9
+export const TURN_MAX = 2.4
+/** The share of a move spent speeding up (and again slowing down). */
+export const RAMP = 0.3
 
 export interface Angles { yaw: number; pitch: number }
 /** A camera as the projection needs it. `vfov` is in degrees, as three.js takes it. */
@@ -44,12 +52,6 @@ export function turn(from: number, to: number): number {
   if (d > Math.PI) d -= 2 * Math.PI
   if (d <= -Math.PI) d += 2 * Math.PI
   return d
-}
-
-/** Ease in and out, clamped: 0 stays 0, 1 stays 1. */
-export function ease(t: number): number {
-  const k = t <= 0 ? 0 : t >= 1 ? 1 : t
-  return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2
 }
 
 /**
@@ -85,4 +87,127 @@ export function floorAt(prims: Prim[], x: number, z: number): number {
     if (lo[1] <= 3 && hi[1] <= 4 && hi[1] > top) top = hi[1]
   }
   return top
+}
+
+// ---------- calm movement ----------
+
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
+
+/**
+ * Where a move is (0..1) at time `k` (0..1): it speeds up softly over `ramp` of the time, goes at one speed, and
+ * slows down softly. Speed and its change are both nothing at the two ends; the top speed is 1 / (1 - ramp) of the average.
+ */
+export function glideEase(k: number, ramp = RAMP): number {
+  if (k <= 0) return 0
+  if (k >= 1) return 1
+  const r = clamp(ramp, 1e-3, 0.5)
+  if (k > 1 - r) return 1 - glideEase(1 - k, r)
+  if (k >= r) return (k - r / 2) / (1 - r)
+  const u = k / r
+  return (r * (u * u * u - (u * u * u * u) / 2)) / (1 - r)
+}
+
+const PEAK = 1 / (1 - RAMP)
+
+export const walkSeconds = (distance: number): number => clamp(distance / GLIDE_SPEED, GLIDE_MIN, GLIDE_MAX)
+export const turnSeconds = (angle: number): number => clamp((Math.abs(angle) * PEAK) / TURN_RATE, TURN_MIN, TURN_MAX)
+
+export interface Pose6 { eye: Vec3; yaw: number; pitch: number }
+export interface Velocity { eye: Vec3; yaw: number; pitch: number }
+export interface GlidePlan {
+  seconds: number
+  /** The eyes at time `k` (0..1) into `out`. */
+  at(k: number, out: Pose6): Pose6
+  /** Turn to other angles from time `k` on, without a jump. */
+  retarget(angles: Angles, k: number): void
+}
+
+const WALK_TURN_OUT = 0.45, WALK_TURN_IN = 0.3, MAX_LEAN = 60 * DEG, DETOUR = 100 * DEG
+
+/**
+ * A move of the eyes from `from` to the point `to`, ending on `angles`. When walking, the eyes first lean towards the way
+ * and then settle on what is there to see; when that would swing them about, they turn straight across. `carried` is
+ * the speed the eyes had when this move interrupts another: it dies away, so nothing jumps.
+ */
+export function planGlide(from: Pose6, to: Vec3, angles: Angles, walk: boolean, carried?: Velocity | null): GlidePlan {
+  const start: Pose6 = { eye: [...from.eye], yaw: from.yaw, pitch: from.pitch }
+  const distance = Math.hypot(to[0] - start.eye[0], to[1] - start.eye[1], to[2] - start.eye[2])
+  let lean = 0, rest = turn(start.yaw, angles.yaw)
+  if (walk && Math.hypot(to[0] - start.eye[0], to[2] - start.eye[2]) > 3) {
+    const way = anglesTo(start.eye, [to[0], start.eye[1], to[2]]).yaw
+    const mid = angles.yaw + clamp(turn(angles.yaw, way), -MAX_LEAN, MAX_LEAN)
+    const out = turn(start.yaw, mid), back = turn(mid, angles.yaw)
+    if (Math.abs(out) + Math.abs(back) <= Math.abs(rest) + DETOUR) { lean = out; rest = back }
+  }
+  let endPitch = angles.pitch
+  const fix = { yaw: 0, pitch: 0, from: 1 }
+  const seconds = !walk ? turnSeconds(Math.hypot(rest, endPitch - start.pitch)) : clamp(Math.max(
+    walkSeconds(distance),
+    (Math.abs(lean) * PEAK) / (TURN_RATE * WALK_TURN_OUT),
+    (Math.abs(rest) * PEAK) / (TURN_RATE * (lean ? 1 - WALK_TURN_IN : 1)),
+  ), GLIDE_MIN, GLIDE_MAX)
+  const at = (k: number, out: Pose6): Pose6 => {
+    const e = glideEase(k)
+    // what is left of the speed it came with: it starts at that speed and is gone by the end
+    const c = carried && k > 0 && k < 1 ? k * Math.pow(1 - k, 3) * seconds : 0
+    for (let i = 0; i < 3; i++) out.eye[i] = start.eye[i] + (to[i] - start.eye[i]) * e + (c ? carried!.eye[i] * c : 0)
+    out.yaw = start.yaw + (lean
+      ? lean * glideEase(k / WALK_TURN_OUT) + rest * glideEase((k - WALK_TURN_IN) / (1 - WALK_TURN_IN))
+      : rest * e) + (c ? carried!.yaw * c : 0)
+    out.pitch = start.pitch + (endPitch - start.pitch) * e + (c ? carried!.pitch * c : 0)
+    if (fix.yaw || fix.pitch) {
+      const left = 1 - glideEase((k - fix.from) / Math.max(1e-3, 1 - fix.from))
+      out.yaw += fix.yaw * left
+      out.pitch += fix.pitch * left
+    }
+    return out
+  }
+  const probe: Pose6 = { eye: [0, 0, 0], yaw: 0, pitch: 0 }
+  return {
+    seconds,
+    at,
+    retarget(next, k) {
+      const before = at(k, probe)
+      const yaw = before.yaw, pitch = before.pitch
+      fix.yaw = fix.pitch = 0
+      rest += turn(start.yaw + lean + rest, next.yaw)
+      endPitch = next.pitch
+      const after = at(k, probe)
+      fix.yaw = turn(after.yaw, yaw)
+      fix.pitch = pitch - after.pitch
+      fix.from = k
+    },
+  }
+}
+
+// ---------- cut walls ----------
+
+/** The box a prim fills. */
+export function primBounds(p: Prim): { lo: Vec3; hi: Vec3 } {
+  if (p.k === 'box' || p.k === 'slope' || p.k === 'drape') return { lo: p.lo, hi: p.hi }
+  if (p.k === 'cyl') {
+    const r = Math.max(p.r, p.rTop ?? p.r)
+    return { lo: [p.at[0] - r, p.at[1], p.at[2] - r], hi: [p.at[0] + r, p.at[1] + p.h, p.at[2] + r] }
+  }
+  if (p.k === 'rod') return { lo: [0, 1, 2].map(i => Math.min(p.a[i], p.b[i]) - p.r) as Vec3, hi: [0, 1, 2].map(i => Math.max(p.a[i], p.b[i]) + p.r) as Vec3 }
+  if (p.k === 'cherub') return { lo: [p.at[0] - p.h / 2, p.at[1], p.at[2] - p.h / 2], hi: [p.at[0] + p.h / 2, p.at[1] + p.h, p.at[2] + p.h / 2] }
+  const r = typeof p.r === 'number' ? [p.r, p.r, p.r] : p.r
+  return { lo: [p.at[0] - r[0], p.at[1] - r[1], p.at[2] - r[2]], hi: [p.at[0] + r[0], p.at[1] + r[1], p.at[2] + r[2]] }
+}
+
+/**
+ * The part of a move (times 0..1) during which the eyes are in or within `near` of any of the boxes, or null when the
+ * way never comes there. A wall is taken down as the eyes reach it and put back once they are clear of it.
+ */
+export function crossing(plan: GlidePlan, boxes: { lo: Vec3; hi: Vec3 }[], near = 1.2): [number, number] | null {
+  const p: Pose6 = { eye: [0, 0, 0], yaw: 0, pitch: 0 }
+  let first = -1, last = -1
+  for (let n = 0; n <= 100; n++) {
+    plan.at(n / 100, p)
+    const inside = boxes.some(b => [0, 1, 2].every(i => p.eye[i] > b.lo[i] - near && p.eye[i] < b.hi[i] + near))
+    if (!inside) continue
+    if (first < 0) first = n / 100
+    last = n / 100
+  }
+  return first < 0 ? null : [first, last]
 }

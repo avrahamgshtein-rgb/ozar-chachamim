@@ -57,6 +57,7 @@ export function TempleVisit({ hero, calm, autoRead, initial, onClose, onEvent }:
     {scene && here
       ? <TempleWindow key={scene.id} scene={scene} hero={hero} calm={calm} autoRead={autoRead} first={here.first}
         onMap={() => { setCame(here.id); setHere(null); onEvent?.('map') }}
+        onGo={open}
         onWatched={service => record(p => withWatched(p, scene.id, service))}
         onQuizDone={right => record(p => withQuiz(p, scene.id, right))}
         onService={() => onEvent?.('service', scene.id)}

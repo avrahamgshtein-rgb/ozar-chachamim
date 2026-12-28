@@ -61,7 +61,7 @@
     "test:timequesttalk": "node --import tsx --test tests/timeQuestTalk.test.ts tests/timeQuestTalkUi.test.ts",
     "test:timequestback": "node --import tsx --test tests/timeQuestBack.test.ts",
     "test:timequestcourt": "node --import tsx --test tests/timeQuestCourt.test.ts tests/timeQuestCourtCards.test.ts",
-    "test:timequesttemple": "node --import tsx --test tests/timeQuestTemple.test.ts tests/timeQuestTempleHeichal.test.ts tests/timeQuestTempleAltar.test.ts tests/timeQuestTempleChambers1.test.ts tests/timeQuestTempleChambers2.test.ts tests/timeQuestTempleChambers3.test.ts tests/timeQuestTempleEngine.test.ts tests/timeQuestTempleUi.test.ts",
+    "test:timequesttemple": "node --import tsx --test tests/timeQuestTemple.test.ts tests/timeQuestTempleHeichal.test.ts tests/timeQuestTempleAltar.test.ts tests/timeQuestTempleChambers1.test.ts tests/timeQuestTempleChambers2.test.ts tests/timeQuestTempleChambers3.test.ts tests/timeQuestTempleEngine.test.ts tests/timeQuestTempleUi.test.ts tests/timeQuestTempleDevir.test.ts tests/timeQuestTempleFigures.test.ts tests/timeQuestTempleMaterials.test.ts",
     "test:numbers": "node --import tsx --test tests/numberGate.test.ts",
     "test:places": "tsx tests/placeRefinements.test.ts",
     "test:podcast": "tsx tests/podcastAdditions.test.ts",

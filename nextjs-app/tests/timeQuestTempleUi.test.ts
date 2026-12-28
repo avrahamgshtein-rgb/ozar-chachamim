@@ -49,7 +49,7 @@ test('the record: marks are added once, the best result is kept', () => {
 test('the map names every place once', () => {
   const ids = MAP_GROUPS.flatMap(g => g.ids)
   equal(new Set(ids).size, ids.length)
-  deepEqual([...ids].sort(), ['altar', 'chashaim', 'gazit', 'golah', 'heichal', 'moked', 'nazir', 'oil', 'wood'])
+  deepEqual([...ids].sort(), ['altar', 'chashaim', 'devir', 'gazit', 'golah', 'heichal', 'moked', 'nazir', 'oil', 'wood'])
 })
 
 test('cards: the badge by the refs, and {guide} becomes the companion', () => {
