@@ -3654,6 +3654,19 @@
    ],
    "note": "AI painting; the sage in a black cap at his desk with an astrolabe and the Almanach Perpetuum; the star chart with Hebrew letters at the top right starts at x=517, outside the box; the book titles below are outside the box"
   },
+  "697": {
+   "label": "רבי אהרן ברכיה ממודינה (בעל מעבר יבוק)",
+   "episode": "6VfPZn97yGt6VC8zTiiq0N",
+   "title": "רבי אהרן ברכיה ממודינה - מה מלמד אותנו בעל \"מעבר יבק\" על חסד, תפילה ותקווה?",
+   "image": "b245701b351bb9ea8a229555",
+   "kind": "illustration",
+   "crop": [
+    95,
+    95,
+    250
+   ],
+   "note": "three figures; he is the left one, in the wide black hat, writing and speaking to the two men beside him; the crop holds him alone"
+  },
   "698": {
    "label": "רב (אבא אריכא)",
    "episode": "7yirRpxtV8pW2ZZ7Y8AZUe",
@@ -5938,12 +5951,6 @@
   },
   "695": {
    "label": "רבנו אברהם בר נתן הירחי (בעל ספר המנהיג)",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "no spotify_url"
-  },
-  "697": {
-   "label": "רבי אהרן ברכיה ממודינה (בעל מעבר יבוק)",
    "episode": "",
    "reason": "no-episode",
    "note": "no spotify_url"

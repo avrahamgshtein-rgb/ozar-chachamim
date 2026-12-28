@@ -144,10 +144,15 @@ test('the six December 19–26 sages have all three verified official uploads, u
   }
 })
 
-test('R. Eliyahu de Vidas has the three verified uploads of 27 December 2026, each in its own language', () => {
-  assert.equal(getYoutubeEntry('647')?.label, labels.get('647'))
-  const ids = { he: '6iaWV7DmA5w', en: '-IhlA2Jyz08', ru: 'ZQvbGyoc0KM' }
-  for (const lang of LANGS) assert.deepEqual(sageVideos('647', lang).map(v => v.id), [ids[lang]], lang)
+test('R. Eliyahu de Vidas and R. Aharon Berechiah of Modena have the three verified uploads of 27 and 28 December 2026, each in its own language', () => {
+  const expected = {
+    '647': { he: '6iaWV7DmA5w', en: '-IhlA2Jyz08', ru: 'ZQvbGyoc0KM' },
+    '697': { he: 'LzEUBpDbrbc', en: 'k9TJzXi00kI', ru: '7_wNaWuvFsE' },
+  }
+  for (const [sid, ids] of Object.entries(expected)) {
+    assert.equal(getYoutubeEntry(sid)?.label, labels.get(sid))
+    for (const lang of LANGS) assert.deepEqual(sageVideos(sid, lang).map(v => v.id), [ids[lang]], sid + '/' + lang)
+  }
 })
 
 test('a lesson on a weekly portion is not a sage’s video', () => {

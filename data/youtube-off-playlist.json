@@ -1,5 +1,5 @@
 {
- "_about": "Official owner uploads independently verified and not in the checked-in playlist snapshot (original verification 2026-12-04). 2026-12-27: added 18 videos for sages 717–722, verified by exact publication titles, owner handle and channel ID, oEmbed and public watch-page player metadata (lengthSeconds); language mapped from the independently identified publication variants and matching titles and descriptions, confirmed in the neutral English watch-page UI for all 18. The YouTube Data API was unavailable (403); defaultLanguage was not read, and no playback test is implied. 2026-12-28: added 3 videos for sage 647, verified by the publication report of 2026-12-27, oEmbed (title, owner handle) and the public watch page (channel ID, listed, lengthSeconds); language is that of the published title and of the report; no playback test is implied.",
+ "_about": "Official owner uploads independently verified and not in the checked-in playlist snapshot (original verification 2026-12-04). 2026-12-27: added 18 videos for sages 717–722, verified by exact publication titles, owner handle and channel ID, oEmbed and public watch-page player metadata (lengthSeconds); language mapped from the independently identified publication variants and matching titles and descriptions, confirmed in the neutral English watch-page UI for all 18. The YouTube Data API was unavailable (403); defaultLanguage was not read, and no playback test is implied. 2026-12-28: added 3 videos each for sages 647 and 697, verified by the publication reports of 2026-12-27 and 2026-12-28, oEmbed (title, owner handle) and the public watch page (channel ID, listed, lengthSeconds); language is that of the published title and of the report; no playback test is implied.",
  "channel_id": "UCzTbziZCqE5QD7yZvNWFy0A",
  "sages": {
   "556": {
@@ -79,6 +79,29 @@
      "lang": "ru",
      "seconds": 425,
      "title": "Рабби Элияу де Видас - Как превратить тайны Торы в образ жизни?"
+    }
+   ]
+  },
+  "697": {
+   "label": "רבי אהרן ברכיה ממודינה (בעל מעבר יבוק)",
+   "videos": [
+    {
+     "id": "LzEUBpDbrbc",
+     "lang": "he",
+     "seconds": 763,
+     "title": "רבי אהרן ברכיה ממודינה - מה מלמד אותנו בעל \"מעבר יבק\" על חסד, תפילה ותקווה?"
+    },
+    {
+     "id": "k9TJzXi00kI",
+     "lang": "en",
+     "seconds": 510,
+     "title": "Rabbi Aharon Berachia of Modena - What Does Maavar Yabbok Teach About Kindness, Prayer and Hope?"
+    },
+    {
+     "id": "7_wNaWuvFsE",
+     "lang": "ru",
+     "seconds": 407,
+     "title": "Рабби Аарон Берехия из Модены - Что говорит «Маавар Ябок» о доброте, молитве и надежде?"
     }
    ]
   },
