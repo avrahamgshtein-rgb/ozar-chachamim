@@ -144,6 +144,12 @@ test('the six December 19–26 sages have all three verified official uploads, u
   }
 })
 
+test('R. Eliyahu de Vidas has the three verified uploads of 27 December 2026, each in its own language', () => {
+  assert.equal(getYoutubeEntry('647')?.label, labels.get('647'))
+  const ids = { he: '6iaWV7DmA5w', en: '-IhlA2Jyz08', ru: 'ZQvbGyoc0KM' }
+  for (const lang of LANGS) assert.deepEqual(sageVideos('647', lang).map(v => v.id), [ids[lang]], lang)
+})
+
 test('a lesson on a weekly portion is not a sage’s video', () => {
   // parashat Ekev, two uploads (rows 79-80 of the playlist): the owner asked for them to stay out
   const used = new Set(youtubeEntries().flatMap(([, e]) => LANGS.flatMap(lang => (e[lang] ?? []).map(v => v.id))))
