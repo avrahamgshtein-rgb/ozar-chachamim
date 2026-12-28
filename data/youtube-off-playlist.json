@@ -1,5 +1,5 @@
 {
- "_about": "Official owner uploads independently verified and not in the checked-in playlist snapshot (original verification 2026-12-04). 2026-12-27: added 18 videos for sages 717–722, verified by exact publication titles, owner handle and channel ID, oEmbed and public watch-page player metadata (lengthSeconds); language mapped from the independently identified publication variants and matching titles and descriptions, confirmed in the neutral English watch-page UI for all 18. The YouTube Data API was unavailable (403); defaultLanguage was not read, and no playback test is implied.",
+ "_about": "Official owner uploads independently verified and not in the checked-in playlist snapshot (original verification 2026-12-04). 2026-12-27: added 18 videos for sages 717–722, verified by exact publication titles, owner handle and channel ID, oEmbed and public watch-page player metadata (lengthSeconds); language mapped from the independently identified publication variants and matching titles and descriptions, confirmed in the neutral English watch-page UI for all 18. The YouTube Data API was unavailable (403); defaultLanguage was not read, and no playback test is implied. 2026-12-28: added 3 videos for sage 647, verified by the publication report of 2026-12-27, oEmbed (title, owner handle) and the public watch page (channel ID, listed, lengthSeconds); language is that of the published title and of the report; no playback test is implied.",
  "channel_id": "UCzTbziZCqE5QD7yZvNWFy0A",
  "sages": {
   "556": {
@@ -56,6 +56,29 @@
      "lang": "ru",
      "seconds": 363,
      "title": "Праматерь Ривка - женщина, определившая судьбу Завета праотцев через благословения"
+    }
+   ]
+  },
+  "647": {
+   "label": "רבי אליהו די וידאש (בעל ראשית חכמה)",
+   "videos": [
+    {
+     "id": "6iaWV7DmA5w",
+     "lang": "he",
+     "seconds": 875,
+     "title": "רבי אליהו די וידאש - כיצד הופכים את סודות התורה לדרך חיים?"
+    },
+    {
+     "id": "-IhlA2Jyz08",
+     "lang": "en",
+     "seconds": 518,
+     "title": "Rabbi Eliyahu de Vidas - How Can We Make the Secrets of the Torah a Way of Life?"
+    },
+    {
+     "id": "ZQvbGyoc0KM",
+     "lang": "ru",
+     "seconds": 425,
+     "title": "Рабби Элияу де Видас - Как превратить тайны Торы в образ жизни?"
     }
    ]
   },

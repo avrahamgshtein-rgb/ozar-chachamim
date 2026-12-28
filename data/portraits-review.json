@@ -86,6 +86,7 @@
   "541",
   "549",
   "562",
+  "563",
   "564",
   "565",
   "567",
@@ -5444,11 +5445,11 @@
    "label": "הרב יוסף יצחק שניאורסון (הריי\"צ)",
    "episode": "3QkTdyejekA0sKfiRWF9aY",
    "reason": "photo",
-   "note": "a black-and-white photograph of a man with no visible head covering; not added to _approved_photos, it waits for the owner to confirm the picture; no star watermark",
+   "note": "a black-and-white photograph of the man himself; he wears a dark fur hat that merges into the background (it shows when the shadows are lifted), and the face agrees with the labelled photographs of him on Wikimedia Commons (compared by eye, 2026-12-28); approved by the owner on 2026-12-28; no star watermark",
    "crop": [
-    60,
-    60,
-    560
+    80,
+    20,
+    520
    ],
    "image": "4bc294141c68a8f41178a1c1"
   },
