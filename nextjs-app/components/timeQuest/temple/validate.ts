@@ -3,10 +3,11 @@
  * calls it with the sources file and expects no message.
  */
 import { stripNikud } from '../courtCards'
+import { SCENE_IDS } from './templeProgress'
 import type { Prim, Quote, TempleCard, TempleScene, Vec3 } from './types'
 
 export interface SourceText { ref: string; he: string }
-const REF_PREFIXES = ['משנה, ', 'תורה, ', 'תלמוד בבלי, ', 'רמב״ם, ']
+const REF_PREFIXES = ['משנה, ', 'תורה, ', 'נביאים, ', 'תלמוד בבלי, ', 'רמב״ם, ']
 const NAME = /יהוה/
 
 const inside = (p: Vec3, lo: Vec3, hi: Vec3, slack = 0.01) => p.every((v, i) => v >= lo[i] - slack && v <= hi[i] + slack)
@@ -32,6 +33,7 @@ export function validateScene(scene: TempleScene, sources: SourceText[]): string
     if (c.quotes.length === 0) bad(`card ${key}: no quote`)
     c.quotes.forEach((q, i) => quote(q, `card ${key} quote ${i + 1}`))
     for (const s of [c.title, c.lead ?? '']) if (NAME.test(stripNikud(s))) bad(`card ${key}: the Name is never written`)
+    if (c.go && (c.go.place === scene.id || !SCENE_IDS.includes(c.go.place) || !c.go.label.trim())) bad(`card ${key}: "go" leads to another window, with a label`)
   }
 
   if (!scene.title.trim() || !scene.blurb.trim()) bad('a title and a blurb')
@@ -78,9 +80,18 @@ export function validateScene(scene: TempleScene, sources: SourceText[]): string
     if (p.k === 'box' || p.k === 'slope') { point(p.lo, `prim ${i}`); point(p.hi, `prim ${i}`); if (!p.lo.every((v, j) => v < p.hi[j])) bad(`prim ${i}: a box's lo is below its hi`) }
     else if (p.k === 'cyl') { point(p.at, `prim ${i}`); if (!(p.r > 0 && p.h > 0)) bad(`prim ${i}: a cylinder has a radius and a height`) }
     else if (p.k === 'rod') { point(p.a, `prim ${i}`); point(p.b, `prim ${i}`); if (!(p.r > 0)) bad(`prim ${i}: a rod has a radius`) }
+    else if (p.k === 'drape') {
+      point(p.lo, `prim ${i}`); point(p.hi, `prim ${i}`)
+      if (!p.lo.every((v, j) => v < p.hi[j])) bad(`prim ${i}: a drape's lo is below its hi`)
+      if (p.hi[0] - p.lo[0] <= p.hi[2] - p.lo[2]) bad(`prim ${i}: a drape is wide along x and thin along z`)
+      if (p.loop && p.loop !== 'x-' && p.loop !== 'x+') bad(`prim ${i}: a drape is looped at x- or x+`)
+    }
+    else if (p.k === 'cherub') { point(p.at, `prim ${i}`); if (!(p.h > 0) || (p.look !== 'x-' && p.look !== 'x+')) bad(`prim ${i}: a cherub has a height and looks along x`) }
     else { point(p.at, `prim ${i}`) }
   })
   if (scene.prims.length === 0) bad('no geometry')
+  // A stand's cut names groups that exist, or nothing is opened.
+  for (const s of scene.stands) for (const g of s.cut ?? []) if (!groups.has(g)) bad(`stand ${s.id}: cuts unknown group "${g}"`)
   const flameGroups = new Set(scene.flames.map(f => f.group).filter(Boolean) as string[])
   scene.flames.forEach((f, i) => { if (!inside(f.at, lo, hi)) bad(`flame ${i} is inside the scene`) })
   if (scene.flames.filter(f => f.light).length > 3) bad('at most three flames cast light (a phone draws this)')

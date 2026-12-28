@@ -2079,6 +2079,1931 @@
       "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Sanhedrin_1%3A6?version=hebrew",
       "he": "סַנְהֶדְרִי גְדוֹלָה הָיְתָה שֶׁל שִׁבְעִים וְאֶחָד, וּקְטַנָּה שֶׁל עֶשְׂרִים וּשְׁלֹשָׁה. וּמִנַּיִן לַגְּדוֹלָה שֶׁהִיא שֶׁל שִׁבְעִים וְאֶחָד? שֶׁנֶּאֱמַר (במדבר יא, טז): \"אֶסְפָה־לִּי שִׁבְעִים אִישׁ מִזִּקְנֵי יִשְׂרָאֵל\", וּמֹשֶׁה עַל גַּבֵּיהֶן — הֲרֵי שִׁבְעִים וְאֶחָד; רַבִּי יְהוּדָה אוֹמֵר: שִׁבְעִים. וּמִנַּיִן לַקְּטַנָּה שֶׁהִיא שֶׁל עֶשְׂרִים וּשְׁלֹשָׁה? שֶׁנֶּאֱמַר (שם לה, כד-כה): \"וְשָׁפְטוּ הָעֵדָה\" \"וְהִצִּילוּ הָעֵדָה\", עֵדָה שׁוֹפֶטֶת וְעֵדָה מַצֶּלֶת — הֲרֵי כָאן עֶשְׂרִים; וּמִנַּיִן לָעֵדָה שֶׁהִיא עֲשָׂרָה? שֶׁנֶּאֱמַר (שם יד, כז): \"עַד־מָתַי לָעֵדָה הָרָעָה הַזֹּאת\", יָצְאוּ יְהוֹשֻׁעַ וְכָלֵב; וּמִנַּיִן לְהָבִיא עוֹד שְׁלֹשָׁה? מִמַּשְׁמַע שֶׁנֶּאֱמַר (שמות כג, ב): \"לֹא־תִהְיֶה אַחֲרֵי־רַבִּים לְרָעֹת\", שׁוֹמֵעַ אֲנִי שֶׁאֶהְיֶה עִמָּהֶם לְטוֹבָה, אִם כֵּן לָמָּה נֶאֱמַר (שם): \"אַחֲרֵי רַבִּים לְהַטֹּת\"? לֹא כְּהַטָּיָתְךָ לְטוֹבָה הַטָּיָתְךָ לְרָעָה: הַטָּיָתְךָ לְטוֹבָה עַל פִּי אֶחָד, הַטָּיָתְךָ לְרָעָה עַל פִּי שְׁנַיִם; וְאֵין בֵּית דִּין שָׁקוּל, מוֹסִיפִין עֲלֵיהֶן עוֹד אֶחָד — הֲרֵי כָאן עֶשְׂרִים וּשְׁלֹשָׁה. וְכַמָּה יְהֵא בָּעִיר וּתְהֵא רְאוּיָה לְסַנְהֶדְרִין? מֵאָה וְעֶשְׂרִים; רַבִּי נְחֶמְיָה אוֹמֵר: מָאתַיִם וּשְׁלֹשִׁים, כְּנֶגֶד שָׂרֵי עֲשָׂרוֹת.",
       "fetched": "2026-12-27"
+    },
+    {
+      "ref": "Exodus 25:10",
+      "sefaria_he_ref": "שמות כ״ה:י׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_25%3A10?version=hebrew",
+      "he": "וְעָשׂ֥וּ אֲר֖וֹן עֲצֵ֣י שִׁטִּ֑ים אַמָּתַ֨יִם וָחֵ֜צִי אׇרְכּ֗וֹ וְאַמָּ֤ה וָחֵ֙צִי֙ רׇחְבּ֔וֹ וְאַמָּ֥ה וָחֵ֖צִי קֹמָתֽוֹ׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 25:11",
+      "sefaria_he_ref": "שמות כ״ה:י״א",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_25%3A11?version=hebrew",
+      "he": "וְצִפִּיתָ֤ אֹתוֹ֙ זָהָ֣ב טָה֔וֹר מִבַּ֥יִת וּמִח֖וּץ תְּצַפֶּ֑נּוּ וְעָשִׂ֧יתָ עָלָ֛יו זֵ֥ר זָהָ֖ב סָבִֽיב׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 25:12",
+      "sefaria_he_ref": "שמות כ״ה:י״ב",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_25%3A12?version=hebrew",
+      "he": "וְיָצַ֣קְתָּ לּ֗וֹ אַרְבַּע֙ טַבְּעֹ֣ת זָהָ֔ב וְנָ֣תַתָּ֔ה עַ֖ל אַרְבַּ֣ע פַּעֲמֹתָ֑יו וּשְׁתֵּ֣י טַבָּעֹ֗ת עַל־צַלְעוֹ֙ הָֽאֶחָ֔ת וּשְׁתֵּי֙ טַבָּעֹ֔ת עַל־צַלְע֖וֹ הַשֵּׁנִֽית׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 25:13",
+      "sefaria_he_ref": "שמות כ״ה:י״ג",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_25%3A13?version=hebrew",
+      "he": "וְעָשִׂ֥יתָ בַדֵּ֖י עֲצֵ֣י שִׁטִּ֑ים וְצִפִּיתָ֥ אֹתָ֖ם זָהָֽב׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 25:14",
+      "sefaria_he_ref": "שמות כ״ה:י״ד",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_25%3A14?version=hebrew",
+      "he": "וְהֵבֵאתָ֤ אֶת־הַבַּדִּים֙ בַּטַּבָּעֹ֔ת עַ֖ל צַלְעֹ֣ת הָאָרֹ֑ן לָשֵׂ֥את אֶת־הָאָרֹ֖ן בָּהֶֽם׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 25:15",
+      "sefaria_he_ref": "שמות כ״ה:ט״ו",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_25%3A15?version=hebrew",
+      "he": "בְּטַבְּעֹת֙ הָאָרֹ֔ן יִהְי֖וּ הַבַּדִּ֑ים לֹ֥א יָסֻ֖רוּ מִמֶּֽנּוּ׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 25:16",
+      "sefaria_he_ref": "שמות כ״ה:ט״ז",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_25%3A16?version=hebrew",
+      "he": "וְנָתַתָּ֖ אֶל־הָאָרֹ֑ן אֵ֚ת הָעֵדֻ֔ת אֲשֶׁ֥ר אֶתֵּ֖ן אֵלֶֽיךָ׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 25:17",
+      "sefaria_he_ref": "שמות כ״ה:י״ז",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_25%3A17?version=hebrew",
+      "he": "וְעָשִׂ֥יתָ כַפֹּ֖רֶת זָהָ֣ב טָה֑וֹר אַמָּתַ֤יִם וָחֵ֙צִי֙ אׇרְכָּ֔הּ וְאַמָּ֥ה וָחֵ֖צִי רׇחְבָּֽהּ׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 25:18",
+      "sefaria_he_ref": "שמות כ״ה:י״ח",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_25%3A18?version=hebrew",
+      "he": "וְעָשִׂ֛יתָ שְׁנַ֥יִם כְּרֻבִ֖ים זָהָ֑ב מִקְשָׁה֙ תַּעֲשֶׂ֣ה אֹתָ֔ם מִשְּׁנֵ֖י קְצ֥וֹת הַכַּפֹּֽרֶת׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 25:19",
+      "sefaria_he_ref": "שמות כ״ה:י״ט",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_25%3A19?version=hebrew",
+      "he": "וַ֠עֲשֵׂ֠ה כְּר֨וּב אֶחָ֤ד מִקָּצָה֙ מִזֶּ֔ה וּכְרוּב־אֶחָ֥ד מִקָּצָ֖ה מִזֶּ֑ה מִן־הַכַּפֹּ֛רֶת תַּעֲשׂ֥וּ אֶת־הַכְּרֻבִ֖ים עַל־שְׁנֵ֥י קְצוֹתָֽיו׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 25:20",
+      "sefaria_he_ref": "שמות כ״ה:כ׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_25%3A20?version=hebrew",
+      "he": "וְהָי֣וּ הַכְּרֻבִים֩ פֹּרְשֵׂ֨י כְנָפַ֜יִם לְמַ֗עְלָה סֹכְכִ֤ים בְּכַנְפֵיהֶם֙ עַל־הַכַּפֹּ֔רֶת וּפְנֵיהֶ֖ם אִ֣ישׁ אֶל־אָחִ֑יו אֶ֨ל־הַכַּפֹּ֔רֶת יִהְי֖וּ פְּנֵ֥י הַכְּרֻבִֽים׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 25:21",
+      "sefaria_he_ref": "שמות כ״ה:כ״א",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_25%3A21?version=hebrew",
+      "he": "וְנָתַתָּ֧ אֶת־הַכַּפֹּ֛רֶת עַל־הָאָרֹ֖ן מִלְמָ֑עְלָה וְאֶל־הָ֣אָרֹ֔ן תִּתֵּן֙ אֶת־הָ֣עֵדֻ֔ת אֲשֶׁ֥ר אֶתֵּ֖ן אֵלֶֽיךָ׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 25:22",
+      "sefaria_he_ref": "שמות כ״ה:כ״ב",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_25%3A22?version=hebrew",
+      "he": "וְנוֹעַדְתִּ֣י לְךָ֮ שָׁם֒ וְדִבַּרְתִּ֨י אִתְּךָ֜ מֵעַ֣ל הַכַּפֹּ֗רֶת מִבֵּין֙ שְׁנֵ֣י הַכְּרֻבִ֔ים אֲשֶׁ֖ר עַל־אֲר֣וֹן הָעֵדֻ֑ת אֵ֣ת כׇּל־אֲשֶׁ֧ר אֲצַוֶּ֛ה אוֹתְךָ֖ אֶל־בְּנֵ֥י יִשְׂרָאֵֽל׃ {פ}",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 26:32",
+      "sefaria_he_ref": "שמות כ״ו:ל״ב",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_26%3A32?version=hebrew",
+      "he": "וְנָתַתָּ֣ה אֹתָ֗הּ עַל־אַרְבָּעָה֙ עַמּוּדֵ֣י שִׁטִּ֔ים מְצֻפִּ֣ים זָהָ֔ב וָוֵיהֶ֖ם זָהָ֑ב עַל־אַרְבָּעָ֖ה אַדְנֵי־כָֽסֶף׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 26:34",
+      "sefaria_he_ref": "שמות כ״ו:ל״ד",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_26%3A34?version=hebrew",
+      "he": "וְנָתַתָּ֙ אֶת־הַכַּפֹּ֔רֶת עַ֖ל אֲר֣וֹן הָעֵדֻ֑ת בְּקֹ֖דֶשׁ הַקֳּדָשִֽׁים׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:2",
+      "sefaria_he_ref": "שמות כ״ח:ב׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A2?version=hebrew",
+      "he": "וְעָשִׂ֥יתָ בִגְדֵי־קֹ֖דֶשׁ לְאַהֲרֹ֣ן אָחִ֑יךָ לְכָב֖וֹד וּלְתִפְאָֽרֶת׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:4",
+      "sefaria_he_ref": "שמות כ״ח:ד׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A4?version=hebrew",
+      "he": "וְאֵ֨לֶּה הַבְּגָדִ֜ים אֲשֶׁ֣ר יַעֲשׂ֗וּ חֹ֤שֶׁן וְאֵפוֹד֙ וּמְעִ֔יל וּכְתֹ֥נֶת תַּשְׁבֵּ֖ץ מִצְנֶ֣פֶת וְאַבְנֵ֑ט וְעָשׂ֨וּ בִגְדֵי־קֹ֜דֶשׁ לְאַהֲרֹ֥ן אָחִ֛יךָ וּלְבָנָ֖יו לְכַהֲנוֹ־לִֽי׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:6",
+      "sefaria_he_ref": "שמות כ״ח:ו׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A6?version=hebrew",
+      "he": "וְעָשׂ֖וּ אֶת־הָאֵפֹ֑ד זָ֠הָ֠ב תְּכֵ֨לֶת וְאַרְגָּמָ֜ן תּוֹלַ֧עַת שָׁנִ֛י וְשֵׁ֥שׁ מׇשְׁזָ֖ר מַעֲשֵׂ֥ה חֹשֵֽׁב׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:9",
+      "sefaria_he_ref": "שמות כ״ח:ט׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A9?version=hebrew",
+      "he": "וְלָ֣קַחְתָּ֔ אֶת־שְׁתֵּ֖י אַבְנֵי־שֹׁ֑הַם וּפִתַּחְתָּ֣ עֲלֵיהֶ֔ם שְׁמ֖וֹת בְּנֵ֥י יִשְׂרָאֵֽל׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:12",
+      "sefaria_he_ref": "שמות כ״ח:י״ב",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A12?version=hebrew",
+      "he": "וְשַׂמְתָּ֞ אֶת־שְׁתֵּ֣י הָאֲבָנִ֗ים עַ֚ל כִּתְפֹ֣ת הָֽאֵפֹ֔ד אַבְנֵ֥י זִכָּרֹ֖ן לִבְנֵ֣י יִשְׂרָאֵ֑ל וְנָשָׂא֩ אַהֲרֹ֨ן אֶת־שְׁמוֹתָ֜ם לִפְנֵ֧י יְהֹוָ֛ה עַל־שְׁתֵּ֥י כְתֵפָ֖יו לְזִכָּרֹֽן׃ {ס}",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:15",
+      "sefaria_he_ref": "שמות כ״ח:ט״ו",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A15?version=hebrew",
+      "he": "וְעָשִׂ֜יתָ חֹ֤שֶׁן מִשְׁפָּט֙ מַעֲשֵׂ֣ה חֹשֵׁ֔ב כְּמַעֲשֵׂ֥ה אֵפֹ֖ד תַּעֲשֶׂ֑נּוּ זָ֠הָ֠ב תְּכֵ֨לֶת וְאַרְגָּמָ֜ן וְתוֹלַ֧עַת שָׁנִ֛י וְשֵׁ֥שׁ מׇשְׁזָ֖ר תַּעֲשֶׂ֥ה אֹתֽוֹ׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:16",
+      "sefaria_he_ref": "שמות כ״ח:ט״ז",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A16?version=hebrew",
+      "he": "רָב֥וּעַ יִֽהְיֶ֖ה כָּפ֑וּל זֶ֥רֶת אׇרְכּ֖וֹ וְזֶ֥רֶת רׇחְבּֽוֹ׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:17",
+      "sefaria_he_ref": "שמות כ״ח:י״ז",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A17?version=hebrew",
+      "he": "וּמִלֵּאתָ֥ בוֹ֙ מִלֻּ֣אַת אֶ֔בֶן אַרְבָּעָ֖ה טוּרִ֣ים אָ֑בֶן ט֗וּר אֹ֤דֶם פִּטְדָה֙ וּבָרֶ֔קֶת הַטּ֖וּר הָאֶחָֽד׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:18",
+      "sefaria_he_ref": "שמות כ״ח:י״ח",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A18?version=hebrew",
+      "he": "וְהַטּ֖וּר הַשֵּׁנִ֑י נֹ֥פֶךְ סַפִּ֖יר וְיָהֲלֹֽם׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:19",
+      "sefaria_he_ref": "שמות כ״ח:י״ט",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A19?version=hebrew",
+      "he": "וְהַטּ֖וּר הַשְּׁלִישִׁ֑י לֶ֥שֶׁם שְׁב֖וֹ וְאַחְלָֽמָה׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:20",
+      "sefaria_he_ref": "שמות כ״ח:כ׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A20?version=hebrew",
+      "he": "וְהַטּוּר֙ הָרְבִיעִ֔י תַּרְשִׁ֥ישׁ וְשֹׁ֖הַם וְיָשְׁפֵ֑ה מְשֻׁבָּצִ֥ים זָהָ֛ב יִהְי֖וּ בְּמִלּוּאֹתָֽם׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:21",
+      "sefaria_he_ref": "שמות כ״ח:כ״א",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A21?version=hebrew",
+      "he": "וְ֠הָאֲבָנִ֠ים תִּֽהְיֶ֜יןָ עַל־שְׁמֹ֧ת בְּנֵֽי־יִשְׂרָאֵ֛ל שְׁתֵּ֥ים עֶשְׂרֵ֖ה עַל־שְׁמֹתָ֑ם פִּתּוּחֵ֤י חוֹתָם֙ אִ֣ישׁ עַל־שְׁמ֔וֹ תִּֽהְיֶ֕יןָ לִשְׁנֵ֥י עָשָׂ֖ר שָֽׁבֶט׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:29",
+      "sefaria_he_ref": "שמות כ״ח:כ״ט",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A29?version=hebrew",
+      "he": "וְנָשָׂ֣א אַ֠הֲרֹ֠ן אֶת־שְׁמ֨וֹת בְּנֵֽי־יִשְׂרָאֵ֜ל בְּחֹ֧שֶׁן הַמִּשְׁפָּ֛ט עַל־לִבּ֖וֹ בְּבֹא֣וֹ אֶל־הַקֹּ֑דֶשׁ לְזִכָּרֹ֥ן לִפְנֵֽי־יְהֹוָ֖ה תָּמִֽיד׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:31",
+      "sefaria_he_ref": "שמות כ״ח:ל״א",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A31?version=hebrew",
+      "he": "וְעָשִׂ֛יתָ אֶת־מְעִ֥יל הָאֵפ֖וֹד כְּלִ֥יל תְּכֵֽלֶת׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:32",
+      "sefaria_he_ref": "שמות כ״ח:ל״ב",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A32?version=hebrew",
+      "he": "וְהָיָ֥ה פִֽי־רֹאשׁ֖וֹ בְּתוֹכ֑וֹ שָׂפָ֡ה יִֽהְיֶה֩ לְפִ֨יו סָבִ֜יב מַעֲשֵׂ֣ה אֹרֵ֗ג כְּפִ֥י תַחְרָ֛א יִֽהְיֶה־לּ֖וֹ לֹ֥א יִקָּרֵֽעַ׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:33",
+      "sefaria_he_ref": "שמות כ״ח:ל״ג",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A33?version=hebrew",
+      "he": "וְעָשִׂ֣יתָ עַל־שׁוּלָ֗יו רִמֹּנֵי֙ תְּכֵ֤לֶת וְאַרְגָּמָן֙ וְתוֹלַ֣עַת שָׁנִ֔י עַל־שׁוּלָ֖יו סָבִ֑יב וּפַעֲמֹנֵ֥י זָהָ֛ב בְּתוֹכָ֖ם סָבִֽיב׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:34",
+      "sefaria_he_ref": "שמות כ״ח:ל״ד",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A34?version=hebrew",
+      "he": "פַּעֲמֹ֤ן זָהָב֙ וְרִמּ֔וֹן פַּֽעֲמֹ֥ן זָהָ֖ב וְרִמּ֑וֹן עַל־שׁוּלֵ֥י הַמְּעִ֖יל סָבִֽיב׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:35",
+      "sefaria_he_ref": "שמות כ״ח:ל״ה",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A35?version=hebrew",
+      "he": "וְהָיָ֥ה עַֽל־אַהֲרֹ֖ן לְשָׁרֵ֑ת וְנִשְׁמַ֣ע ק֠וֹל֠וֹ בְּבֹא֨וֹ אֶל־הַקֹּ֜דֶשׁ לִפְנֵ֧י יְהֹוָ֛ה וּבְצֵאת֖וֹ וְלֹ֥א יָמֽוּת׃ {ס}",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:36",
+      "sefaria_he_ref": "שמות כ״ח:ל״ו",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A36?version=hebrew",
+      "he": "וְעָשִׂ֥יתָ צִּ֖יץ זָהָ֣ב טָה֑וֹר וּפִתַּחְתָּ֤ עָלָיו֙ פִּתּוּחֵ֣י חֹתָ֔ם קֹ֖דֶשׁ לַֽיהֹוָֽה׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:37",
+      "sefaria_he_ref": "שמות כ״ח:ל״ז",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A37?version=hebrew",
+      "he": "וְשַׂמְתָּ֤ אֹתוֹ֙ עַל־פְּתִ֣יל תְּכֵ֔לֶת וְהָיָ֖ה עַל־הַמִּצְנָ֑פֶת אֶל־מ֥וּל פְּנֵֽי־הַמִּצְנֶ֖פֶת יִהְיֶֽה׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:38",
+      "sefaria_he_ref": "שמות כ״ח:ל״ח",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A38?version=hebrew",
+      "he": "וְהָיָה֮ עַל־מֵ֣צַח אַהֲרֹן֒ וְנָשָׂ֨א אַהֲרֹ֜ן אֶת־עֲוֺ֣ן הַקֳּדָשִׁ֗ים אֲשֶׁ֤ר יַקְדִּ֙ישׁוּ֙ בְּנֵ֣י יִשְׂרָאֵ֔ל לְכׇֽל־מַתְּנֹ֖ת קׇדְשֵׁיהֶ֑ם וְהָיָ֤ה עַל־מִצְחוֹ֙ תָּמִ֔יד לְרָצ֥וֹן לָהֶ֖ם לִפְנֵ֥י יְהֹוָֽה׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Exodus 28:39",
+      "sefaria_he_ref": "שמות כ״ח:ל״ט",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Exodus_28%3A39?version=hebrew",
+      "he": "וְשִׁבַּצְתָּ֙ הַכְּתֹ֣נֶת שֵׁ֔שׁ וְעָשִׂ֖יתָ מִצְנֶ֣פֶת שֵׁ֑שׁ וְאַבְנֵ֥ט תַּעֲשֶׂ֖ה מַעֲשֵׂ֥ה רֹקֵֽם׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Leviticus 16:2",
+      "sefaria_he_ref": "ויקרא ט״ז:ב׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus_16%3A2?version=hebrew",
+      "he": "וַיֹּ֨אמֶר יְהֹוָ֜ה אֶל־מֹשֶׁ֗ה דַּבֵּר֮ אֶל־אַהֲרֹ֣ן אָחִ֒יךָ֒ וְאַל־יָבֹ֤א בְכׇל־עֵת֙ אֶל־הַקֹּ֔דֶשׁ מִבֵּ֖ית לַפָּרֹ֑כֶת אֶל־פְּנֵ֨י הַכַּפֹּ֜רֶת אֲשֶׁ֤ר עַל־הָאָרֹן֙ וְלֹ֣א יָמ֔וּת כִּ֚י בֶּֽעָנָ֔ן אֵרָאֶ֖ה עַל־הַכַּפֹּֽרֶת׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Leviticus 16:4",
+      "sefaria_he_ref": "ויקרא ט״ז:ד׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus_16%3A4?version=hebrew",
+      "he": "כְּתֹֽנֶת־בַּ֨ד קֹ֜דֶשׁ יִלְבָּ֗שׁ וּמִֽכְנְסֵי־בַד֮ יִהְי֣וּ עַל־בְּשָׂרוֹ֒ וּבְאַבְנֵ֥ט בַּד֙ יַחְגֹּ֔ר וּבְמִצְנֶ֥פֶת בַּ֖ד יִצְנֹ֑ף בִּגְדֵי־קֹ֣דֶשׁ הֵ֔ם וְרָחַ֥ץ בַּמַּ֛יִם אֶת־בְּשָׂר֖וֹ וּלְבֵשָֽׁם׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Leviticus 16:12",
+      "sefaria_he_ref": "ויקרא ט״ז:י״ב",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus_16%3A12?version=hebrew",
+      "he": "וְלָקַ֣ח מְלֹֽא־הַ֠מַּחְתָּ֠ה גַּֽחֲלֵי־אֵ֞שׁ מֵעַ֤ל הַמִּזְבֵּ֙חַ֙ מִלִּפְנֵ֣י יְהֹוָ֔ה וּמְלֹ֣א חׇפְנָ֔יו קְטֹ֥רֶת סַמִּ֖ים דַּקָּ֑ה וְהֵבִ֖יא מִבֵּ֥ית לַפָּרֹֽכֶת׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Leviticus 16:13",
+      "sefaria_he_ref": "ויקרא ט״ז:י״ג",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus_16%3A13?version=hebrew",
+      "he": "וְנָתַ֧ן אֶֽת־הַקְּטֹ֛רֶת עַל־הָאֵ֖שׁ לִפְנֵ֣י יְהֹוָ֑ה וְכִסָּ֣ה׀ עֲנַ֣ן הַקְּטֹ֗רֶת אֶת־הַכַּפֹּ֛רֶת אֲשֶׁ֥ר עַל־הָעֵד֖וּת וְלֹ֥א יָמֽוּת׃",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Leviticus 16:17",
+      "sefaria_he_ref": "ויקרא ט״ז:י״ז",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus_16%3A17?version=hebrew",
+      "he": "וְכׇל־אָדָ֞ם לֹא־יִהְיֶ֣ה׀ בְּאֹ֣הֶל מוֹעֵ֗ד בְּבֹא֛וֹ לְכַפֵּ֥ר בַּקֹּ֖דֶשׁ עַד־צֵאת֑וֹ וְכִפֶּ֤ר בַּעֲדוֹ֙ וּבְעַ֣ד בֵּית֔וֹ וּבְעַ֖ד כׇּל־קְהַ֥ל יִשְׂרָאֵֽל׃",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Leviticus 16:23",
+      "sefaria_he_ref": "ויקרא ט״ז:כ״ג",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus_16%3A23?version=hebrew",
+      "he": "וּבָ֤א אַהֲרֹן֙ אֶל־אֹ֣הֶל מוֹעֵ֔ד וּפָשַׁט֙ אֶת־בִּגְדֵ֣י הַבָּ֔ד אֲשֶׁ֥ר לָבַ֖שׁ בְּבֹא֣וֹ אֶל־הַקֹּ֑דֶשׁ וְהִנִּיחָ֖ם שָֽׁם׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Leviticus 16:24",
+      "sefaria_he_ref": "ויקרא ט״ז:כ״ד",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus_16%3A24?version=hebrew",
+      "he": "וְרָחַ֨ץ אֶת־בְּשָׂר֤וֹ בַמַּ֙יִם֙ בְּמָק֣וֹם קָד֔וֹשׁ וְלָבַ֖שׁ אֶת־בְּגָדָ֑יו וְיָצָ֗א וְעָשָׂ֤ה אֶת־עֹֽלָתוֹ֙ וְאֶת־עֹלַ֣ת הָעָ֔ם וְכִפֶּ֥ר בַּעֲד֖וֹ וּבְעַ֥ד הָעָֽם׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Leviticus 16:29",
+      "sefaria_he_ref": "ויקרא ט״ז:כ״ט",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus_16%3A29?version=hebrew",
+      "he": "וְהָיְתָ֥ה לָכֶ֖ם לְחֻקַּ֣ת עוֹלָ֑ם בַּחֹ֣דֶשׁ הַ֠שְּׁבִיעִ֠י בֶּֽעָשׂ֨וֹר לַחֹ֜דֶשׁ תְּעַנּ֣וּ אֶת־נַפְשֹֽׁתֵיכֶ֗ם וְכׇל־מְלָאכָה֙ לֹ֣א תַעֲשׂ֔וּ הָֽאֶזְרָ֔ח וְהַגֵּ֖ר הַגָּ֥ר בְּתוֹכְכֶֽם׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Leviticus 16:30",
+      "sefaria_he_ref": "ויקרא ט״ז:ל׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus_16%3A30?version=hebrew",
+      "he": "כִּֽי־בַיּ֥וֹם הַזֶּ֛ה יְכַפֵּ֥ר עֲלֵיכֶ֖ם לְטַהֵ֣ר אֶתְכֶ֑ם מִכֹּל֙ חַטֹּ֣אתֵיכֶ֔ם לִפְנֵ֥י יְהֹוָ֖ה תִּטְהָֽרוּ׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Leviticus 16:32",
+      "sefaria_he_ref": "ויקרא ט״ז:ל״ב",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus_16%3A32?version=hebrew",
+      "he": "וְכִפֶּ֨ר הַכֹּהֵ֜ן אֲשֶׁר־יִמְשַׁ֣ח אֹת֗וֹ וַאֲשֶׁ֤ר יְמַלֵּא֙ אֶת־יָד֔וֹ לְכַהֵ֖ן תַּ֣חַת אָבִ֑יו וְלָבַ֛שׁ אֶת־בִּגְדֵ֥י הַבָּ֖ד בִּגְדֵ֥י הַקֹּֽדֶשׁ׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Leviticus 16:34",
+      "sefaria_he_ref": "ויקרא ט״ז:ל״ד",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus_16%3A34?version=hebrew",
+      "he": "וְהָֽיְתָה־זֹּ֨את לָכֶ֜ם לְחֻקַּ֣ת עוֹלָ֗ם לְכַפֵּ֞ר עַל־בְּנֵ֤י יִשְׂרָאֵל֙ מִכׇּל־חַטֹּאתָ֔ם אַחַ֖ת בַּשָּׁנָ֑ה וַיַּ֕עַשׂ כַּאֲשֶׁ֛ר צִוָּ֥ה יְהֹוָ֖ה אֶת־מֹשֶֽׁה׃ {פ}",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "I Kings 6:16",
+      "sefaria_he_ref": "מלכים א ו׳:ט״ז",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/I_Kings_6%3A16?version=hebrew",
+      "he": "וַיִּ֩בֶן֩ אֶת־עֶשְׂרִ֨ים אַמָּ֜ה (מירכותי) [מִֽיַּרְכְּתֵ֤י] הַבַּ֙יִת֙ בְּצַלְע֣וֹת אֲרָזִ֔ים מִן־הַקַּרְקַ֖ע עַד־הַקִּיר֑וֹת וַיִּ֤בֶן לוֹ֙ מִבַּ֣יִת לִדְבִ֔יר לְקֹ֖דֶשׁ הַקֳּדָשִֽׁים׃",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "I Kings 6:19",
+      "sefaria_he_ref": "מלכים א ו׳:י״ט",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/I_Kings_6%3A19?version=hebrew",
+      "he": "וּדְבִ֧יר בְּתוֹךְ־הַבַּ֛יִת מִפְּנִ֖ימָה הֵכִ֑ין לְתִתֵּ֣ן שָׁ֔ם אֶת־אֲר֖וֹן בְּרִ֥ית יְהֹוָֽה׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "I Kings 6:20",
+      "sefaria_he_ref": "מלכים א ו׳:כ׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/I_Kings_6%3A20?version=hebrew",
+      "he": "וְלִפְנֵ֣י הַדְּבִ֡יר עֶשְׂרִים֩ אַמָּ֨ה אֹ֜רֶךְ וְעֶשְׂרִ֧ים אַמָּ֣ה רֹ֗חַב וְעֶשְׂרִ֤ים אַמָּה֙ קוֹמָת֔וֹ וַיְצַפֵּ֖הוּ זָהָ֣ב סָג֑וּר וַיְצַ֥ף מִזְבֵּ֖חַ אָֽרֶז׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "I Kings 8:6",
+      "sefaria_he_ref": "מלכים א ח׳:ו׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/I_Kings_8%3A6?version=hebrew",
+      "he": "וַיָּבִ֣אוּ הַ֠כֹּהֲנִ֠ים אֶת־אֲר֨וֹן בְּרִית־יְהֹוָ֧ה אֶל־מְקוֹמ֛וֹ אֶל־דְּבִ֥יר הַבַּ֖יִת אֶל־קֹ֣דֶשׁ הַקֳּדָשִׁ֑ים אֶל־תַּ֖חַת כַּנְפֵ֥י הַכְּרוּבִֽים׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "I Kings 8:7",
+      "sefaria_he_ref": "מלכים א ח׳:ז׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/I_Kings_8%3A7?version=hebrew",
+      "he": "כִּ֤י הַכְּרוּבִים֙ פֹּרְשִׂ֣ים כְּנָפַ֔יִם אֶל־מְק֖וֹם הָאָר֑וֹן וַיָּסֹ֧כּוּ הַכְּרֻבִ֛ים עַל־הָאָר֥וֹן וְעַל־בַּדָּ֖יו מִלְמָֽעְלָה׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "I Kings 8:9",
+      "sefaria_he_ref": "מלכים א ח׳:ט׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/I_Kings_8%3A9?version=hebrew",
+      "he": "אֵ֚ין בָּֽאָר֔וֹן רַ֗ק שְׁנֵי֙ לֻח֣וֹת הָאֲבָנִ֔ים אֲשֶׁ֨ר הִנִּ֥חַ שָׁ֛ם מֹשֶׁ֖ה בְּחֹרֵ֑ב אֲשֶׁ֨ר כָּרַ֤ת יְהֹוָה֙ עִם־בְּנֵ֣י יִשְׂרָאֵ֔ל בְּצֵאתָ֖ם מֵאֶ֥רֶץ מִצְרָֽיִם׃",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "II Chronicles 3:14",
+      "sefaria_he_ref": "דברי הימים ב ג׳:י״ד",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/II_Chronicles_3%3A14?version=hebrew",
+      "he": "וַיַּ֙עַשׂ֙ אֶת־הַפָּרֹ֔כֶת תְּכֵ֥לֶת וְאַרְגָּמָ֖ן וְכַרְמִ֣יל וּב֑וּץ וַיַּ֥עַל עָלָ֖יו כְּרוּבִֽים׃ {ס}",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 1:1",
+      "sefaria_he_ref": "משנה יומא א׳:א׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_1%3A1?version=hebrew",
+      "he": "שִׁבְעַת יָמִים קֹדֶם יוֹם הַכִּפּוּרִים מַפְרִישִׁין כֹּהֵן גָּדוֹל מִבֵּיתוֹ לְלִשְׁכַּת פַּלְהֶדְרִין, וּמַתְקִינִין לוֹ כֹּהֵן אַחֵר תַּחְתָּיו, שֶׁמָּא יֶאֱרַע בּוֹ פְּסוּל. רַבִּי יְהוּדָה אוֹמֵר: אַף אִשָּׁה אַחֶרֶת מַתְקִינִין לוֹ, שֶׁמָּא תָּמוּת אִשְׁתּוֹ, שֶׁנֶּאֱמַר (ויקרא טז, ו): \"וְכִפֶּר בַּעֲדוֹ וּבְעַד בֵּיתוֹ\", בֵּיתוֹ — זוֹ אִשְׁתּוֹ. אָמְרוּ לוֹ: אִם כֵּן, אֵין לַדָּבָר סוֹף.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 1:2",
+      "sefaria_he_ref": "משנה יומא א׳:ב׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_1%3A2?version=hebrew",
+      "he": "כָּל שִׁבְעַת הַיָּמִים הוּא זוֹרֵק אֶת הַדָּם, וּמַקְטִיר אֶת הַקְּטֹרֶת, וּמֵטִיב אֶת הַנֵּרוֹת, וּמַקְרִיב אֶת הָרֹאשׁ וְאֶת הָרֶגֶל; וּשְׁאָר כָּל הַיָּמִים, אִם רָצָה לְהַקְרִיב — מַקְרִיב, שֶׁכֹּהֵן גָּדוֹל מַקְרִיב חֵלֶק בָּרֹאשׁ וְנוֹטֵל חֵלֶק בָּרֹאשׁ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 1:3",
+      "sefaria_he_ref": "משנה יומא א׳:ג׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_1%3A3?version=hebrew",
+      "he": "מָסְרוּ לוֹ זְקֵנִים מִזִּקְנֵי בֵּית דִּין וְקוֹרִין לְפָנָיו בְּסֵדֶר הַיּוֹם, וְאוֹמְרִים לוֹ: אִישִׁי כֹּהֵן גָּדוֹל, קְרָא אַתָּה בְּפִיךָ, שֶׁמָּא שָׁכַחְתָּ אוֹ שֶׁמָּא לֹא לָמַדְתָּ. עֶרֶב יוֹם הַכִּפּוּרִים שַׁחֲרִית, מַעֲמִידִין אוֹתוֹ בְּשַׁעַר הַמִּזְרָח וּמַעֲבִירִין לְפָנָיו פָּרִים וְאֵילִים וּכְבָשִׂים, כְּדֵי שֶׁיְּהֵא מַכִּיר וְרָגִיל בַּעֲבוֹדָה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 1:4",
+      "sefaria_he_ref": "משנה יומא א׳:ד׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_1%3A4?version=hebrew",
+      "he": "כָּל שִׁבְעַת הַיָּמִים לֹא הָיוּ מוֹנְעִין מִמֶּנּוּ מַאֲכָל וּמִשְׁתֶּה. עֶרֶב יוֹם הַכִּפּוּרִים עִם חֲשֵׁכָה, לֹא הָיוּ מַנִּיחִים אוֹתוֹ לֶאֱכוֹל הַרְבֵּה, מִפְּנֵי שֶׁהַמַּאֲכָל מֵבִיא אֶת הַשֵּׁנָה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 1:5",
+      "sefaria_he_ref": "משנה יומא א׳:ה׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_1%3A5?version=hebrew",
+      "he": "מְסָרוּהוּ זִקְנֵי בֵּית דִּין לְזִקְנֵי כְהֻנָּה, וְהֶעֱלוּהוּ לַעֲלִיַּת בֵּית אַבְטִינָס, וְהִשְׁבִּיעוּהוּ וְנִפְטְרוּ וְהָלְכוּ לָהֶם. וְאָמְרוּ לוֹ: אִישִׁי כֹּהֵן גָּדוֹל, אָנוּ שְׁלוּחֵי בֵּית דִּין וְאַתָּה שְׁלוּחֵנוּ וּשְׁלִיחַ בֵּית דִּין, מַשְׁבִּיעִין אָנוּ עָלֶיךָ בְּמִי שֶׁשִּׁכֵּן שְׁמוֹ בַּבַּיִת הַזֶּה, שֶׁלֹּא תְּשַׁנֶּה דָּבָר מִכָּל מַה שֶּׁאָמַרְנוּ לָךְ. הוּא פּוֹרֵשׁ וּבוֹכֶה, וְהֵן פּוֹרְשִׁין וּבוֹכִין.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 1:6",
+      "sefaria_he_ref": "משנה יומא א׳:ו׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_1%3A6?version=hebrew",
+      "he": "אִם הָיָה חָכָם — דּוֹרֵשׁ, וְאִם לָאו — תַּלְמִידֵי חֲכָמִים דּוֹרְשִׁין לְפָנָיו; וְאִם רָגִיל לִקְרוֹת — קוֹרֵא, וְאִם לָאו — קוֹרִין לְפָנָיו. וּבַמֶּה קוֹרִין לְפָנָיו? בְּאִיּוֹב וּבְעֶזְרָא וּבְדִבְרֵי הַיָּמִים. זְכַרְיָה בֶּן קְבוּטָל אוֹמֵר: פְּעָמִים הַרְבֵּה קָרִיתִי לְפָנָיו בְּדָנִיֵּאל.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 1:7",
+      "sefaria_he_ref": "משנה יומא א׳:ז׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_1%3A7?version=hebrew",
+      "he": "בִּקֵּשׁ לְהִתְנַמְנֵם, פִּרְחֵי כְהֻנָּה מַכִּין לְפָנָיו בְּאֶצְבַּע צְרָדָה, וְאוֹמְרִים לוֹ: אִישִׁי כֹּהֵן גָּדוֹל, עֲמֹד וְהָפֵג אַחַת עַל הָרִצְפָּה! וּמַעֲסִיקִין אוֹתוֹ עַד שֶׁיַּגִּיעַ זְמַן הַשְּׁחִיטָה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 3:2",
+      "sefaria_he_ref": "משנה יומא ג׳:ב׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_3%3A2?version=hebrew",
+      "he": "וְלָמָּה הֻצְרְכוּ לְכָךְ? שֶׁפַּעַם אַחַת עָלָה מְאוֹר הַלְּבָנָה וְדִמּוּ שֶׁהֵאִיר הַמִּזְרָח, וְשָׁחֲטוּ אֶת הַתָּמִיד, וְהוֹצִיאוּהוּ לְבֵית הַשְּׂרֵפָה. הוֹרִידוּ כֹּהֵן גָּדוֹל לְבֵית הַטְּבִילָה. זֶה הַכְּלָל הָיָה בַּמִּקְדָּשׁ: כָּל הַמֵּסִיךְ אֶת רַגְלָיו — טָעוּן טְבִילָה, וְכָל הַמַּטִּיל מַיִם — טָעוּן קִדּוּשׁ יָדַיִם וְרַגְלַיִם.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 3:3",
+      "sefaria_he_ref": "משנה יומא ג׳:ג׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_3%3A3?version=hebrew",
+      "he": "אֵין אָדָם נִכְנָס לָעֲזָרָה לָעֲבוֹדָה אֲפִלּוּ טָהוֹר, עַד שֶׁיִּטְבֹּל. חָמֵשׁ טְבִילוֹת וַעֲשָׂרָה קִדּוּשִׁין טוֹבֵל כֹּהֵן גָּדוֹל וּמְקַדֵּשׁ בּוֹ בַּיּוֹם, וְכֻלָּן בַּקֹּדֶשׁ עַל בֵּית הַפַּרְוָה, חוּץ מִזּוֹ בִּלְבָד.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 3:4",
+      "sefaria_he_ref": "משנה יומא ג׳:ד׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_3%3A4?version=hebrew",
+      "he": "פֵּרְסוּ סָדִין שֶׁל בּוּץ בֵּינוֹ לְבֵין הָעָם. פָּשַׁט יָרַד וְטָבַל, עָלָה וְנִסְתַּפַּג. הֵבִיאוּ לוֹ בִּגְדֵי זָהָב, וְלָבַשׁ וְקִדֵּשׁ יָדָיו וְרַגְלָיו. הֵבִיאוּ לוֹ אֶת הַתָּמִיד. קְרָצוֹ, וּמֵרֵק אַחֵר שְׁחִיטָה עַל יָדוֹ; קִבֵּל אֶת הַדָּם וּזְרָקוֹ. נִכְנַס לְהַקְטִיר קְטֹרֶת שֶׁל שַׁחַר, וּלְהֵטִיב אֶת הַנֵּרוֹת, וּלְהַקְרִיב אֶת הָרֹאשׁ וְאֶת הָאֵבָרִים וְאֶת הַחֲבִתִּין וְאֶת הַיַּיִן.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 3:5",
+      "sefaria_he_ref": "משנה יומא ג׳:ה׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_3%3A5?version=hebrew",
+      "he": "קְטֹרֶת שֶׁל שַׁחַר הָיְתָה קְרֵבָה בֵּין דָּם לָאֵבָרִים; שֶׁל בֵּין הָעַרְבַּיִם — בֵּין אֵבָרִים לַנְּסָכִים. אִם הָיָה כֹּהֵן גָּדוֹל זָקֵן אוֹ אִסְטְנִיס, מְחַמִּין לוֹ חַמִּין וּמַטִּילִין לְתוֹךְ הַצּוֹנֵן, כְּדֵי שֶׁתָּפוּג צִנָּתָן.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 3:6",
+      "sefaria_he_ref": "משנה יומא ג׳:ו׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_3%3A6?version=hebrew",
+      "he": "הֱבִיאוּהוּ לְבֵית הַפַּרְוָה, וּבַקֹּדֶשׁ הָיְתָה. פֵּרְסוּ סָדִין שֶׁל בּוּץ בֵּינוֹ לְבֵין הָעָם. קִדֵּשׁ יָדָיו וְרַגְלָיו, וּפָשַׁט. רַבִּי מֵאִיר אוֹמֵר: פָּשַׁט, קִדֵּשׁ יָדָיו וְרַגְלָיו. יָרַד וְטָבַל, עָלָה וְנִסְתַּפַּג. הֵבִיאוּ לוֹ בִּגְדֵי לָבָן, לָבַשׁ וְקִדֵּשׁ יָדָיו וְרַגְלָיו.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 3:7",
+      "sefaria_he_ref": "משנה יומא ג׳:ז׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_3%3A7?version=hebrew",
+      "he": "בַּשַּׁחַר הָיָה לוֹבֵשׁ פְּלוּסִין שֶׁל שְׁנֵים עָשָׂר מָנֶה, וּבֵין הָעַרְבַּיִם הִנְדְּוִין שֶׁל שְׁמֹנֶה מֵאוֹת זוּז; דִּבְרֵי רַבִּי מֵאִיר. וַחֲכָמִים אוֹמְרִים: בַּשַּׁחַר הָיָה לוֹבֵשׁ שֶׁל שְׁמוֹנָה עָשָׂר מָנֶה, וּבֵין הָעַרְבַּיִם שֶׁל שְׁנֵים עָשָׂר מָנֶה, הַכֹּל שְׁלֹשִׁים מָנֶה. אֵלּוּ מִשֶּׁל צִבּוּר; וְאִם רָצָה לְהוֹסִיף, מוֹסִיף מִשֶּׁלּוֹ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 3:8",
+      "sefaria_he_ref": "משנה יומא ג׳:ח׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_3%3A8?version=hebrew",
+      "he": "בָּא לוֹ אֵצֶל פָּרוֹ, וּפָרוֹ הָיָה עוֹמֵד בֵּין הָאוּלָם וְלַמִּזְבֵּחַ, רֹאשׁוֹ לַדָּרוֹם וּפָנָיו לַמַּעֲרָב; וְהַכֹּהֵן עוֹמֵד בַּמִּזְרָח וּפָנָיו לַמַּעֲרָב, וְסוֹמֵךְ שְׁתֵּי יָדָיו עָלָיו וּמִתְוַדֶּה. וְכָךְ הָיָה אוֹמֵר: אָנָּא הַשֵּׁם, עָוִיתִי פָּשַׁעְתִּי חָטָאתִי לְפָנֶיךָ, אֲנִי וּבֵיתִי. אָנָּא הַשֵּׁם, כַּפֶּר נָא לָעֲוֹנוֹת וְלַפְּשָׁעִים וְלַחֲטָאִים, שֶׁעָוִיתִי וְשֶׁפָּשַׁעְתִּי וְשֶׁחָטָאתִי לְפָנֶיךָ, אֲנִי וּבֵיתִי, כַּכָּתוּב בְּתוֹרַת מֹשֶׁה עַבְדֶּךָ (ויקרא טז, ל): \"כִּי בַיּוֹם הַזֶּה יְכַפֵּר עֲלֵיכֶם\" וְגוֹ'. וְהֵן עוֹנִין אַחֲרָיו: \"בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד\".",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 3:9",
+      "sefaria_he_ref": "משנה יומא ג׳:ט׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_3%3A9?version=hebrew",
+      "he": "בָּא לוֹ לְמִזְרַח הָעֲזָרָה, לִצְפוֹן הַמִּזְבֵּחַ, הַסְּגַן מִימִינוֹ וְרֹאשׁ בֵּית אָב מִשְּׂמֹאלוֹ. וְשָׁם שְׁנֵי שְׂעִירִים, וְקַלְפִּי הָיְתָה שָׁם וּבָהּ שְׁנֵי גוֹרָלוֹת. שֶׁל אֶשְׁכְּרוֹעַ הָיוּ, וַעֲשָׂאָן בֶּן גַּמְלָא שֶׁל זָהָב, וְהָיוּ מַזְכִּירִין אוֹתוֹ לִשְׁבָח.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 3:10",
+      "sefaria_he_ref": "משנה יומא ג׳:י׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_3%3A10?version=hebrew",
+      "he": "בֶּן קָטִין עָשָׂה שְׁנֵים עָשָׂר דַּד לַכִּיּוֹר, שֶׁלֹּא הָיוּ לוֹ אֶלָּא שְׁנַיִם; וְאַף הוּא עָשָׂה מוּכְנִי לַכִּיּוֹר, שֶׁלֹּא יִהְיוּ מֵימָיו נִפְסָלִין בְּלִינָה. מֻנְבַּז הַמֶּלֶךְ הָיָה עוֹשֶׂה כָּל יְדוֹת הַכֵּלִים שֶׁל יוֹם הַכִּפּוּרִים שֶׁל זָהָב. הִילְנִי אִמּוֹ עָשְׂתָה נִבְרֶשֶׁת שֶׁל זָהָב עַל פִּתְחוֹ שֶׁל הֵיכָל; וְאַף הִיא עָשְׂתָה טַבְלָא שֶׁל זָהָב, שֶׁפָּרָשַׁת סוֹטָה כְּתוּבָה עָלֶיהָ. נִיקָנוֹר, נַעֲשׂוּ נִסִּים לְדַלְתוֹתָיו, וְהָיוּ מַזְכִּירִין אוֹתוֹ לִשְׁבָח.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 3:11",
+      "sefaria_he_ref": "משנה יומא ג׳:י״א",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_3%3A11?version=hebrew",
+      "he": "וְאֵלּוּ לִגְנַאי: שֶׁל בֵּית גַּרְמוּ, לֹא רָצוּ לְלַמֵּד עַל מַעֲשֵׂה לֶחֶם הַפָּנִים; שֶׁל בֵּית אַבְטִינָס, לֹא רָצוּ לְלַמֵּד עַל מַעֲשֵׂה הַקְּטֹרֶת; הֻגָרַס בֶּן לֵוִי הָיָה יוֹדֵעַ פֶּרֶק בַּשִּׁיר וְלֹא רָצָה לְלַמֵּד; בֶּן קַמְצָר לֹא רָצָה לְלַמֵּד עַל מַעֲשֵׂה הַכְּתָב. עַל הָרִאשׁוֹנִים נֶאֱמַר (משלי י, ז): \"זֵכֶר צַדִּיק לִבְרָכָה\", וְעַל אֵלּוּ נֶאֱמַר (שם): \"וְשֵׁם רְשָׁעִים יִרְקָב\".",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 4:3",
+      "sefaria_he_ref": "משנה יומא ד׳:ג׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_4%3A3?version=hebrew",
+      "he": "שְׁחָטוֹ וְקִבֵּל בַּמִּזְרָק אֶת דָּמוֹ, וּנְתָנוֹ לְמִי שֶׁהוּא מְמָרֵס בּוֹ עַל הָרוֹבֵד הָרְבִיעִי שֶׁבַּהֵיכָל, כְּדֵי שֶׁלֹּא יִקְרַשׁ. נָטַל מַחְתָּה וְעָלָה לְרֹאשׁ הַמִּזְבֵּחַ, וּפִנָּה גֶּחָלִים אֵילָךְ וְאֵילָךְ, וְחוֹתֶה מִן הַמְעֻכָּלוֹת הַפְּנִימִיּוֹת, וְיָרַד וְהִנִּיחָהּ עַל הָרוֹבֵד הָרְבִיעִי שֶׁבָּעֲזָרָה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 4:4",
+      "sefaria_he_ref": "משנה יומא ד׳:ד׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_4%3A4?version=hebrew",
+      "he": "בְּכָל יוֹם הָיָה חוֹתֶה בְּשֶׁל כֶּסֶף וּמְעָרֶה בְּתוֹךְ שֶׁל זָהָב, וְהַיּוֹם חוֹתֶה בְּשֶׁל זָהָב וּבָהּ הָיָה מַכְנִיס. בְּכָל יוֹם חוֹתֶה בְּשֶׁל אַרְבַּעַת קַבִּין וּמְעָרֶה בְּתוֹךְ שֶׁל שְׁלֹשֶׁת קַבִּין, וְהַיּוֹם חוֹתֶה בְּשֶׁל שְׁלֹשֶׁת קַבִּין וּבָהּ הָיָה מַכְנִיס. רַבִּי יוֹסֵי אוֹמֵר: בְּכָל יוֹם חוֹתֶה בְּשֶׁל סְאָה וּמְעָרֶה בְּתוֹךְ שֶׁל שְׁלֹשֶׁת קַבִּין, וְהַיּוֹם חוֹתֶה בְּשֶׁל שְׁלֹשֶׁת קַבִּין, וּבָהּ הָיָה מַכְנִיס. בְּכָל יוֹם הָיְתָה כְּבֵדָה, וְהַיּוֹם קַלָּה. בְּכָל יוֹם הָיְתָה יָדָהּ קְצָרָה, וְהַיּוֹם אֲרֻכָּה. בְּכָל יוֹם הָיָה זְהָבָהּ יָרֹק, וְהַיּוֹם אָדֹם; דִּבְרֵי רַבִּי מְנַחֵם. בְּכָל יוֹם מַקְרִיב פְּרַס בְּשַׁחֲרִית וּפְרַס בֵּין הָעַרְבַּיִם, וְהַיּוֹם מוֹסִיף מְלֹא חָפְנָיו. בְּכָל יוֹם הָיְתָה דַּקָּה, וְהַיּוֹם דַּקָּה מִן הַדַּקָּה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 4:5",
+      "sefaria_he_ref": "משנה יומא ד׳:ה׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_4%3A5?version=hebrew",
+      "he": "בְּכָל יוֹם כֹּהֲנִים עוֹלִים בְּמִזְרָחוֹ שֶׁל כֶּבֶשׁ וְיוֹרְדִין בְּמַעֲרָבוֹ, וְהַיּוֹם כֹּהֵן גָּדוֹל עוֹלֶה בָּאֶמְצַע וְיוֹרֵד בָּאֶמְצַע. רַבִּי יְהוּדָה אוֹמֵר: לְעוֹלָם כֹּהֵן גָּדוֹל עוֹלֶה בָּאֶמְצַע וְיוֹרֵד בָּאֶמְצַע. בְּכָל יוֹם כֹּהֵן גָּדוֹל מְקַדֵּשׁ יָדָיו וְרַגְלָיו מִן הַכִּיּוֹר, וְהַיּוֹם מִן הַקִּיתוֹן שֶׁל זָהָב. רַבִּי יְהוּדָה אוֹמֵר: לְעוֹלָם כֹּהֵן גָּדוֹל מְקַדֵּשׁ יָדָיו וְרַגְלָיו מִן הַקִּיתוֹן שֶׁל זָהָב.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 4:6",
+      "sefaria_he_ref": "משנה יומא ד׳:ו׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_4%3A6?version=hebrew",
+      "he": "בְּכָל יוֹם הָיוּ שָׁם אַרְבַּע מַעֲרָכוֹת, וְהַיּוֹם חָמֵשׁ; דִּבְרֵי רַבִּי מֵאִיר. רַבִּי יוֹסֵי אוֹמֵר: בְּכָל יוֹם שָׁלֹשׁ, וְהַיּוֹם אַרְבַּע. רַבִּי יְהוּדָה אוֹמֵר: בְּכָל יוֹם שְׁתַּיִם, וְהַיּוֹם שָׁלֹשׁ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 5:2",
+      "sefaria_he_ref": "משנה יומא ה׳:ב׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_5%3A2?version=hebrew",
+      "he": "מִשֶּׁנִּטַּל הָאָרוֹן, אֶבֶן הָיְתָה שָׁם מִימוֹת נְבִיאִים רִאשׁוֹנִים, וּשְׁתִיָּה הָיְתָה נִקְרֵאת, גְּבוֹהָה מִן הָאָרֶץ שָׁלֹשׁ אֶצְבָּעוֹת, וְעָלֶיהָ הָיָה נוֹתֵן.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 7:1",
+      "sefaria_he_ref": "משנה יומא ז׳:א׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_7%3A1?version=hebrew",
+      "he": "בָּא לוֹ כֹּהֵן גָּדוֹל לִקְרוֹת. אִם רָצָה לִקְרוֹת בְּבִגְדֵי בוּץ — קוֹרֵא, וְאִם לֹא — קוֹרֵא בְּאִצְטְלִית לָבָן מִשֶּׁלּוֹ. חַזַּן הַכְּנֶסֶת נוֹטֵל סֵפֶר תּוֹרָה וְנוֹתְנוֹ לְרֹאשׁ הַכְּנֶסֶת, וְרֹאשׁ הַכְּנֶסֶת נוֹתְנוֹ לַסְּגַן, וְהַסְּגַן נוֹתְנוֹ לְכֹהֵן גָּדוֹל, וְכֹהֵן גָּדוֹל עוֹמֵד וּמְקַבֵּל וְקוֹרֵא עוֹמֵד, וְקוֹרֵא \"אַחֲרֵי מוֹת\" וְ\"אַךְ בֶּעָשׂוֹר\". וְגוֹלֵל סֵפֶר תּוֹרָה וּמַנִּיחוֹ בְּחֵיקוֹ, וְאוֹמֵר: יוֹתֵר מִמַּה שֶּׁקָּרָאתִי לִפְנֵיכֶם כָּתוּב כָּאן. \"וּבֶעָשׂוֹר\" שֶׁבְּחוּמַשׁ הַפְּקוּדִים קוֹרֵא עַל פֶּה. וּמְבָרֵךְ עָלֶיהָ שְׁמוֹנֶה בְּרָכוֹת: עַל הַתּוֹרָה, וְעַל הָעֲבוֹדָה, וְעַל הַהוֹדָאָה, וְעַל מְחִילַת הֶעָוֹן, וְעַל הַמִּקְדָּשׁ בִּפְנֵי עַצְמוֹ, וְעַל יִשְׂרָאֵל בִּפְנֵי עַצְמָן, (וְעַל יְרוּשָׁלַיִם בִּפְנֵי עַצְמָהּ), וְעַל הַכֹּהֲנִים בִּפְנֵי עַצְמָן, וְעַל שְׁאָר הַתְּפִלָּה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 7:2",
+      "sefaria_he_ref": "משנה יומא ז׳:ב׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_7%3A2?version=hebrew",
+      "he": "הָרוֹאֶה כֹּהֵן גָּדוֹל כְּשֶׁהוּא קוֹרֵא, אֵינוֹ רוֹאֶה פַּר וְשָׂעִיר הַנִּשְׂרָפִים; וְהָרוֹאֶה פַּר וְשָׂעִיר הַנִּשְׂרָפִים, אֵינוֹ רוֹאֶה כֹּהֵן גָּדוֹל כְּשֶׁהוּא קוֹרֵא. וְלֹא מִפְּנֵי שֶׁאֵינוֹ רַשַּׁאי, אֶלָּא שֶׁהָיְתָה דֶּרֶךְ רְחוֹקָה, וּמְלֶאכֶת שְׁנֵיהֶן שָׁוָה כְּאַחַת.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 7:3",
+      "sefaria_he_ref": "משנה יומא ז׳:ג׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_7%3A3?version=hebrew",
+      "he": "אִם בְּבִגְדֵי בוּץ קוֹרֵא — קִדֵּשׁ יָדָיו וְרַגְלָיו, פָּשַׁט יָרַד וְטָבַל, עָלָה וְנִסְתַּפַּג. הֵבִיאוּ לוֹ בִּגְדֵי זָהָב, וְלָבַשׁ וְקִדֵּשׁ יָדָיו וְרַגְלָיו, וְיָצָא וְעָשָׂה אֶת אֵילוֹ וְאֶת אֵיל הָעָם, וְאֶת שִׁבְעַת כְּבָשִׂים תְּמִימִים בְּנֵי שָׁנָה; דִּבְרֵי רַבִּי אֱלִיעֶזֶר. רַבִּי עֲקִיבָא אוֹמֵר: עִם תָּמִיד שֶׁל שַׁחַר הָיוּ קְרֵבִין, וּפַר הָעוֹלָה, וְשָׂעִיר הַנַּעֲשֶׂה בַּחוּץ הָיוּ קְרֵבִין עִם תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 7:4",
+      "sefaria_he_ref": "משנה יומא ז׳:ד׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_7%3A4?version=hebrew",
+      "he": "קִדֵּשׁ יָדָיו וְרַגְלָיו, וּפָשַׁט, וְיָרַד וְטָבַל וְעָלָה וְנִסְתַּפַּג. הֵבִיאוּ לוֹ בִּגְדֵי לָבָן, וְלָבַשׁ, וְקִדֵּשׁ יָדָיו וְרַגְלָיו. נִכְנַס לְהוֹצִיא אֶת הַכַּף וְאֶת הַמַּחְתָּה. קִדֵּשׁ יָדָיו וְרַגְלָיו וּפָשַׁט, וְיָרַד וְטָבַל, עָלָה וְנִסְתַּפַּג. הֵבִיאוּ לוֹ בִּגְדֵי זָהָב וְלָבַשׁ, וְקִדֵּשׁ יָדָיו וְרַגְלָיו, וְנִכְנַס לְהַקְטִיר קְטֹרֶת שֶׁל בֵּין הָעַרְבַּיִם וּלְהֵטִיב אֶת הַנֵּרוֹת. וְקִדֵּשׁ יָדָיו וְרַגְלָיו, וּפָשַׁט. הֵבִיאוּ לוֹ בִּגְדֵי עַצְמוֹ, וְלָבַשׁ. וּמְלַוִּין אוֹתוֹ עַד בֵּיתוֹ. וְיוֹם טוֹב הָיָה עוֹשֶׂה לְאוֹהֲבָיו בְּשָׁעָה שֶׁיָּצָא בְּשָׁלוֹם מִן הַקֹּדֶשׁ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Yoma 7:5",
+      "sefaria_he_ref": "משנה יומא ז׳:ה׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Yoma_7%3A5?version=hebrew",
+      "he": "כֹּהֵן גָּדוֹל מְשַׁמֵּשׁ בִּשְׁמוֹנָה כֵּלִים, וְהַהֶדְיוֹט בְּאַרְבָּעָה: בִּכְתֹנֶת וּמִכְנְסַיִם וּמִצְנֶפֶת וְאַבְנֵט. מוֹסִיף עָלָיו כֹּהֵן גָּדוֹל: חֹשֶׁן וְאֵפוֹד וּמְעִיל וָצִיץ. בְּאֵלּוּ נִשְׁאָלִין בְּאוּרִים וְתֻמִּים; וְאֵין נִשְׁאָלִין אֶלָּא לַמֶּלֶךְ וּלְבֵית דִּין וּלְמִי שֶׁהַצִּבּוּר צָרִיךְ בּוֹ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Shekalim 6:2",
+      "sefaria_he_ref": "משנה שקלים ו׳:ב׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Shekalim_6%3A2?version=hebrew",
+      "he": "מַעֲשֶׂה בְּכֹהֵן אֶחָד שֶׁהָיָה מִתְעַסֵּק, וְרָאָה הָרִצְפָּה שֶׁהִיא מְשֻׁנָּה מֵחֲבֵרוֹתֶיהָ. בָּא וְאָמַר לַחֲבֵרוֹ. לֹא הִסְפִּיק לִגְמוֹר אֶת הַדָּבָר עַד שֶׁיָּצְתָה נִשְׁמָתוֹ, וְיָדְעוּ בְּיִחוּד שֶׁשָּׁם הָאָרוֹן נִגְנַז.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishnah Shekalim 8:5",
+      "sefaria_he_ref": "משנה שקלים ח׳:ה׳",
+      "version": "Kehati Mishna; Jerusalem, 2016",
+      "version_source": "https://www.nli.org.il/he/books/NNL_ALEPH990040520480205171/NLI",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishnah_Shekalim_8%3A5?version=hebrew",
+      "he": "רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל אוֹמֵר מִשּׁוּם רַבִּי שִׁמְעוֹן בֶּן הַסְּגַן: פָּרֹכֶת עָבְיָהּ טֶפַח, וְעַל שִׁבְעִים וּשְׁתַּיִם נִימִין נֶאֱרֶגֶת, וְעַל כָּל נִימָא וְנִימָא עֶשְׂרִים וְאַרְבָּעָה חוּטִין; אָרְכָּהּ אַרְבָּעִים אַמָּה וְרָחְבָּהּ עֶשְׂרִים אַמָּה, וּמִשְּׁמוֹנִים וּשְׁתֵּי רִבּוֹא נַעֲשֵׂית; וּשְׁתַּיִם עוֹשִׂין בְּכָל שָׁנָה, וּשְׁלֹשׁ מֵאוֹת כֹּהֲנִים מַטְבִּילִין אוֹתָהּ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:1",
+      "sefaria_he_ref": "יומא כ״א ב:1",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "כְּלִי עֵץ הֶעָשׂוּי לְנַחַת הוּא, וְכׇל כְּלִי [עֵץ] הֶעָשׂוּי לְנַחַת אֵינוֹ מְקַבֵּל טוּמְאָה, וְחוֹצֵץ בִּפְנֵי טוּמְאָה. אֶלָּא מְלַמֵּד שֶׁמַּגְבִּיהִין אוֹתוֹ לְעוֹלֵי רְגָלִים, וְאוֹמְרִים לָהֶם: רְאוּ חִיבַּתְכֶם לִפְנֵי הַמָּקוֹם, שֶׁסִּילּוּקוֹ כְּסִדּוּרוֹ, שֶׁנֶּאֱמַר: ״לָשׂוּם לֶחֶם חוֹם בְּיוֹם הִלָּקְחוֹ״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:2",
+      "sefaria_he_ref": "יומא כ״א ב:2",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "וְתוּ לֵיכָּא? וְהָאָמַר רַב אוֹשַׁעְיָא: בְּשָׁעָה שֶׁבָּנָה שְׁלֹמֹה בֵּית הַמִּקְדָּשׁ, נָטַע בּוֹ כׇּל מִינֵי מְגָדִים שֶׁל זָהָב, וְהָיוּ מוֹצִיאִין פֵּירוֹתֵיהֶן בִּזְמַנָּן, וּכְשֶׁהָרוּחַ מְנַשֶּׁבֶת בָּהֶן נוֹשְׁרִין, שֶׁנֶּאֱמַר: ״יִרְעַשׁ כַּלְּבָנוֹן פִּרְיוֹ״. וּכְשֶׁנִּכְנְסוּ גּוֹיִם לַהֵיכָל יָבַשׁ, שֶׁנֶּאֱמַר: ״וּפֶרַח לְבָנוֹן אוּמְלָל״, וְעָתִיד הַקָּדוֹשׁ בָּרוּךְ הוּא לְהַחֲזִירָן, שֶׁנֶּאֱמַר: ״פָּרוֹחַ תִּפְרַח וְתָגֵל אַף גִּילַת וְרַנֵּן כְּבוֹד הַלְּבָנוֹן נִתַּן לָהּ״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:3",
+      "sefaria_he_ref": "יומא כ״א ב:3",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "נִיסֵּי דִּקְבִיעִי לָא קָא חָשֵׁיב. הַשְׁתָּא דְּאָתֵית לְהָכִי: אָרוֹן וּכְרוּבִים נָמֵי, נִיסֵּי דִּקְבִיעִי נִינְהוּ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:4",
+      "sefaria_he_ref": "יומא כ״א ב:4",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "אָמַר מָר: וַעֲשַׁן הַמַּעֲרָכָה. וּמִי הֲוָה עָשָׁן בְּמַעֲרָכָה? וְהָתַנְיָא: חֲמִשָּׁה דְּבָרִים נֶאֶמְרוּ בָּאֵשׁ שֶׁל מַעֲרָכָה: רְבוּצָה כַּאֲרִי, וּבָרָה כַּחַמָּה, וְיֵשׁ בָּהּ מַמָּשׁ, וְאוֹכֶלֶת לַחִין כִּיבֵשִׁין, וְאֵינָהּ מַעֲלָה עָשָׁן!",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:5",
+      "sefaria_he_ref": "יומא כ״א ב:5",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "כִּי קָא אָמְרִינַן — בִּדְהֶדְיוֹט. דְּתַנְיָא: ״וְנָתְנוּ בְּנֵי אַהֲרֹן הַכֹּהֵן אֵשׁ עַל הַמִּזְבֵּחַ״, אַף עַל פִּי שֶׁאֵשׁ יוֹרֶדֶת מִן הַשָּׁמַיִם, מִצְוָה לְהָבִיא מִן הַהֶדְיוֹט.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:6",
+      "sefaria_he_ref": "יומא כ״א ב:6",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "רְבוּצָה כַּאֲרִי. וְהַתַּנְיָא, אָמַר רַבִּי חֲנִינָא סְגַן הַכֹּהֲנִים: אֲנִי רְאִיתִיהָ, וּרְבוּצָה כְּכֶלֶב! לָא קַשְׁיָא: כָּאן — בְּמִקְדָּשׁ רִאשׁוֹן, כָּאן — בְּמִקְדָּשׁ שֵׁנִי.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:7",
+      "sefaria_he_ref": "יומא כ״א ב:7",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "וּבְמִקְדָּשׁ שֵׁנִי מִי הֲוַאי? וְהָאָמַר רַב שְׁמוּאֵל בַּר אִינְיָא: מַאי דִּכְתִיב: ״וְאֶרְצֶה בּוֹ וְאֶכָּבֵד״, וְקָרֵינַן ״וְאֶכָּבְדָה״. מַאי שְׁנָא דִּמְחוּסַּר הֵ״א — אֵלּוּ חֲמִשָּׁה דְּבָרִים שֶׁהָיוּ בֵּין מִקְדָּשׁ רִאשׁוֹן לְמִקְדָּשׁ שֵׁנִי, וְאֵלּוּ הֵן: אָרוֹן וְכַפּוֹרֶת וּכְרוּבִים, אֵשׁ, וּשְׁכִינָה, וְרוּחַ הַקּוֹדֶשׁ, וְאוּרִים וְתוּמִּים. אָמְרִי: אִין, מִיהְוָה הֲוָה, סַיּוֹעֵי לָא מְסַיְּיעָא.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:8",
+      "sefaria_he_ref": "יומא כ״א ב:8",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "תָּנוּ רַבָּנַן, שֵׁשׁ אִשּׁוֹת הֵן: יֵשׁ אוֹכֶלֶת וְאֵינָהּ שׁוֹתָה, וְיֵשׁ שׁוֹתָה וְאֵינָהּ אוֹכֶלֶת, וְיֵשׁ אוֹכֶלֶת וְשׁוֹתָה, וְיֵשׁ אוֹכֶלֶת לַחִין כִּיבֵשִׁין, וְיֵשׁ אֵשׁ דּוֹחָה אֵשׁ, וְיֵשׁ אֵשׁ אוֹכֶלֶת אֵשׁ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:9",
+      "sefaria_he_ref": "יומא כ״א ב:9",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "יֵשׁ אֵשׁ אוֹכֶלֶת וְאֵינָהּ שׁוֹתָה — הָא דִּידַן. שׁוֹתָה וְאֵינָהּ אוֹכֶלֶת — דְּחוֹלִין. אוֹכֶלֶת וְשׁוֹתָה — דְּאֵלִיָּהוּ, דִּכְתִיב: ״וְאֶת הַמַּיִם אֲשֶׁר בַּתְּעָלָה לִחֵכָה״. אוֹכֶלֶת לַחִין כִּיבֵשִׁין — דְּמַעֲרָכָה. יֵשׁ אֵשׁ דּוֹחָה אֵשׁ — דְּגַבְרִיאֵל, וְיֵשׁ אֵשׁ אוֹכֶלֶת אֵשׁ — דִּשְׁכִינָה, דְּאָמַר מָר: הוֹשִׁיט אֶצְבָּעוֹ בֵּינֵיהֶם וּשְׂרָפָן.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:10",
+      "sefaria_he_ref": "יומא כ״א ב:10",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "וַעֲשַׁן הַמַּעֲרָכָה, אֲפִילּוּ כׇּל הָרוּחוֹת שֶׁבָּעוֹלָם אֵין מְזִיזוֹת אוֹתוֹ מִמְּקוֹמוֹ? וְהָאָמַר רַבִּי יִצְחָק בַּר אַבְדִּימִי: בְּמוֹצָאֵי יוֹם טוֹב הָאַחֲרוֹן שֶׁל חַג הַכֹּל צוֹפִין לַעֲשַׁן הַמַּעֲרָכָה. נוֹטֶה כְּלַפֵּי צָפוֹן — עֲנִיִּים שְׂמֵחִין וּבַעֲלֵי בָתִּים עֲצֵבִין, מִפְּנֵי שֶׁגִּשְׁמֵי שָׁנָה מְרוּבִּין וּפֵירוֹתֵיהֶן מַרְקִיבִין. נָטָה כְּלַפֵּי דָרוֹם — עֲנִיִּים עֲצֵבִין, וּבַעֲלֵי בָתִּים שְׂמֵחִין, מִפְּנֵי שֶׁגִּשְׁמֵי שָׁנָה מוּעָטִין, וּפֵירוֹתֵיהֶן מִשְׁתַּמְּרִין.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:11",
+      "sefaria_he_ref": "יומא כ״א ב:11",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "נָטָה כְּלַפֵּי מִזְרָח — הַכֹּל שְׂמֵחִין. כְּלַפֵּי מַעֲרָב — הַכֹּל עֲצֵבִין! דְּאָזֵיל וְאָתֵי כְּדִיקְלֵי, וְאִבַּדּוֹרֵי לָא הֲוָה מִיבַּדַּר.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:12",
+      "sefaria_he_ref": "יומא כ״א ב:12",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "אָמַר מָר: כְּלַפֵּי מִזְרָח — הַכֹּל שְׂמֵחִין, כְּלַפֵּי מַעֲרָב — הַכֹּל עֲצֵבִין. וּרְמִינְהוּ: מִזְרָחִית — לְעוֹלָם יָפָה, מַעֲרָבִית — לְעוֹלָם קָשָׁה, רוּחַ צְפוֹנִית — יָפָה לַחִטִּין בְּשָׁעָה שֶׁהֵבִיאוּ שְׁלִישׁ, וְקָשָׁה לַזֵּיתִים בִּזְמַן שֶׁהֵן חוֹנְטִין, רוּחַ דְּרוֹמִית — קָשָׁה לַחִטִּין בְּשָׁעָה שֶׁהֵבִיאוּ שְׁלִישׁ, וְיָפָה לַזֵּיתִים בִּזְמַן שֶׁהֵן חוֹנְטִין.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:13",
+      "sefaria_he_ref": "יומא כ״א ב:13",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "וְאָמַר רַב יוֹסֵף, וְאִיתֵּימָא מָר זוּטְרָא: וְסִימָנָיךְ — שֻׁלְחָן בַּצָּפוֹן, וּמְנוֹרָה בַּדָּרוֹם. הַאי מְרַבֵּה דִּידֵיהּ, וְהַאי מְרַבֵּה דִּידֵיהּ!",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:14",
+      "sefaria_he_ref": "יומא כ״א ב:14",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "לָא קַשְׁיָא: הָא — לַן, וְהָא — לְהוּ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 21b:15",
+      "sefaria_he_ref": "יומא כ״א ב:15",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_21b?version=hebrew",
+      "he": "הֲדַרַן עֲלָךְ שִׁבְעַת יָמִים",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52a:1",
+      "sefaria_he_ref": "יומא נ״ב א:1",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52a?version=hebrew",
+      "he": "לְמֵיעַל לְהֶדְיָא. וְרַבִּי יוֹסֵי אָמַר לָךְ: חֲבִיבִין יִשְׂרָאֵל שֶׁלֹּא הִצְרִיכָן הַכָּתוּב לְשָׁלִיחַ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52a:2",
+      "sefaria_he_ref": "יומא נ״ב א:2",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52a?version=hebrew",
+      "he": "וְרַבִּי יְהוּדָה נָמֵי, נֵיעוּל בֵּין מְנוֹרָה לְכוֹתֶל! מַשְׁחֲרִי מָאנֵיהּ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52a:3",
+      "sefaria_he_ref": "יומא נ״ב א:3",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52a?version=hebrew",
+      "he": "אָמַר רַבִּי נָתָן: אַמָּה טְרַקְסִין, לֹא הִכְרִיעוּ בּוֹ חֲכָמִים אִי כְּלִפְנִים אִי כְּלַחוּץ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52a:4",
+      "sefaria_he_ref": "יומא נ״ב א:4",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52a?version=hebrew",
+      "he": "מַתְקֵיף לַהּ רָבִינָא: מַאי טַעְמָא? אִילֵּימָא מִשּׁוּם דִּכְתִיב: ״וְהַבַּיִת אֲשֶׁר בָּנָה הַמֶּלֶךְ שְׁלֹמֹה לַה׳ שִׁשִּׁים אַמָּה אׇרְכּוֹ וְעֶשְׂרִים רׇחְבּוֹ וּשְׁלֹשִׁים אַמָּה קוֹמָתוֹ״, וּכְתִיב: ״וְאַרְבָּעִים בָּאַמָּה הָיָה הַבָּיִת הוּא הַהֵיכָל לִפְנָי״, וּכְתִיב: ״וְלִפְנֵי הַדְּבִיר עֶשְׂרִים אַמָּה אוֹרֶךְ וְעֶשְׂרִים אַמָּה רוֹחַב וְעֶשְׂרִים אַמָּה קוֹמָתוֹ״, וְלָא יָדְעִינַן אַמָּה טְרַקְסִין אִי מֵהָנֵי עֶשְׂרִים, וְאִי מֵהָנֵי אַרְבָּעִים.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52a:5",
+      "sefaria_he_ref": "יומא נ״ב א:5",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52a?version=hebrew",
+      "he": "וְדִילְמָא לָא מֵהָנֵי עֶשְׂרִין וְלָא מֵהָנֵי אַרְבְּעִין, וַחֲלָלָא קָא חָשֵׁיב, כְּותָלִים לָא קָא חָשֵׁיב. תִּדַּע, דְּכֹל הֵיכָא דְּקָא חָשֵׁיב כְּותָלִים — חָשֵׁיב לֵיהּ לְדִידֵיהּ,",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52a:6",
+      "sefaria_he_ref": "יומא נ״ב א:6",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52a?version=hebrew",
+      "he": "דִּתְנַן: הַהֵיכָל מֵאָה עַל מֵאָה בְּרוּם מֵאָה. כּוֹתֶל אוּלָם חָמֵשׁ, וְהָאוּלָם אַחַת עֶשְׂרֵה, כּוֹתֶל הַהֵיכָל שֵׁשׁ, וְאׇרְכּוֹ אַרְבָּעִים אַמָּה, וְאַמָּה טְרַקְסִין, וְעֶשְׂרִים אַמָּה בֵּית קׇדְשֵׁי הַקֳּדָשִׁים, כּוֹתֶל הַהֵיכָל שֵׁשׁ, וְהַתָּא שֵׁשׁ, וְכוֹתֶל הַתָּא חָמֵשׁ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52a:7",
+      "sefaria_he_ref": "יומא נ״ב א:7",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52a?version=hebrew",
+      "he": "אֶלָּא קְדוּשְּׁתֵיהּ אִי כְּלִפְנִים אִי כְּלַחוּץ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52a:8",
+      "sefaria_he_ref": "יומא נ״ב א:8",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52a?version=hebrew",
+      "he": "וְהַיְינוּ דְּאָמַר רַבִּי יוֹחָנָן, בָּעֵי יוֹסֵף אִישׁ הוּצָל: ״וּדְבִיר בְּתוֹךְ הַבַּיִת מִפְּנִימָה הֵכִין לְתִתֵּן שָׁם אֶת אֲרוֹן בְּרִית ה׳״. אִיבַּעְיָא לְהוּ: הֵיכִי קָאָמַר קְרָא:",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52a:9",
+      "sefaria_he_ref": "יומא נ״ב א:9",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52a?version=hebrew",
+      "he": "״וּדְבִיר בְּתוֹךְ הַבַּיִת מִפְּנִימָה הֵכִין לְתִתֵּן שָׁם״, אוֹ דִילְמָא הָכִי קָאָמַר: ״וּדְבִיר בְּתוֹךְ הַבַּיִת מִפְּנִימָה״?",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52a:10",
+      "sefaria_he_ref": "יומא נ״ב א:10",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52a?version=hebrew",
+      "he": "וּמִי מְסַפְּקָא לֵיהּ? וְהַתַּנְיָא, אִיסִי בֶּן יְהוּדָה אוֹמֵר: חָמֵשׁ מִקְרָאוֹת בַּתּוֹרָה אֵין לָהֶן הֶכְרֵעַ:",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:1",
+      "sefaria_he_ref": "יומא נ״ב ב:1",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "״שְׂאֵת״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:2",
+      "sefaria_he_ref": "יומא נ״ב ב:2",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "״מְשׁוּקָּדִים״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:3",
+      "sefaria_he_ref": "יומא נ״ב ב:3",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "״מָחָר״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:4",
+      "sefaria_he_ref": "יומא נ״ב ב:4",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "״אָרוּר״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:5",
+      "sefaria_he_ref": "יומא נ״ב ב:5",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "״וְקָם״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:6",
+      "sefaria_he_ref": "יומא נ״ב ב:6",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "וְהָתַנְיָא: הוּא יוֹסֵף אִישׁ הוּצָל, הוּא יוֹסֵף הַבַּבְלִי, הוּא אִיסִי בֶּן יְהוּדָה, הוּא אִיסִי בֶּן גּוּר אַרְיֵה, הוּא אִיסִי בֶּן גַּמְלִיאֵל, הוּא אִיסִי בֶּן מַהֲלַלְאֵל, וּמָה שְׁמוֹ — אִיסִי בֶּן עֲקִיבָא שְׁמוֹ. בִּדְאוֹרָיְיתָא — לֵיכָּא, בְּדִנְבִיאֵי — אִיכָּא.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:7",
+      "sefaria_he_ref": "יומא נ״ב ב:7",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "וּבִדְאוֹרָיְיתָא לֵיכָּא? וְהָא אִיכָּא דְּבָעֵי רַב חִסְדָּא: ״וַיִּשְׁלַח אֶת נַעֲרֵי בְּנֵי יִשְׂרָאֵל וַיַּעֲלוּ עוֹלוֹת כְּבָשִׂים וַיִּזְבְּחוּ זְבָחִים שְׁלָמִים פָּרִים״ — אוֹ דִילְמָא אִידֵּי וְאִידֵּי פָּרִים! לְרַב חִסְדָּא מְסַפְּקָא לֵיהּ, לְאִיסִי בֶּן יְהוּדָה פְּשִׁיטָא לֵיהּ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:8",
+      "sefaria_he_ref": "יומא נ״ב ב:8",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "מַתְנִי׳ הַחִיצוֹנָה הָיְתָה פְּרוּפָה מִן הַדָּרוֹם, וּפְנִימִית מִן הַצָּפוֹן. מְהַלֵּךְ בֵּינֵיהֶן, עַד שֶׁמַּגִּיעַ לַצָּפוֹן. הִגִּיעַ לַצָּפוֹן — הוֹפֵךְ פָּנָיו לַדָּרוֹם, מְהַלֵּךְ לִשְׂמֹאלוֹ עִם הַפָּרוֹכֶת עַד שֶׁהוּא מַגִּיעַ לָאָרוֹן,",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:9",
+      "sefaria_he_ref": "יומא נ״ב ב:9",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "הִגִּיעַ לָאָרוֹן — נוֹתֵן אֶת הַמַּחְתָּה בֵּין שְׁנֵי הַבַּדִּים. צָבַר אֶת הַקְּטֹרֶת עַל גַּבֵּי גֶּחָלִים, וְנִתְמַלֵּא כָּל הַבַּיִת כּוּלּוֹ עָשָׁן. יָצָא וּבָא לוֹ בְּדֶרֶךְ בֵּית כְּנִיסָתוֹ, וּמִתְפַּלֵּל תְּפִלָּה קְצָרָה בַּבַּיִת הַחִיצוֹן. וְלֹא הָיָה מַאֲרִיךְ בִּתְפִלָּתוֹ, שֶׁלֹּא לְהַבְעִית אֶת יִשְׂרָאֵל.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:10",
+      "sefaria_he_ref": "יומא נ״ב ב:10",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "גְּמָ׳ בְּמַאי עָסְקִינַן? אִילֵימָא בְּמִקְדָּשׁ רִאשׁוֹן, מִי הֲווֹ פָּרוֹכֶת? אֶלָּא בְּמִקְדָּשׁ שֵׁנִי, מִי הֲוָה אָרוֹן?",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:11",
+      "sefaria_he_ref": "יומא נ״ב ב:11",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "וְהָתַנְיָא: מִשֶּׁנִּגְנַז אָרוֹן — נִגְנְזָה עִמּוֹ צִנְצֶנֶת הַמָּן, וּצְלוֹחִית שֶׁמֶן הַמִּשְׁחָה, וּמַקְלוֹ שֶׁל אַהֲרֹן וּשְׁקֵדֶיהָ וּפְרָחֶיהָ, וְאַרְגַּז שֶׁשִּׁגְּרוּ פְּלִשְׁתִּים דּוֹרוֹן לֵאלֹהֵי יִשְׂרָאֵל, שֶׁנֶּאֱמַר: ״וּכְלֵי הַזָּהָב אֲשֶׁר הֲשֵׁיבוֹתֶם לוֹ אָשָׁם תָּשִׂימוּ בָאַרְגַּז מִצִּדּוֹ וְשִׁלַּחְתֶּם אוֹתוֹ וְהָלָךְ״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:12",
+      "sefaria_he_ref": "יומא נ״ב ב:12",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "וּמִי גְּנָזוֹ — יֹאשִׁיָּהוּ גְּנָזוֹ. מָה רָאָה שֶׁגְּנָזוֹ? רָאָה שֶׁכָּתוּב: ״יוֹלֵךְ ה׳ אוֹתְךָ וְאֶת מַלְכְּךָ אֲשֶׁר תָּקִים עָלֶיךָ״, עָמַד וּגְנָזוֹ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:13",
+      "sefaria_he_ref": "יומא נ״ב ב:13",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "שֶׁנֶּאֱמַר: ״וַיֹּאמֶר לַלְוִיִּם הַמְּבִינִים לְכׇל יִשְׂרָאֵל הַקְּדוֹשִׁים לַה׳ תְּנוּ אֶת אֲרוֹן הַקּוֹדֶשׁ בַּבַּיִת אֲשֶׁר בָּנָה שְׁלֹמֹה בֶן דָּוִד מֶלֶךְ יִשְׂרָאֵל אֵין לָכֶם מַשָּׂא בַּכָּתֵף עַתָּה עִבְדוּ אֶת ה׳ אֱלֹהֵיכֶם וְאֵת עַמּוֹ יִשְׂרָאֵל״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:14",
+      "sefaria_he_ref": "יומא נ״ב ב:14",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "וְאָמַר רַבִּי אֶלְעָזָר: אָתְיָא ״שָׁמָּה״ ״שָׁמָּה״, וְאָתְיָא ״דּוֹרוֹת״ ״דּוֹרוֹת״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:15",
+      "sefaria_he_ref": "יומא נ״ב ב:15",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "וְאָתְיָא ״מִשְׁמֶרֶת״ ״מִשְׁמֶרֶת״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:16",
+      "sefaria_he_ref": "יומא נ״ב ב:16",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "לְעוֹלָם בְּמִקְדָּשׁ שֵׁנִי, וּמַאי ״הִגִּיעַ לָאָרוֹן״ — מְקוֹם אָרוֹן. וְהָא קָתָנֵי: נָתַן אֶת הַמַּחְתָּה לְבֵין שְׁנֵי הַבַּדִּים! אֵימָא: ״כְּבֵין שְׁנֵי הַבַּדִּים״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:17",
+      "sefaria_he_ref": "יומא נ״ב ב:17",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "צָבַר אֶת הַקְּטֹרֶת עַל גַּבֵּי גֶּחָלִים. תְּנַן כְּמַאן דְּאָמַר צוֹבְרָהּ. תָּנֵי חֲדָא: צוֹבְרָהּ פְּנִימָה שֶׁהִיא חוּצָה לוֹ. וְתַנְיָא אִידַּךְ: צוֹבְרָהּ חוּצָה שֶׁהִיא פְּנִימָה לוֹ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 52b:18",
+      "sefaria_he_ref": "יומא נ״ב ב:18",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_52b?version=hebrew",
+      "he": "אָמַר אַבָּיֵי: תַּנָּאֵי הִיא. וְאָמַר אַבָּיֵי: מִסְתַּבְּרָא כְּמַאן דְּאָמַר פְּנִימָה שֶׁהִיא חוּצָה לוֹ — דִּתְנַן, מְלַמְּדִין אוֹתוֹ: הִזָּהֵר",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:1",
+      "sefaria_he_ref": "יומא נ״ג א:1",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "שֶׁלֹּא תַּתְחִיל מִפָּנֶיךָ, שֶׁמָּא תִּכָּוֶה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:2",
+      "sefaria_he_ref": "יומא נ״ג א:2",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "תָּנוּ רַבָּנַן: ״וְנָתַן אֶת הַקְּטוֹרֶת עַל הָאֵשׁ לִפְנֵי ה׳״ — שֶׁלֹּא יְתַקֵּן מִבַּחוּץ וְיַכְנִיס. לְהוֹצִיא מִלִּבָּן שֶׁל צַדּוּקִין, שֶׁאוֹמְרִים יְתַקֵּן מִבַּחוּץ וְיַכְנִיס.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:3",
+      "sefaria_he_ref": "יומא נ״ג א:3",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "מַאי דְּרוּשׁ? ״כִּי בֶּעָנָן אֵרָאֶה עַל הַכַּפּוֹרֶת״ — מְלַמֵּד שֶׁיְּתַקֵּן מִבַּחוּץ וְיַכְנִיס.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:4",
+      "sefaria_he_ref": "יומא נ״ג א:4",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "אָמְרוּ לָהֶם חֲכָמִים, וַהֲלֹא כְּבָר נֶאֱמַר: ״וְנָתַן אֶת הַקְּטוֹרֶת עַל הָאֵשׁ לִפְנֵי ה׳״. אִם כֵּן, מָה תַּלְמוּד לוֹמַר: ״כִּי בֶּעָנָן אֵרָאֶה עַל הַכַּפּוֹרֶת״ —",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:5",
+      "sefaria_he_ref": "יומא נ״ג א:5",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "מְלַמֵּד שֶׁנּוֹתֵן בָּהּ מַעֲלֵה עָשָׁן. וּמִנַּיִין שֶׁנּוֹתֵן בָּהּ מַעֲלֵה עָשָׁן? שֶׁנֶּאֱמַר: ״וְכִסָּה עֲנַן הַקְּטוֹרֶת אֶת הַכַּפּוֹרֶת״. הָא לֹא נָתַן בָּהּ מַעֲלֵה עָשָׁן, אוֹ שֶׁחִיסַּר אַחַת מִכׇּל סַמָּנֶיהָ — חַיָּיב מִיתָה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:6",
+      "sefaria_he_ref": "יומא נ״ג א:6",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "וְתִיפּוֹק לֵיהּ — דְּקָא מְעַיֵּיל בִּיאָה רֵיקָנִית!",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:7",
+      "sefaria_he_ref": "יומא נ״ג א:7",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "אָמַר רַב שֵׁשֶׁת: הָכָא בְּמַאי עָסְקִינַן, כְּגוֹן שֶׁשָּׁגַג בְּבִיאָה, וְהֵזִיד בְּהַקְטָרָה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:8",
+      "sefaria_he_ref": "יומא נ״ג א:8",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "רַב אָשֵׁי אָמַר: אֲפִילּוּ תֵּימָא הֵזִיד בְּזוֹ וּבָזוֹ, וּכְגוֹן דְּעַיֵּיל שְׁתֵּי הַקְטָרוֹת, אַחַת שְׁלֵימָה וְאַחַת חֲסֵירָה. אַבִּיאָה לָא מִיחַיַּיב — דְּהָא עַיֵּיל לֵיהּ שְׁלֵימָה, אַהַקְטָרָה — מִיחַיַּיב, דְּקָא מַקְטַר קְטוֹרֶת חֲסֵירָה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:9",
+      "sefaria_he_ref": "יומא נ״ג א:9",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "אָמַר מָר: וּמִנַּיִין שֶׁנּוֹתֵן בָּהּ מַעֲלֵה עָשָׁן, תַּלְמוּד לוֹמַר: ״וְכִסָּה״. קְרָא לִקְרָא?",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:10",
+      "sefaria_he_ref": "יומא נ״ג א:10",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "אָמַר רַב יוֹסֵף, הָכִי קָאָמַר: אֵין לִי אֶלָּא עֲלֵה מַעֲלֵה עָשָׁן, עִיקַּר מַעֲלֵה עָשָׁן מִנַּיִין? תַּלְמוּד לוֹמַר: ״וְכִסָּה״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:11",
+      "sefaria_he_ref": "יומא נ״ג א:11",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "אֲמַר לֵיהּ אַבָּיֵי: וְהָא אִיפְּכָא תַּנְיָא! דְּתַנְיָא: נָתַן בָּהּ עִיקַּר מַעֲלֵה עָשָׁן, הָיָה מִתַּמֵּר וְעוֹלֶה כְּמַקֵּל עַד שֶׁמַּגִּיעַ לִשְׁמֵי קוֹרָה. כֵּיוָן שֶׁהִגִּיעַ לִשְׁמֵי קוֹרָה, מְמַשְׁמֵשׁ וְיוֹרֵד בַּכּוֹתָלִים עַד שֶׁנִּתְמַלֵּא הַבַּיִת עָשָׁן, שֶׁנֶּאֱמַר: ״וְהַבַּיִת יִמָּלֵא עָשָׁן״!",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:12",
+      "sefaria_he_ref": "יומא נ״ג א:12",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "אֶלָּא אָמַר אַבָּיֵי, הָכִי קָאָמַר: אֵין לִי אֶלָּא עִיקַּר מַעֲלֵה עָשָׁן, עֲלֵה מַעֲלֵה עָשָׁן מִנַּיִין? תַּלְמוּד לוֹמַר: ״וְכִסָּה״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:13",
+      "sefaria_he_ref": "יומא נ״ג א:13",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "רַב שֵׁשֶׁת אָמַר: אֵין לִי אֶלָּא אֹהֶל מוֹעֵד שֶׁבַּמִּדְבָּר. שִׁילֹה וּבֵית עוֹלָמִים מִנַּיִין? תַּלְמוּד לוֹמַר: ״וְכִסָּה״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:14",
+      "sefaria_he_ref": "יומא נ״ג א:14",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "הַאי, מִ״וְּכֵן יַעֲשֶׂה לְאֹהֶל מוֹעֵד הַשּׁוֹכֵן אִתָּם״ נָפְקָא!",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:15",
+      "sefaria_he_ref": "יומא נ״ג א:15",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "אֶלָּא הָכִי קָאָמַר: אֵין לִי אֶלָּא בְּיוֹם הַכִּפּוּרִים. בִּשְׁאָר יְמוֹת הַשָּׁנָה מִנַּיִין? תַּלְמוּד לוֹמַר: ״וְכִסָּה״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:16",
+      "sefaria_he_ref": "יומא נ״ג א:16",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "רַב אָשֵׁי אָמַר: חַד לְמִצְוָה, וְחַד לְעַכֵּב. רָבָא אָמַר: חַד לְעוֹנֶשׁ, וְחַד לְאַזְהָרָה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:17",
+      "sefaria_he_ref": "יומא נ״ג א:17",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "תַּנְיָא, רַבִּי אֱלִיעֶזֶר אוֹמֵר: ״וְלֹא יָמוּת״ — עוֹנֶשׁ, ״כִּי בֶּעָנָן אֵרָאֶה״ — אַזְהָרָה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:18",
+      "sefaria_he_ref": "יומא נ״ג א:18",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "יָכוֹל יִהְיוּ שְׁנֵיהֶם אֲמוּרִין קוֹדֶם מִיתַת בְּנֵי אַהֲרֹן — תַּלְמוּד לוֹמַר: ״אַחֲרֵי מוֹת שְׁנֵי בְּנֵי אַהֲרֹן״. יָכוֹל יִהְיוּ שְׁנֵיהֶם אֲמוּרִים אַחַר מִיתַת שְׁנֵי בְּנֵי אַהֲרֹן — תַּלְמוּד לוֹמַר: ״כִּי בֶּעָנָן אֵרָאֶה עַל הַכַּפּוֹרֶת״. הָא כֵּיצַד? אַזְהָרָה קוֹדֶם מִיתָה, וְעוֹנֶשׁ אַחַר מִיתָה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:19",
+      "sefaria_he_ref": "יומא נ״ג א:19",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "מַאי תַּלְמוּדָא? אָמַר רָבָא, אָמַר קְרָא: ״כִּי בֶּעָנָן אֵרָאֶה״ — וַעֲדַיִין לֹא נִרְאָה. וְאֶלָּא מַאי טַעְמָא אִיעֲנוּשׁ?",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:20",
+      "sefaria_he_ref": "יומא נ״ג א:20",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "כִּדְתַנְיָא, רַבִּי אֱלִיעֶזֶר אוֹמֵר: לֹא מֵתוּ בְּנֵי אַהֲרֹן אֶלָּא עַל שֶׁהוֹרוּ הֲלָכָה בִּפְנֵי מֹשֶׁה רַבָּן. מַאי דְּרוּשׁ? ״וְנָתְנוּ בְּנֵי אַהֲרֹן הַכֹּהֵן אֵשׁ עַל הַמִּזְבֵּחַ״ — אַף עַל פִּי שֶׁהָאֵשׁ יוֹרֶדֶת מִן הַשָּׁמַיִם, מִצְוָה לְהָבִיא מִן הַהֶדְיוֹט.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:21",
+      "sefaria_he_ref": "יומא נ״ג א:21",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "יָצָא וּבָא לוֹ דֶּרֶךְ כְּנִיסָתוֹ. מְנָא הָנֵי מִילֵּי? אָמַר רַבִּי שְׁמוּאֵל בַּר נַחְמָנִי, אָמַר רַבִּי יוֹנָתָן, אָמַר קְרָא: ״וַיָּבֹא שְׁלֹמֹה לַבָּמָה אֲשֶׁר בְּגִבְעוֹן יְרוּשָׁלִַם״, וְכִי מָה עִנְיַן גִּבְעוֹן אֵצֶל יְרוּשָׁלַיִם?",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:22",
+      "sefaria_he_ref": "יומא נ״ג א:22",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "אֶלָּא: מַקִּישׁ יְצִיאָתוֹ מִגִּבְעוֹן לִירוּשָׁלַיִם, לְבִיאָתוֹ מִירוּשָׁלַיִם לְגִבְעוֹן: מָה בִּיאָתוֹ מִירוּשָׁלַיִם לְגִבְעוֹן — פָּנָיו כְּלַפֵּי בָמָה, כְּדֶרֶךְ בִּיאָתוֹ, אַף יְצִיאָתוֹ מִגִּבְעוֹן לִירוּשָׁלַיִם — פָּנָיו כְּלַפֵּי בָמָה, כְּדֶרֶךְ בִּיאָתוֹ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:23",
+      "sefaria_he_ref": "יומא נ״ג א:23",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "וְכֵן כֹּהֲנִים בַּעֲבוֹדָתָן, וּלְוִיִּם בְּדוּכָנָן, וְיִשְׂרָאֵל בְּמַעֲמָדָן, כְּשֶׁהֵן נִפְטָרִין — לֹא הָיוּ מַחֲזִירִין פְּנֵיהֶן וְהוֹלְכִין, אֶלָּא מְצַדְּדִין פְּנֵיהֶן וְהוֹלְכִין.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:24",
+      "sefaria_he_ref": "יומא נ״ג א:24",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "וְכֵן תַּלְמִיד הַנִּפְטָר מֵרַבּוֹ לֹא יַחֲזִיר פָּנָיו וְיֵלֵךְ, אֶלָּא מְצַדֵּד פָּנָיו וְהוֹלֵךְ. כִּי הָא דְּרַבִּי אֶלְעָזָר כַּד הֲוָה מִיפְּטַר מִינֵּיהּ דְּרַבִּי יוֹחָנָן, כַּד הֲוָה בָּעֵי רַבִּי יוֹחָנָן לְסַגּוֹיֵי, הֲוָה גָּחֵין קָאֵי רַבִּי אֶלְעָזָר אַדּוּכְתֵּיהּ עַד דַּהֲוָה מִיכַּסֵּי רַבִּי יוֹחָנָן מִינֵּיהּ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53a:25",
+      "sefaria_he_ref": "יומא נ״ג א:25",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53a?version=hebrew",
+      "he": "וְכַד הֲוָה בָּעֵי רַבִּי אֶלְעָזָר לְסַגּוֹיֵי, הֲוָה קָא אָזֵיל לַאֲחוֹרֵיהּ עַד דְּמִכַּסֵּי מִינֵּיהּ דְּרַבִּי יוֹחָנָן. רָבָא כַּד הֲוָה מִיפְּטַר מִינֵּיהּ דְּרַב יוֹסֵף, הֲוָה אָזֵיל לַאֲחוֹרֵיהּ עַד דְּמִנַּגְּפָן כַּרְעֵיהּ וּמִתַּוְּוסָן אִסְקוּפָּתָא דְּבֵי רַב יוֹסֵף דְּמָא.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:1",
+      "sefaria_he_ref": "יומא נ״ג ב:1",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "אֲמַרוּ לֵיהּ לְרַב יוֹסֵף: הָכִי עָבֵיד רָבָא. אֲמַר לֵיהּ: יְהֵא רַעֲוָא דִּתְרוּם רֵישָׁךְ אַכּוּלֵּהּ כַּרְכָּא.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:2",
+      "sefaria_he_ref": "יומא נ״ג ב:2",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "אָמַר רַבִּי אֲלֶכְּסַנְדְּרִי אָמַר רַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי: הַמִּתְפַּלֵּל, צָרִיךְ שֶׁיַּפְסִיעַ שָׁלֹשׁ פְּסִיעוֹת לַאֲחוֹרָיו, וְאַחַר כָּךְ יִתֵּן שָׁלוֹם. אָמַר לֵיהּ רַב מָרְדֳּכַי: כֵּיוָן שֶׁפָּסַע שָׁלֹשׁ פְּסִיעוֹת לַאֲחוֹרָיו — הָתָם אִיבַּעְיָא לֵיהּ לְמֵיקַם. מָשָׁל לְתַלְמִיד הַנִּפְטָר מֵרַבּוֹ, אִם חוֹזֵר לְאַלְתַּר, דּוֹמֶה לְכֶלֶב שֶׁשָּׁב עַל קִיאוֹ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:3",
+      "sefaria_he_ref": "יומא נ״ג ב:3",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "תַּנְיָא נָמֵי הָכִי: הַמִּתְפַּלֵּל, צָרִיךְ שֶׁיַּפְסִיעַ שָׁלֹשׁ פְּסִיעוֹת לַאֲחוֹרָיו וְאַחַר כָּךְ יִתֵּן שָׁלוֹם, וְאִם לֹא עָשָׂה כֵּן רָאוּי לוֹ שֶׁלֹּא הִתְפַּלֵּל. וּמִשּׁוּם שְׁמַעְיָה אָמְרוּ: שֶׁנּוֹתֵן שָׁלוֹם לְיָמִין, וְאַחַר כָּךְ לִשְׂמֹאל, שֶׁנֶּאֱמַר: ״מִימִינוֹ אֵשׁ דָּת לָמוֹ״, וְאוֹמֵר: ״יִפּוֹל מִצִּדְּךָ אֶלֶף וּרְבָבָה מִימִינֶךָ״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:4",
+      "sefaria_he_ref": "יומא נ״ג ב:4",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "מַאי וְאוֹמֵר? וְכִי תֵּימָא אוֹרְחָא דְמִילְּתָא הִיא לְמִיתַּב בְּיָמִין, תָּא שְׁמַע: ״יִפּוֹל מִצִּדְּךָ אֶלֶף וּרְבָבָה מִימִינֶךָ״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:5",
+      "sefaria_he_ref": "יומא נ״ג ב:5",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "רָבָא חַזְיֵיהּ לְאַבָּיֵי דְּיָהֵיב שְׁלָמָא לְיַמִּינָא בְּרֵישָׁא אֲמַר לֵיהּ: מִי סָבְרַתְּ לִימִין דִּידָךְ? לִשְׂמֹאל דִּידָךְ קָא אָמֵינָא, דְּהָוֵי יְמִינוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא. אָמַר רַב חִיָּיא בְּרֵיהּ דְּרַב הוּנָא: חֲזֵינָא לְהוּ לְאַבָּיֵי וְרָבָא דְּפָסְעִי לְהוּ שָׁלֹשׁ פְּסִיעוֹת בִּכְרִיעָה אַחַת.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:6",
+      "sefaria_he_ref": "יומא נ״ג ב:6",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "וּמִתְפַּלֵּל תְּפִלָּה קְצָרָה בַּבַּיִת הַחִיצוֹן. מַאי מְצַלֵּי? רָבָא בַּר רַב אַדָּא וְרָבִין בַּר רַב אַדָּא תַּרְוַיְיהוּ מִשְּׁמֵיהּ דְּרַב אָמְרִי: יְהִי רָצוֹן מִלְּפָנֶיךָ ה׳ אֱלֹהֵינוּ שֶׁתְּהֵא שָׁנָה זוֹ גְּשׁוּמָה וּשְׁחוּנָה. שְׁחוּנָה מְעַלְּיוּתָא הִיא?! אֶלָּא אֵימָא: אִם שְׁחוּנָה תְּהֵא גְּשׁוּמָה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:7",
+      "sefaria_he_ref": "יומא נ״ג ב:7",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "רַב אַחָא בְּרֵיהּ דְּרָבָא מְסַיֵּים בַּהּ מִשְּׁמֵיהּ דְּרַב יְהוּדָה: לָא יִעְדֵּי עָבֵיד שׁוּלְטָן מִדְּבֵית יְהוּדָה, וְלֹא יִהְיוּ עַמְּךָ יִשְׂרָאֵל צְרִיכִין לְפַרְנָסָה זֶה מִזֶּה, וְלֹא תִּכָּנֵס לְפָנֶיךָ תְּפִלַּת עוֹבְרֵי דְּרָכִים.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:8",
+      "sefaria_he_ref": "יומא נ״ג ב:8",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "רַבִּי חֲנִינָא בֶּן דּוֹסָא הֲוָה קָא אָזֵיל בְּאוֹרְחָא. שְׁדָא מִטְרָא עֲלֵיהּ, אֲמַר: רִבּוֹנוֹ שֶׁל עוֹלָם! כׇּל הָעוֹלָם כּוּלּוֹ בְּנַחַת, וַחֲנִינָא בְּצַעַר. פְּסַק מִיטְרָא. כִּי אֲתָא לְבֵיתֵיהּ, אָמַר: רִבּוֹנוֹ שֶׁל עוֹלָם! כׇּל הָעוֹלָם כּוּלּוֹ בְּצַעַר, וַחֲנִינָא בְּנַחַת. אֲתָא מִיטְרָא. אָמַר רַב יוֹסֵף: מַאי אַהְנְיָא לֵיהּ צְלוֹתֵיהּ דְּכֹהֵן גָּדוֹל לְגַבֵּי רַבִּי חֲנִינָא בֶּן דּוֹסָא.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:9",
+      "sefaria_he_ref": "יומא נ״ג ב:9",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "תָּנוּ רַבָּנַן: מַעֲשֶׂה בְּכֹהֵן גָּדוֹל אֶחָד שֶׁהֶאֱרִיךְ בִּתְפִלָּתוֹ, וְנִמְנוּ אֶחָיו הַכֹּהֲנִים לִיכָּנֵס אַחֲרָיו. הִתְחִילוּ הֵם נִכְנָסִין וְהוּא יוֹצֵא. אָמְרוּ לוֹ: מִפְּנֵי מָה הֶאֱרַכְתָּ בִּתְפִלָּתֶךָ? אָמַר לָהֶם: קָשֶׁה בְּעֵינֵיכֶם שֶׁהִתְפַּלַּלְתִּי עֲלֵיכֶם וְעַל בֵּית הַמִּקְדָּשׁ שֶׁלֹּא יֵחָרֵב? אָמְרוּ לוֹ: אַל תְּהִי רָגִיל לַעֲשׂוֹת כֵּן, שֶׁהֲרֵי שָׁנִינוּ: לֹא הָיָה מַאֲרִיךְ בִּתְפִלָּתוֹ כְּדֵי שֶׁלֹּא לְהַבְעִית אֶת יִשְׂרָאֵל.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:10",
+      "sefaria_he_ref": "יומא נ״ג ב:10",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "מַתְנִי׳ מִשֶּׁנִּיטַּל אָרוֹן, אֶבֶן הָיְתָה שָׁם מִימוֹת נְבִיאִים רִאשׁוֹנִים, וּשְׁתִיָּיה הָיְתָה נִקְרֵאת, גְּבוֹהָה מִן הָאָרֶץ שָׁלֹשׁ אֶצְבָּעוֹת וְעָלֶיהָ הָיָה נוֹתֵן. נָטַל אֶת הַדָּם מִמִּי שֶׁהָיָה מְמָרֵס בּוֹ, נִכְנַס לַמָּקוֹם שֶׁנִּכְנַס, וְעָמַד בַּמָּקוֹם שֶׁעָמַד, וְהִזָּה מִמֶּנּוּ אַחַת לְמַעְלָה וְשֶׁבַע לְמַטָּה.",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:11",
+      "sefaria_he_ref": "יומא נ״ג ב:11",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "וְלֹא הָיָה מִתְכַּוֵּון לְהַזּוֹת לֹא לְמַעְלָה וְלֹא לְמַטָּה אֶלָּא כְּמַצְלִיף. וְכָךְ הָיָה מוֹנֶה: אַחַת, אַחַת וְאַחַת, אַחַת וּשְׁתַּיִם, אַחַת וְשָׁלֹשׁ, אַחַת וְאַרְבַּע, אַחַת וְחָמֵשׁ, אַחַת וְשֵׁשׁ, אַחַת וָשֶׁבַע. יָצָא וְהִנִּיחוֹ עַל כַּן הַזָּהָב שֶׁבַּהֵיכָל.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:12",
+      "sefaria_he_ref": "יומא נ״ג ב:12",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "הֵבִיאוּ לוֹ אֶת הַשָּׂעִיר, שְׁחָטוֹ, וְקִבֵּל בְּמִזְרָק אֶת דָּמוֹ, נִכְנַס לַמָּקוֹם שֶׁנִּכְנַס, וְעָמַד בַּמָּקוֹם שֶׁעָמַד, וְהִזָּה מִמֶּנּוּ אַחַת לְמַעְלָה וְשֶׁבַע לְמַטָּה, וְכָךְ הָיָה מוֹנֶה: אַחַת, אַחַת וְאַחַת, אַחַת וּשְׁתַּיִם וְכוּ׳. יָצָא וְהִנִּיחוֹ עַל כַּן הַזָּהָב הַשֵּׁנִי שֶׁבַּהֵיכָל. רַבִּי יְהוּדָה אוֹמֵר: לֹא הָיָה שָׁם אֶלָּא כֵּן אֶחָד בִּלְבַד. נָטַל דַּם הַפָּר וְהִנִּיחַ דַּם הַשָּׂעִיר,",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:13",
+      "sefaria_he_ref": "יומא נ״ג ב:13",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "וְהִזָּה מִמֶּנּוּ עַל הַפָּרוֹכֶת שֶׁכְּנֶגֶד הָאָרוֹן מִבַּחוּץ, אַחַת לְמַעְלָה וְשֶׁבַע לְמַטָּה וְלֹא הָיָה מִתְכַּוֵּון וְכוּ׳. וְכָךְ הָיָה מוֹנֶה וְכוּ׳. נָטַל דַּם הַשָּׂעִיר וְהִנִּיחַ דַּם הַפָּר, וְהִזָּה מִמֶּנּוּ עַל הַפָּרוֹכֶת שֶׁכְּנֶגֶד הָאָרוֹן מִבַּחוּץ, אַחַת לְמַעְלָה וְשֶׁבַע לְמַטָּה וְכוּ׳. עֵירָה דַּם הַפָּר לְתוֹךְ דַּם הַשָּׂעִיר, וְנָתַן אֶת הַמָּלֵא בָּרֵיקָן.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:14",
+      "sefaria_he_ref": "יומא נ״ג ב:14",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "גְּמָ׳ ״מִשֶּׁנִּגְנַז״ לָא קָתָנֵי, אֶלָּא ״מִשֶּׁנִּיטַּל״. תְּנַן כְּמַאן דְּאָמַר אָרוֹן גָּלָה לְבָבֶל. דְּתַנְיָא, רַבִּי אֱלִיעֶזֶר אוֹמֵר: אָרוֹן גָּלָה לְבָבֶל, שֶׁנֶּאֱמַר: ״וְלִתְשׁוּבַת הַשָּׁנָה שָׁלַח הַמֶּלֶךְ נְבוּכַדְנֶאצַּר וַיְבִיאֵהוּ בָבֶלָה עִם כְּלֵי חֶמְדַּת בֵּית ה׳״.",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:15",
+      "sefaria_he_ref": "יומא נ״ג ב:15",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "רַבִּי שִׁמְעוֹן בֶּן יוֹחַאי אוֹמֵר: אָרוֹן גָּלָה לְבָבֶל, שֶׁנֶּאֱמַר: ״לֹא יִוָּתֵר דָּבָר אָמַר ה׳״ — אֵלּוּ עֲשֶׂרֶת הַדִּבְּרוֹת שֶׁבּוֹ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:16",
+      "sefaria_he_ref": "יומא נ״ג ב:16",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "רַבִּי יְהוּדָה (בֶּן לָקִישׁ) אוֹמֵר: אָרוֹן בִּמְקוֹמוֹ נִגְנַז, שֶׁנֶּאֱמַר: ״וַיֵּרָאוּ רָאשֵׁי הַבַּדִּים מִן הַקֹּדֶשׁ עַל פְּנֵי הַדְּבִיר וְלֹא יֵרָאוּ הַחוּצָה וַיִּהְיוּ שָׁם עַד הַיּוֹם הַזֶּה״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 53b:17",
+      "sefaria_he_ref": "יומא נ״ג ב:17",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_53b?version=hebrew",
+      "he": "וּפְלִיגָא דְּעוּלָּא. דְּאָמַר עוּלָּא, שָׁאַל רַבִּי מַתְיָא בֶּן חָרָשׁ אֶת רַבִּי שִׁמְעוֹן בֶּן יוֹחַאי בְּרוֹמִי: וְכִי מֵאַחַר שֶׁרַבִּי אֱלִיעֶזֶר מְלַמְּדֵנוּ פַּעַם רִאשׁוֹנָה וּשְׁנִיָּה: אָרוֹן גָּלָה לְבָבֶל, רִאשׁוֹנָה הָא דַּאֲמַרַן: ״וַיְבִיאֵהוּ בָבֶלָה עִם כְּלֵי חֶמְדַּת בֵּית ה׳״, שְׁנִיָּה מַאי הִיא? — דִּכְתִיב: ״וַיֵּצֵא מִבַּת צִיּוֹן",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:1",
+      "sefaria_he_ref": "יומא נ״ד א:1",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "כׇּל הֲדָרָהּ״. מַאי: ״כׇּל הֲדָרָהּ״ — חַדְרָהּ. אַתָּה, מַאי אַתָּה אוֹמֵר? אָמַר לוֹ, שֶׁאֲנִי אוֹמֵר: אָרוֹן בִּמְקוֹמוֹ נִגְנַז, שֶׁנֶּאֱמַר: ״וַיַּאֲרִיכוּ הַבַּדִּים וְגוֹ׳״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:2",
+      "sefaria_he_ref": "יומא נ״ד א:2",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "אֲמַר לֵיהּ רַבָּה לְעוּלָּא: מַאי מַשְׁמַע? דִּכְתִיב: ״וַיִּהְיוּ שָׁם עַד הַיּוֹם הַזֶּה״, וְכׇל הֵיכָא דִּכְתִיב: ״עַד הַיּוֹם הַזֶּה״ לְעוֹלָם הוּא? וְהָכְתִיב: ״וְאֶת הַיְבוּסִי יוֹשֵׁב יְרוּשָׁלִַם לֹא הוֹרִישׁוּ בְּנֵי בִנְיָמִין וַיֵּשֶׁב הַיְבוּסִי אֶת בְּנֵי בִנְיָמִין בִּירוּשָׁלִַם עַד הַיּוֹם הַזֶּה״, הָכִי נָמֵי דְּלָא גְּלוֹ?",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:3",
+      "sefaria_he_ref": "יומא נ״ד א:3",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "וְהָתַנְיָא, רַבִּי יְהוּדָה אוֹמֵר: חֲמִשִּׁים וּשְׁתַּיִם שָׁנָה לֹא עָבַר אִישׁ בִּיהוּדָה, שֶׁנֶּאֱמַר: ״עַל הֶהָרִים אֶשָּׂא בְכִי וָנֶהִי וְעַל נְאוֹת מִדְבָּר קִינָה כִּי נִצְּתוּ מִבְּלִי אִישׁ עוֹבֵר וְלֹא שָׁמְעוּ קוֹל מִקְנֶה מֵעוֹף הַשָּׁמַיִם וְעַד בְּהֵמָה נָדְדוּ הָלָכוּ״, ״בְּהֵמָה״ בְּגִימַטְרִיָּא חַמְשִׁין וּשְׁתַּיִם הָווּ!",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:4",
+      "sefaria_he_ref": "יומא נ״ד א:4",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "וְתַנְיָא, רַבִּי יוֹסֵי אוֹמֵר: שֶׁבַע שָׁנִים נִתְקַיְּימָה גׇּפְרִית וּמֶלַח בְּאֶרֶץ יִשְׂרָאֵל. וְאָמַר רַבִּי יוֹחָנָן: מַאי טַעְמָא דְּרַבִּי יוֹסֵי — אָתְיָא ״בְּרִית״ ״בְּרִית״. כְּתִיב הָכָא: ״וְהִגְבִּיר בְּרִית לָרַבִּים שָׁבוּעַ אֶחָד״, וּכְתִיב הָתָם: ״וְאָמְרוּ עַל אֲשֶׁר עָזְבוּ אֶת בְּרִית ה׳ אֱלֹהֵי אֲבוֹתָם״!",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:5",
+      "sefaria_he_ref": "יומא נ״ד א:5",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "אֲמַר לֵיהּ: הָכָא כְּתִיב ״שָׁם״, הָתָם לָא כְּתִיב ״שָׁם״, וְכׇל הֵיכָא דִּכְתִיב: ״שָׁם״ — לְעוֹלָם הוּא. מֵיתִיבִי: ״וּמֵהֶם מִן בְּנֵי שִׁמְעוֹן הָלְכוּ לְהַר שֵׂעִיר אֲנָשִׁים חֲמֵשׁ מֵאוֹת וּפְלַטְיָה וּנְעַרְיָה וּרְפָיָה וְעוּזִּיאֵל בְּנֵי יִשְׁעִי בְּרֹאשָׁם. וַיַּכּוּ אֶת שְׁאֵרִית הַפְּלֵיטָה לַעֲמָלֵק וַיֵּשְׁבוּ שָׁם עַד הַיּוֹם הַזֶּה״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:6",
+      "sefaria_he_ref": "יומא נ״ד א:6",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "וּכְבָר עָלָה סַנְחֵרִיב מֶלֶךְ אַשּׁוּר וּבִלְבֵּל כׇּל הָאֲרָצוֹת, שֶׁנֶּאֱמַר: ״וְאָסִיר גְּבוּלוֹת עַמִּים וַעֲתוּדוֹתֵיהֶם שׁוֹשֵׂתִי״. תְּיוּבְתָּא.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:7",
+      "sefaria_he_ref": "יומא נ״ד א:7",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "אָמַר רַב נַחְמָן: תָּנָא, וַחֲכָמִים אוֹמְרִים: אָרוֹן בְּלִשְׁכַּת דִּיר הָעֵצִים הָיָה גָּנוּז. אָמַר רַב נַחְמָן בַּר יִצְחָק: אַף אֲנַן נָמֵי תְּנֵינָא: מַעֲשֶׂה בְּכֹהֵן אֶחָד שֶׁהָיָה מִתְעַסֵּק, וְרָאָה רִצְפָּה מְשׁוּנָּה מֵחַבְרוֹתֶיהָ, וּבָא וְהוֹדִיעַ אֶת חֲבֵירוֹ, וְלֹא הִסְפִּיק לִגְמוֹר אֶת הַדָּבָר עַד שֶׁיָּצְתָה נִשְׁמָתוֹ. וְיָדְעוּ בְּיִחוּד שֶׁשָּׁם אָרוֹן גָּנוּז.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:8",
+      "sefaria_he_ref": "יומא נ״ד א:8",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "מַאי הֲוָה עָבֵיד? אָמַר רַבִּי חֶלְבּוֹ: מִתְעַסֵּק בְּקַרְדּוּמּוֹ הָיָה. תָּנָא דְּבֵי רַבִּי יִשְׁמָעֵאל: שְׁנֵי כֹהֲנִים בַּעֲלֵי מוּמִין הָיוּ מַתְלִיעִין בְּעֵצִים, וְנִשְׁמְטָה קַרְדּוּמּוֹ שֶׁל אֶחָד מֵהֶם וְנָפְלָה שָׁם, וְיָצְתָה אֵשׁ וַאֲכָלַתּוּ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:9",
+      "sefaria_he_ref": "יומא נ״ד א:9",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "רַב יְהוּדָה רָמֵי. כְּתִיב: ״וַיֵּרָאוּ רָאשֵׁי הַבַּדִּים״, וּכְתִיב: ״וְלֹא יֵרָאוּ הַחוּצָה״. הָא כֵּיצַד? נִרְאִין וְאֵין נִרְאִין. תַּנְיָא נָמֵי הָכִי: ״וַיֵּרָאוּ רָאשֵׁי הַבַּדִּים״, יָכוֹל לֹא יְהוּ זָזִין מִמְּקוֹמָן — תַּלְמוּד לוֹמַר: ״וַיַּאֲרִיכוּ הַבַּדִּים״, יָכוֹל יְהוּ מְקָרְעִין בַּפָּרוֹכֶת וְיוֹצְאִין — תַּלְמוּד לוֹמַר: ״וְלֹא יֵרָאוּ הַחוּצָה״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:10",
+      "sefaria_he_ref": "יומא נ״ד א:10",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "הָא כֵּיצַד? דּוֹחֲקִין וּבוֹלְטִין וְיוֹצְאִין בַּפָּרוֹכֶת, וְנִרְאִין כִּשְׁנֵי דַּדֵּי אִשָּׁה, שֶׁנֶּאֱמַר: ״צְרוֹר הַמּוֹר דּוֹדִי לִי בֵּין שָׁדַי יָלִין״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:11",
+      "sefaria_he_ref": "יומא נ״ד א:11",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "אָמַר רַב קַטִּינָא: בְּשָׁעָה שֶׁהָיוּ יִשְׂרָאֵל עוֹלִין לָרֶגֶל, מְגַלְּלִין לָהֶם אֶת הַפָּרוֹכֶת, וּמַרְאִין לָהֶם אֶת הַכְּרוּבִים שֶׁהָיוּ מְעוֹרִים זֶה בָּזֶה, וְאוֹמְרִים לָהֶן: רָאוּ חִבַּתְכֶם לִפְנֵי הַמָּקוֹם כְּחִבַּת זָכָר וּנְקֵבָה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:12",
+      "sefaria_he_ref": "יומא נ״ד א:12",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "מֵתִיב רַב חִסְדָּא: ״וְלֹא יָבוֹאוּ לִרְאוֹת כְּבַלַּע אֶת הַקֹּדֶשׁ״, וְאָמַר רַב יְהוּדָה אָמַר רַב: בִּשְׁעַת הַכְנָסַת כֵּלִים לְנַרְתֵּק שֶׁלָּהֶם!",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:13",
+      "sefaria_he_ref": "יומא נ״ד א:13",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "אָמַר רַב נַחְמָן: מָשָׁל לְכַלָּה, כׇּל זְמַן שֶׁהִיא בְּבֵית אָבִיהָ צְנוּעָה מִבַּעְלָהּ. כֵּיוָן שֶׁבָּאתָה לְבֵית חָמִיהָ — אֵינָהּ צְנוּעָה מִבַּעְלָהּ.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:14",
+      "sefaria_he_ref": "יומא נ״ד א:14",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "מֵתִיב רַב חָנָא בַּר רַב קַטִּינָא: מַעֲשֶׂה בְּכֹהֵן אֶחָד שֶׁהָיָה מִתְעַסֵּק וְכוּ׳! אֲמַר לֵיהּ: נִתְגָּרְשָׁה קָא אָמְרַתְּ, נִתְגָּרְשָׁה חָזְרוּ לְחִיבָּתָהּ הָרִאשׁוֹנָה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:15",
+      "sefaria_he_ref": "יומא נ״ד א:15",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "בְּמַאי עָסְקִינַן? אִי נֵימָא בְּמִקְדָּשׁ רִאשׁוֹן — מִי הֲוַאי פָּרוֹכֶת? אֶלָּא בְּמִקְדָּשׁ שֵׁנִי — מִי הֲווֹ כְּרוּבִים? לְעוֹלָם בְּמִקְדָּשׁ רִאשׁוֹן, וּמַאי פָּרוֹכֶת — פָּרוֹכֶת דְּבָבֵי.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:16",
+      "sefaria_he_ref": "יומא נ״ד א:16",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "דְּאָמַר רַבִּי זֵירָא אָמַר רַב: שְׁלֹשָׁה עָשָׂר פָּרוֹכוֹת הָיוּ בְּמִקְדָּשׁ, שִׁבְעָה כְּנֶגֶד שִׁבְעָה שְׁעָרִים, שְׁתַּיִם — אַחַת לְפִתְחוֹ שֶׁל הֵיכָל, וְאַחַת לְפִתְחוֹ שֶׁל אוּלָם. שְׁתַּיִם בַּדְּבִיר, וּשְׁתַּיִם כְּנֶגְדָּן בָּעֲלִיָּה.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:17",
+      "sefaria_he_ref": "יומא נ״ד א:17",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "רַב אַחָא בַּר יַעֲקֹב אָמַר: לְעוֹלָם בְּמִקְדָּשׁ שֵׁנִי, וּכְרוּבִים דְּצוּרְתָּא הֲווֹ קָיְימִי, דִּכְתִיב: ״וְאֶת כׇּל קִירוֹת הַבַּיִת מֵסַב קָלַע כְּרוּבִים וְתִמֹרוֹת וּפְטוּרֵי צִיצִּים וְצִפָּה זָהָב מְיֻשָּׁר עַל הַמְּחוּקֶּה״.",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Yoma 54a:18",
+      "sefaria_he_ref": "יומא נ״ד א:18",
+      "version": "William Davidson Edition - Vocalized Aramaic",
+      "version_source": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "url": "https://www.sefaria.org/api/v3/texts/Yoma_54a?version=hebrew",
+      "he": "וּכְתִיב: ״כְּמַעַר אִישׁ וְלוֹיוֹת״. מַאי ״כְּמַעַר אִישׁ וְלוֹיוֹת״? אָמַר רַבָּה בַּר רַב שֵׁילָא:",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, The Chosen Temple 4:1",
+      "sefaria_he_ref": "משנה תורה, הלכות בית הבחירה ד׳:א׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_The_Chosen_Temple_4%3A1?version=hebrew",
+      "he": "אֶבֶן הָיְתָה בְּקֹדֶשׁ הַקָּדָשִׁים בְּמַעֲרָבוֹ שֶׁעָלֶיהָ הָיָה הָאָרוֹן מֻנָּח. וּלְפָנָיו צִנְצֶנֶת הַמָּן וּמַטֵּה אַהֲרֹן. וּבְעֵת שֶׁבָּנָה שְׁלֹמֹה אֶת הַבַּיִת וְיָדַע שֶׁסּוֹפוֹ לֵחָרֵב בָּנָה בּוֹ מָקוֹם לִגְנֹז בּוֹ הָאָרוֹן לְמַטָּה בְּמַטְמוֹנִיּוֹת עֲמֻקוֹת וַעֲקַלְקַלּוֹת וְיֹאשִׁיָּהוּ הַמֶּלֶךְ צִוָּה וּגְנָזוֹ בַּמָּקוֹם שֶׁבָּנָה שְׁלֹמֹה שֶׁנֶּאֱמַר (דברי הימים ב לה ג) \"וַיֹּאמֶר לַלְוִיִּם הַמְּבִינִים לְכָל יִשְׂרָאֵל הַקְּדוֹשִׁים לַה' תְּנוּ אֶת אֲרוֹן הַקֹּדֶשׁ בַּבַּיִת אֲשֶׁר בָּנָה שְׁלֹמֹה בֶן דָּוִיד מֶלֶךְ יִשְׂרָאֵל אֵין לָכֶם מַשָּׂא בַּכָּתֵף עַתָּה עִבְדוּ אֶת ה' אֱלֹהֵיכֶם\" וְגוֹ'. וְנִגְנַז עִמּוֹ מַטֵּה אַהֲרֹן וְהַצִּנְצֶנֶת וְשֶׁמֶן הַמִּשְׁחָה וְכָל אֵלּוּ לֹא חָזְרוּ בְּבַיִת שֵׁנִי. וְאַף אוּרִים וְתֻמִּים שֶׁהָיוּ בְּבַיִת שֵׁנִי לֹא הָיוּ מְשִׁיבִין בְּרוּחַ הַקֹּדֶשׁ. וְלֹא הָיוּ נִשְׁאָלִין בָּהֶן שֶׁנֶּאֱמַר (עזרא ב סג) (נחמיה ז סה) \"עַד עֲמֹד כֹּהֵן לְאוּרִים וְתֻמִּים\". וְלֹא הָיוּ עוֹשִׂין אוֹתָן אֶלָּא לְהַשְׁלִים שְׁמוֹנָה בְּגָדִים לְכֹהֵן גָּדוֹל כְּדֵי שֶׁלֹּא יְהֵא מְחֻסַּר בְּגָדִים:",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, The Chosen Temple 4:2",
+      "sefaria_he_ref": "משנה תורה, הלכות בית הבחירה ד׳:ב׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_The_Chosen_Temple_4%3A2?version=hebrew",
+      "he": "בְּבַיִת רִאשׁוֹן הָיָה כֹּתֶל מַבְדִּיל בֵּין הַקֹּדֶשׁ וּבֵין קֹדֶשׁ הַקָּדָשִׁים עָבְיוֹ אַמָּה. וְכֵיוָן שֶׁבָּנוּ הַבַּיִת שֵׁנִי נִסְתַּפֵּק לָהֶם אִם עֳבִי הַכֹּתֶל הָיָה מִמִּדַּת הַקֹּדֶשׁ אוֹ מִמִּדַּת קֹדֶשׁ הַקָּדָשִׁים לְפִיכָךְ עָשׂוּ קֹדֶשׁ הַקָּדָשִׁים עָבְיוֹ עֶשְׂרִים אַמָּה תְּמִימוֹת וְעָשׂוּ הַקֹּדֶשׁ אַרְבָּעִים אַמָּה תְּמִימוֹת וְהִנִּיחוּ אַמָּה יְתֵרָה בֵּין הַקֹּדֶשׁ וּבֵין קֹדֶשׁ הַקָּדָשִׁים וְלֹא בָּנוּ כֹּתֶל בְּבַיִת שֵׁנִי אֶלָּא עָשׂוּ שְׁתֵּי פָּרוֹכוֹת אַחַת מִצַּד קֹדֶשׁ הַקָּדָשִׁים וְאַחַת מִצַּד הַקֹּדֶשׁ וּבֵינֵיהֶן אַמָּה כְּנֶגֶד עֳבִי הַכֹּתֶל שֶׁהָיָה בָּרִאשׁוֹן. אֲבָל בְּמִקְדָּשׁ רִאשׁוֹן לֹא הָיְתָה שָׁם אֶלָּא פָרֹכֶת אַחַת בִּלְבַד שֶׁנֶּאֱמַר (שמות כו לג) \"וְהִבְדִּילָה הַפָּרֹכֶת לָכֶם\" וְגוֹ':",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, The Chosen Temple 4:3",
+      "sefaria_he_ref": "משנה תורה, הלכות בית הבחירה ד׳:ג׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_The_Chosen_Temple_4%3A3?version=hebrew",
+      "he": "הַהֵיכָל שֶׁבָּנוּ בְּנֵי גּוֹלָה הָיָה מֵאָה אַמָּה עַל מֵאָה אַמָּה עַל רוּם מֵאָה. וְכֵן הָיְתָה מִדַּת רוּמוֹ. בָּנוּ גֹּבַהּ שֵׁשׁ אַמּוֹת אָטוּם סָתוּם כְּמוֹ יְסוֹד לוֹ. וְרוּם כָּתְלֵי הַבַּיִת אַרְבָּעִים אַמָּה וְרוּם הַכִּיּוּר שֶׁבַּתִּקְרָה אַמָּה וְעַל גַּבָּיו גֹּבַהּ שְׁתֵּי אַמּוֹת פָּנוּי שֶׁיִּכָּנֵס בּוֹ הַדֶּלֶף וְהוּא הַנִּקְרָא בֵּית דִּילְפָא. וָעֳבִי הַתִּקְרָה שֶׁעַל גַּבֵּי בֵּית דִּילְפָא אַמָּה. וּמַעֲזִיבָה גֹּבַהּ אַמָּה. וַעֲלִיָּה בְּנוּיָה עַל גַּבָּיו גֹּבַהּ כְּתָלֶיהָ אַרְבָּעִים אַמָּה. וּבְגַגָּהּ גֹּבַהּ אַמָּה כִּיּוּר וְאַמָּתַיִם גֹּבַהּ בֵּית דִּילְפָא וְאַמָּה תִּקְרָה וְאַמָּה מַעֲזִיבָה וְגֹבַהּ הַמַּעֲקֶה שָׁלֹשׁ אַמּוֹת וְטַס שֶׁל בַּרְזֶל כְּמוֹ סַיִף גָּבְהוֹ אַמָּה עַל גַּבֵּי הַמַּעֲקֶה סָבִיב כְּדֵי שֶׁלֹּא יָנוּחוּ עָלָיו הָעוֹפוֹת וְהוּא הַנִּקְרָא כָּלֶה עוֹרֵב. הֲרֵי הַכּל מֵאָה אַמָּה:",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, The Chosen Temple 7:22",
+      "sefaria_he_ref": "משנה תורה, הלכות בית הבחירה ז׳:כ״ב",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_The_Chosen_Temple_7%3A22?version=hebrew",
+      "he": "בֵּית קֹדֶשׁ הַקָּדָשִׁים מְקֻדָּשׁ מִמֶּנּוּ שֶׁאֵין נִכְנָס לְשָׁם אֶלָּא כֹּהֵן גָּדוֹל בְּיוֹם הַכִּפּוּרִים בִּשְׁעַת הָעֲבוֹדָה:",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein 8:3",
+      "sefaria_he_ref": "משנה תורה, הלכות כלי המקדש והעובדין בו ח׳:ג׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein_8%3A3?version=hebrew",
+      "he": "בִּגְדֵי לָבָן הֵם אַרְבָּעָה כֵּלִים שֶׁמְּשַׁמֵּשׁ בָּהֶן כֹּהֵן גָּדוֹל בְּיוֹם הַכִּפּוּרִים. כֻּתֹּנֶת. וּמִכְנָסָיִם. וְאַבְנֵט. וּמִצְנֶפֶת. וְאַרְבָּעָתָן לְבָנִים וְחוּטָן כָּפוּל שִׁשָּׁה וּמִן הַפִּשְׁתָּן לְבַדּוֹ הֵם. וּשְׁתֵּי כֻּתָּנוֹת אֲחֵרוֹת הָיוּ לוֹ לְכֹהֵן גָּדוֹל בְּיוֹם הַכִּפּוּרִים. אַחַת לֹבְשָׁהּ בַּשַּׁחַר וְאַחַת בֵּין הָעַרְבָּיִם. וּשְׁתֵּיהֶם בִּשְׁלֹשִׁים מָנֶה מִשֶּׁל הֶקְדֵּשׁ. וְאִם רָצָה לְהוֹסִיף מוֹסִיף מִשֶּׁלּוֹ וּמַקְדִּישׁ הַתּוֹסֶפֶת וְאַחַר כָּךְ עוֹשֶׂה בָּהּ הַכֻּתֹּנֶת:",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein 8:4",
+      "sefaria_he_ref": "משנה תורה, הלכות כלי המקדש והעובדין בו ח׳:ד׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein_8%3A4?version=hebrew",
+      "he": "בִּגְדֵי כְּהֻנָּה מִצְוָתָן שֶׁיִּהְיוּ חֲדָשִׁים נָאִים וּמְשֻׁלְּשָׁלִים כְּדֶרֶךְ בִּגְדֵי הַגְּדוֹלִים שֶׁנֶּאֱמַר (שמות כח ב) (שמות כח מ) \"לְכָבוֹד וּלְתִפְאָרֶת\". הָיוּ מְטֻשְׁטָּשִׁין אוֹ מְקֹרָעִין אוֹ אֲרֻכִּין יֶתֶר עַל מִדָּתוֹ אוֹ קְצָרִים פָּחוֹת מִמִּדָּתוֹ אוֹ שֶׁסִּלְקָּן בָּאַבְנֵט וְעָבַד עֲבוֹדָתוֹ פְּסוּלָה. הָיוּ מְשֹׁחָקִין אוֹ שֶׁהָיוּ אֲרֻכִּים וְסִלְקָּן בָּאַבְנֵט עַד שֶׁנַּעֲשׂוּ כְּמִדָּתוֹ וְעָבַד עֲבוֹדָתוֹ כְּשֵׁרָה:",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein 9:1",
+      "sefaria_he_ref": "משנה תורה, הלכות כלי המקדש והעובדין בו ט׳:א׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein_9%3A1?version=hebrew",
+      "he": "כֵּיצַד מַעֲשֵׂה הַצִּיץ. עוֹשֶׂה טַס שֶׁל זָהָב רֹחַב שְׁתֵּי אֶצְבָּעוֹת וּמַקִּיף מֵאֹזֶן לְאֹזֶן וְכוֹתֵב עָלָיו שֵׁנִי שִׁיטִין קֹדֶשׁ לַה' קֹדֶשׁ מִלְּמַטָּה לַה' מִלְמַעְלָה. וְאִם כְּתָבוֹ בְּשִׁיטָה אַחַת כָּשֵׁר. וּפְעָמִים כְּתָבוּהוּ בְּשִׁיטָה אַחַת:",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein 9:2",
+      "sefaria_he_ref": "משנה תורה, הלכות כלי המקדש והעובדין בו ט׳:ב׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein_9%3A2?version=hebrew",
+      "he": "וְהָאוֹתִיּוֹת בּוֹלְטוֹת בְּפָנָיו. [כֵּיצַד]. חוֹפֵר אֶת הָאוֹתִיּוֹת מֵאַחֲרָיו וְהוּא מְדֻבָּק עַל הַשַּׁעֲוָה עַד שֶׁבּוֹלֵט. וְהוּא נָקוּב בִּשְׁתֵּי קְצוֹתָיו. וּפְתִיל תְּכֵלֶת לְמַטָּה מִמֶּנּוּ נִכְנָס מִנֶּקֶב לְנֶקֶב כְּדֵי שֶׁיִּהְיֶה נִקְשָׁר בִּפְתִיל כְּנֶגֶד הָעֹרֶף:",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein 9:3",
+      "sefaria_he_ref": "משנה תורה, הלכות כלי המקדש והעובדין בו ט׳:ג׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein_9%3A3?version=hebrew",
+      "he": "הַמְּעִיל כֻּלּוֹ תְּכֵלֶת. וְחוּטָיו כְּפוּלִין שְׁנֵים עָשָׂר וּפִיו אָרוּג בִּתְחִלַּת אֲרִיגָתוֹ. וְאֵין לוֹ בֵּית יָד אֶלָּא נֶחְלָק לִשְׁתֵּי כְּנָפַיִם מִסּוֹף הַגָּרוֹן עַד לְמַטָּה כְּדֶרֶךְ כָּל הַמְּעִילִים וְאֵינוֹ מְחֻבָּר אֶלָּא כְּנֶגֶד כָּל הַגָּרוֹן בִּלְבַד. וְהַקּוֹרֵעַ פִּי הַמְּעִיל לוֹקֶה שֶׁנֶּאֱמַר (שמות כח לב) (שמות לט כג) \"לֹא יִקָּרֵעַ\". וְהוּא הַדִּין לְכָל בִּגְדֵי כְּהֻנָּה שֶׁהַקּוֹרְעָן דֶּרֶךְ הַשְׁחָתָה לוֹקֶה:",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein 9:4",
+      "sefaria_he_ref": "משנה תורה, הלכות כלי המקדש והעובדין בו ט׳:ד׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein_9%3A4?version=hebrew",
+      "he": "וּמֵבִיא תְּכֵלֶת וְאַרְגָּמָן וְתוֹלַעַת שָׁנִי כָּל מִין מִשְּׁלָשְׁתָּן שָׁזוּר שְׁמוֹנָה לְפִי שֶׁנֶּאֱמַר בְּשׁוּלָיו (שמות לט כד) \"מָשְׁזָר\". נִמְצְאוּ חוּטֵי הַשּׁוּלַיִם אַרְבָּעָה וְעֶשְׂרִים. וְעוֹשֶׂה אוֹתָן כְּמִין רִמּוֹנִים שֶׁלֹּא פָּתְחוּ פִּיהֶן וְתוֹלֶה אוֹתָן בַּמְּעִיל. וּמֵבִיא שְׁנַיִם וְשִׁבְעִים זוּגִים וּבָהֶם שְׁנַיִם וְשִׁבְעִים עִנְבּוֹלִים הַכּל זָהָב וְתוֹלֶה בּוֹ שִׁשָּׁה וּשְׁלֹשִׁים בְּשׁוּלֵי כָּנָף זֶה וְשִׁשָּׁה וּשְׁלֹשִׁים בְּשׁוּלֵי כָּנָף זֶה. וְהַזּוּג עִם הָעִנְבּוֹל הַתָּלוּי בֵּין שְׁנֵיהֶם כְּאֶחָד נִקְרָא פַּעֲמוֹן עַד שֶׁיִּהְיוּ שׁוּלָיו מִשְּׁנֵי צְדָדָיו (שמות לט כו) \"פַּעֲמוֹן וְרִמּוֹן פַּעֲמוֹן וְרִמּוֹן\":",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein 9:5",
+      "sefaria_he_ref": "משנה תורה, הלכות כלי המקדש והעובדין בו ט׳:ה׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein_9%3A5?version=hebrew",
+      "he": "הַזָּהָב שֶׁבַּאֲרִיגַת הָאֵפוֹד וְהַחשֶׁן הָאָמוּר בַּתּוֹרָה כָּכָה הוּא מַעֲשֵׂהוּ. לוֹקֵחַ חוּט אֶחָד זָהָב טָהוֹר וְנוֹתְנוֹ עִם שִׁשָּׁה חוּטִין שֶׁל תְּכֵלֶת וְכוֹפֵל הַשִּׁבְעָה חוּטִין כְּאַחַת. וְכֵן הוּא עוֹשֶׂה חוּט זָהָב עִם שִׁשָּׁה שֶׁל אַרְגָּמָן וְחוּט אֶחָד עִם שִׁשָּׁה שֶׁל תּוֹלַעַת שָׁנִי. וְחוּט אֶחָד עִם שִׁשָּׁה שֶׁל פִּשְׁתִּים. נִמְצְאוּ אַרְבָּעָה חוּטֵי זָהָב וְנִמְצְאוּ כָּל הַחוּטִים שְׁמוֹנָה וְעֶשְׂרִים שֶׁנֶּאֱמַר (שמות לט ג) \"וַיְרַקְּעוּ אֶת פַּחֵי הַזָּהָב\" וְגוֹמֵר (שמות לט ג) \"לַעֲשׂוֹת בְּתוֹךְ הַתְּכֵלֶת וּבְתוֹךְ הָאַרְגָּמָן וּבְתוֹךְ תּוֹלַעַת הַשָּׁנִי וּבְתוֹךְ הַשֵּׁשׁ\" מְלַמֵּד שֶׁחוּט הַזָּהָב כָּפוּל בְּתוֹכָן:",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein 9:6",
+      "sefaria_he_ref": "משנה תורה, הלכות כלי המקדש והעובדין בו ט׳:ו׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein_9%3A6?version=hebrew",
+      "he": "כֵּיצַד מַעֲשֵׂה הַחשֶׁן. אוֹרֵג בֶּגֶד מַעֲשֵׂה חשֵׁב מִן הַזָּהָב וְהַתְּכֵלֶת וְהָאַרְגָּמָן וְתוֹלַעַת הַשָּׁנִי וְהַשֵּׁשׁ עַל שְׁמֹנָה וְעֶשְׂרִים חוּטִין כְּמוֹ שֶׁבֵּאַרְנוּ אָרְכּוֹ אַמָּה וְרָחְבּוֹ זֶרֶת וְכוֹפְלוֹ לִשְׁנַיִם. נִמְצָא זֶרֶת עַל זֶרֶת מְרֻבָּע. וְקוֹבֵעַ בּוֹ אַרְבָּעָה טוּרִים שֶׁל אֶבֶן הַמְפֹרָשִׁים בַּתּוֹרָה כָּל אֶבֶן מֵהֶן מְרֻבָּע וּמְשֻׁקָּע בְּבַיִת שֶׁל זָהָב שֶׁמַּקִּיפוֹ מִלְּמַטָּה וּמֵאַרְבַּע רוּחוֹתָיו:",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein 9:7",
+      "sefaria_he_ref": "משנה תורה, הלכות כלי המקדש והעובדין בו ט׳:ז׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein_9%3A7?version=hebrew",
+      "he": "וּמְפַתֵּחַ עַל הָאֲבָנִים שְׁמוֹת הַשְּׁבָטִים כְּתוֹלְדוֹתָם וְנִמְצָא כּוֹתֵב עַל הָאֹדֶם רְאוּבֵן וְעַל יָשְׁפֵה בִּנְיָמִין. וְכוֹתֵב בַּתְּחִלָּה לְמַעְלָה מֵרְאוּבֵן אַבְרָהָם יִצְחָק וְיַעֲקֹב וְכוֹתֵב לְמַטָּה מִבִּנְיָמִין שִׁבְטֵי יָהּ כְּדֵי שֶׁיִּהְיוּ כָּל הָאוֹתִיּוֹת מְצוּיוֹת שָׁם:",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein 9:8",
+      "sefaria_he_ref": "משנה תורה, הלכות כלי המקדש והעובדין בו ט׳:ח׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein_9%3A8?version=hebrew",
+      "he": "וְעוֹשֶׂה עַל אַרְבַּע זָוִיּוֹת שֶׁל חשֶׁן אַרְבַּע טַבְּעוֹת זָהָב. וְנוֹתֵן בִּשְׁתֵּי הַטַּבָּעוֹת שֶׁל מַעְלָה שֶׁהַחשֶׁן נִתְלֶה בָּהֶן שְׁתֵּי עֲבוֹתוֹת הַזָּהָב. וְהֵם הַנִּקְרָאִים שַׁרְשְׁרוֹת. וְנוֹתֵן בִּשְׁתֵּי טַבָּעוֹת שֶׁל מַטָּה שֶׁהֵן כְּנֶגֶד הַדָּדִים שְׁנֵי פְּתִילֵי תְּכֵלֶת:",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein 9:9",
+      "sefaria_he_ref": "משנה תורה, הלכות כלי המקדש והעובדין בו ט׳:ט׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein_9%3A9?version=hebrew",
+      "he": "הָאֵפוֹד רָחְבּוֹ כְּרֹחַב גַּבּוֹ שֶׁל אָדָם מִכָּתֵף לְכָתֵף. וְאָרְכּוֹ מִכְּנֶגֶד אַצִּילֵי הַיָּדַיִם מֵאֲחוֹרָיו עַד הָרַגְלַיִם. וְיֵשׁ לוֹ כְּמוֹ שְׁתֵּי יָדוֹת יוֹצְאוֹת מִמֶּנּוּ בָּאָרִיג לְכָאן וּלְכָאן שֶׁחוֹגְרִין אוֹתוֹ בָּהֶם וְהֵם הַנִּקְרָאִין חֵשֶׁב הָאֵפוֹד. וְהַכּל אָרוּג זָהָב תְּכֵלֶת וְאַרְגָּמָן וְתוֹלַעַת שָׁנִי וְשֵׁשׁ עַל שְׁמוֹנָה וְעֶשְׂרִים חוּטִין כְּמַעֲשֵׂה הַחשֶׁן. וְתוֹפֵר עָלָיו שְׁתֵּי כְּתֵפוֹת כְּדֵי שֶׁיִּהְיוּ עַל כִּתְפוֹת הַכֹּהֵן. וְקוֹבֵעַ עַל כָּל כָּתֵף וְכָתֵף אֶבֶן שֹׁהַם מְרֻבָּע מֻשְׁקָע בְּבַיִת שֶׁל זָהָב. וּמְפַתֵּחַ עַל שְׁתֵּי הָאֲבָנִים שְׁמוֹת הַשְּׁבָטִים. שִׁשָּׁה עַל אֶבֶן זוֹ וְשִׁשָּׁה עַל אֶבֶן זוֹ כְּתוֹלְדוֹתָם. וְכוֹתְבִין שֵׁם יוֹסֵף יְהוֹסֵף. וְנִמְצְאוּ כ\"ה אוֹת בְּאֶבֶן זוֹ וְכ\"ה אוֹת בְּאֶבֶן זוֹ. וְכָךְ הָיוּ כְּתוּבִין: וְהָאֶבֶן שֶׁכָּתוּב בָּהּ רְאוּבֵן עַל כְּתֵפוֹ הַיְמָנִית. וְהָאֶבֶן שֶׁכָּתוּב בָּהּ שִׁמְעוֹן עַל כְּתֵפוֹ הַשְּׂמָאלִית. וְעוֹשֶׂה בְּכָל כָּתֵף שְׁתֵּי טַבָּעוֹת אַחַת מִלְּמַעְלָה בְּרֹאשׁ הַכָּתֵף וְאַחַת מִלְּמַטָּה לַכָּתֵף לְמַעְלָה מִן הַחֵשֶׁב. וְנוֹתֵן שְׁתֵּי עֲבוֹתוֹת זָהָב בִּשְׁתֵּי טַבָּעוֹת שֶׁלְּמַעְלָה וְהֵם הַנִּקְרָאִים שַׁרְשְׁרוֹת:",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein 9:10",
+      "sefaria_he_ref": "משנה תורה, הלכות כלי המקדש והעובדין בו ט׳:י׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein_9%3A10?version=hebrew",
+      "he": "וְאַחַר כָּךְ מַכְנִיס קְצוֹת הָעֲבוֹתוֹת שֶׁל חשֶׁן בַּטַּבָּעוֹת שֶׁל מַעְלָה בְּכִתְפוֹת הָאֵפוֹד. וּמַכְנִיס שְׁנֵי פְּתִילֵי הַתְּכֵלֶת שֶׁבְּשׁוּלֵי הַחשֶׁן בִּשְׁתֵּי הַטַּבָּעוֹת שֶׁל מַעְלָה מֵחֵשֶׁב הָאֵפוֹד. וּמוֹרִידִין אֶת הַשַּׁרְשְׁרוֹת שֶׁבְּטַבְּעוֹת כִּתְפוֹת הָאֵפוֹד עַד טַבְּעוֹת הַחשֶׁן הָעֶלְיוֹנוֹת כְּדֵי שֶׁיִּדָּבְקוּ זֶה בָּזֶה (שמות כח כח) (שמות לט כא) \"וְלֹא יִזַּח הַחשֶׁן מֵעַל הָאֵפוֹד\". וְכָל הַמֵּזִיחַ חשֶׁן מֵעַל הָאֵפוֹד וּמְפָרֵק חִבּוּרָן דֶּרֶךְ קִלְקוּל לוֹקֶה:",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Service on the Day of Atonement 1:1",
+      "sefaria_he_ref": "משנה תורה, הלכות עבודת יום הכפורים א׳:א׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement_1%3A1?version=hebrew",
+      "he": "בְיוֹם הַצּוֹם מַקְרִיבִין תָּמִיד בַּשַּׁחַר וְתָמִיד בֵּין הָעַרְבַּיִם כְּסֵדֶר כָּל יוֹם וְיוֹם. וּמַקְרִיבִין מוּסַף הַיּוֹם פַּר וְאַיִל וְשִׁבְעָה כְּבָשִׂים כֻּלָּם עוֹלוֹת. וְשָׂעִיר חַטָּאת נַעֲשֶׂה בַּחוּץ וְהוּא נֶאֱכָל לָעֶרֶב. וְעוֹד מַקְרִיבִין יֶתֶר עַל מוּסָף זֶה. פַּר בֶּן בָּקָר לְחַטָּאת וְהוּא נִשְׂרָף. וְאַיִל לְעוֹלָה. וּשְׁנֵיהֶם מִשֶּׁל כֹּהֵן גָּדוֹל. וְאַיִל הַבָּא מִשֶּׁל צִבּוּר הָאָמוּר בְּפָרָשַׁת (ויקרא טז א) \"אַחֲרֵי מוֹת\". וְהוּא הָאַיִל הָאָמוּר בְּחֻמַּשׁ הַפְּקוּדִים בִּכְלַל הַמּוּסָף. וְהוּא הַנִּקְרָא אֵיל הָעָם. וְעוֹד מְבִיאִין מִשֶּׁל צִבּוּר שְׁנֵי שְׂעִירֵי עִזִּים. אֶחָד קָרֵב חַטָּאת וְהוּא נִשְׂרָף. וְהַשֵּׁנִי שָׂעִיר הַמִּשְׁתַּלֵּחַ. נִמְצְאוּ כָּל הַבְּהֵמוֹת הַקְּרֵבִים בְּיוֹם זֶה חֲמֵשׁ עֶשְׂרֵה. שְׁנֵי תְּמִידִין. וּפַר. וּשְׁנֵי אֵילִים וְשִׁבְעָה כְּבָשִׂים כֻּלָּם עוֹלוֹת. וּשְׁנֵי שְׂעִירִים חַטָּאת אֶחָד נַעֲשֶׂה בַּחוּץ וְנֶאֱכַל לָעֶרֶב וְהַשֵּׁנִי נַעֲשֶׂה בִּפְנִים וְנִשְׂרָף. וּפַר כֹּהֵן גָּדוֹל לְחַטָּאת וְהוּא נִשְׂרָף:",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Service on the Day of Atonement 1:2",
+      "sefaria_he_ref": "משנה תורה, הלכות עבודת יום הכפורים א׳:ב׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement_1%3A2?version=hebrew",
+      "he": "עֲבוֹדַת כָּל חֲמֵשׁ עֶשְׂרֵה בְּהֵמוֹת אֵלּוּ הַקְּרֵבִין בְּיוֹם זֶה אֵינָהּ אֶלָּא בְּכֹהֵן גָּדוֹל בִּלְבַד. אֶחָד כֹּהֵן הַמָּשׁוּחַ בְּשֶׁמֶן הַמִּשְׁחָה אוֹ הַמְרֻבֶּה בִּבְגָדִים. וְאִם הָיְתָה שַׁבָּת אַף מוּסַף שַׁבָּת אֵין מַקְרִיב אוֹתוֹ אֶלָּא כֹּהֵן גָּדוֹל. וְכֵן שְׁאָר הָעֲבוֹדוֹת שֶׁל יוֹם זֶה כְּגוֹן הַקְטָרַת הַקְּטֹרֶת שֶׁל כָּל יוֹם וַהֲטָבַת הַנֵּרוֹת הַכּל עָשׂוּי בְּכֹהֵן גָּדוֹל נָשׂוּי שֶׁנֶּאֱמַר (ויקרא טז ו) (ויקרא טז יא) (ויקרא טז יז) \"וְכִפֶּר בַּעֲדוֹ וּבְעַד בֵּיתוֹ\". בֵּיתוֹ זוֹ אִשְׁתּוֹ:",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Service on the Day of Atonement 2:1",
+      "sefaria_he_ref": "משנה תורה, הלכות עבודת יום הכפורים ב׳:א׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement_2%3A1?version=hebrew",
+      "he": "כָּל מַעֲשֵׂה הַתְּמִידִין וְהַמּוּסָפִין שֶׁל יוֹם זֶה כֹּהֵן גָּדוֹל עוֹשֶׂה אוֹתָן וְהוּא לָבוּשׁ בְּבִגְדֵי זָהָב. וַעֲבוֹדוֹת הַמְיֻחָדוֹת לְיוֹם זֶה בְּבִגְדֵי לָבָן. וַעֲבוֹדָה הַמְיֻחֶדֶת לְיוֹם זֶה הִיא מַעֲשֵׂה הַפָּר שֶׁל כֹּהֵן גָּדוֹל. וּשְׁנֵי הַשְּׂעִירִים שֶׁאֶחָד מֵהֶן שָׂעִיר הַמִּשְׁתַּלֵּחַ. וְהַקְטָרַת הַקְּטֹרֶת בְּקֹדֶשׁ הַקָּדָשִׁים. כָּל אֵלּוּ בְּבִגְדֵי לָבָן הֵם נַעֲשִׂים:",
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Service on the Day of Atonement 2:2",
+      "sefaria_he_ref": "משנה תורה, הלכות עבודת יום הכפורים ב׳:ב׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement_2%3A2?version=hebrew",
+      "he": "כָּל עֵת שֶׁיְּשַׁנֶּה הַבְּגָדִים וְיִפְשֹׁט בְּגָדִים וְלוֹבֵשׁ בְּגָדִים אֲחֵרִים טָעוּן טְבִילָה. שֶׁנֶּאֱמַר (ויקרא טז כג) \"וּפָשַׁט אֶת בִּגְדֵי הַבָּד\" (ויקרא טז כד) \"וְרָחַץ אֶת בְּשָׂרוֹ בַמַּיִם בְּמָקוֹם קָדוֹשׁ וְלָבַשׁ אֶת בְּגָדָיו\". וְחָמֵשׁ טְבִילוֹת וַעֲשָׂרָה קִדּוּשִׁין טוֹבֵל כֹּהֵן גָּדוֹל וּמְקַדֵּשׁ בּוֹ בַּיּוֹם. כֵּיצַד. בַּתְּחִלָּה פּוֹשֵׁט בִּגְדֵי חֹל שֶׁעָלָיו וְטוֹבֵל וְעוֹלֶה וּמִסְתַּפֵּג וְלוֹבֵשׁ בִּגְדֵי זָהָב וּמְקַדֵּשׁ יָדָיו וְרַגְלָיו. וְשׁוֹחֵט אֶת הַתָּמִיד וּמַקְטִיר קְטֹרֶת שֶׁל שַׁחַר שֶׁל כָּל יוֹם וּמֵיטִיב אֶת הַנֵּרוֹת וּמַקְטִיר אֵיבְרֵי הַתָּמִיד עִם הַחֲבִיתִין וְהַנְּסָכִים וּמַקְרִיב הַפָּר וְשִׁבְעָה כְּבָשִׂים שֶׁל מוּסַף הַיּוֹם. וְאַחַר כָּךְ מְקַדֵּשׁ יָדָיו וְרַגְלָיו וּפוֹשֵׁט בִּגְדֵי הַזָּהָב וְטוֹבֵל וְעוֹלֶה וּמִסְתַּפֵּג וְלוֹבֵשׁ בִּגְדֵי לָבָן. וּמְקַדֵּשׁ יָדָיו וְרַגְלָיו וְעוֹבֵד עֲבוֹדַת הַיּוֹם כָּל הַוִּדּוּיִּים עִם הַהַגְרָלָה וּזְרִיקַת הַדָּמִים בִּפְנִים וְהַקְטָרַת הַקְּטֹרֶת בְּקֹדֶשׁ הַקָּדָשִׁים. וּמוֹסֵר הַשָּׂעִיר לַמְשַׁלְּחוֹ לַעֲזָאזֵל. וּמוֹצִיא אֵימוּרֵי הַפָּר וְהַשָּׂעִיר הַנִּשְׂרָפִים וּמוֹסֵר שְׁאֵרָן לִשְׂרֵפָה. וְאַחַר כָּךְ מְקַדֵּשׁ יָדָיו וְרַגְלָיו וּפוֹשֵׁט בִּגְדֵי לָבָן וְטוֹבֵל וְעוֹלֶה וּמִסְתַּפֵּג. וְלוֹבֵשׁ בִּגְדֵי זָהָב וּמְקַדֵּשׁ יָדָיו וְרַגְלָיו. וּמַקְרִיב שְׂעִיר חַטָּאת שֶׁל מוּסָף הַיּוֹם וְאֵילוֹ וְאֵיל הָעָם. וְהֵם עוֹלוֹת. וּמַקְטִיר אֵימוּרֵי פַּר וְשָׂעִיר הַנִּשְׂרָפִין. וּמַקְרִיב תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם. וְאַחַר כָּךְ מְקַדֵּשׁ יָדָיו וְרַגְלָיו וּפוֹשֵׁט בִּגְדֵי זָהָב. וְטוֹבֵל וְעוֹלֶה וּמִסְתַּפֵּג וְלוֹבֵשׁ בִּגְדֵי לָבָן. וּמְקַדֵּשׁ יָדָיו וְרַגְלָיו. וְנִכְנָס לְקֹדֶשׁ הַקָּדָשִׁים. וּמוֹצִיא מִשָּׁם אֶת הַכַּף וְאֶת הַמַּחְתָּה. וְאַחַר כָּךְ מְקַדֵּשׁ יָדָיו וְרַגְלָיו וּפוֹשֵׁט בִּגְדֵי לָבָן. וְטוֹבֵל וְעוֹלֶה וּמִסְתַּפֵּג. וְלוֹבֵשׁ בִּגְדֵי זָהָב וּמְקַדֵּשׁ יָדָיו וְרַגְלָיו. וּמַקְטִיר קְטֹרֶת שֶׁל בֵּין הָעַרְבַּיִם שֶׁל כָּל יוֹם וּמֵיטִיב אֶת הַנֵּרוֹת בֵּין הָעַרְבַּיִם. וּמְקַדֵּשׁ יָדָיו וְרַגְלָיו. וּפוֹשֵׁט בִּגְדֵי זָהָב וְלוֹבֵשׁ בִּגְדֵי חֹל וְיוֹצֵא:",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Service on the Day of Atonement 2:3",
+      "sefaria_he_ref": "משנה תורה, הלכות עבודת יום הכפורים ב׳:ג׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement_2%3A3?version=hebrew",
+      "he": "כָּל הַטְּבִילוֹת הָאֵלּוּ וְהַקִּדּוּשִׁין כֻּלָּן בַּמִּקְדָּשׁ שֶׁנֶּאֱמַר (ויקרא טז כד) \"וְרָחַץ אֶת בְּשָׂרוֹ בַמַּיִם בְּמָקוֹם קָדוֹשׁ\". חוּץ מִטְּבִילָה רִאשׁוֹנָה שֶׁהוּא רַשַּׁאי לִטְבּל אוֹתָהּ בְּחֹל שֶׁאֵינָהּ אֶלָּא לְהוֹסִיף כַּוָּנָתוֹ. שֶׁאִם יִזְכֹּר טֻמְאָה יְשָׁנָה שֶׁבְּיָדוֹ יִפְרשׁ מִמֶּנָּה בִּטְבִילָה זוֹ לִשְׁמָהּ. וְכָל כֹּהֵן שֶׁלֹּא טָבַל בֵּין בְּגָדִים לִבְגָדִים אוֹ שֶׁלֹּא קִדֵּשׁ בֵּין בֶּגֶד לְבֶגֶד וּבֵין עֲבוֹדָה לַעֲבוֹדָה וְעָבַד. עֲבוֹדָתוֹ כְּשֵׁרָה:",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Service on the Day of Atonement 4:1",
+      "sefaria_he_ref": "משנה תורה, הלכות עבודת יום הכפורים ד׳:א׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement_4%3A1?version=hebrew",
+      "he": "סֵדֶר כָּל הַמַּעֲשִׂים שֶׁבְּיוֹם זֶה כָּךְ הוּא. כַּחֲצוֹת הַלַּיְלָה מְפִיסִין לִתְרוּמַת הַדֶּשֶׁן. וּמְסַדְּרִין אֶת הַמַּעֲרָכָה וּמְדַשְּׁנִין אֶת הַמִּזְבֵּחַ כְּדֶרֶךְ שֶׁעוֹשִׂין בְּכָל יוֹם עַל הַסֵּדֶר שֶׁבֵּאַרְנוּ עַד שֶׁיַּגִּיעוּ לִשְׁחִיטַת הַתָּמִיד. כְּשֶׁיַּגִּיעוּ לִשְׁחֹט אֶת הַתָּמִיד פּוֹרְסִין סָדִין שֶׁל בּוּץ בֵּין כֹּהֵן גָּדוֹל וּבֵין הָעָם. וְלָמָּה שֶׁל בּוּץ כְּדֵי שֶׁיַּכִּיר שֶׁעֲבוֹדַת הַיּוֹם בְּבִגְדֵי בּוּץ. וּפוֹשֵׁט בִּגְדֵי חֹל וְטוֹבֵל וְלוֹבֵשׁ בִּגְדֵי זָהָב וּמְקַדֵּשׁ יָדָיו וְרַגְלָיו. וְשׁוֹחֵט בְּתָמִיד רֹב שְׁנַיִם וּמַנִּיחַ אַחֵר לִגְמֹר הַשְּׁחִיטָה. וּמְקַבֵּל הַדָּם וְזוֹרְקוֹ עַל הַמִּזְבֵּחַ כְּמִצְוָתוֹ. וְאַחַר כָּךְ נִכְנָס לַהֵיכָל וּמַקְטִיר קְטֹרֶת שֶׁל שַׁחַר וּמֵיטִיב אֶת הַנֵּרוֹת. וּמַקְטִיר אֵיבְרֵי הַתָּמִיד וְהַחֲבִיתִין וְהַנְּסָכִים כְּכָל סֵדֶר הַתָּמִיד שֶׁל כָּל יוֹם שֶׁבֵּאַרְנוּ. וְאַחַר הַתָּמִיד מַקְרִיב הַפָּר וְשִׁבְעַת הַכְּבָשִׂים שֶׁל מוּסַף הַיּוֹם. וְאַחַר כָּךְ מְקַדֵּשׁ יָדָיו וְרַגְלָיו וּפוֹשֵׁט בִּגְדֵי זָהָב. וְטוֹבֵל וְלוֹבֵשׁ בִּגְדֵי לָבָן וּמְקַדֵּשׁ יָדָיו וְרַגְלָיו. וּבָא לוֹ אֵצֶל פָּרוֹ. וּפָרוֹ הָיָה עוֹמֵד בֵּין הָאוּלָם וְלַמִּזְבֵּחַ רֹאשׁוֹ לַדָּרוֹם וּפָנָיו לַמַּעֲרָב וְהַכֹּהֵן עוֹמֵד בַּמִּזְרָח וּפָנָיו לַמַּעֲרָב. וְסוֹמֵךְ שְׁתֵּי יָדָיו עַל רֹאשׁ הַפָּר וּמִתְוַדֶּה. וְכָךְ הָיָה אוֹמֵר אָנָּא הַשֵּׁם חָטָאתִי עָוִיתִי פָּשַׁעְתִּי לְפָנֶיךָ אֲנִי וּבֵיתִי. אָנָּא הַשֵּׁם כַּפֵּר נָא לַחֲטָאִים וְלַעֲוֹנוֹת וְלַפְּשָׁעִים שֶׁחָטָאתִי וְשֶׁעָוִיתִי וְשֶׁפָּשַׁעְתִּי לְפָנֶיךָ אֲנִי וּבֵיתִי כַּכָּתוּב בְּתוֹרַת משֶׁה עַבְדֶּךָ לֵאמֹר (ויקרא טז ל) \"כִּי בַיּוֹם הַזֶּה יְכַפֵּר עֲלֵיכֶם לְטַהֵר אֶתְכֶם מִכּל חַטֹּאתֵיכֶם לִפְנֵי ה' תִּטְהָרוּ\". וְאַחַר כָּךְ מַגְרִיל עַל שְׁנֵי הַשְּׂעִירִים. וְקוֹשֵׁר לָשׁוֹן שֶׁל זְהוֹרִית בְּרֹאשׁ הַמִּשְׁתַּלֵּחַ וּמַעֲמִידוֹ כְּנֶגֶד בֵּית שִׁלּוּחוֹ וְלַנִּשְׁחָט כְּנֶגֶד בֵּית שְׁחִיטָתוֹ. וּבָא לוֹ אֵצֶל פָּרוֹ שְׁנִיָּה וְסוֹמֵךְ שְׁתֵּי יָדָיו עַל רֹאשׁוֹ וּמִתְוַדֶּה וִדּוּי שֵׁנִי. וְכָךְ הוּא אוֹמֵר אָנָּא הַשֵּׁם חָטָאתִי עָוִיתִי פָּשַׁעְתִּי לְפָנֶיךָ אֲנִי וּבֵיתִי וּבְנֵי אַהֲרֹן עַם קְדוֹשֶׁיךָ. אָנָּא הַשֵּׁם כַּפֵּר נָא לַחֲטָאִים וְלַעֲוֹנוֹת וְלַפְּשָׁעִים שֶׁחָטָאתִי וְשֶׁעָוִיתִי וְשֶׁפָּשַׁעְתִּי לְפָנֶיךָ אֲנִי וּבֵיתִי וּבְנֵי אַהֲרֹן עַם קְדוֹשֶׁיךָ כַּכָּתוּב בְּתוֹרַת משֶׁה עַבְדֶּךָ כִּי בַיּוֹם הַזֶּה וְגוֹ'. וְאַחַר כָּךְ שׁוֹחֵט אֶת הַפָּר וּמְקַבֵּל אֶת דָּמוֹ וְנוֹתְנוֹ לְמִי שֶׁהוּא מְנַדְנְדוֹ שֶׁלֹּא יִקָּרֵשׁ (וּמַנִּיחָהּ) עַל הָרֹבֶד הָרְבִיעִי שֶׁל הֵיכָל מִבַּחוּץ. וְנוֹטֵל אֶת הַמַּחְתָּה וְחוֹתֶה בָּהּ אֵשׁ מֵעַל הַמִּזְבֵּחַ מִן הַסָּמוּךְ לַמַּעֲרָב. שֶׁנֶּאֱמַר (ויקרא טז יב) \"מֵעַל הַמִּזְבֵּחַ מִלִּפְנֵי ה'\". וְיוֹרֵד וּמַנִּיחָהּ עַל הָרֹבֶד שֶׁבָּעֲזָרָה. וּמוֹצִיאִין לוֹ אֶת הַכַּף וּכְלִי מָלֵא קְטֹרֶת דַּקָּה מִן הַדַּקָּה. וְחוֹפֵן מִמֶּנָּה מְלֹא חָפְנָיו לֹא מְחוּקוֹת וְלֹא גְּדוּשׁוֹת אֶלָּא טְפוּפוֹת הַגָּדוֹל לְפִי גָּדְלוֹ וְהַקָּטָן לְפִי קָטְנוֹ וְנוֹתֵן לְתוֹךְ הַכַּף. כְּבָר בֵּאַרְנוּ שֶׁהוֹלָכָה בִּשְׂמֹאל פּוֹסֶלֶת בְּדַם הַקָּדָשִׁים וּשְׁאָר הָעֲבוֹדוֹת. וּלְפִיכָךְ הָיָה מִן הַדִּין שֶׁיּוֹלִיךְ הַמַּחְתָּה בִּשְׂמֹאלוֹ וְכַף הַקְּטֹרֶת בִּימִינוֹ. אֲבָל מִפְּנֵי כֹּבֶד הַמַּחְתָּה וְעוֹד שֶׁהִיא חַמָּה. אֵינוֹ יָכוֹל לְסָבְלָהּ בִּשְׂמֹאלוֹ עַד הָאָרוֹן. לְפִיכָךְ נוֹטֵל הַמַּחְתָּה בִּימִינוֹ וְכַף הַקְּטֹרֶת בִּשְׂמֹאלוֹ. וּמְהַלֵּךְ בַּהֵיכָל עַד שֶׁהוּא מַגִּיעַ לְקֹדֶשׁ הַקָּדָשִׁים. מָצָא הַפָּרֹכֶת פְּרוּפָה נִכְנַס לְקֹדֶשׁ הַקָּדָשִׁים עַד שֶׁהוּא מַגִּיעַ לָאָרוֹן. הִגִּיעַ לָאָרוֹן נוֹתֵן הַמַּחְתָּה בֵּין שְׁנֵי הַבַּדִּים וּבְבַיִת שֵׁנִי שֶׁלֹּא הָיָה אָרוֹן הָיָה מַנִּיחָהּ עַל אֶבֶן הַשְּׁתִיָּה. וְאוֹחֵז שְׂפַת הַכַּף בְּרָאשֵׁי אֶצְבְּעוֹתָיו אוֹ בְּשִׁנָּיו. וּמְעָרֶה הַקְּטֹרֶת בְּגוּדָלוֹ לְתוֹךְ חָפְנָיו עַד שֶׁמַּחְזִירָהּ לִמְלֹא חָפְנָיו כְּשֶׁהָיְתָה. וְזוֹ הִיא עֲבוֹדָה קָשָׁה שֶׁבַּמִּקְדָּשׁ. וְצוֹבֵר אֶת הַקְּטֹרֶת עַל גַּבֵּי הַגֶּחָלִים בְּיָדוֹ לְפָנִים בַּמַּחְתָּה. כְּדֵי שֶׁתִּהְיֶה הַקְּטֹרֶת קְרוֹבָה לָאָרוֹן וּרְחוֹקָה מִפָּנָיו שֶׁלֹּא יִכָּוֶה. וּמַמְתִּין שָׁם עַד שֶׁיִּתְמַלֵּא הַבַּיִת עָשָׁן וְיֵצֵא. וְהוּא מְהַלֵּךְ אֲחוֹרַנִּית מְעַט מְעַט פָּנָיו לַקֹּדֶשׁ וַאֲחוֹרָיו לַהֵיכָל עַד שֶׁיֵּצֵא מִן הַפָּרֹכֶת. וּמִתְפַּלֵּל שָׁם בַּהֵיכָל אַחַר שֶׁיֵּצֵא תְּפִלָּה קְצָרָה שֶׁלֹּא לְהַבְעִית אֶת הָעָם שֶׁמָּא יֹאמְרוּ מֵת בַּהֵיכָל. וְכָךְ הָיָה מִתְפַּלֵּל. יְהִי רָצוֹן מִלְּפָנֶיךָ ה' אֱלֹהֵינוּ שֶׁאִם תִּהְיֶה שָׁנָה זוֹ שְׁחוּנָה תִּהְיֶה גְּשׁוּמָה. וְלֹא יָסוּר שֵׁבֶט מִבֵּית יְהוּדָה. וְלֹא יִהְיוּ עַמְּךָ בֵּית יִשְׂרָאֵל צְרִיכִין לְפַרְנָסָה [א.] וְאַל תִּכָּנֵס לְפָנֶיךָ תְּפִלַּת עוֹבְרֵי דְּרָכִים:",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Mishneh Torah, Service on the Day of Atonement 4:2",
+      "sefaria_he_ref": "משנה תורה, הלכות עבודת יום הכפורים ד׳:ב׳",
+      "version": "Torat Emet 363",
+      "version_source": "http://www.toratemetfreeware.com/index.html?downloads",
+      "url": "https://www.sefaria.org/api/v3/texts/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement_4%3A2?version=hebrew",
+      "he": "בִּשְׁעַת הַקְטָרַת הַקְּטֹרֶת בְּקֹדֶשׁ הַקָּדָשִׁים. כָּל הָעָם פּוֹרְשִׁים מִן הַהֵיכָל בִּלְבַד וְאֵינָן פּוֹרְשִׁים מִבֵּין הָאוּלָם וְלַמִּזְבֵּחַ. שֶׁאֵין פּוֹרְשִׁים מִבֵּין הָאוּלָם וְלַמִּזְבֵּחַ אֶלָּא בִּשְׁעַת הַקְטָרָה בַּהֵיכָל בְּכָל יוֹם וּבִשְׁעַת מַתַּן דָּמִים בַּהֵיכָל כְּמוֹ שֶׁבֵּאַרְנוּ בְּהִלְכוֹת תְּמִידִין. וְאַחַר כָּךְ נוֹטֵל דַּם הַפָּר מִזֶּה שֶׁהוּא מְנַדְנְדוֹ. וְנִכְנָס בּוֹ לְקֹדֶשׁ הַקָּדָשִׁים וּמַזֶּה מִמֶּנּוּ שָׁם שְׁמוֹנֶה הַזָּיוֹת בֵּין בַּדֵּי הָאָרוֹן. וְיוֹצֵא וּמַנִּיחוֹ בַּהֵיכָל עַל כַּן הַזָּהָב שֶׁהָיָה שָׁם. וְאַחַר כָּךְ יוֹצֵא מִן הַהֵיכָל וְשׁוֹחֵט אֶת הַשָּׂעִיר וּמְקַבֵּל אֶת דָּמוֹ וְנִכְנָס בּוֹ לְקֹדֶשׁ הַקָּדָשִׁים. וּמַזֶּה מִמֶּנּוּ שָׁם שְׁמוֹנֶה הַזָּיוֹת בֵּין בַּדֵּי הָאָרוֹן. וְיוֹצֵא וּמַנִּיחוֹ עַל כַּן הַזָּהָב שֵׁנִי שֶׁבַּהֵיכָל. וְאַחַר כָּךְ נוֹטֵל דַּם הַפָּר מֵעַל הַכַּן וּמַזֶּה מִמֶּנּוּ עַל הַפָּרֹכֶת כְּנֶגֶד הָאָרוֹן שְׁמוֹנֶה הַזָּיוֹת וּמַנִּיחַ דַּם הַפָּר וְנוֹטֵל דַּם הַשָּׂעִיר וּמַזֶּה מִמֶּנּוּ עַל הַפָּרֹכֶת כְּנֶגֶד הָאָרוֹן שְׁמוֹנֶה הַזָּיוֹת. וְאַחַר כָּךְ מְעָרֶה דַּם הַפָּר לְתוֹךְ דַּם הַשָּׂעִיר וּמַחֲזִיר הַכּל לַמִּזְרָק שֶׁהָיָה בּוֹ דַּם הַפָּר כְּדֵי שֶׁיִּתְעָרְבוּ יָפֶה יָפֶה. וְעוֹמֵד לְפָנִים מִמִּזְבַּח הַזָּהָב בֵּין הַמִּזְבֵּחַ וְהַמְּנוֹרָה. וּמַתְחִיל לְהַזּוֹת מִדַּם הַתַּעֲרֹבֶת עַל קַרְנוֹת מִזְבַּח הַזָּהָב. וְהוּא מְסַבֵּב וְהוֹלֵךְ וּמַזֶּה עַל הַקְּרָנוֹת מִבַּחוּץ. וּמַתְחִיל מִקֶּרֶן מִזְרָחִית צְפוֹנִית. לִצְפוֹנִית מַעֲרָבִית. לְמַעֲרָבִית דְּרוֹמִית. לִדְרוֹמִית מִזְרָחִית. וְעַל כֻּלָּן הוּא נוֹתֵן מִלְּמַטָּן לְמַעְלָן. חוּץ מִן הָאַחֲרוֹנָה שֶׁהָיְתָה לְפָנָיו שֶׁהוּא נוֹתֵן מִלְּמַעְלָן לְמַטָּן. כְּדֵי שֶׁלֹּא יִתְלַכְלְכוּ כֵּלָיו. וְחוֹתֶה הַגֶּחָלִים וְהָאֵפֶר שֶׁבְּמִזְבַּח הַזָּהָב הֵילָךְ וְהֵילָךְ עַד שֶׁמְּגַלֶּה זְהָבוֹ. וּמַזֶּה מִדַּם הַתַּעֲרֹבֶת עַל טָהֳרוֹ שֶׁל מִזְבֵּחַ שֶׁבַע פְּעָמִים בְּצַד הַדָּרוֹם בְּמָקוֹם שֶׁשָּׁלְמוּ מַתְּנוֹת קַרְנוֹתָיו. וְיוֹצֵא וְשׁוֹפֵךְ שְׁיָרֵי הַדָּם עַל יְסוֹד מַעֲרָבִי שֶׁל מִזְבֵּחַ הַחִיצוֹן. וְאַחַר כָּךְ בָּא אֵצֶל שָׂעִיר הַמִּשְׁתַּלֵּחַ וְסוֹמֵךְ שְׁתֵּי יָדָיו עַל רֹאשׁוֹ וּמִתְוַדֶּה. וְכָךְ הוּא אוֹמֵר אָנָּא הַשֵּׁם חָטְאוּ עָווּ וּפָשְׁעוּ לְפָנֶיךָ עַמְּךָ בֵּית יִשְׂרָאֵל. אָנָּא הַשֵּׁם כַּפֵּר נָא לַחֲטָאִים וְלַעֲוֹנוֹת וְלַפְּשָׁעִים שֶׁחָטְאוּ וְשֶׁעָווּ וְשֶׁפָּשְׁעוּ לְפָנֶיךָ עַמְּךָ בֵּית יִשְׂרָאֵל כַּכָּתוּב בְּתוֹרַת משֶׁה עַבְדֶּךָ (ויקרא טז ל) \"כִּי בַיּוֹם הַזֶּה יְכַפֵּר עֲלֵיכֶם\" וְגוֹ'. וְאַחַר כָּךְ מְשַׁלֵּחַ אֶת הַשָּׂעִיר לַמִּדְבָּר. וּמוֹצִיא אֵימוּרֵי פַּר וְשָׂעִיר שֶׁהִכְנִיס דָּמָן לְפָנִים וְנוֹתְנָן בִּכְלִי. וּמְשַׁלֵּחַ הַשְּׁאָר לְבֵית הַדֶּשֶׁן לִשְׂרֵפָה. וְיוֹצֵא לְעֶזְרַת הַנָּשִׁים וְקוֹרֵא שָׁם אַחַר שֶׁיַּגִּיעַ הַשָּׂעִיר לַמִּדְבָּר. וְאַחַר כָּךְ מְקַדֵּשׁ וּפוֹשֵׁט בִּגְדֵי לָבָן וְטוֹבֵל וְלוֹבֵשׁ בִּגְדֵי זָהָב וּמְקַדֵּשׁ יָדָיו וְרַגְלָיו. וְעוֹשֶׂה הַשָּׂעִיר הַנַּעֲשֶׂה בַּחוּץ שֶׁהוּא מִכְּלַל קָרְבְּנוֹת מוּסַף הַיּוֹם. וּמַקְרִיב אֵילוֹ וְאֵיל הָעָם שֶׁנֶּאֱמַר (ויקרא טז כד) \"וְיָצָא וְעָשָׂה אֶת עלָתוֹ וְאֶת עלַת הָעָם\". וּמַקְטִיר הָאֵימוּרִין שֶׁל פַּר וְשָׂעִיר הַנִּשְׂרָפִין. וּמַקְרִיב תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם. וְאַחַר כָּךְ מְקַדֵּשׁ יָדָיו וְרַגְלָיו וּפוֹשֵׁט בִּגְדֵי זָהָב וְטוֹבֵל וְלוֹבֵשׁ בִּגְדֵי לָבָן וּמְקַדֵּשׁ וְנִכְנָס לְקֹדֶשׁ הַקָּדָשִׁים וּמוֹצִיא אֶת הַכַּף וְאֶת הַמַּחְתָּה. וְאַחַר כָּךְ מְקַדֵּשׁ וּפוֹשֵׁט בִּגְדֵי לָבָן וְטוֹבֵל וְלוֹבֵשׁ בִּגְדֵי זָהָב וּמְקַדֵּשׁ וּמַקְטִיר קְטֹרֶת שֶׁל בֵּין הָעַרְבַּיִם וּמֵיטִיב אֶת הַנֵּרוֹת שֶׁל בֵּין הָעַרְבַּיִם כִּשְׁאָר הַיָּמִים. וְאַחַר כָּךְ מְקַדֵּשׁ יָדָיו וְרַגְלָיו וּפוֹשֵׁט בִּגְדֵי זָהָב וְלוֹבֵשׁ בִּגְדֵי עַצְמוֹ וְיוֹצֵא לְבֵיתוֹ וְכָל הָעָם מְלַוִּין אוֹתוֹ עַד בֵּיתוֹ. וְיוֹם טוֹב הָיָה עוֹשֶׂה עַל שֶׁיָּצָא בְּשָׁלוֹם מִן הַקֹּדֶשׁ:",
+      "cleaned": true,
+      "fetched": "2026-12-28"
+    },
+    {
+      "ref": "Leviticus 24:8",
+      "sefaria_he_ref": "ויקרא כ״ד:ח׳",
+      "version": "Miqra according to the Masorah",
+      "version_source": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "url": "https://www.sefaria.org/api/v3/texts/Leviticus_24%3A8?version=hebrew",
+      "he": "בְּי֨וֹם הַשַּׁבָּ֜ת בְּי֣וֹם הַשַּׁבָּ֗ת יַֽעַרְכֶ֛נּוּ לִפְנֵ֥י יְהֹוָ֖ה תָּמִ֑יד מֵאֵ֥ת בְּנֵֽי־יִשְׂרָאֵ֖ל בְּרִ֥ית עוֹלָֽם׃",
+      "fetched": "2026-12-28"
     }
   ]
 }

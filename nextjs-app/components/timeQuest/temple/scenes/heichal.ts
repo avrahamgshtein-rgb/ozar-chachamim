@@ -1,7 +1,7 @@
 /**
  * The Heichal (round 32): the menorah, the stone before it, the table and the
- * golden altar, the parochet and the doorway, two services of the morning and
- * four questions. Priests only, so the window is a view (`access: 'view'`).
+ * golden altar, the parochet and the doorway, the two services of the morning,
+ * the exchange of the showbread, the High Priest's bowing and four questions. Priests only, so the window is a view (`access: 'view'`).
  *
  * Pure data. Every sentence about the place is a source's own words, checked
  * against data/time-quest-temple-sources.json. In the comments, "source" marks
@@ -156,16 +156,40 @@ export function tablePrims(): Prim[] {
  * the sixth; two bowls of frankincense beside the stacks. Thicknesses, heights
  * and where on the table the bowls stand are illustration.
  */
+/** One stack of six loaves over `z0`, shifted north (+x) by `dx`, its group `g`. */
+function loafStack(z0: number, dx: number, g: string): Prim[] {
+  const out: Prim[] = []
+  const top = TABLE.hi[1]
+  const z1 = z0 + tef(5)
+  for (let i = 0; i < 6; i++) {
+    const y = top + i * 0.17
+    out.push({ k: 'box', lo: [7.02 + dx, y, z0], hi: [7.98 + dx, y + 0.1, z1], m: 'bread', g })
+    out.push({ k: 'box', lo: [7.02 + dx, y + 0.1, z0], hi: [7.1 + dx, y + 0.16, z1], m: 'bread', g })
+    out.push({ k: 'box', lo: [7.9 + dx, y + 0.1, z0], hi: [7.98 + dx, y + 0.16, z1], m: 'bread', g })
+  }
+  return out
+}
+
+/** Where the two stacks stand along the table. */
+const STACKS = [TABLE.lo[2], TABLE.hi[2] - tef(5)]
+
+/**
+ * The moment of the exchange (Menachot 11:7): these draw out the old bread
+ * southwards while those lay the new from the north, a handbreadth overlapping.
+ * Each stack is drawn half way; the offsets are illustration.
+ */
+export function slidingBreadPrims(): Prim[] {
+  return STACKS.flatMap(z0 => [...loafStack(z0, -0.55, 'bread-slide?'), ...loafStack(z0 + 0.02, 0.55, 'bread-slide?')])
+}
+
 export function breadPrims(): Prim[] {
   const out: Prim[] = []
   const top = TABLE.hi[1]
-  for (const z0 of [TABLE.lo[2], TABLE.hi[2] - tef(5)]) {
+  for (const z0 of STACKS) {
     const z1 = z0 + tef(5)
+    out.push(...loafStack(z0, 0, 'bread'))
     for (let i = 0; i < 6; i++) {
       const y = top + i * 0.17
-      out.push({ k: 'box', lo: [7.02, y, z0], hi: [7.98, y + 0.1, z1], m: 'bread' })
-      out.push({ k: 'box', lo: [7.02, y + 0.1, z0], hi: [7.1, y + 0.16, z1], m: 'bread' })
-      out.push({ k: 'box', lo: [7.9, y + 0.1, z0], hi: [7.98, y + 0.16, z1], m: 'bread' })
       // The rods under the next loaf: 3, 3, 3, 3, 2.
       if (i < 5) for (const x of i < 4 ? [7.2, 7.5, 7.8] : [7.3, 7.7])
         out.push({ k: 'rod', a: [x, y + 0.135, z0], b: [x, y + 0.135, z1], r: 0.033, m: 'gold' })
@@ -235,13 +259,17 @@ function hallPrims(): Prim[] {
 /**
  * Source (Exodus 26:33; Yoma 5:1): the parochet between the Holy and the Holy of
  * Holies. The first view in Yoma 5:1 has two curtains an amah apart and Rabbi
- * Yose one; from the hall one sees one, so one plane is drawn. Nothing is drawn
- * beyond it and nothing is pictured on it. Its folds are illustration.
+ * Yose one; from the hall one sees the outer one, fastened back at the south.
+ * Nothing is drawn beyond it (the window `devir` shows what is there) and
+ * nothing is pictured on it. Its folds are illustration.
  */
 function parochetPrims(): Prim[] {
-  const out: Prim[] = [{ k: 'box', lo: [-10, 0, -40.3], hi: [10, 40, -40], m: 'curtain' }]
-  for (let x = -9; x <= 9; x += 2) out.push({ k: 'rod', a: [x, 0, -39.98], b: [x, 39, -39.98], r: 0.22, m: 'curtain' })
-  return out
+  return [
+    { k: 'drape', lo: [-10, 0, -40], hi: [10, 39, -39.7], m: 'curtain', loop: 'x-' },
+    // Where the outer one is drawn back, the inner one is seen, an amah behind (Yoma 5:1).
+    { k: 'box', lo: [-10, -0.5, -41.3], hi: [10, 0, -40], m: 'pave' },
+    { k: 'drape', lo: [-10, 0, -41.3], hi: [10, 39, -41], m: 'curtain', loop: 'x+' },
+  ]
 }
 
 /**
@@ -264,19 +292,29 @@ function vinePrims(): Prim[] {
 
 // ------------------------------------------------------ actors and services
 
-/** Two ordinary priests, waiting outside the doorway. */
-const OUT_A: Vec3 = [-2, 0, 5]
-const OUT_B: Vec3 = [2, 0, 5]
+/**
+ * Two priests of the morning service, and eight of the exchange of the bread
+ * (Menachot 11:7: four come in and four go before them). All wait behind the
+ * middle of the hall, so that a walk fits a calm pace; a High Priest waits there
+ * too for his bowing (Tamid 7:1).
+ */
+const OUT_A: Vec3 = [-2, 0, -9]
+const OUT_B: Vec3 = [2, 0, -9]
+const waiting = (id: string, x: number, z: number): Actor => ({ id, kind: 'priest', at: [x, 0, z], look: [x, 2, -30], hidden: true })
+/** Who takes out the old bread (in the south, facing north), and who brings in the new (in the north, facing south). */
+export const TAKING = ['take-1', 'take-2', 'take-3', 'take-4']
+export const BRINGING = ['bring-1', 'bring-2', 'bring-3', 'bring-4']
 const actors: Actor[] = [
-  { id: 'priest-a', kind: 'priest', at: OUT_A, look: [-2, 2, -30], hidden: true },
-  { id: 'priest-b', kind: 'priest', at: OUT_B, look: [2, 2, -30], hidden: true },
+  waiting('priest-a', OUT_A[0], OUT_A[2]),
+  waiting('priest-b', OUT_B[0], OUT_B[2]),
+  ...TAKING.map((id, i) => waiting(id, -3 + i * 0.5, -8 - i)),
+  ...BRINGING.map((id, i) => waiting(id, 1.5 + i * 0.5, -8 - i)),
+  { id: 'kohen', kind: 'high-priest', at: [0, 0, -8], look: [0, 2, -30], hidden: true },
 ]
 
 const lamps: Vec3 = [-7.5, 2.6, -31]
 const onStone: Vec3 = [-7.7, 0.75, -30.2]
 const stoneFoot: Vec3 = [-7.5, 0, -28.5]
-const inSouth: Vec3[] = [[-2.5, 0, -2], [-6.5, 0, -25]]
-const outSouth: Vec3[] = [[-6.5, 0, -25], [-2.5, 0, -2]]
 
 /** Tamid 3:6, 3:9, 6:1; Rambam, Temidin 3:12-13. */
 const menorahService: Service = {
@@ -287,8 +325,8 @@ const menorahService: Service = {
       id: 'enter', title: 'הכלים בידיים', stand: 'mid', look: [-4, 2.5, -20],
       quote: TAMID('3:6', 'ג, ו', 'מי שזכו בדשון מזבח הפנימי והמנורה, היו מקדימין, וארבעה כלים בידם: הטני והכוז, ושני מפתחות.'),
       moves: [
-        { actor: 'priest-a', hidden: false, via: [[-2.5, 0, -2]], to: [-3.5, 0, -18], carry: 'kuz', pose: 'hold' },
-        { actor: 'priest-b', hidden: false, via: [[2.5, 0, -2]], to: [-1, 0, -17], carry: 'teni', pose: 'hold' },
+        { actor: 'priest-a', hidden: false, to: [-3.5, 0, -18], carry: 'kuz', pose: 'hold' },
+        { actor: 'priest-b', hidden: false, to: [-1, 0, -17], carry: 'teni', pose: 'hold' },
       ],
     },
     {
@@ -297,7 +335,7 @@ const menorahService: Service = {
       moves: [
         { actor: 'priest-a', via: [[-6.5, 0, -25]], to: stoneFoot, look: lamps, pose: 'hold', carry: 'kuz' },
         // The second priest goes out: this service follows the menorah only.
-        { actor: 'priest-b', via: [[2.5, 0, -2]], to: OUT_B, carry: 'none', pose: 'stand', hidden: true },
+        { actor: 'priest-b', to: OUT_B, carry: 'none', pose: 'stand', hidden: true },
       ],
       fx: [{ k: 'flames', group: 'menorah-out', on: false }],
     },
@@ -321,9 +359,9 @@ const menorahService: Service = {
       fx: [{ k: 'group', g: 'kuz?', on: true }],
     },
     {
-      id: 'take', title: 'חוזרים אל הכוז', stand: 'menorah', look: [-8, 1.6, -29.5],
+      id: 'take', title: 'חוזרים אל הכוז', stand: 'menorah', look: [-7.6, 0, -28.8],
       quote: TAMID('6:1', 'ו, א', 'נטל את הכוז ממעלה שניה, והשתחוה, ויצא.'),
-      moves: [{ actor: 'priest-a', via: [...outSouth, OUT_A, ...inSouth], to: stoneFoot, look: lamps, carry: 'kuz', pose: 'bow' }],
+      moves: [{ actor: 'priest-a', via: [[-6.5, 0, -22], [-6.5, 0, -25]], to: stoneFoot, look: lamps, carry: 'kuz', pose: 'bow' }],
       fx: [{ k: 'group', g: 'kuz?', on: false }],
     },
   ],
@@ -341,15 +379,15 @@ const incenseService: Service = {
     {
       id: 'coals', title: 'הגחלים על המזבח', stand: 'altar', look: altarTop,
       quote: TAMID('6:2', 'ו, ב', 'מי שזכה במחתה, צבר את הגחלים על גבי המזבח, ורדדן בשולי המחתה, והשתחוה, ויצא.'),
-      moves: [{ actor: 'priest-b', hidden: false, via: [[2.5, 0, -2], [2.5, 0, -24]], to: northOfAltar, look: altarTop, carry: 'pan', pose: 'reach' }],
+      moves: [{ actor: 'priest-b', hidden: false, via: [[2.5, 0, -24]], to: northOfAltar, look: altarTop, carry: 'gold-pan', pose: 'reach' }],
       fx: [{ k: 'group', g: 'coals?', on: true }],
     },
     {
       id: 'careful', title: 'הוי זהיר', stand: 'altar', look: altarTop,
       quote: TAMID('6:3', 'ו, ג', 'ומלמדים אותו: הוי זהיר! שמא תתחיל לפניך, שלא תכוה.'),
       moves: [
-        { actor: 'priest-b', via: [[2.5, 0, -24], [2.5, 0, -2]], to: OUT_B, carry: 'none', pose: 'stand', hidden: true },
-        { actor: 'priest-a', hidden: false, via: [[-2.5, 0, -2], [-2.5, 0, -24]], to: southOfAltar, look: altarTop, carry: 'spoon', pose: 'hold' },
+        { actor: 'priest-b', via: [[2.5, 0, -24]], to: OUT_B, carry: 'none', pose: 'stand', hidden: true },
+        { actor: 'priest-a', hidden: false, via: [[-2.5, 0, -24]], to: southOfAltar, look: altarTop, carry: 'spoon', pose: 'hold' },
       ],
     },
     {
@@ -362,6 +400,114 @@ const incenseService: Service = {
       quote: TAMID('6:3', 'ו, ג', 'פרשו העם, והקטיר, והשתחוה, ויצא.'),
       moves: [{ actor: 'priest-a', pose: 'bow', look: altarTop, carry: 'none' }],
       fx: [{ k: 'smoke', at: [0, 2.15, -28.5], on: true }],
+    },
+  ],
+}
+
+const MENACHOT_11_7 = (t: string) => q('Mishnah Menachot 11:7', 'משנה, מסכת מנחות יא, ז', t)
+const TAMID_7_1 = (t: string) => TAMID('7:1', 'ז, א', t)
+
+/** Where the eight stand at the table: the two with the stacks by the stacks, the two with the bowls beyond them. */
+const SPOTS_Z = [-31.9, -30.1, -33.5, -28.6]
+const SOUTH_X = 5.9, NORTH_X = 9.15
+const facing = (x: number, z: number): Vec3 => [x, 2, z]
+const takeMoves = (move: (id: string, i: number) => Omit<Service['steps'][number]['moves'][number], 'actor'>) =>
+  TAKING.map((actor, i) => ({ actor, ...move(actor, i) }))
+const bringMoves = (move: (id: string, i: number) => Omit<Service['steps'][number]['moves'][number], 'actor'>) =>
+  BRINGING.map((actor, i) => ({ actor, ...move(actor, i) }))
+const tableLook: Vec3 = [7.5, 1.8, -30.8]
+const held = (i: number) => i < 2 ? 'loaves' : 'bazach'
+
+/** Menachot 11:7. */
+const breadService: Service = {
+  id: 'bread',
+  title: 'החלפת לחם הפנים',
+  steps: [
+    {
+      id: 'shabbat', title: 'בכל שבת', stand: 'bread-view', look: tableLook,
+      quote: q('Leviticus 24:8', 'תורה, ויקרא כד, ח', 'ביום השבת ביום השבת יערכנו'),
+      moves: [],
+    },
+    {
+      id: 'enter', title: 'ארבעה נכנסים וארבעה לפניהם', stand: 'bread-view', look: tableLook,
+      quote: MENACHOT_11_7('ארבעה כהנים נכנסין, שנים בידם שני סדרים, ושנים בידם שני בזכים. וארבעה מקדימין לפניהם, שנים לטול שני סדרים, ושנים לטול שני בזכים.'),
+      moves: [
+        ...takeMoves((_, i) => ({ hidden: false, via: [[SOUTH_X - 1.4, 0, -22]], to: [SOUTH_X, 0, SPOTS_Z[i]], look: facing(NORTH_X, SPOTS_Z[i]), carry: 'none', pose: 'stand' })),
+        ...bringMoves((_, i) => ({ hidden: false, after: 4, via: [[NORTH_X, 0, -22]], to: [NORTH_X, 0, SPOTS_Z[i]], look: facing(SOUTH_X, SPOTS_Z[i]), carry: held(i), pose: 'hold' })),
+      ],
+    },
+    {
+      id: 'places', title: 'בצפון ובדרום', stand: 'bread-view', look: tableLook,
+      quote: MENACHOT_11_7('המכניסים — עומדים בצפון, ופניהם לדרום. המוציאין — עומדים בדרום, ופניהם לצפון.'),
+      moves: [
+        ...takeMoves(() => ({ pose: 'stand' })),
+        ...bringMoves(() => ({ pose: 'hold' })),
+      ],
+    },
+    {
+      id: 'slide', title: 'אלו מושכין ואלו מניחין', stand: 'bread-view', look: tableLook,
+      quote: MENACHOT_11_7('אלו מושכין, ואלו מניחין, וטפחו של זה כנגד טפחו של זה'),
+      moves: [
+        ...takeMoves(() => ({ pose: 'reach' })),
+        ...bringMoves(() => ({ pose: 'reach', carry: 'none' })),
+      ],
+      fx: [{ k: 'group', g: 'bread', on: false }, { k: 'group', g: 'bread-slide?', on: true }],
+    },
+    {
+      id: 'always', title: 'לפני תמיד', stand: 'bread-view', look: tableLook,
+      quote: EXODUS('25:30', 'כה, ל', 'ונתת על־השלחן לחם פנים לפני תמיד'),
+      moves: [
+        ...takeMoves((_, i) => ({ pose: 'hold', carry: held(i) })),
+        ...bringMoves(() => ({ pose: 'stand' })),
+      ],
+      fx: [{ k: 'group', g: 'bread-slide?', on: false }, { k: 'group', g: 'bread', on: true }],
+    },
+    {
+      id: 'leave', title: 'יוצאים', stand: 'bread-view', look: [1, 0.5, -17],
+      quote: MENACHOT_11_7('יצאו ונתנו על השלחן של זהב שהיה באולם, הקטירו הבזכין, והחלות מתחלקות לכהנים.'),
+      moves: [
+        ...takeMoves((_, i) => ({ via: [[SOUTH_X - 1.4, 0, -22]], to: [-2.4 + i * 0.6, 0, -13 - i * 1.6], pose: 'stand' })),
+        ...bringMoves((_, i) => ({ via: [[NORTH_X, 0, -22]], to: [1.6 + i * 0.6, 0, -13 - i * 1.6], pose: 'stand' })),
+      ],
+    },
+  ],
+}
+
+/** Tamid 7:1: three hold him. The "parochet" of that Mishnah is the doorway's, so the quotes stop around it. */
+const bowService: Service = {
+  id: 'bow',
+  title: 'כהן גדול נכנס להשתחוות',
+  steps: [
+    {
+      id: 'hold', title: 'כהן גדול נכנס להשתחוות', stand: 'altar', look: [0, 0.4, -14],
+      quote: TAMID_7_1('בזמן שכהן גדול נכנס להשתחוות, שלשה אוחזין בו: אחד בימינו, ואחד בשמאלו, ואחד באבנים טובות.'),
+      // He faces west, so his right hand is north (+x); the third holds him by the stones, behind.
+      moves: [
+        { actor: 'kohen', hidden: false, to: [0, 0, -14], look: [0, 2, -30], pose: 'bow' },
+        { actor: 'take-1', hidden: false, to: [1.4, 0, -13.8], look: [1.4, 2, -30], carry: 'none', pose: 'hold' },
+        { actor: 'take-2', hidden: false, to: [-1.4, 0, -13.8], look: [-1.4, 2, -30], carry: 'none', pose: 'hold' },
+        { actor: 'take-3', hidden: false, to: [0, 0, -12.5], look: [0, 2, -30], carry: 'none', pose: 'reach' },
+      ],
+    },
+    {
+      id: 'memune', title: 'אחריו נכנס הממונה', stand: 'altar', look: [0, 0.4, -14],
+      quote: TAMID_7_1('נכנס, והשתחוה, ויצא'),
+      // The High Priest goes out with the three, and then one ordinary priest comes in.
+      moves: [
+        { actor: 'kohen', to: [0, 0, -6], pose: 'stand', hidden: true },
+        { actor: 'take-1', to: [1.4, 0, -6], pose: 'stand', hidden: true },
+        { actor: 'take-2', to: [-1.4, 0, -6], pose: 'stand', hidden: true },
+        { actor: 'take-3', to: [0, 0, -6], pose: 'stand', hidden: true },
+        { actor: 'priest-a', hidden: false, after: 3, to: [0, 0, -14], look: [0, 2, -30], carry: 'none', pose: 'bow' },
+      ],
+    },
+    {
+      id: 'brothers', title: 'אחיו הכהנים', stand: 'altar', look: [0, 0.4, -14],
+      quote: TAMID_7_1('ונכנסו אחיו הכהנים, והשתחוו, ויצאו.'),
+      moves: [
+        { actor: 'priest-a', to: [0, 0, -6], pose: 'stand', hidden: true },
+        ...BRINGING.map((actor, i) => ({ actor, hidden: false, to: [-3 + i * 2, 0, -14] as Vec3, look: [-3 + i * 2, 1, -30] as Vec3, carry: 'none' as const, pose: 'bow' as const })),
+      ],
     },
   ],
 }
@@ -387,15 +533,17 @@ export const HEICHAL: TempleScene = {
   prims: [
     ...hallPrims(), ...parochetPrims(), ...vinePrims(),
     ...menorahPrims(), ...stonePrims(), ...kuzPrims(),
-    ...tablePrims(), ...breadPrims(), ...goldAltarPrims(),
+    ...tablePrims(), ...breadPrims(), ...slidingBreadPrims(), ...goldAltarPrims(),
   ],
   flames: menorahFlames(),
   stands: [
     { id: 'door', at: [0, 3], look: [0, 4, -30], label: 'הפתח', to: ['mid'] },
-    { id: 'mid', at: [0, -14], look: [0, 3, -32], label: 'אמצע ההיכל', to: ['door', 'altar', 'menorah', 'table'] },
-    { id: 'altar', at: [0, -22], look: [0, 2, -30], label: 'מול מזבח הזהב', to: ['mid', 'menorah', 'table'] },
-    { id: 'menorah', at: [-4, -27], look: [-7.5, 2, -31], label: 'ליד המנורה', to: ['mid', 'altar', 'table'] },
-    { id: 'table', at: [4, -27], look: [7.5, 2, -31], label: 'ליד השלחן', to: ['mid', 'altar', 'menorah'] },
+    { id: 'mid', at: [0, -14], look: [0, 3, -32], label: 'מבט אל ההיכל', to: ['door', 'altar', 'menorah', 'table', 'bread-view'] },
+    { id: 'altar', at: [0, -22], look: [0, 2, -30], label: 'מבט אל מזבח הזהב', to: ['mid', 'menorah', 'table'] },
+    { id: 'menorah', at: [-4, -27], look: [-7.5, 2, -31], label: 'מבט אל המנורה', to: ['mid', 'altar', 'table'] },
+    { id: 'table', at: [4, -27], look: [7.5, 2, -31], label: 'מבט אל השלחן', to: ['mid', 'altar', 'menorah', 'bread-view'] },
+    // A little raised, over the priests, so that both sides of the table are seen.
+    { id: 'bread-view', at: [6.5, -22], look: [7.5, 1.8, -31], label: 'מבט אל השלחן, מלמעלה', to: ['mid', 'table'], lift: 3.5 },
   ],
   start: 'door',
   things: [
@@ -403,7 +551,8 @@ export const HEICHAL: TempleScene = {
     { id: 'stone', label: 'האבן ומעלותיה', at: [-7.2, 0.8, -29.2], card: 'stone', stand: 'menorah' },
     { id: 'table', label: 'השלחן ולחם הפנים', at: [7.5, 2.9, -31], card: 'table', stand: 'table' },
     { id: 'altar', label: 'מזבח הזהב', at: [0, 2.5, -28.5], card: 'altar', stand: 'altar' },
-    { id: 'parochet', label: 'הפרוכת', at: [0, 9, -39.7], card: 'parochet', stand: 'altar' },
+    { id: 'parochet', label: 'הפרוכת', at: [0, 9, -39.6], card: 'parochet', stand: 'altar' },
+    { id: 'daily', label: 'העבודה בכל יום', at: [3, 5, -24], card: 'daily', stand: 'mid' },
     // Seen from the middle of the hall: from the doorway itself it is too steep overhead.
     { id: 'door', label: 'פתח ההיכל וגפן הזהב', at: [0, 18.4, 5.9], card: 'door', stand: 'mid' },
     { id: 'walls', label: 'קירות הזהב', at: [-9.7, 9, -22], card: 'walls', stand: 'mid' },
@@ -445,7 +594,17 @@ export const HEICHAL: TempleScene = {
       quotes: [
         EXODUS('26:33', 'כו, לג', 'והבדילה הפרכת לכם בין הקדש ובין קדש הקדשים'),
         YOMA_5_1('שתי הפרכות המבדילות בין הקדש ובין קדש הקדשים, וביניהן אמה.'),
+        YOMA_5_1('החיצונה היתה פרופה מן הדרום, והפנימית מן הצפון.'),
         YOMA_5_1('רבי יוסי אומר: לא היתה שם אלא פרכת אחת בלבד'),
+      ],
+      go: { place: 'devir', label: 'להביט אל קודש הקודשים' },
+    },
+    daily: {
+      id: 'daily', title: 'מה עושים בהיכל בכל יום',
+      quotes: [
+        TEMIDIN('6:1', 'ו, א', 'ואחר כך נכנסין להיכל שני כהנים. האחד שזכה בדשון המזבח הפנימי והשני שזכה בדשון המנורה'),
+        TEMIDIN('3:12', 'ג, יב', 'כל נר שכבה מסיר הפתילה וכל השמן שבנר ומקנחו ונותן בו פתילה אחרת ושמן אחר במדה והוא חצי לוג.'),
+        EXODUS('30:7', 'ל, ז', 'והקטיר עליו אהרן קטרת סמים בבקר בבקר בהיטיבו את־הנרת יקטירנה'),
       ],
     },
     door: {
@@ -465,7 +624,7 @@ export const HEICHAL: TempleScene = {
     },
   },
   actors,
-  services: [menorahService, incenseService],
+  services: [menorahService, incenseService, breadService, bowService],
   quiz: [
     {
       q: 'באיזה צד של ההיכל עמדה המנורה?',
