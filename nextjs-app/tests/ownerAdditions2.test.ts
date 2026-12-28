@@ -55,6 +55,8 @@ const PHASE3_EPISODES: Record<string, string> = {
   '693': 'https://open.spotify.com/episode/03kxCoiasKr80gOMotIbsX',
   // 2026-12-20: the owner's episode for Rav (Abba Arikha), published 2026-11-17, was attached to his card
   '698': 'https://open.spotify.com/episode/7yirRpxtV8pW2ZZ7Y8AZUe',
+  // 2026-12-28: R. Aharon Berechiah of Modena, published and attached the same day
+  '697': 'https://open.spotify.com/episode/6VfPZn97yGt6VC8zTiiq0N',
 }
 let passed = 0
 let failed = 0
@@ -1195,7 +1197,7 @@ test('the hand-made state is clean for the rules that wait on the integration (p
   fires('has_research false in one data.json copy', (_d, e) => { e.copies[1]['694']!.has_research = false }, /694: data\.json copy 1: has_research/)
   fires('a node missing from a data.json copy', (_d, e) => { delete e.copies[0]['695'] }, /695: data\.json copy 0: no node/)
   fires('the two data.json copies differ', (_d, e) => { e.copies[1]['696']!.label = 'x' }, /696: data\.json copy 1: node label/)
-  fires('a non-empty spotify_url', (_d, e) => { e.copies[0]['697']!.spotify_url = 'https://open.spotify.com/episode/x' }, /697: data\.json copy 0: spotify_url/)
+  fires('a non-empty spotify_url', (_d, e) => { e.copies[0]['695']!.spotify_url = 'https://open.spotify.com/episode/x' }, /695: data\.json copy 0: spotify_url/)
   fires('fewer than 4 tags', (_d, e) => { e.copies[0]['688']!.tags = 'a, b, c' }, /688: data\.json copy 0: fewer than 4 tags/)
   fires('the sheet row differs from the node', (_d, e) => { e.sheet['689'][0].bio = 'x' }, /689: sheet bio/)
   fires('the sheet row is missing', (_d, e) => { e.sheet['689'] = [] }, /689: 0 rows in the sheet/)
