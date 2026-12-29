@@ -1,0 +1,269 @@
+{
+ "_about": "חכמים שנוספו לאתר ביום שבו פורסם הפרק שלהם, אחד בכל פעם, החל מ-29 בדצמבר 2026. אין להם מאמר מחקר באתר. כל טענה בתקציר וברעיון המרכזי נושאת ציטוט מילולי ממקור שנקרא בפועל: ערך ויקיפדיה (עם מזהה דף וגרסה), דף סרוק של ספר (עם מספר העמוד) או טקסט בספריא.",
+ "_method": "הציטוטים מהרשת נבדקו במכונה כתת-מחרוזת של הנוסח שנמשך; הציטוטים מהסריקות הועתקו ביד מהעמוד ונקראו שוב, אות באות, בידי קורא שני שלא כתב את הכרטיס. ציטוט מסריקה משמיט רק את סימוני ההערות. rebuild_data_from_csv.py לא הורץ.",
+ "sages": [
+  {
+   "id": "723",
+   "label": "רבי שבתי דונולו",
+   "episode_title": "רבי שבתי דונולו - כיצד מתגלה צלם אלהים במעשיו של האדם?",
+   "episode": "https://open.spotify.com/episode/10G1L56SIZqjWxOjmeDl4L",
+   "published": "2026-12-29",
+   "sheet_row": 722,
+   "en": {
+    "label": "Rabbi Shabbetai Donnolo",
+    "bio": "Rabbi Shabbetai ben Avraham, a physician known as Donnolo, was born in 913 in the town of Oria in southern Italy. On 9 Tammuz 4685 (925) he was captured and carried off from his town by a force of Ishmaelites (Arabs), and ten of its rabbis were killed, among them his relative Rabbi Chasadiah ben Rabbi Chananel. By his own account he was ransomed in Taranto with his parents’ money at the age of twelve, and his parents and relatives were carried off to Palermo and to Africa. Afterwards he toiled to learn the science of medicine and the science of the stars and constellations, and copied for himself books of the early sages of Israel. He sought wisdom also in the books of the sages of the nations and with a sage from Babylon, and found that on the stars they agreed with the books of Israel. He wrote Chachmoni, a commentary on Sefer Yetzirah, and Sefer HaMerkachot, a medical book in Hebrew with recipes for preparing 120 remedies. In his commentary on tractate Eruvin, Rashi sets out the order in which the heavenly bodies serve the hours, and writes that Rabbi Shabbetai the physician explained well in his book Chachmoni why they were arranged in this way.",
+    "core_concept": "In his commentary on the verse “Let us make man in our image, after our likeness” he teaches that the image and the likeness are not a likeness of facial features but a likeness to the work of God and the work of the world, and even in this man resembles God only in the smallest measure: as God gives bread to all flesh, so man provides for his household, and as the Creator built the world, so man can build, sow and plant, but with toil, and all by the will of the Creator. He compares the human body to the world: the skull is like the firmament of heaven, and the two eyes resemble the sun and the moon. A good and an evil inclination were given to man for his good and for his harm, to test him; without the evil inclination he would neither build nor plant, for fear of death. If he uses it in the fear of God and without sin, that is for his good, and if in sin, for his harm. And to human beings, unlike the animals, God gave understanding and the ability to hold themselves back from doing evil, and for this they are held accountable."
+   },
+   "ru": {
+    "label": "Рабби Шабтай Донноло",
+    "bio": "Рабби Шабтай бен Авраам, врач, прозванный Донноло, родился в 913 году в городе Ория на юге Италии. 9 тамуза 4685 года (925) он был захвачен в плен и уведён из своего города войском измаильтян (арабов), и десять раввинов города были убиты, среди них родственник Донноло рабби Хасадия бен рабби Хананель. По его словам, в возрасте двенадцати лет он был выкуплен в Таранто на деньги своих родителей, а родителей и родственников увели в Палермо и в Африку. Затем он упорно трудился, изучая науку врачевания и науку о звёздах и созвездиях, и переписывал для себя книги древних мудрецов Израиля. Он искал мудрость также в книгах мудрецов других народов и у мудреца из Вавилонии и нашёл, что в науке о звёздах они согласны с книгами Израиля. Он написал «Хахмони», комментарий к «Сефер йецира», и «Сефер ха-Меркахот», медицинскую книгу на иврите с рецептами приготовления 120 лекарств. В комментарии к трактату Эрувин Раши приводит порядок, в котором светила сменяются по часам, и пишет, что врач рабби Шабтай хорошо разъяснил в своей книге «Хахмони», почему они расположены именно так.",
+    "core_concept": "В толковании на стих «Сотворим человека по образу Нашему, по подобию Нашему» он учит, что образ и подобие — это не сходство черт лица, а подобие деяниям Бога и устройству мира, и даже в этом человек походит на Бога лишь в самой малой мере: как Бог даёт хлеб всякой плоти, так человек кормит своих домочадцев, и как Творец построил мир, так человек может строить, сеять и сажать, но с трудом, и всё по воле Творца. Он сравнивает тело человека с миром: череп подобен небесному своду, а два глаза — солнцу и луне. Доброе и дурное побуждения даны человеку на благо и во вред, чтобы испытать его; без дурного побуждения он не строил бы и не сажал из страха смерти. Если он пользуется им в страхе перед Богом и без греха, это ему во благо, а если с грехом — во вред. А людям, в отличие от животных, Бог дал разумение и возможность удерживать себя от зла, и потому с них спрашивается."
+   },
+   "node": {
+    "id": "723",
+    "label": "רבי שבתי דונולו",
+    "era": "913–אחרי 982",
+    "era_key": "rishonim",
+    "era_label": "ראשוני איטליה",
+    "field": "מחשבת ישראל, רפואה, אסטרונומיה",
+    "location": "אוריה; דרום איטליה",
+    "bio": "רבי שבתי בן אברהם הרופא, המכונה דונולו, נולד בשנת 913 בעיר אוריה שבדרום איטליה. בט׳ בתמוז ד׳תרפ״ה (925) נשבה והוגלה מעירו בידי חיל ישמעאלים, ועשרה מרבניה נהרגו, ובהם קרובו רבי חסדיה בן רבי חננאל. לדבריו נפדה בטרנטו בממון הוריו, בן שתים־עשרה, והוריו וקרוביו הוגלו לפלרמו ולאפריקה. אחר כך יגע ללמוד את חכמת הרפואה ואת חכמת הכוכבים והמזלות, והעתיק לעצמו ספרים של חכמי ישראל הקדמונים. הוא חיפש חכמה גם בספרי חכמי האומות ואצל חכם מבבל, ומצא שהם מסכימים בחכמת הכוכבים עם ספרי ישראל. הוא חיבר את ״חכמוני״, פירוש לספר יצירה, ואת ״ספר המרקחות״, ספר רפואה בעברית ובו מרשמים להכנת 120 תרופות. רש״י, בפירושו למסכת עירובין, מונה את סדר הכוכבים המשמשים בשעות, וכותב שרבי שבתי הרופא פירש היטב בספר חכמוני שלו למה נסדרו כך.",
+    "central_idea": "בפירושו לפסוק ״נעשה אדם בצלמנו כדמותנו״ הוא מלמד שהצלם והדמות אינם תואר פנים אלא דמות מעשה אלהים ומעשה העולם, וגם בזה דומה האדם לאלהים רק במעט מן המעט: כמו שהאלהים נותן לחם לכל בשר, כן האדם מכלכל את בני ביתו, וכמו שהבורא עשה את בניין העולם, כן האדם יכול לבנות, לזרוע ולנטוע, אך ביגיעה, והכול ברצון הבורא. הוא משווה את גוף האדם לעולם: גלגולת הראש כמו רקיע השמים, ושתי העיניים דומות לחמה וללבנה. יצר טוב ויצר רע ניתנו לאדם לטובתו ולרעתו, כדי לנסותו; בלי יצר הרע לא היה בונה ולא נוטע, מפני פחד המוות. אם ישתמש בו ביראת ה׳ ובלא חטא, זו טובתו, ואם בחטא, זו רעתו. ולבני אדם, בשונה מן החיות, נתן האל דעה ורשות לעצור את עצמם מלעשות רע, ועל כן הם מתחייבים.",
+    "tags": "ספר חכמוני, ספר יצירה, צלם אלהים, עולם קטן, רפואה, אסטרונומיה, איטליה",
+    "chapter_type": "דמות",
+    "spotify_url": "https://open.spotify.com/episode/10G1L56SIZqjWxOjmeDl4L",
+    "birth_year": 913,
+    "death_year": 982,
+    "date_precision": "exact",
+    "has_research": false
+   },
+   "sources": [
+    {
+     "kind": "scan",
+     "title": "ספר חכמוני, בתוך Il commento di Sabbatai Donnolo sul Libro della creazione, מהדורת ד׳ קאסטילי, פירנצה 1880 (תרמ״א)",
+     "url": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo"
+    },
+    {
+     "kind": "wikipedia",
+     "title": "שבתי דונולו – ויקיפדיה העברית",
+     "url": "https://he.wikipedia.org/wiki/שבתי_דונולו",
+     "pageid": 52512,
+     "rev": 41618976
+    },
+    {
+     "kind": "wikipedia",
+     "title": "Shabbethai Donnolo – Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Shabbethai_Donnolo",
+     "pageid": 8598480,
+     "rev": 1364909191
+    },
+    {
+     "kind": "sefaria",
+     "title": "רש״י לעירובין נו ע״א, דפוס וילנא, ספריא",
+     "url": "https://www.sefaria.org/Rashi_on_Eruvin.56a"
+    }
+   ],
+   "support": [
+    {
+     "claim": "השנים; רופא; אוריה; איטליה",
+     "quote": "רבי שבתי דונולו (913–אחרי 982) היה רופא וחכם סוד יהודי-איטלקי מהעיר אוריה בחבל אפוליה שבדרום איטליה.",
+     "source": "https://he.wikipedia.org/wiki/שבתי_דונולו",
+     "rev": 41618976
+    },
+    {
+     "claim": "נולד באוריה",
+     "quote": "Donnolo was born in Oria, Apulia.",
+     "source": "https://en.wikipedia.org/wiki/Shabbethai_Donnolo",
+     "rev": 1364909191
+    },
+    {
+     "claim": "שמו, שם אביו וכינויו",
+     "quote": "אני שבתי בר אברהם המכונה שמי דונולו הרופא",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "הקדמה, עמ׳ 3"
+    },
+    {
+     "claim": "הגלייתו מעירו; התאריך",
+     "quote": "והגלתי מעיר אורס ארץ מולדתי על ידי חיל ישמעאלים בשני בשבת בשעה רביעית ליום בכוכב מאדים בט׳ ימים לירח תמוז בשנת ארבעת אלפים ושש מאות ושמונים וחמש לבריאת עולם",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "הקדמה, עמ׳ 3"
+    },
+    {
+     "claim": "נשבה בידי ערבים",
+     "quote": "נשבה דונולו בידי ערבים מהשושלת הפאטמית שכבשו את עיר מולדתו אוריה",
+     "source": "https://he.wikipedia.org/wiki/שבתי_דונולו",
+     "rev": 41618976
+    },
+    {
+     "claim": "ט׳ בתמוז ד׳תרפ״ה הוא 925",
+     "quote": "(בט' בתמוז ד'תרפ\"ה, 4 ביולי 925)",
+     "source": "https://he.wikipedia.org/wiki/שבתי_דונולו",
+     "rev": 41618976
+    },
+    {
+     "claim": "עשרת הרבנים; קרובו רבי חסדיה",
+     "quote": "ונהרגו עשרה רבנים חכמים וצדיקים זכרם לברכה, ר׳ חסדיה ב״ר חננאל הגדול הצדיק זצ״ל קרובינו קרוב לזקני הנקרא ר׳ יואל נ״ע",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "הקדמה, עמ׳ 3"
+    },
+    {
+     "claim": "הפדיון; גלות המשפחה",
+     "quote": "ואני שבתי נפדתי בטרנטו מממון אבותי בן י״ב שנה, והגלו את אבותי ואת קרובי בארץ פלרמו ובארץ אפריקיא",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "הקדמה, עמ׳ 3"
+    },
+    {
+     "claim": "לימוד הרפואה והכוכבים; ההעתקה",
+     "quote": "על כן יגעתי מאד להתלמד ולהבין חכמת הרפואה וחכמת הכוכבים והמזלות, וכתבתי לי ספרים מספרי חכמי ישראל הקדמונים ז״ל",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "הקדמה, עמ׳ 4"
+    },
+    {
+     "claim": "ספרי חכמי האומות",
+     "quote": "ולא שלותי עד אשר כתבתי ספרי חכמי יון ומקדון בכתבם ובלשונם ופירושם, וגם מספרי חכמי בבל והודו",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "הקדמה, עמ׳ 4"
+    },
+    {
+     "claim": "החכם מבבל",
+     "quote": "ואחרי כן מצאתי גוי אחד חכם מבבל ושמו בגדש, והיה יודע חכמת הכוכבים והמזלות לרוב מאד",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "הקדמה, עמ׳ 5"
+    },
+    {
+     "claim": "הסכמה עם ספרי ישראל",
+     "quote": "וחקרתי אותם ומצאתים שוים בכל דבר חכמת הכוכבים והמזלות עם ספרי ישראל",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "הקדמה, עמ׳ 4"
+    },
+    {
+     "claim": "חכמת החכם מבבל מסכמת עם ספרי ישראל",
+     "quote": "וכל חכמתו היתה מסכמת עם בריתא דשמואל ועם כל ספרי ישראל",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "הקדמה, עמ׳ 5"
+    },
+    {
+     "claim": "חכמוני הוא פירוש לספר יצירה",
+     "quote": "ספרו של הרב דונולו, \"חכמוני\", נכתב כפירוש על ספר יצירה.",
+     "source": "https://he.wikipedia.org/wiki/שבתי_דונולו",
+     "rev": 41618976
+    },
+    {
+     "claim": "ספר המרקחות",
+     "quote": "\"ספר המרקחות\" של הרב דונולו, שהודפס מכתב יד נדיר באמצע המאה ה-19, מכיל מרשמים להכנת 120 תרופות. כמו \"חכמוני\", גם ספר זה כתוב בעברית.",
+     "source": "https://he.wikipedia.org/wiki/שבתי_דונולו",
+     "rev": 41618976
+    },
+    {
+     "claim": "ספר רפואה",
+     "quote": "הרב שכתב את ספר הרפואה העברי הראשון על אדמת אירופה הנוצרית",
+     "source": "https://he.wikipedia.org/wiki/שבתי_דונולו",
+     "rev": 41618976
+    },
+    {
+     "claim": "רש״י על חכמוני וסדר הכוכבים",
+     "quote": "ור' שבתי דטל\"ו הרופא זצ\"ל פירשו היטב בספר חכמוני שלו למה נסדרו הכוכבים בענין זה",
+     "source": "https://www.sefaria.org/Rashi_on_Eruvin.56a",
+     "where": "רש״י עירובין נו ע״א, ד״ה ואין תקופה מושכת מחברתה, דפוס וילנא"
+    },
+    {
+     "claim": "צלם ודמות: מעשה ולא תואר פנים",
+     "quote": "וזה הצלם והדמות שאמר ה׳ יתברך לעולמו אינו דמות תאר פנים, כי אם בדמות מעשה אלהים ומעשה העולם",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "חלק ראשון, עמ׳ 16"
+    },
+    {
+     "claim": "רק במעט מן המעט",
+     "quote": "וברוב דברים ידמה האדם כמעט מזער לאלהים לפי מעוט הכח וקוצר החיים שנתן לו האלהים",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "חלק ראשון, עמ׳ 17"
+    },
+    {
+     "claim": "לחם לכל בשר",
+     "quote": "וכמו שהאלהים מספיק ונותן לחם לכל בשר כן האדם מכלכל בני ביתו ומשרתיו ובהמתו",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "חלק ראשון, עמ׳ 16"
+    },
+    {
+     "claim": "בניין העולם; ביגיעה וברצון הבורא",
+     "quote": "וכמו שהבורא עשה בנין העולם ומוסדות הארץ ונטיית הרקיע ומקוה הימים, כן האדם יוכל לבנות וליסד ולקרות ולהקוות ולזרוע ולצמיח ולנטוע ולעשות, אך ביגיעה ותלאה והכל ברצון הבורא",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "חלק ראשון, עמ׳ 16"
+    },
+    {
+     "claim": "הראש כרקיע",
+     "quote": "דמהו לעולם כן, עשה לו גלגלת הראש כמו רקיע השמים",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "חלק ראשון, עמ׳ 19"
+    },
+    {
+     "claim": "העיניים כחמה ולבנה",
+     "quote": "וכמו שנתן ברקיע השמים שני מאורות וחמשה כוכבים כן בראש האדם שתי עינים, עין הימנית דומה לחמה, ועין השמאלית דומה ללבנה",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "חלק ראשון, עמ׳ 19"
+    },
+    {
+     "claim": "היצר, ולמה ניתן",
+     "quote": "הוסיף על האדם יצר טוב ויצר רע לטובתו ולרעתו כדי לבחנו ולנסותו בין טוב ובין רע וכדי להתאוות לבנות ולנטוע",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "חלק ראשון, עמ׳ 17"
+    },
+    {
+     "claim": "בלי יצר הרע לא היה בונה",
+     "quote": "שאם לא היה מוסיף עליו יצרו הרע על יצרו הטוב לא היה עוסק בפריה ורביה מפני פחד המות, ולא היה מתאוה לקנות קנין ומקנה, ולא היה בונה בנין ולא נוטע נטיעה ולא זורע",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "חלק ראשון, עמ׳ 18"
+    },
+    {
+     "claim": "השימוש ביצר ביראת ה׳",
+     "quote": "כי אם להשתמש ביצרו הרע בדברים הנולדים והבאים מכח יצר הרע לעשותם ביראת ה׳ בלא חטא ובלא פשע מאומה זו היא טובתו, אשריו ואשרי יולדתו, ואם בחטא ופשע זו היא רעתו",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "חלק ראשון, עמ׳ 18"
+    },
+    {
+     "claim": "דעה ורשות",
+     "quote": "וכמו שעשה האל עופות ודגים וחיות ובהמות אכזרים שטורפים זה לזה ואוכלים ובולעים זה לזה ואחרים רחמנים ותמימים מלעשות רע זה לזה, כן עשה בני אדם, אך לבני אדם נתן דעה ורשות לעצור עצמם מלעשות רע ועל זה מתחייבין",
+     "source": "https://archive.org/details/CAS239MIlCommentoDiSabbataiDonnolo",
+     "where": "חלק ראשון, עמ׳ 20"
+    }
+   ],
+   "terms_added": {
+    "en": {
+     "אוריה": "Oria",
+     "דרום איטליה": "southern Italy",
+     "ספר חכמוני": "Sefer Chachmoni",
+     "צלם אלהים": "the image of God",
+     "עולם קטן": "the human being as a small world"
+    },
+    "ru": {
+     "אוריה": "Ория",
+     "דרום איטליה": "юг Италии",
+     "ספר חכמוני": "«Сефер Хахмони»",
+     "צלם אלהים": "образ Божий",
+     "עולם קטן": "человек как малый мир"
+    }
+   },
+   "gazetteer_added": {
+    "key": "אוריה",
+    "lat": 40.5,
+    "lng": 17.633,
+    "source": "prop=coordinates של הערך \"אוריה (עיר)\" בוויקיפדיה העברית, מזהה דף 2038143, גרסה 44075814. לאף חכם אחר אין המילה אוריה במקום, ולכן שום סמן לא זז."
+   },
+   "counts": {
+    "sages_before": 552,
+    "sages_after": 553,
+    "links_added": 0
+   },
+   "notes": [
+    "המקורות חלוקים בפדיונו: ויקיפדיה העברית אומרת שנפדה בידי הקהילה היהודית בטאראנטו, האנגלית אומרת שקרוביו פדו אותו באוטרנטו. הכרטיס הולך אחרי לשונו שלו: ״נפדתי בטרנטו מממון אבותי״ (״טרנטו״ הוא תיקון המהדיר; בכתבי היד ״טרטנו״, ובכתב יד אחד ״נפרדתי״). שני כתבי יד גורסים ״והוגלתה״ עיר אורס, במקום ״והגלתי״.",
+    "השנים 913 ו״אחרי 982״ הן של ויקיפדיה העברית; birth_year 913 ו-death_year 982 כמו אצל 693 (״לאחר 1626״): 982 היא השנה האחרונה הידועה, שבה כתב חיבור, ולא שנת פטירה. ההקדמה עצמה נותנת גיל שתים עשרה בשנת ד׳תרפ״ה.",
+    "שמו בדפוס וילנא של רש״י משובש (״דטל״ו״); הזיהוי לפי ״הרופא״ ו״ספר חכמוני שלו״, ולפי ויקיפדיה.",
+    "״ר׳ אוריאל רבי הצדיק״ (הקדמה, עמ׳ 3) יכול להתפרש כמורו; הכרטיס אינו קובע זאת.",
+    "ספר המרקחות: 120 התרופות על פי ויקיפדיה העברית בלבד; האנגלית קוראת לו ספר היקר, ומדברת על מה שנותר ממנו.",
+    "קריאה שנייה: כל הציטוטים מן הסריקות הושוו אות באות, בלי טעות העתקה; שני מקומות ברעיון המרכזי שקיצרו הסתייגות שלו (״כמעט מזער״, ״לטובתו ולרעתו״) תוקנו.",
+    "הושמטו: היכרותו עם נילוס מרוסאנו, היותו רופא חצר, ישיבתו במודינה ותארוך ספר המרקחות ל-970: בדוח המחקר הם באים בלי מקור שנבדק כאן.",
+    "לא נרשם קשר לרוסטר. מה שהמקורות אומרים: רש״י (594) מביא את חכמוני בעירובין נו ע״א, ומדרש לקח טוב מביא את דבריו בבראשית א."
+   ]
+  }
+ ]
+}

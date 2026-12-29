@@ -66,6 +66,7 @@
     "test:places": "tsx tests/placeRefinements.test.ts",
     "test:podcast": "tsx tests/podcastAdditions.test.ts",
     "test:podcast2": "tsx tests/podcastAdditions2.test.ts",
+    "test:dailysages": "tsx tests/dailySages.test.ts",
     "test:episodelinks": "tsx tests/episodeLinks.test.ts",
     "test:yochanan": "tsx tests/yochananCard.test.ts",
     "test:descriptionlinks": "tsx tests/descriptionLinks.test.ts",
