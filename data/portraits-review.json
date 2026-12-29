@@ -3861,6 +3861,19 @@
     280
    ],
    "note": "איור: זקן עם זקן לבן ומטפחת ראש יושב ומלמד ארבעה תלמידים, ברקע בית המקדש. החיתוך על ראשו וכתפיו של הדמות המרכזית בלבד (היד המורמת בפנים); נבדק ברינדור ל-384: ראש שלם, בלי טקסט או כוכב."
+  },
+  "723": {
+   "label": "רבי שבתי דונולו",
+   "episode": "10G1L56SIZqjWxOjmeDl4L",
+   "title": "רבי שבתי דונולו - כיצד מתגלה צלם אלהים במעשיו של האדם?",
+   "image": "1dfc11780e5aa648a91d9579",
+   "kind": "illustration",
+   "crop": [
+    115,
+    18,
+    290
+   ],
+   "note": "one figure, writing at night with a reed pen; mortar, herbs and an oil lamp on the table; the crop holds his head and shoulders, clear of the window"
   }
  },
  "_left_out": {
@@ -6044,12 +6057,6 @@
     265
    ],
    "image": "5a977eb95d3c551379eb2885"
-  },
-  "723": {
-   "label": "רבי שבתי דונולו",
-   "episode": "",
-   "reason": "no-episode",
-   "note": "app link not resolved: https://spotifycreators-web.app.link/e/1mcxPFf4yQb"
   }
  }
 }
