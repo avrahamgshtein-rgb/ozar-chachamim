@@ -4,6 +4,7 @@ import { LOCALES } from '@/lib/i18n'
 import { localeAlternates } from '@/lib/siteMetadata'
 import { SITE_URL } from '@/lib/siteUrl'
 import { kidsBookSitemapPaths } from '@/lib/kidsBooks'
+import { beitMidrashSitemapPaths } from '@/lib/beitMidrash'
 
 // When the pages' content was last built. A module constant, not `new Date()`
 // inside the function: the sitemap is prerendered at build time, so the date is
@@ -63,6 +64,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // The reading edition of the books: nothing while KIDS_BOOKS_INDEXED (lib/kidsBookLinks.ts) is false, as it is
   // now; the one switch also lets the Hebrew reader pages be indexed.
   for (const path of kidsBookSitemapPaths()) entries.push({ url: `${SITE_URL}${path}`, lastModified, changeFrequency: 'monthly', priority: 0.5 })
+  // The study pages of בית המדרש, Hebrew only: nothing while BEIT_MIDRASH_REVIEWED (lib/beitMidrash.ts) is false,
+  // as it is now, because the explanations and questions are still our draft.
+  for (const path of beitMidrashSitemapPaths()) entries.push({ url: `${SITE_URL}${path}`, lastModified, changeFrequency: 'monthly', priority: 0.5 })
 
   // Sage pages — the substantive, indexable content of the site.
   for (const sage of getAllSages()) {

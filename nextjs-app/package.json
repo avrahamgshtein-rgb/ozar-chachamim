@@ -79,7 +79,8 @@
     "test:kidsbookslib": "tsx tests/kidsBooksLib.test.ts",
     "test:kidsbooksreader": "tsx tests/kidsBooksReader.test.ts",
     "test:kidsbooksentry": "tsx tests/kidsBooksEntry.test.ts",
-    "test:weekly-relations": "tsx tests/weeklyRelations20261227.test.ts"
+    "test:weekly-relations": "tsx tests/weeklyRelations20261227.test.ts",
+    "test:beitmidrash": "tsx tests/beitMidrash.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",
