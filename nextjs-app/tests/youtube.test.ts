@@ -155,12 +155,12 @@ test('R. Eliyahu de Vidas and R. Aharon Berechiah of Modena have the three verif
   }
 })
 
-test('the Shach’s Hebrew page has the full film "The Lost Daughter of the Shach" (31 December 2026)', () => {
+test('the Shach’s page has the full film "The Lost Daughter of the Shach" in each language (31 December 2026)', () => {
   assert.equal(getYoutubeEntry('83')?.label, labels.get('83'))
   assert.deepEqual(sageVideos('83', 'he').map(v => v.id), ['QoaRG3MnHuo'])
   // his English and Russian study videos stay first in their languages
-  assert.equal(sageVideos('83', 'en')[0]?.id, '_w9R_rFvReU')
-  assert.equal(sageVideos('83', 'ru')[0]?.id, 'OlCwbut_kfc')
+  assert.deepEqual(sageVideos('83', 'en').map(v => v.id), ['_w9R_rFvReU', 'bLNMp7PcR2U'])
+  assert.deepEqual(sageVideos('83', 'ru').map(v => v.id), ['OlCwbut_kfc', '4jKWL7GaulQ'])
 })
 
 test('a lesson on a weekly portion is not a sage’s video', () => {
