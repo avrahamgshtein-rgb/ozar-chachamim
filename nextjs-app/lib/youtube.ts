@@ -58,7 +58,9 @@ export const embedUrl = (id: string, locale: Locale) =>
 
 export function durationLabel(seconds: number): string {
   if (!seconds || seconds < 1) return ''
-  const m = Math.floor(seconds / 60)
+  const h = Math.floor(seconds / 3600)
+  const m = Math.floor((seconds % 3600) / 60)
   const s = Math.round(seconds % 60)
-  return `${m}:${String(s).padStart(2, '0')}`
+  const ss = String(s).padStart(2, '0')
+  return h ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`
 }

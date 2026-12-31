@@ -1084,11 +1084,23 @@
   },
   "83": {
    "label": "רבי שבתאי הכהן (הש\"ך)",
+   "he": [
+    {
+     "id": "QoaRG3MnHuo",
+     "title": "בת הש\"ך האבודה | הסרט השלם",
+     "seconds": 5916
+    }
+   ],
    "en": [
     {
      "id": "_w9R_rFvReU",
      "title": "Rabbi Shabbetai HaKohen  – The Man Who Turned the Shulchan Aruch into an Intellectual Battlefield",
      "seconds": 389
+    },
+    {
+     "id": "bLNMp7PcR2U",
+     "title": "The Lost Daughter of the Shach | Full Film",
+     "seconds": 5916
     }
    ],
    "ru": [
@@ -1096,6 +1108,11 @@
      "id": "OlCwbut_kfc",
      "title": "Рабби Шабтай ха-Коэн (Шах) — человек, превративший «Шульхан Арух» в интеллектуальное поле битвы",
      "seconds": 451
+    },
+    {
+     "id": "4jKWL7GaulQ",
+     "title": "Потерянная дочь Шаха | Фильм целиком",
+     "seconds": 5916
     }
    ]
   },

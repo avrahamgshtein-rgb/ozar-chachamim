@@ -1,7 +1,30 @@
 {
- "_about": "Official owner uploads independently verified and not in the checked-in playlist snapshot (original verification 2026-12-04). 2026-12-27: added 18 videos for sages 717–722, verified by exact publication titles, owner handle and channel ID, oEmbed and public watch-page player metadata (lengthSeconds); language mapped from the independently identified publication variants and matching titles and descriptions, confirmed in the neutral English watch-page UI for all 18. The YouTube Data API was unavailable (403); defaultLanguage was not read, and no playback test is implied. 2026-12-28: added 3 videos each for sages 647 and 697, verified by the publication reports of 2026-12-27 and 2026-12-28, oEmbed (title, owner handle) and the public watch page (channel ID, listed, lengthSeconds); language is that of the published title and of the report; no playback test is implied. 2026-12-29: added 3 videos for sage 723, verified by the publication report of 2026-12-29.",
+ "_about": "Official owner uploads independently verified and not in the checked-in playlist snapshot (original verification 2026-12-04). 2026-12-27: added 18 videos for sages 717–722, verified by exact publication titles, owner handle and channel ID, oEmbed and public watch-page player metadata (lengthSeconds); language mapped from the independently identified publication variants and matching titles and descriptions, confirmed in the neutral English watch-page UI for all 18. The YouTube Data API was unavailable (403); defaultLanguage was not read, and no playback test is implied. 2026-12-28: added 3 videos each for sages 647 and 697, verified by the publication reports of 2026-12-27 and 2026-12-28, oEmbed (title, owner handle) and the public watch page (channel ID, listed, lengthSeconds); language is that of the published title and of the report; no playback test is implied. 2026-12-29: added 3 videos for sage 723, verified by the publication report of 2026-12-29. 2026-12-31: added the owner's full film on the Shach (83), Hebrew, 1:38:36, at the owner's request; verified by oEmbed (title, owner) and the public watch page (length); it plays. The English and Russian editions of the same film were added the same day, verified the same way.",
  "channel_id": "UCzTbziZCqE5QD7yZvNWFy0A",
  "sages": {
+  "83": {
+   "label": "רבי שבתאי הכהן (הש\"ך)",
+   "videos": [
+    {
+     "id": "QoaRG3MnHuo",
+     "lang": "he",
+     "seconds": 5916,
+     "title": "בת הש\"ך האבודה | הסרט השלם"
+    },
+    {
+     "id": "bLNMp7PcR2U",
+     "lang": "en",
+     "seconds": 5916,
+     "title": "The Lost Daughter of the Shach | Full Film"
+    },
+    {
+     "id": "4jKWL7GaulQ",
+     "lang": "ru",
+     "seconds": 5916,
+     "title": "Потерянная дочь Шаха | Фильм целиком"
+    }
+   ]
+  },
   "556": {
    "label": "ברוריה",
    "videos": [
