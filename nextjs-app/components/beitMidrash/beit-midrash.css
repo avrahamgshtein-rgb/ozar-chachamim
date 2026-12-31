@@ -1,0 +1,103 @@
+/* The study pages of בית המדרש (app/[locale]/beit-midrash). The daf is parchment with dark ink in both
+   themes, the voices keep their three colours; everything else follows the site's theme tokens. */
+
+/* ── the bookshelf ─────────────────────────────────────────── */
+.bm-shelf { display: flex; gap: 0.375rem; align-items: flex-end; overflow-x: auto; list-style: none; border-bottom: 10px solid #4a361b; }
+.bm-shelf > li {
+  flex: 1 0 8.25rem; min-height: 150px; display: flex; flex-direction: column; gap: 0.5rem;
+  padding: 1rem 0.75rem; border-radius: 4px 4px 0 0; background: #4b2a1c; color: #ecdcc0; font-size: 0.875rem; line-height: 1.4;
+}
+.bm-shelf > li:nth-child(7n + 2) { background: #27392f; min-height: 165px; }
+.bm-shelf > li:nth-child(7n + 3) { background: #2c3448; }
+.bm-shelf > li:nth-child(7n + 4) { background: #4a3a1d; min-height: 172px; }
+.bm-shelf > li:nth-child(7n + 5) { background: #3d2438; }
+.bm-shelf > li:nth-child(7n + 6) { background: #203b40; min-height: 160px; }
+.bm-shelf > li:nth-child(7n) { background: #432222; }
+.bm-shelf > li.bm-open { min-height: 192px; background: #7a2f1b; }
+.bm-shelf b { font: 700 1.1875rem/1.15 'Frank Ruhl Libre', Georgia, serif; color: #fff3d6; }
+.bm-shelf em { margin-top: auto; font-style: normal; font-weight: 600; color: #ffd97a; }
+
+/* ── tabs, the two ways of learning, the voices ────────────── */
+.bm-switch { min-height: 44px; padding: 0.5rem 1.125rem; border-radius: 0.5rem; color: rgb(var(--ink-100-rgb)); }
+.bm-switch[aria-selected='true'],
+.bm-switch[aria-pressed='true'] { background: rgb(var(--gold-500-rgb)); color: rgb(var(--ink-900-rgb)); font-weight: 600; }
+
+.bm-voice {
+  min-height: 48px; padding: 0.4375rem 0.875rem; border-radius: 0.5rem; text-align: start; line-height: 1.25;
+  border: 1px solid rgb(var(--ink-500-rgb) / 0.35); background: rgb(var(--ink-800-rgb)); color: rgb(var(--ink-100-rgb));
+}
+.bm-voice small { font-size: 0.8125rem; color: rgb(var(--ink-200-rgb)); }
+.bm-voice[aria-pressed='true'] { color: #fff; }
+.bm-voice[aria-pressed='true'] small { color: #fff; }
+.bm-voice.bm-amo[aria-pressed='true'] { background: #a84d07; }
+.bm-voice.bm-ris[aria-pressed='true'] { background: #1d7440; }
+.bm-voice.bm-ach[aria-pressed='true'] { background: #1f6797; }
+
+/* ── the daf ───────────────────────────────────────────────── */
+.bm-daf {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 1.375rem 2rem;
+  padding: clamp(1.125rem, 3vw, 2.25rem); border: 1px solid #c9b483;
+  background: #f6eedb; color: #241b10; font-family: 'Frank Ruhl Libre', David, 'Times New Roman', serif;
+}
+.bm-top { grid-column: 1 / -1; max-width: 42em; margin-inline: auto; text-align: center; font-size: clamp(1.25rem, 2.4vw, 1.5625rem); line-height: 1.65; font-weight: 500; }
+.bm-top h3 { font-size: 1.875rem; margin-bottom: 0.375rem; }
+.bm-com { min-width: 0; border-top: 2px solid #241b10; padding-top: 0.75rem; font-size: 1.125rem; line-height: 1.75; text-align: justify; }
+.bm-com.bm-main { font-size: 1.1875rem; }
+.bm-com h3 { font-size: 1.25rem; margin-bottom: 0.375rem; text-align: start; }
+.bm-com p + p { margin-top: 0.5rem; }
+.bm-daf mark { background: #f0cf7c; color: #241b10; padding-inline: 2px; }
+.bm-v { transition: background-color 0.2s, color 0.2s; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.bm-lit .bm-v { color: #75634a; }
+.bm-lit .bm-v.bm-on { color: #fff; padding-block: 2px; }
+.bm-lit .bm-v.bm-on.bm-amo { background: #a84d07; }
+.bm-lit .bm-v.bm-on.bm-ris { background: #1d7440; }
+.bm-lit .bm-v.bm-on.bm-ach { background: #1f6797; }
+.bm-ab { display: inline; border-bottom: 1px dotted currentColor; font: inherit; color: inherit; line-height: inherit; cursor: pointer; }
+/* the site's gold ring is too faint on parchment */
+:root .bm-daf :focus-visible { outline-color: #241b10; }
+
+.bm-tip {
+  position: fixed; z-index: 60; max-width: 15rem; padding: 0.4375rem 0.75rem; border-radius: 0.5rem;
+  background: #0a0806; color: #fff3d6; border: 1px solid #c9973a; font-size: 0.9375rem; pointer-events: none;
+}
+.bm-tip-closed { visibility: hidden; left: 0; top: 0; }
+
+/* "עיון": the explanations step aside, the texts and the questions stay */
+.bm-iyun .bm-ex { display: none; }
+.bm-note-print { display: none; }
+
+/* ── the maze ──────────────────────────────────────────────── */
+.bm-maze { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 1.75rem; align-items: center; margin-block: 1.375rem 2rem; }
+.bm-maze svg { display: block; width: 100%; height: auto; background: #16301f; touch-action: manipulation; }
+
+@media (max-width: 760px) {
+  .bm-daf, .bm-maze { grid-template-columns: minmax(0, 1fr); }
+  .bm-main { order: 2; }
+  .bm-side { order: 3; }
+  .bm-com { text-align: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm-v { transition: none; }
+}
+
+/* ── print: the source sheet of the open sugya ─────────────── */
+/* html and body are already freed for print in app/globals.css; here the page's own scroll container. */
+@media print {
+  .bm-page { height: auto !important; overflow: visible !important; }
+  .bm-page > header, .bm-page .no-print, .bm-tip, body:has(.bm-page) .skip-link { display: none !important; }
+  .bm-page, .bm-page * {
+    background: transparent !important; color: #000 !important; box-shadow: none !important; text-shadow: none !important;
+  }
+  .bm-page main { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  .bm-daf { display: block; padding: 0; border: 0; margin-block: 8pt; }
+  .bm-top { font-size: 14pt; }
+  .bm-top h3 { font-size: 16pt; }
+  .bm-com, .bm-com.bm-main { margin-top: 10pt; font-size: 11.5pt; line-height: 1.6; text-align: start; }
+  .bm-ab { border: 0; }
+  .bm-ex { display: none !important; }
+  .bm-step[hidden] { display: block !important; }
+  .bm-step { break-inside: avoid; }
+  .bm-sugya h2, .bm-sugya h3, .bm-sugya h4, .bm-note-label { break-after: avoid; }
+  .bm-note-print { display: block; min-height: 5em; padding: 6pt; border: 1px solid #000; white-space: pre-wrap; overflow-wrap: anywhere; }
+}

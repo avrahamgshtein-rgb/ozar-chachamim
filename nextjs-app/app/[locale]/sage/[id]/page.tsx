@@ -21,6 +21,7 @@ import { WritingsSection } from '@/components/sages/WritingsSection'
 import { SageQuiz } from '@/components/sages/SageQuiz'
 import { hasQuiz } from '@/lib/quiz'
 import { stationAnchor, stationsOfSage } from '@/lib/kidsJourney'
+import { beitMidrashHref, hasBeitMidrash } from '@/lib/beitMidrash'
 import { getSefaria, sefariaTopicUrl } from '@/lib/sefaria'
 import { wikiLinks, wikipediaUrl } from '@/lib/wikipedia'
 import { AskSageButton } from '@/components/sages/AskSageButton'
@@ -218,6 +219,8 @@ export default async function SagePage({ params }: PageProps) {
   const quiz = hasQuiz(raw.id, loc)
   // The kids' journey is in Hebrew, so only the Hebrew page points to it
   const kidsStops = loc === 'he' ? stationsOfSage(raw.id) : []
+  // a study page exists for a few sages only, and in Hebrew only (lib/beitMidrash.ts)
+  const beitMidrash = loc === 'he' && hasBeitMidrash(raw.id)
   const videos = sageVideos(raw.id, loc)
 
   const hasHeroPortrait = hasPortrait(raw.id)
@@ -405,6 +408,15 @@ export default async function SagePage({ params }: PageProps) {
                   </a>
                 </li>
               ))}
+              {beitMidrash && (
+                <li>
+                  <a href={beitMidrashHref(raw.id)}
+                    className="inline-flex items-center gap-2 rounded-full border border-ink-700/50 bg-ink-800/40 px-4 py-2 text-sm text-ink-200 transition-colors hover:border-gold-500/40 hover:text-gold-300">
+                    <span aria-hidden>📖</span>
+                    לימוד בבית המדרש
+                  </a>
+                </li>
+              )}
               <li>
                 <Link href={`/${loc}?sage=${raw.id}`}
                   className="inline-flex items-center gap-2 rounded-full border border-ink-700/50 bg-ink-800/40 px-4 py-2 text-sm text-ink-200 transition-colors hover:border-gold-500/40 hover:text-gold-300">

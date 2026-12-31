@@ -101,7 +101,8 @@ test('the primary row holds at most three links, each an anchor the page has, in
 
 test('the secondary strip is a list in the hero, in the order of the plan where the existing suites allow it', () => {
   assert.match(strip, /^<ul role="list" className="sage-strip no-print/)
-  const order = ['href="#writings"', 'href="#quiz"', '<AskSageButton', 'stationAnchor(route.key, station.n)', 'href={`/${loc}?sage=${raw.id}`}', 'href={towerPath(loc, raw.id)}', 'href={connectHref(loc, raw.id)}']
+  // the study page of בית המדרש joined the strip on 2026-12-31, after the kids' stations: eight chips now
+  const order = ['href="#writings"', 'href="#quiz"', '<AskSageButton', 'stationAnchor(route.key, station.n)', 'href={beitMidrashHref(raw.id)}', 'href={`/${loc}?sage=${raw.id}`}', 'href={towerPath(loc, raw.id)}', 'href={connectHref(loc, raw.id)}']
   let last = -1
   for (const piece of order) {
     const at = strip.indexOf(piece)
