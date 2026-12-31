@@ -53,7 +53,7 @@ test('every video has a well-formed id, a title and a length', () => {
       for (const v of list) {
         assert.ok(isVideoId(v.id), `${id}/${lang}: bad video id "${v.id}"`)
         assert.ok(v.title.trim().length > 3, `${id}/${lang}: empty title`)
-        assert.ok(v.seconds > 30 && v.seconds < 3600, `${id}/${lang}: odd length ${v.seconds}s`)
+        assert.ok(v.seconds > 30 && v.seconds < 7200, `${id}/${lang}: odd length ${v.seconds}s`)
       }
     }
     assert.ok(any, `${id} has an entry but no video`)
@@ -155,6 +155,14 @@ test('R. Eliyahu de Vidas and R. Aharon Berechiah of Modena have the three verif
   }
 })
 
+test('the Shach’s Hebrew page has the full film "The Lost Daughter of the Shach" (31 December 2026)', () => {
+  assert.equal(getYoutubeEntry('83')?.label, labels.get('83'))
+  assert.deepEqual(sageVideos('83', 'he').map(v => v.id), ['QoaRG3MnHuo'])
+  // his English and Russian study videos stay first in their languages
+  assert.equal(sageVideos('83', 'en')[0]?.id, '_w9R_rFvReU')
+  assert.equal(sageVideos('83', 'ru')[0]?.id, 'OlCwbut_kfc')
+})
+
 test('a lesson on a weekly portion is not a sage’s video', () => {
   // parashat Ekev, two uploads (rows 79-80 of the playlist): the owner asked for them to stay out
   const used = new Set(youtubeEntries().flatMap(([, e]) => LANGS.flatMap(lang => (e[lang] ?? []).map(v => v.id))))
@@ -166,6 +174,7 @@ test('the player is the cookieless embed, and the watch link is the plain one', 
   assert.equal(embedUrl('abcdefghijk', 'he'), 'https://www.youtube-nocookie.com/embed/abcdefghijk?autoplay=1&rel=0&hl=he&cc_lang_pref=he')
   assert.equal(durationLabel(392), '6:32')
   assert.equal(durationLabel(65), '1:05')
+  assert.equal(durationLabel(5916), '1:38:36')
   assert.equal(durationLabel(0), '')
 })
 

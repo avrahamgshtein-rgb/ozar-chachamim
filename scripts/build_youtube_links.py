@@ -62,7 +62,7 @@ def read_off_playlist(labels, playlist_ids):
         for v in entry['videos']:
             vid, lang, sec, title = (v[k] for k in ('id', 'lang', 'seconds', 'title'))
             if (not isinstance(vid, str) or not re.fullmatch(r'[A-Za-z0-9_-]{11}', vid)
-                    or lang not in ('he', 'en', 'ru') or type(sec) is not int or not 30 < sec < 3600
+                    or lang not in ('he', 'en', 'ru') or type(sec) is not int or not 30 < sec < 7200
                     or not isinstance(title, str) or len(title.strip()) <= 3):
                 sys.exit('invalid off-playlist video metadata for sage %s: %r' % (sid, v))
             if vid in seen:
